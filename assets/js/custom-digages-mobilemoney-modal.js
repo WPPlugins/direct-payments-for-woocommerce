@@ -70,9 +70,9 @@ jQuery(function($) {
     }
 
     function showLoading() {
-
-        $('body').append('<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;"><div><i class="bi bi-hourglass-split"></i></div></div>');
+        $('body').append('<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;"><div><img src="' + loadersvg.svgPath + '" width="30px" height="30px" /></div></div>');
     }
+    
 
     function hideLoading() {
         $('#loading-overlay').remove();

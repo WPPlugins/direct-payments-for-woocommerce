@@ -69,7 +69,7 @@ jQuery(document).ready(function($) {
  
          $.post(mobileTransferData.ajaxUrl, accountData, function(response) {
              if (response.success) {
-                 alert('mobile account saved successfully.');
+                 alert('Mobile account saved successfully.');
                  location.reload(); // Reload page to refresh the account list
              } else {
                  alert('An error occurred while saving the mobile account: ' + response.data.message);

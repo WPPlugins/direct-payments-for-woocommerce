@@ -14,7 +14,7 @@ function digages_register_checkout_draft_order_status() {
         'label_count' => _n_noop(
             'Checkout Draft <span class="count">(%s)</span>', 
             'Checkout Draft <span class="count">(%s)</span>', 
-            'direct-payment-for-woocommerce'
+            'direct-payments-for-woocommerce'
         )
         ));
 }

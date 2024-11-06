@@ -1,5 +1,6 @@
 <?php
  if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+ $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 ?>
 <!-- side bar -->
 <div class="conta step digage_stylenone" id="step3">
@@ -17,7 +18,7 @@
     Direct Payments
     </div>
 
-    <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs" data-bs-dismiss="modal" aria-label="Close"></i></div>
+    <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
   </div>
 </div> 
       </div>
@@ -103,7 +104,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <div class="colt-10 text-start urtmidkk">
     <span class="mobhedtumaz"></span>
     </div>
-    <div class="colt-2t xcsxt text-center ticonduzs"><i class="bi bi-x" data-bs-dismiss="modal" aria-label="Close"></i></div>
+    <div class="colt-2t xcsxt text-center ticonduzs"><i class="bi bi-x digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
   </div>
 </div> 
 </div>
@@ -148,7 +149,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                     <button type="button" class="ppopbtnq6" id="nextToStepm3">Close Window</button></div>
                     <div class="qqwqm">
                         <div class="colt text-center qqwqr">
-                        <span class="trstxt2y">Window closes in <span id="countdown">5</span> seconds</span>
+                        <span class="trstxt2y">Window closes in <span class="digages_countdownDisplay">5</span> seconds</span>
                         </div></div>
   </div>
     </div> 

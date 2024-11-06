@@ -3,7 +3,7 @@ Contributors: Digages
 Tags: payment gateway, woocommerce, p2p payments, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.6
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -102,10 +102,15 @@ You can purchase the Pro license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
-= 1.0.0 =
-* Initial release of Direct Payments for WooCommerce plugin.
+= 1.0.1 =
+* Fixed Nonce verification error in General settings when pro version is installed
+* Spelling error in P2P email. (Plaftform  -> Platform)
+* Added Currency & Comma in email subject
+* Added countdown from 5 - 0 in  payment popup.
+* Cancel icon in payment popup fixed.
+* Order confirm or cancel email fixed.
 
 == Upgrade Notice ==
-= 1.0.0 =
+= 1.0.1 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.
 

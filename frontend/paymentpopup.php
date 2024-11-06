@@ -29,12 +29,13 @@ function digages_display_enabled_payment_methods() {
                 'digages-pop-script', // Handle
                 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
                 array('jquery'), // Dependencies
-                1.0, // Version number
+                1.1, // Version number
                 true // Load in footer
             ); 
  
             wp_localize_script('digages-pop-script', 'ajax_object', array(
                 'ajaxurl' => admin_url('admin-ajax.php'),
+                'site_url' => site_url(),
                 'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
             ));
 
@@ -53,5 +54,7 @@ function digages_display_enabled_payment_methods() {
     } else {
         echo '<h3>Direct Payments for Woocommerce is disabled.</h3>';
     }
+
 }
 ?>
+

@@ -10,7 +10,7 @@ function digages_direct_payments_page_content() {
     $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
 
     if (!wp_verify_nonce($nonce, 'digages_direct_payments_nonce')) {
-        wp_die(esc_html__('Nonce verification failed', 'direct-payment-for-woocommerce'));
+        wp_die(esc_html__('Nonce verification failed', 'direct-payments-for-woocommerce'));
     }
 
     // Determine the current section or tab based on the URL parameter
@@ -22,19 +22,19 @@ function digages_direct_payments_page_content() {
 
     switch ($current_subsection) {
         case 'bank_transfer':
-            echo '<h2>' . esc_html__('Bank Transfer Settings', 'direct-payment-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('Bank Transfer Settings', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for Bank Transfer
             break;
         case 'mobile_money':
-            echo '<h2>' . esc_html__('Mobile Money Settings', 'direct-payment-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('Mobile Money Settings', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for Mobile Money
             break;
         case 'peer_to_peer':
-            echo '<h2>' . esc_html__('Peer-to-Peer Settings', 'direct-payment-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('Peer-to-Peer Settings', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for Peer-to-Peer
             break;
         case 'about':
-            echo '<h2>' . esc_html__('About', 'direct-payment-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('About', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for About
             break;
         default: 

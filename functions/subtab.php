@@ -5,7 +5,7 @@ function digages_direct_payments_settings_tabs() {
     // Only verify the nonce for actions where it is needed, not for navigation.
     if (isset($_POST['action']) && $_POST['action'] === 'some_sensitive_action') {
         if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'digages_direct_payments_nonce')) {
-            wp_die(esc_html__('Nonce verification failed', 'direct-payment-for-woocommerce'));
+            wp_die(esc_html__('Nonce verification failed', 'direct-payments-for-woocommerce'));
         }
     }
 

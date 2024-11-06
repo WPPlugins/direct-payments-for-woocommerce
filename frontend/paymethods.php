@@ -232,21 +232,30 @@ $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_PO
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
 
 
-        // Decode HTML entities for proper display of any currency symbol
-        $decoded_amount = html_entity_decode($dtum_amount);
+// Decode HTML entities for proper display of any currency symbol 
+$decoded_amount = html_entity_decode(wp_strip_all_tags(wc_price(WC()->cart->get_total(''))));
 
-        // Send the email to the admin
-        $admin_email = get_option('admin_email');  // Get the WordPress admin email
-        $admin_subject = 'Payment of ' . esc_html($decoded_amount) . ' from ' . $user_email;
 
-        // Build the HTML message for the admin
-        $admin_message = '<p>' . nl2br($p2p_details) . '</p>'; // nl2br for new lines
-        
-        // Set the email headers to send HTML
-        $headers = array('Content-Type: text/html; charset=UTF-8');
 
-        // Attempt to send the email to admin
-        $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers);
+// Send the email to the admin
+$admin_email = get_option('admin_email');  // Get the WordPress admin email
+$admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
+$admin_message = '<p>' . $headerdetails . nl2br($p2p_details) . '</p>'; // nl2br for new lines
+
+// Set the email headers to send HTML
+$headers = array('Content-Type: text/html; charset=UTF-8');
+
+
+    // Attempt to send the email to admin
+    $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
+
+    if ($admin_mail_sent) {
+        // Email was sent successfully
+    } else {
+        // Email failed to send
+    }
+
+
 
         // Now send the order confirmation email to the customer using WooCommerce's built-in email system
         if ($admin_mail_sent) {
@@ -302,4 +311,4 @@ echo wp_kses('<p>' . nl2br($p2p_cusdetails) . '</p>', $allowed_tags);
 
 
 
-?>
+?>   

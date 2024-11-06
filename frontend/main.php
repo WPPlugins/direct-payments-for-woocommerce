@@ -1,9 +1,9 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
-
 add_action('woocommerce_review_order_before_submit', 'digages_add_bank_transfer_modal_to_checkout');
 function digages_add_bank_transfer_modal_to_checkout() {
-    
+$nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
+
     ?> 
     
     <!-- Modal -->
@@ -16,7 +16,7 @@ function digages_add_bank_transfer_modal_to_checkout() {
             <div class="colt"><?php digages_display_enabled_payment_methods();?> </div>
             <div class="colt cccbs d-none d-sm-block">
                 
-            <i class="bi bi-x digage_stylecursor" id="tumaz_closeModalIcon" role="button" aria-label="Close"></i>
+            <i class="bi bi-x digage_stylecursor digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i>
             </div>
           </div> 
 
@@ -29,19 +29,6 @@ function digages_add_bank_transfer_modal_to_checkout() {
 
 
     <?php
-
-// Enqueue the jQuery script
-function digages_enqueue_alerat() { 
-  wp_enqueue_script(
-      'digages-pop-copy-scriptall', // Handle
-      plugin_dir_url(__FILE__) . 'closealeart.js', // Path to your script
-      array('jquery'), // Dependencies
-      1.0, // Version number
-      true // Load in footer
-  );
-
-}
-add_action('wp_footer', 'digages_enqueue_alerat');
 }
 
 ?>

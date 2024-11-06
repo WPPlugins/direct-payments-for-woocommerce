@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for WooCommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 1.0.0
+Version: 1.0.1
 Author: Digages
 Author URI: http://digages.com
 Plugin URI: https://digages.com/direct-payments-for-woocommerce
@@ -13,6 +13,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
+ob_start(); // Start output buffering
+
 include_once(plugin_dir_path(__FILE__) . 'functions/enqueue.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/frontadminenqueue.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/submenu.php'); //this line adds submenu to WooCommerce menu
@@ -51,11 +53,12 @@ include_once(plugin_dir_path(__FILE__) . 'functions/sendmail.php'); // Calls ord
 
 include_once(plugin_dir_path(__FILE__) . 'functions/titles.php'); // sets custom page titles for all the admin pages
 
+include_once(plugin_dir_path(__FILE__) . 'functions/canceledpage.php'); // sets custom page titles for all the admin pages
+
 
 // Add custom links to the plugin row
 function digages_dpwcm_plugin_custom_meta($links, $file) { 
     if ($file === plugin_basename(__FILE__)) {
-        $links[] = '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">View Details</a>';
         $links[] = '<a href="https://digages.com/docs" target="_blank">Docs</a>'; 
         $links[] = '<a href="https://digages.com/contact" target="_blank">Support</a>';
     }
@@ -80,5 +83,7 @@ function digages_dpwcm_settings_custom_links($links) {
 // Replace 'your-plugin-slug' with the correct plugin slug
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_settings_custom_links');
 
+
+ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering
 
 ?>

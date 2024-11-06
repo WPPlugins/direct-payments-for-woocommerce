@@ -178,7 +178,7 @@ function digages_direct_payments_gateway_init() {
 
     } else {
         // Nonce verification failed, log error 
-        wp_die( esc_html__( 'Nonce verification failed. Unable to save settings.', 'direct-payment-for-woocommerce' ) );
+        wp_die( esc_html__( 'Nonce verification failed. Unable to save settings.', 'direct-payments-for-woocommerce' ) );
 
     }
         }

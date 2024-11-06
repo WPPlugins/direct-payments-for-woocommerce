@@ -109,6 +109,45 @@ jQuery(document).ready(function($) {
         
             // dsjdbjb
             
+
+             
+            jQuery(document).ready(function ($) {
+                $('.digages_add-order-to-cart-button').on('click', function (e) {
+                    e.preventDefault();
+            
+                    if (confirm("Do you want to cancel this payment?")) {
+                        var nonce = $(this).data('nonce');
+                        var orderId = $('.orderNumberDisplay').first().text().trim();
+                        var currentUrl = window.location.href;
+            
+                        $.ajax({
+                            url: ajax_object.ajaxurl,
+                            type: 'POST',
+                            data: {
+                                action: 'digages_add_order_to_cart',
+                                nonce: nonce,
+                                order_id: orderId,
+                                return_url: currentUrl
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    // Redirect to our virtual page
+                                    window.location.href = ajax_object.site_url + '/digages-order-canceledl';
+                                } else {
+                                    $('#order-cart-message').text(response.data || 'Error adding products to cart.');
+                                }
+                            },
+                            error: function () {
+                                $('#order-cart-message').text('An error occurred while adding products to the cart.');
+                            }
+                        });
+                    } else {
+                        console.log("User canceled the action.");
+                    }
+                });
+            });
+
+
             $('.nav-linkt').on('click', function() {
                 selectedMethod = $(this).text().trim();
             // Update the HTML element with id "output" to display the selected method
@@ -289,6 +328,25 @@ jQuery(document).ready(function($) {
         
             $('#nextToStep3').on('click', function() {
                 
+                let countdown = 5; // Initialize countdown value
+                
+                // Create a countdown function
+                const countdownInterval = setInterval(function() {
+                    
+                    // Update countdown UI element (optional)
+                    $('.digages_countdownDisplay').text(countdown); // Assuming you have an element to display the countdown
+            
+                    // Decrease countdown value
+                    countdown--;
+            
+                    // Check if countdown has reached 0
+                    if (countdown < 1) {
+                        clearInterval(countdownInterval); // Clear the interval
+                        // Proceed to the next step (e.g., change to the next step)
+                       }
+                }, 1000); // Update every second
+            
+                
             if ($('#screenshotFile').val() === '') {
                 $('#file-upload-error').text('Please select a file to upload');
                 return false;
@@ -299,6 +357,7 @@ jQuery(document).ready(function($) {
             let orderId = $('.orderNumberDisplay').first().text().trim();
             let selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
             let uploadedFile = $('#screenshotFile')[0].files[0]; 
+            let screenshotFilename = uploadedFile ? uploadedFile.name : null;
         
             // Existing logic: Upload screenshot and update payment method
             let formData = new FormData();
@@ -357,6 +416,9 @@ jQuery(document).ready(function($) {
                 error: function(xhr, status, error) {
                 }
             }); 
+
+
+           
         
         
             // Additional logic: Send P2P details via email if the selected method is a P2P payment
@@ -382,6 +444,7 @@ jQuery(document).ready(function($) {
                         user_email: userEmail,
                         p2p_details: p2pDetails,  // Include the P2P details
                         p2p_cusdetails: custp2pDetails,
+                        screenshot_filename: screenshotFilename, // Add the screenshot filename
                         dtum_amount: dtumamount, // total amount
                         nonce: ajax_object.nonce // Include the nonce here
                     };
@@ -445,6 +508,7 @@ jQuery(document).ready(function($) {
                         user_email: userEmail,
                         p2p_details: btDetails,  // Include the P2P details
                         p2p_cusdetails: custbtDetails,
+                        screenshot_filename: screenshotFilename, // Add the screenshot filename
                         dtum_amount: dtumamount, // total amount
                         nonce: ajax_object.nonce // Include the nonce here
                     };
@@ -484,6 +548,7 @@ jQuery(document).ready(function($) {
                         user_email: userEmail,
                         p2p_details: mmDetails,  // Include the P2P details
                         p2p_cusdetails: custmmDetails,
+                        screenshot_filename: screenshotFilename, // Add the screenshot filename
                         dtum_amount: dtumamount, // total amount
                         nonce: ajax_object.nonce // Include the nonce here
                     };

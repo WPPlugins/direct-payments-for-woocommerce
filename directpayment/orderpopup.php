@@ -69,7 +69,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                     <div class="container text-center">
                         <div class="rowt">
                             <div class="colt-6 text-start mtttp">
-                                <span class="xcsse" id="staticBackdropLabel"><?php echo esc_html__('Payment Details', 'direct-payment-for-woocommerce'); ?></span>
+                                <span class="xcsse" id="staticBackdropLabel"><?php echo esc_html__('Payment Details', 'direct-payments-for-woocommerce'); ?></span>
                             </div>
                             <div class="colt-5 text-end mtttp text-capitalize">
                                 <div id="orderhead"></div>
@@ -89,18 +89,18 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
                 <div class="modal-footer">
                     <div class="tumaz_des_foot">
-                        <span class="tumaz_makas"><?php echo esc_html__('Make payment as', 'direct-payment-for-woocommerce'); ?><span class="d-sm-none"><br/><br/></span></span>
+                        <span class="tumaz_makas"><?php echo esc_html__('Make payment as', 'direct-payments-for-woocommerce'); ?><span class="d-sm-none"><br/><br/></span></span>
                         <span>
                             <button type="button" class="modcnn2" id="confirmOrderBtn">
-                                <i class="bi bi-check"></i> <?php echo esc_html__('Confirmed', 'direct-payment-for-woocommerce'); ?>
+                                <i class="bi bi-check"></i> <?php echo esc_html__('Confirmed', 'direct-payments-for-woocommerce'); ?>
                             </button>
                         </span>
                         <span>
                             <button type="button" class="modcnl2" id="cancelOrderBtn">
-                                <i class="bi bi-x"></i> <?php echo esc_html__('Cancelled', 'direct-payment-for-woocommerce'); ?>
+                                <i class="bi bi-x"></i> <?php echo esc_html__('Cancelled', 'direct-payments-for-woocommerce'); ?>
                             </button>
                         </span>
-                        <span class="tumazz_closse2 d-sm-none" data-bs-dismiss="modal" aria-label="Close"><?php echo esc_html__('Close', 'direct-payment-for-woocommerce'); ?></span>
+                        <span class="tumazz_closse2 d-sm-none" data-bs-dismiss="modal" aria-label="Close"><?php echo esc_html__('Close', 'direct-payments-for-woocommerce'); ?></span>
                     </div>
                 </div>
 

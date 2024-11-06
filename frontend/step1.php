@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+$nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 ?>
 <!-- side bar -->
 <div class="conta step" id="step1">
@@ -15,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     Direct Payments
     </div>
 
-    <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs" data-bs-dismiss="modal" aria-label="Close"></i></div>
+    <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
   </div>
 </div> 
       </div>
@@ -111,7 +112,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <div class="colt-10 text-start urtmidkk">
     <span class="mobhedtumaz"></span>
     </div>
-    <div class="colt-2t xcsxt text-center ticonduzs"><i class="bi bi-x" data-bs-dismiss="modal" aria-label="Close"></i></div>
+    <div class="colt-2t xcsxt text-center ticonduzs"><i class="bi bi-x digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
   </div>
 </div> 
 </div>
@@ -338,7 +339,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        1.0, // Version number
+        1.1, // Version number
         true // Load in footer
     );
 
@@ -347,7 +348,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        1.0, // Version number
+        1.1, // Version number
         true // Load in footer
     );
 }

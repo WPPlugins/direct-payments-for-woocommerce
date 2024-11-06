@@ -1,104 +1,61 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 // Register custom endpoint to handle order confirmation/cancellation
-add_action('init', 'digages_custom_order_action_endpoint');
-function digages_custom_order_action_endpoint() {
-    add_rewrite_rule('^order-action/?', 'index.php?order_action=1', 'top');
-}
-
-// Add custom query var
-add_filter('query_vars', 'digages_custom_order_action_query_vars');
-function digages_custom_order_action_query_vars($vars) {
-    $vars[] = 'order_action';
-    return $vars;
-}
-
-// Handle the Confirm/Cancel action
-add_action('template_redirect', 'digages_handle_order_action');
-function digages_handle_order_action() {
-    if (get_query_var('order_action')) {
-        $order_id = isset($_GET['order_id']) ? absint($_GET['order_id']) : 0;
-        $action = isset($_GET['action']) ? sanitize_text_field(wp_unslash($_GET['action'])) : '';
-        $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
-
-        if ($order_id && $action && $nonce) {
-            if ($action === 'confirm_order' && wp_verify_nonce($nonce, 'confirm_order_' . $order_id)) {
-                // Confirm the order
-                $order = wc_get_order($order_id);
-                if ($order) {
-                    $order->update_status('processing', 'Order confirmed by admin via email.');
-                    wc_add_notice('Order confirmed successfully.', 'success');
-                }
-            } elseif ($action === 'cancel_order' && wp_verify_nonce($nonce, 'cancel_order_' . $order_id)) {
-                // Cancel the order
-                $order = wc_get_order($order_id);
-                if ($order) {
-                    $order->update_status('cancelled', 'Order cancelled by admin via email.');
-                    wc_add_notice('Order cancelled successfully.', 'success');
-                }
-            }
-
-            // Redirect after processing the action
-            wp_redirect(home_url());
-            exit;
-        }
+class Digages_Email_Order_Status_Update_URL {
+    
+    public function __construct() {
+        add_action( 'init', [ $this, 'add_custom_rewrite_rules' ] );
+        add_action( 'template_redirect', [ $this, 'process_order_status_update' ] );
+        add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
     }
-}
 
+    // Add custom rewrite rules
+    public function add_custom_rewrite_rules() {
+        add_rewrite_rule( '^digages-email-confirm-order/([0-9]+)/?$', 'index.php?order_id=$matches[1]&order_action=confirm', 'top' );
+        add_rewrite_rule( '^digages-email-cancel-order/([0-9]+)/?$', 'index.php?order_id=$matches[1]&order_action=cancel', 'top' );
+        flush_rewrite_rules(); // Flush rewrite rules to apply the new ones
+    }
 
-// Register the custom endpoint
-function digages_register_order_action_endpoint() {
-    add_rewrite_rule(
-        '^order-action/?',
-        'index.php?order_action=1',
-        'top'
-    );
-}
-add_action('init', 'digages_register_order_action_endpoint');
+    // Register custom query vars
+    public function add_query_vars( $vars ) {
+        $vars[] = 'order_id';
+        $vars[] = 'order_action';
+        return $vars;
+    }
 
-// Add query var for the custom endpoint
-function digages_order_action_query_vars($vars) {
-    $vars[] = 'order_action';
-    return $vars;
-}
-add_filter('query_vars', 'digages_order_action_query_vars');
+    // Process the order status update
+// Process the order status update
+public function process_order_status_update() {
+    // Only check login status when accessing the custom order confirmation/cancellation URLs
+    $order_id = absint( get_query_var( 'order_id' ) );
+    $order_action = sanitize_text_field( get_query_var( 'order_action' ) );
 
-// Handle the custom endpoint request
-function digages_digages_handle_order_action() {
-    global $digages_wp_query;
-
-    // Check if the order_action query var is set
-    if (isset($digages_wp_query->query_vars['order_action'])) {
-        // Verify nonce 
-        $order_id = isset($_GET['order_id']) ? intval($_GET['order_id']) : 0; 
-        $action = isset($_GET['action']) ? sanitize_text_field(wp_unslash($_GET['action'])) : '';
-        $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
-
-        if (!wp_verify_nonce($nonce, $action . '_order_' . $order_id)) {
-            wp_die('Invalid request.');
+    if ( $order_id && $order_action ) {
+        // Restrict access to logged-in users for these actions only
+        if ( ! is_user_logged_in() ) {
+            wp_die( 'You must be logged in to perform this action.' );
         }
 
-        $order = wc_get_order($order_id);
+        $order = wc_get_order( $order_id );
 
-        if ($order) {
-            if ($action === 'confirm_order') {
-                $order->update_status('processing', 'Payment confirmed by admin.');
-                wc_add_notice('The order has been confirmed.', 'success');
-            } elseif ($action === 'cancel_order') {
-                $order->update_status('cancelled', 'Payment cancelled by admin.');
-                wc_add_notice('The order has been cancelled.', 'notice');
-            } else {
-                wp_die('Invalid action.');
+        if ( $order ) {
+            if ( $order_action === 'confirm' ) {
+                $order->update_status( 'processing', 'Order completed via URL.' );
+                wp_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
+                exit;
+            } elseif ( $order_action === 'cancel' ) {
+                $order->update_status( 'cancelled', 'Order cancelled via URL.' );
+                wp_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
+                exit;
             }
-
-            // Redirect to a success or confirmation page
-            wp_redirect(home_url('/order-confirmation-page')); // Replace with your desired confirmation page
-            exit;
         } else {
-            wp_die('Order not found.');
+            wp_die( 'Invalid Order ID.' );
         }
     }
 }
-add_action('template_redirect', 'digages_digages_handle_order_action');
- 
+
+
+}
+
+new Digages_Email_Order_Status_Update_URL();
 ?>
