@@ -25,11 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         
 			<div class="alignleft"> 
-
-                <select name="year" id="filter-year">
+    <select name="year" id="filter-year" class="digages_dp_date_filter" >
                 <option value=" ">All dates</option>
-             </select>
- 
+             </select> 
  <input type="text" id="search-box" class="wc-customer-search setd" placeholder="Filter by customer">
       
         <button id="filter-button" class="button">Filter</button>

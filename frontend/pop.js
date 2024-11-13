@@ -152,6 +152,7 @@ jQuery(document).ready(function($) {
                 selectedMethod = $(this).text().trim();
             // Update the HTML element with id "output" to display the selected method
             $('.mobhedtumaz').text(selectedMethod); 
+            
             });
         
         

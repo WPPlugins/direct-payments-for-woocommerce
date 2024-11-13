@@ -1,9 +1,9 @@
 === Direct Payments for WooCommerce ===
-Contributors: Digages
-Tags: payment gateway, woocommerce, p2p payments, mobile money, bank transfer
+Contributors: Digages, timleyi
+Tags: payment gateway, woocommerce, p2p, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.6
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,19 +25,29 @@ With Direct Payments for WooCommerce, you can accept payments via:
 
 Unlock all features with [Pro Version](https://digages.com/direct-payments-for-woocommerce)
 
-Why use Direct Payments for WooCommerce?
+**Why use Direct Payments for WooCommerce?**
 ---------------------
 
 * **Any Payment Method**: Let your customers pay with their preferred options — bank transfers, mobile money, or P2P platforms.
 * **Zero Transaction Fees**: Keep 100% of your revenue with no hidden costs or fees.
 * **Fast Setup**: Go from installation to receiving payments in minutes, with no KYC or API keys required.
 * **Secure & Reliable**: Enjoy safe, encrypted transactions with payments processed directly through the preferred payment gateway.
-* **Unlimited Payment Methods [Pro]**: Upgrade from the single payment method in the free version to unlimited payment methods with Pro, allowing you to offer more flexibility to your customers and boost sales.
+* **[PRO] Unlimited Payment Methods**: Upgrade from the single payment method in the free version to unlimited payment methods with Pro, allowing you to offer more flexibility to your customers and boost sales.
 * **Instant Payment Alert Notifications**: Receive instant alerts for every payment, enabling you to manage transactions in real time.
 * **Simple Dashboard Management**: Confirm or cancel payments directly from your WordPress dashboard.
-* **Customizable Payment Popups [Pro]**: Customize the payment process to match your brand’s colors and style.
-* **Email Payment Confirmation [Pro]**: Easily confirm or cancel payments via email without logging in.
-* **Premium Support [Pro]**: Create support tickets and get fast, prioritized assistance to resolve any issues quickly.
+* **[PRO] Customizable Payment Popups**: Customize the payment process to match your brand’s colors and style.
+* **[PRO] Email Payment Confirmation**: Easily confirm or cancel payments via email without logging in.
+* **[PRO] Premium Support**: Create support tickets and get fast, prioritized assistance to resolve any issues quickly.
+
+
+**📄 Quick Guides**
+---------------------
+* [How to Add Zelle Payment Option to WooCommerce](https://digages.com/article/how-to-add-zelle-payment-option-to-woocommerce/)
+* [How to Add Cash App Payment Option to WooCommerce](https://digages.com/article/how-to-add-cash-app-payment-option-to-woocommerce/)
+* [How to Accept Mobile Money Payments on Woocommerce](https://digages.com/article/how-to-accept-mobile-money-payments-on-woocommerce/)
+* [How to Accept Bank Transfer Payments on WooCommerce](https://digages.com/article/how-to-accept-bank-transfer-payments-on-woocommerce/)
+
+Read more on our [documentation](https://digages.com/docs/)
 
 
 == Installation ==
@@ -102,15 +112,16 @@ You can purchase the Pro license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
-= 1.0.1 =
-* Fixed Nonce verification error in General settings when pro version is installed
-* Spelling error in P2P email. (Plaftform  -> Platform)
-* Added Currency & Comma in email subject
-* Added countdown from 5 - 0 in  payment popup.
-* Cancel icon in payment popup fixed.
-* Order confirm or cancel email fixed.
+= 1.0.2 =
+* Fixed Direct Payments page - Update counter, Changed empty state text to “No payments found”, used appropriate colors for the status counter
+* Changed the payment method option logic in the general settings to only select one option in free version
+* Changed Upgrade box text
+* Added “_blank” to all external links on the plugin
+* Upgrade box for free version now shows under the payment methods section in general settings page
+
+
 
 == Upgrade Notice ==
-= 1.0.1 =
+= 1.0.2 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.
 

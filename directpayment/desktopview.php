@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                 </tr>
             <?php endforeach; ?>
         <?php else : ?>
-            <tr><td colspan="8">No orders found.</td></tr>
+            <tr><td colspan="8">No payments found</td></tr>
         <?php endif; ?>
     </tbody> 
 

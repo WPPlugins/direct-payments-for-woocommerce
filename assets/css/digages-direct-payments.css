@@ -848,6 +848,11 @@ padding: 0;
         position: relative;
         z-index: 9999999999999999999999;
     }
+    .digages_dp_date_filter
+    {
+        margin-left:15px;
+        margin-top:-3px;
+    }
   }
 /* For screens smaller than lg */
 @media (max-width: 767px) {
@@ -2000,4 +2005,13 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
 .digage_stylecursor
 {
     cursor: pointer;
+}
+.digages_settings_notice
+{
+    margin-left:0px !important;
+    max-width:600px;
+}
+.digages_settings_notice_topspace
+{
+    margin-top:20px !important;
 }

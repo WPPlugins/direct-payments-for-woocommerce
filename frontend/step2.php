@@ -9,6 +9,7 @@ $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__);
 
 
 <!-- side tab -->
+<!-- side tab -->
 <div class="colt yusd allbtn"> 
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
         <div class="colt d-sm-none"> 
@@ -31,69 +32,80 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
     <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                    <?php if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') { ?>
-                        <div class="colt">
-                            <a class="nav-linkt active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
-                                
-                            <div class="rowt"> 
-                        <div class="colt">
+    <?php 
+    $activeSet = false; // Track if an active option has been set
+
+    // Bank Transfer
+    if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') { 
+        $activeSet = true; // Set active since Bank Transfer is enabled
+    ?>
+    <div class="colt">
+        <a class="nav-linkt active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
+            <div class="rowt">
+                <div class="colt">
                         <div class="tumaz_mob_tab_menu">
                         Bank Transfer
                         <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
                         </div>
-                        </div> 
-                            </div>
-                             </a>
-         
-                    </div>
-                    <?php } ?>
-                    <?php if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
-                        <div class="colt">
-                 <a class="nav-linkt" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="false">
-                   
-                 <div class="rowt">
-                                
-                        <div class="colt">
+                </div> 
+            </div>
+        </a>
+    </div>
+    <?php } ?>
+
+    <!-- Mobile Money -->
+    <?php if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
+    <div class="colt">
+        <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+            <div class="rowt">
+               
+            <div class="colt">
                         <div class="tumaz_mob_tab_menu">
-                            Mobile Money
+                        Mobile Money
                         <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
                         </div>
-                        </div> 
-                            </div> 
-                 </a>
-                    </div>
-                    
-                <?php } ?> 
- 
-              <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>   
-                <div class="colt">
-   <?php
-   $p2pAccounts = get_option('digages_direct_p2p_accounts');
-   if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
-       foreach ($p2pAccounts as $p2p) {
-           echo '<a class="nav-linkt" id="tab-p2p-' . esc_attr($p2p['p2p_name']) . '" data-bs-toggle="tab" href="#p2p-' . esc_attr($p2p['p2p_name']) . '" role="tab" aria-controls="p2p-' . esc_attr($p2p['p2p_name']) . '" aria-selected="false">';
-           ?>
-           <div class="rowt">
+                </div> 
+            </div>
+        </a>
+    </div>
+    <?php 
+    if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
+    } ?>
+
+    <!-- P2P Payments -->
+    <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>
+    <div class="colt">
+        <?php
+        $p2pAccounts = get_option('digages_direct_p2p_accounts');
+        if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
+            foreach ($p2pAccounts as $p2p) { 
+        ?>
+        <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" data-bs-toggle="tab" href="#p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" role="tab" aria-controls="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+        <div class="rowt">
+
             
-           <div class="colt">
+            <div class="colt">
                         <div class="tumaz_mob_tab_menu">
                         <?php echo esc_html($p2p['p2p_name']); ?>
                         <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
                         </div>
-                </div> 
-
-            </div></a>
-            <?php
-       }
-   }
-   ?>
-              </div> 
-<?php } ?>
-
-        </div>
+                </div>  
+            </div>
+        </a>
+        <?php 
+        if (!$activeSet) $activeSet = true; // Set as active if no previous method was active
+        }
+    } ?>
     </div>
-  </div> 
+    <?php } ?>
+</div>
+
+
+</div>
+
+</div> 
     </div>
+
     <!-- side tab ends -->
 
 
@@ -175,3 +187,5 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
  
 
 </div>
+
+

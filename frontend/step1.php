@@ -339,7 +339,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        1.1, // Version number
+        1.2, // Version number
         true // Load in footer
     );
 
@@ -348,10 +348,11 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        1.1, // Version number
+        1.2, // Version number
         true // Load in footer
     );
 }
 add_action('wp_footer', 'digages_enqueue_scriptsnn');
 
 ?>
+ 

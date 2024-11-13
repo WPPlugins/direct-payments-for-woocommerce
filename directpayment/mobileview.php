@@ -64,7 +64,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <?php else : ?>
         <div class="container text-center tumazrebgor">
             <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                <div class="colt">No orders found.</div>
+                <div class="colt">NNo payments found</div>
             </div>
         </div>
     <?php endif; ?>

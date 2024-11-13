@@ -57,47 +57,55 @@ function digages_direct_payments_gateway_init() {
                     'default' => 'Pay instantly with bank transfers, mobile money, and peer-to-peer apps.',
                     'desc_tip' => true
                 ),
-                'enable_bank_transfers' => array(
-                    'title' => 'Payment Methods',
-                    'type' => 'checkbox',
-                    'label' => 'Enable Bank Transfers',
-                    'default' => 'yes',
-                    'description' => 'Accept payments to your bank accounts directly. Configure <a href="' . esc_url(
-                        add_query_arg(
-                            ['page' => 'direct-payments-bank-transfer', 
-                            '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
-                            ], 
-                            admin_url('admin.php')
-                            )
-                            ) . '"  >Bank Transfer</a>.',
-                    'class' => 'tumaz-payment-method-field'
-                ),
-                'enable_mobile_money' => array( 
-                    'type' => 'checkbox',
-                    'label' => 'Enable Mobile Money',
-                    'default' => 'no',
-                    'description' => 'Accept payments through mobile money platforms. Configure <a href="' . esc_url(
-                        add_query_arg(
-                            ['page' => 'direct-payments-mobile-money', 
-                            '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
-                            ], 
-                            admin_url('admin.php')
-                            )
-                            ) . '"  >Mobile Money</a>.'
-                ),
-                'enable_p2p_payments' => array(
-                    'type' => 'checkbox',
-                    'label' => 'Enable Peer-to-Peer Payments',
-                    'default' => 'no',
-                    'description' => 'Accept payments via peer-to-peer apps like Venmo, Zelle, GCash e.tc.  Configure <a href="' . esc_url(
-                        add_query_arg(
-                            ['page' => 'direct-payments-p2p', 
-                            '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
-                            ], 
-                            admin_url('admin.php')
-                            )
-                            ) . '"  >Peer-to-Peer</a>.' 
-                ),
+                    'enable_bank_transfers' => array(
+                        'title' => 'Payment Methods',
+                        'type' => 'checkbox',
+                        'label' => 'Enable Bank Transfers',
+                        'default' => 'yes',
+                        'description' => 'Accept payments to your bank accounts directly. Configure <a href="' . esc_url(
+                            add_query_arg(
+                                ['page' => 'direct-payments-bank-transfer', 
+                                '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
+                                ], 
+                                admin_url('admin.php')
+                                )
+                                ) . '"  >Bank Transfer</a>.',
+                        'class' => 'tumaz-payment-method-field payment-method-checkbox'
+                    ),
+                    'enable_mobile_money' => array( 
+                        'type' => 'checkbox',
+                        'label' => 'Enable Mobile Money',
+                        'default' => 'no',
+                        'description' => 'Accept payments through mobile money platforms. Configure <a href="' . esc_url(
+                            add_query_arg(
+                                ['page' => 'direct-payments-mobile-money', 
+                                '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
+                                ], 
+                                admin_url('admin.php')
+                                )
+                                ) . '"  >Mobile Money</a>.',
+                        'class' => 'tumaz-payment-method-field payment-method-checkbox'
+                    ),
+                    'enable_p2p_payments' => array(
+                        'type' => 'checkbox',
+                        'label' => 'Enable Peer-to-Peer Payments',
+                        'default' => 'no',
+                        'description' => 'Accept payments via peer-to-peer apps like Venmo, Zelle, GCash e.tc.  Configure <a href="' . esc_url(
+                            add_query_arg(
+                                ['page' => 'direct-payments-p2p', 
+                                '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
+                                ], 
+                                admin_url('admin.php')
+                                )
+                                ) . '"  >Peer-to-Peer</a>.<br/><div class="container-fluid text-start digages_settings_notice_topspace upgrbgtum digages_settings_notice">
+                    <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+                    <div class="colt upgrbgtumtxt">Only 1 payment method is allowed in the Free version. Upgrade to Pro for just $29 to unlock all methods and more features.
+                    </div>
+                    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce" target="_blank"><button type="button" class="trddbtn">Upgrade to Pro</button></a></div> 
+                    </div>
+                    </div>',
+                        'class' => 'tumaz-payment-method-field payment-method-checkbox'
+                    ), 
                 'enable_email_notifications' => array(
                     'title' => 'Email Notifications',
                     'type' => 'checkbox',
@@ -108,14 +116,14 @@ function digages_direct_payments_gateway_init() {
                 'enable_payment_confirmations' => array(
                         'type' => 'checkbox',
                         'label' => 'Enable payment confirmations via email',
-                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce">Upgrade to Pro</a> for just <b>$29</b> to enable email payment confirmation.',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$29</b> to enable email payment confirmation.',
                         'default' => 'no', 
                         'disabled' => true,
                     ),
                         'accent_color' => array(
                         'title' => 'Accent Color',
                         'type' => 'color',
-                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce">Upgrade to Pro</a> for just <b>$29</b> to change the accent colors of your payment popup.',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$29</b> to change the accent colors of your payment popup.',
                         'default' => '#222222',
                         'class' => 'accent-color-readonly', // Custom class
                     ),
@@ -137,8 +145,7 @@ function digages_direct_payments_gateway_init() {
             ); 
             
         }
-        
-        
+
         public function process_admin_options() {   
 
             
@@ -158,14 +165,7 @@ function digages_direct_payments_gateway_init() {
         
                 // If more than one method is enabled, display an error message and stop saving
                 if (count($selected_methods) > 1) {
-                    add_action('admin_notices', function() {
-                        echo '<div class="error upgrbgtum33"><div class="container-fluid text-start">
-                    <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                    <div class="colt upgrbgtumtxt">Only 1 bank account is allowed in the Free <span class="d-sm-none"><br/></span>version. Upgrade to Pro for just <b>$29</b> to add <span class="d-sm-none"><br/></span>unlimited bank accounts and unlock <span class="d-sm-none"><br/></span>more features.
-                    </div>
-                    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce"><button type="button" class="trddbtn">Upgrade to Pro</button></a></div> 
-                    </div>
-                    </div></div>';
+                    add_action('admin_notices', function() { 
                     });
 
                     // Reload the options without saving them
@@ -183,7 +183,8 @@ function digages_direct_payments_gateway_init() {
     }
         }
 
-        
+                          
+
         function digages_auto_cancel_pending_payments() {
             $auto_cancel_days = get_option('auto_cancel_pending'); // retrieve the setting value
             if (empty($auto_cancel_days) || $auto_cancel_days == '0') {
@@ -268,4 +269,21 @@ add_action('plugins_loaded', 'digages_direct_payments_gateway_init');
             }
         }
         
+
+        
+    // this function prevents users from choosing more than one payment method
+    function digages_enqueue_payment_method_script() {
+        // Only enqueue on the settings page
+        if (isset($_GET['page']) && $_GET['page'] === 'wc-settings') {
+            wp_enqueue_script(
+                'digages-payment-method-handler',
+                plugins_url('../assets/js/settings-payment-method-handler.js', __FILE__),
+                array('jquery'),
+                '1.0.0',
+                true
+            );
+        }
+    }
+    add_action('admin_enqueue_scripts', 'digages_enqueue_payment_method_script');  
+
         ?>

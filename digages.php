@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for WooCommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 1.0.1
+Version: 1.0.2
 Author: Digages
 Author URI: http://digages.com
 Plugin URI: https://digages.com/direct-payments-for-woocommerce
@@ -73,7 +73,7 @@ add_filter('plugin_row_meta', 'digages_dpwcm_plugin_custom_meta', 10, 2);
 function digages_dpwcm_settings_custom_links($links) {
     $custom_links = array(
         
-        '<a href="https://digages.com/direct-payments-for-woocommerce" class="tumaz_pro_pulg">Buy PRO Version</a>',
+        '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank" class="tumaz_pro_pulg">Buy PRO Version</a>',
         '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments">Settings</a>',
     );
     
