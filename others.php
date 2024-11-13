@@ -121,7 +121,8 @@ function digages_upload_screenshot_and_update_order() {
 
             // Prepare the response with a redirect URL
             $order_key = $order->get_order_key();
-            $redirect_url = home_url('/checkout/order-received/' . $order_id . '/?key=' . $order_key);
+            $checkout_url = wc_get_page_permalink( 'checkout' );
+            $redirect_url = $checkout_url . 'order-received/' . $order_id . '/?key=' . $order_key;
 
             // Debug: Log the successful update
             //error_log('Order updated successfully. Redirecting to: ' . $redirect_url);
