@@ -1530,6 +1530,16 @@ height: 560px;
 
 
 @media only screen and (max-width: 767px) {
+    .digages_hidden
+    {
+      display: none;
+    }
+    
+    .digages_show
+    {
+      display: block;
+    }
+  
     .hidden {
       display: none;
   }

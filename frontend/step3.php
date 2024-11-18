@@ -8,7 +8,7 @@
 
 
 <!-- side tab -->
-<div class="colt yusd allbtn"> 
+<div class="colt yusd allbtn digages_hidden"> 
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
         <div class="colt d-sm-none"> 
         <div class="modal-headerx modhe">
@@ -102,7 +102,27 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
         <div class="modal-headerx modheq">
   <div class="rowt">
     <div class="colt-10 text-start urtmidkk">
-    <span class="mobhedtumaz"></span>
+        <span class="mobhedtumaz">
+    <?php
+    // Determine the active payment method name
+    $activePaymentMethod = null;
+
+    if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') {
+        $activePaymentMethod = 'Bank Transfer';
+    } elseif (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
+        $activePaymentMethod = 'Mobile Money';
+    } elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
+        // For P2P, get the exact account name
+        $p2pAccounts = get_option('digages_direct_p2p_accounts');
+        if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
+            $activePaymentMethod = $p2pAccounts[0]['p2p_name']; // Use the first P2P account's name
+        }
+    }
+
+    // Print the active payment method name
+    echo esc_html($activePaymentMethod);
+    ?>
+</span>
     </div>
     <div class="colt-2t xcsxt text-center ticonduzs"><i class="bi bi-x digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
   </div>

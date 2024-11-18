@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, p2p, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -112,12 +112,12 @@ You can purchase the Pro license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
-= 1.0.3 =
-* Fixed redirecting issues at the payment frontend popup after payment screenshot has been uploaded for customized checkout pages
+= 1.0.4 =
+* Fixed the payment options not clicking at the mobile version of payment frontend popup
 
 
 
 == Upgrade Notice ==
-= 1.0.3 =
+= 1.0.4 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.
 
