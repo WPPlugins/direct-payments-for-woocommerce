@@ -135,23 +135,12 @@ function digages_direct_payments_gateway_init() {
                     'description' => 'Enter the number of days after which pending payments should be auto-canceled.',
                     'default' => '0',
                 ),
-
-        // Add a hidden nonce field for security
-        'digages_direct_payments_nonce' => array(
-            'type'  => 'hidden',  // Hidden field
-            'default' => wp_create_nonce('digages_direct_payments_nonce_action'), // Create nonce
-        ),
                 
             ); 
             
         }
 
         public function process_admin_options() {   
-
-            
-    // Verify nonce using wp_verify_nonce()
-    if ( isset( $_POST['woocommerce_digages_direct_payments_digages_direct_payments_nonce'] ) 
-    && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce_digages_direct_payments_digages_direct_payments_nonce'] ) ), 'digages_direct_payments_nonce_action' ) ) {
 
                 // Get the options for each payment method
                 $enabled_bank_transfer = isset($_POST['woocommerce_digages_direct_payments_enable_bank_transfers']) ? 'yes' : 'no';
@@ -176,11 +165,6 @@ function digages_direct_payments_gateway_init() {
             // If validation passed, proceed to save the settings
             return parent::process_admin_options();
 
-    } else {
-        // Nonce verification failed, log error 
-        wp_die( esc_html__( 'Nonce verification failed. Unable to save settings.', 'direct-payments-for-woocommerce' ) );
-
-    }
         }
 
                           
