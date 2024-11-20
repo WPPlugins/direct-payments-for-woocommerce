@@ -38,13 +38,14 @@ function digages_get_status_link($status, $current_status, $count, $label) {
     
     return sprintf(
         '<a href="%s" style="%s">%s <span style="%s">(%s)</span></a>',
-        esc_url(add_query_arg(array('page' => 'digages-direct-payments', 'status' => $status))),
-        $link_style,
-        $label,
-        $count_style,
+        esc_url(add_query_arg(array('page' => 'digages-direct-payments', 'status' => esc_attr($status)))),
+        esc_attr($link_style),
+        esc_html($label),
+        esc_attr($count_style),
         esc_html($count)
     );
 }
+
 
 // Get counts for each order status with payment method filter
 $payment_method = 'digages_direct_payments';
@@ -56,11 +57,12 @@ $cancelled_orders_count = digages_count_orders_by_status_and_payment('cancelled'
 
 // Display order status counts with links
 echo '<p>';
-echo digages_get_status_link('any', $current_status, $all_orders_count, 'All') . ' | ';
-echo digages_get_status_link('processing', $current_status, $processing_orders_count, 'Confirmed') . ' | ';
-echo digages_get_status_link('on-hold', $current_status, $on_hold_orders_count, 'On hold') . ' | ';
-echo digages_get_status_link('completed', $current_status, $completed_orders_count, 'Completed') . ' | ';
-echo digages_get_status_link('cancelled', $current_status, $cancelled_orders_count, 'Cancelled');
+echo wp_kses_post(digages_get_status_link('any', $current_status, $all_orders_count, 'All')) . ' | ';
+echo wp_kses_post(digages_get_status_link('processing', $current_status, $processing_orders_count, 'Confirmed')) . ' | ';
+echo wp_kses_post(digages_get_status_link('on-hold', $current_status, $on_hold_orders_count, 'On hold')) . ' | ';
+echo wp_kses_post(digages_get_status_link('completed', $current_status, $completed_orders_count, 'Completed')) . ' | ';
+echo wp_kses_post(digages_get_status_link('cancelled', $current_status, $cancelled_orders_count, 'Cancelled'));
+
 echo '</p>';
 
 // Set the number of orders per page

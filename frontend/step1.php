@@ -345,7 +345,7 @@ if (!empty($instructions)) {
                         <div class="colt text-center kfls"> 
                             <button type="button" class="ppopbtn" id="nextToStep2">I have sent the money</button>
                         </div>
-                        <div class="colt text-center kllftyesp d-sm-none"><span class="chaaanqaz"><i class="bi bi-arrow-repeat"></i> Change payment method</span></div>
+                        <div class="colt text-center kllftyesp d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> Change payment method</span></div>
   </div>
     </div> 
  
@@ -359,7 +359,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        1.4, // Version number
+        1.6, // Version number
         true // Load in footer
     );
 
@@ -368,7 +368,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        1.4, // Version number
+        1.6, // Version number
         true // Load in footer
     );
 }

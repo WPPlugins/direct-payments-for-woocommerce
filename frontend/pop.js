@@ -8,89 +8,13 @@ jQuery(document).ready(function($) {
             let selectedMethod = '';
             let selectedOption = null;
             let uploadedFile = null;
-            let createdOrderId = null; // Declare it here to be accessible globally
-        
-            function populateSelect(id, data) {
-                const $select = $(id);
-                $select.empty();  // Clear previous options to prevent duplication
-        
-                // Append options from the data records
-                data.forEach((record) => {
-                    $select.append(new Option(record.name, record.id));
-                });
-        
-                // Auto-select the first valid option
-                if (data.length > 0) {
-                    $select.prop('selectedIndex', 0);
-                    $select.trigger('change');
-                } else {
-                    $select.append(new Option('No options available', ''));
-                }
-            }
-        
-            function populateRecords(id, data) {
-                const $container = $(id);
-                $container.empty();
-                if (data.length > 0) {
-                    const firstRecord = data[0];
-                    $container.append(`<p>${firstRecord.details}</p>`);
-                }
-            }
-        
-            function showRecordDetails(selectId, containerId, data) {
-                $(selectId).on('change', function () {
-                    const selectedId = $(this).val();
-                    selectedOption = data.find(r => r.id == selectedId);
-                    $(containerId).html(`<p>${selectedOption ? selectedOption.details : 'No details available'}</p>`);
-                });
-            }
-        
-            function fetchData() {
-                $.ajax({
-                    url: ajax_object.ajaxurl,
-                    method: 'POST',
-                    data: {
-                        action: 'digages_fetch_payment_methods',
-                        nonce: ajax_object.nonce
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            const records = response.data;
-        
-                            // Store data in global variables
-                            window.bankTransfersData = records.bankTransfers;
-                            window.mobileMoneyData = records.mobileMoney;
-                            window.p2pPaymentsData = records.p2pPayments;
-        
-                            populateSelect('#bankTransferSelect', records.bankTransfers);
-                            populateRecords('#bankTransferRecords', records.bankTransfers);
-                            showRecordDetails('#bankTransferSelect', '#bankTransferRecords', records.bankTransfers);
-        
-                            populateSelect('#mobileMoneySelect', records.mobileMoney);
-                            populateRecords('#mobileMoneyRecords', records.mobileMoney);
-                            showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', records.mobileMoney);
-        
-                            populateSelect('#p2pSelect', records.p2pPayments);
-                            populateRecords('#p2pRecords', records.p2pPayments);
-                            showRecordDetails('#p2pSelect', '#p2pRecords', records.p2pPayments);
-                            
-                            // Initially populate the change selection dropdown with bank transfers
-                            populateSelect('#changeSelectionSelect', records.bankTransfers);
-                        } else {
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                    }
-                });
-            }
-        
-            // Call fetchData to populate the options when the page loads
-            fetchData();
+            let createdOrderId = null; // Declare it here to be accessible globally 
         
             // dfdsd
             $(document).ready(function() {
-              // Check screen width before handling the click events
-              $(".btnx").click(function() {
+            
+              // Check screen width before handling the click events 
+                $(document).on('click', '.btnx', function() {
                 if (window.matchMedia("(max-width: 767px)").matches) {
                   // For mobile view, hide .allbtn and show .allclass
                   $(".allbtn").hide();
@@ -99,8 +23,8 @@ jQuery(document).ready(function($) {
                 }
               });
         
-              // Hide .allclass when .goback is clicked, show .allbtn again
-              $(".goback").click(function() {
+              // Hide .allclass when .goback is clicked, show .allbtn again 
+                $(document).on('click', '.goback', function() {
                 $(".allclass").removeClass("show").addClass("hidden");
                 $(".allbtn").show();
               });
@@ -109,10 +33,10 @@ jQuery(document).ready(function($) {
         
             // dsjdbjb
             
-
-             
             jQuery(document).ready(function ($) {
-                $('.digages_add-order-to-cart-button').on('click', function (e) {
+                // Remove any previously attached handler before adding a new one
+                $(document).off('click', '.digages_add-order-to-cart-button').on('click', '.digages_add-order-to-cart-button', function (e) {
+                   // console.log('.digages_add-order-to-cart-button clicked'); // Debugging log
                     e.preventDefault();
             
                     if (confirm("Do you want to cancel this payment?")) {
@@ -142,21 +66,30 @@ jQuery(document).ready(function($) {
                             }
                         });
                     } else {
-                        console.log("User canceled the action.");
+                        //console.log("User canceled the action.");
                     }
                 });
             });
 
+            
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click', '.nav-linkt', function() {
+                //console.log('.nav-linkt clicked'); // Debugging log
 
-            $('.nav-linkt').on('click', function() {
+
                 selectedMethod = $(this).text().trim();
             // Update the HTML element with id "output" to display the selected method
             $('.mobhedtumaz').text(selectedMethod); 
             
             });
         
+         
         
-        $('#nextToStep2').on('click', function() {
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click', '#nextToStep2', function() {
+               // console.log('#nextToStep2 clicked'); // Debugging log
+
+
             let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
             let selectedValue = '';
          
@@ -284,7 +217,11 @@ jQuery(document).ready(function($) {
             });
         
             // Handle the "Proceed" button click (go back to Step 1 with updated selection)
-            $('#proceedToStep1').on('click', function() {
+            
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click', '#proceedToStep1', function() {
+                //console.log('#proceedToStep1 clicked'); // Debugging log 
+
                 const selectedValue = $('#changeSelectionSelect').val();
                 const selectedText = $('#changeSelectionSelect option:selected').text();
         
@@ -307,13 +244,21 @@ jQuery(document).ready(function($) {
                 $('#step4').hide();  // Hide Step 4
                 $('#step1').show();  // Show Step 1 again
             });
-        
-            $('#backToStep1').on('click', function() {
+         
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click', '#backToStep1', function() {
+                //console.log('#backToStep1 clicked'); // Debugging log 
+
+
                 $('#step2').hide();
                 $('#step1').show();
             });
         
-            $('#screenshotFile').on('change', function(e) {
+            
+            // Use event delegation for the nextToStep2 button
+            $(document).on('change', '#screenshotFile', function(e) {
+               // console.log('#screenshotFile clicked'); // Debugging log  
+                
                 uploadedFile = e.target.files[0];
                 if (uploadedFile) {
                     var reader = new FileReader();
@@ -324,10 +269,10 @@ jQuery(document).ready(function($) {
                     reader.readAsDataURL(uploadedFile);
                 }
             });
-        
-        
-        
-            $('#nextToStep3').on('click', function() {
+         
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click', '#nextToStep3', function() {
+               // console.log('#nextToStep3 clicked'); // Debugging log  
                 
                 let countdown = 5; // Initialize countdown value
                 
@@ -574,9 +519,11 @@ jQuery(document).ready(function($) {
             $('#step3').show();
         });
         
-        
-            // Custom button for file input
-            $('#customButton').on('click', function() {
+         
+                // Use event delegation for the nextToStep2 button
+                $(document).on('click', '#customButton', function(e) {
+                    //console.log('#customButton clicked'); // Debugging log  
+                    
                 $('#screenshotFile').click();
             });
 
