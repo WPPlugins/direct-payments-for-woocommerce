@@ -35,7 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
        
        
 <div class='tablenav-pages'>
-   
+<?php
+   $totalpage = ceil($total_orders_count/$items_per_page); ?>
 <span class="displaying-num"><?php echo esc_html($total_orders_count); ?> items</span>
 
 <span class='pagination-links'>
@@ -56,14 +57,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         </a>
     <?php endif; ?>
 
-    <?php echo esc_html($current_page); ?> of <?php echo esc_html($total_pages); ?>
+    <?php echo esc_html($current_page); ?> of <?php echo esc_html($totalpage); ?>
 
-    <?php if ($current_page < $total_pages) : ?>
+    <?php if ($current_page < $totalpage) : ?>
 
         <a href="<?php echo esc_url(add_query_arg('paged', $current_page + 1)); ?>">
             <span class="next-page button" aria-hidden="true">&rsaquo;</span>
         </a>
-        <a href="<?php echo esc_url(add_query_arg('paged', $total_pages)); ?>">
+        <a href="<?php echo esc_url(add_query_arg('paged', $totalpage)); ?>">
             <span class="last-page button" aria-hidden="true">&raquo;</span>
         </a>
     <?php else : ?>
@@ -72,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <span class="next-page button disabled" aria-hidden="true">&rsaquo;</span>
         </a>
 
-        <a href="<?php echo esc_url(add_query_arg('paged', $total_pages)); ?>">
+        <a href="<?php echo esc_url(add_query_arg('paged', $totalpage)); ?>">
             <span class="last-page button disabled" aria-hidden="true">&raquo;</span>
         </a>
     <?php endif; ?>

@@ -66,7 +66,7 @@ echo wp_kses_post(digages_get_status_link('cancelled', $current_status, $cancell
 echo '</p>';
 
 // Set the number of orders per page
-$items_per_page = 30;
+$items_per_page = 20;
 $current_page = isset($_GET['paged']) ? max(1, intval($_GET['paged'])) : 1;
 $offset = ($current_page - 1) * $items_per_page;
 

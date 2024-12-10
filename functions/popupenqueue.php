@@ -4,9 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 function digages_direct_pop_payments_enqueue_scripts(){
 
      
-    // Enqueue custom styles and scripts for both frontend and admin
-    $digages_direct_payments_settings = get_option('woocommerce_digages_direct_payments_settings');
-    $accent_color = $digages_direct_payments_settings['accent_color'];
+    // Enqueue custom styles and scripts for both frontend and admin 
+    $accent_color = "#222222";
     wp_enqueue_style('digages-direct-payments-css', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '1.6');
     wp_add_inline_style( 'digages-direct-payments-css', ":root { --accent-color: $accent_color; }" );
      
