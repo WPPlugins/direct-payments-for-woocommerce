@@ -29,7 +29,7 @@ function digages_display_enabled_payment_methods() {
                 'digages-pop-script', // Handle
                 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
                 array('jquery'), // Dependencies
-                1.6, // Version number
+                1.8, // Version number
                 true // Load in footer
             ); 
  

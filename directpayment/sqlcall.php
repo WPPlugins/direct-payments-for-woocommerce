@@ -120,6 +120,7 @@ if (!empty($orders)) {
 }
 
 // Pagination links
-$total_pages = ceil($total_orders_count / $items_per_page);
+$total_pages = ceil($all_orders_count / $items_per_page);
+ 
 $pagination_nonce = wp_create_nonce('pagination_nonce');
 ?>

@@ -2,6 +2,12 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 ?>
+
+<style>
+        /* .modal { z-index: 1050 !important; position: fixed; } */
+        .modal-backdrop { z-index: 6 !important; }
+        #Content { z-index: revert-layer;} 
+    </style>
 <!-- side bar -->
 <div class="conta step" id="step1">
   <div class="rowt rowt-colts-auto"> 
@@ -287,7 +293,7 @@ if (!empty($instructions)) {
                 <div class="colt bdttcxt ppityp"><?php echo esc_html($p2p['account_type']); ?></div>
                 <div class="colt bdttcxtw">
                   <div class="rowt digagescopy-container">
-                    <div class="colt-10 ppid digagestext-to-copy"><?php echo esc_html($p2p['account_id']); ?></div> 
+                    <div class="colt-10 ppid digagestext-to-copy digages_breakword" style="overflow-wrap: break-word !important;"><?php echo esc_html($p2p['account_id']); ?></div> 
                    <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="<?php echo esc_url($image_urlz) ?>" /></span></div>
                     </div></div></div></div>
 
@@ -359,7 +365,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        1.6, // Version number
+        1.8, // Version number
         true // Load in footer
     );
 
@@ -368,7 +374,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        1.6, // Version number
+        1.8, // Version number
         true // Load in footer
     );
 }

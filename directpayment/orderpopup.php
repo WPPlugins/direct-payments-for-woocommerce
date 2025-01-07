@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         <div class='tablenav-pages'>
 
-            <span class="displaying-num"><?php echo esc_html($total_orders_count); ?> items</span>
+            <span class="displaying-num"><?php echo wp_kses_post($all_orders_count);?> items</span>
+            
 
             <span class='pagination-links'>
                 <?php if ($current_page > 1) : ?>

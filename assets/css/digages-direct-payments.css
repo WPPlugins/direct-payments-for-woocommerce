@@ -2023,3 +2023,14 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
 {
     margin-top:20px !important;
 }
+.digages_breakword
+{
+    overflow-wrap: break-word !important;
+}
+
+
+.digages_no_recordstable
+{
+    padding: 16px;
+    padding-bottom: 24px;
+}

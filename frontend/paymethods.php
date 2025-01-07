@@ -47,7 +47,7 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                          <div class="colt bdttcxt">ACCOUNT NUMBER</div>
                          <div class="colt bdttcxtw">
                              <div class="rowt digagescopybank-container">
-                                 <div class="colt-10 numb digagestext-to-copybank">' . ($item['account_number'] ?? '') . '</div> 
+                                 <div class="colt-10 numb digagestext-to-copybank digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
                                  <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
                              </div>
                          </div>
@@ -157,7 +157,7 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, 
                         <div class="colt bdttcxt">PHONE NUMBER</div>
                         <div class="colt bdttcxtw">
                             <div class="rowt digagescopy-container">
-                                <div class="colt-10 ssns digagestext-to-copy">' . ($item['phone_number'] ?? '') . '</div> 
+                                <div class="colt-10 ssns digagestext-to-copy digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
                                 <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>

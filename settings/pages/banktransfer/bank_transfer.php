@@ -138,8 +138,9 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             <?php endforeach; ?>
         <?php else: ?>
             <tr>
-                <td colspan="7" class="d-none d-sm-block">
-                <div class="container text-center">
+          
+            <td colspan="4">
+                <div class="container text-center digages_no_recordstable d-none d-sm-block">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
     <div class="colt">Start by adding a bank account below to accept payments via bank transfer.<br/><br/></div>
     <div class="colt">

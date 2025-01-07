@@ -36,8 +36,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
        
 <div class='tablenav-pages'>
 <?php
-   $totalpage = ceil($total_orders_count/$items_per_page); ?>
-<span class="displaying-num"><?php echo esc_html($total_orders_count); ?> items</span>
+   $totalpage = ceil($all_orders_count/$items_per_page); ?>
+<span class="displaying-num"><?php echo wp_kses_post($all_orders_count);?> items</span>
 
 <span class='pagination-links'>
     <?php if ($current_page > 1) : ?>
