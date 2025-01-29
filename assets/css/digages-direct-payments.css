@@ -5,11 +5,43 @@
         padding: 6px 12px;
         border-radius: 5px;
     }
+
+    .digages_popmodal
+    {
+        border-radius: 5px 0px 0px 5px !important;
+    }
+    
+    .digages_popmodal2
+    {
+        border-radius: 0px 5px 5px 0px !important;
+    }
+   
+    
+    .digages_popmodal3
+    {
+        margin-top:50px; 
+    }
+    
     @media (max-width: 767px) {
         .status-completed .status-text {
             font-size: 12px !important;
         }
+        
+    .digages_popmodal3
+    {
+        margin-top:0px;
     }
+        
+    .digages_popmodal
+    {
+        border-radius: 0px !important;
+    }
+    .digages_popmodal2
+    {
+        border-radius: 0px !important;
+    }
+    }
+    
     .status-cancelled .status-text {
         background-color: #FCF0F1;
         color: #691C1C;        
@@ -614,13 +646,26 @@ color: #787C82;
     /* padding-left: 4px;
     padding-right: 24px; */
     padding: 0;
-    padding-bottom: 24px !important;
+    padding-bottom: 20px !important;
     margin-top: 20px !important;
     width: 280px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
+} 
+
+.ppsjqq
+{
+    /* padding-left: 4px;
+    padding-right: 24px; */
+    padding: 0; 
+    width: 280px !important;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
+
+
 .ppsjzzx
 {
     /* padding-left: 4px;
@@ -2034,3 +2079,29 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
     padding: 16px;
     padding-bottom: 24px;
 }
+
+.loading-bar {
+    height: 5px;
+    background: #4caf50;
+    position: relative;
+    margin-top: 10px;
+    animation: loading-animation 2s linear infinite;
+}
+
+
+
+.digagesmaincontainer { 
+    height: 95vh;
+    position: relative;
+    
+  }
+  
+  .digagesmaincenter {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+  }
+ 

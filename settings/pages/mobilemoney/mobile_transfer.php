@@ -1,9 +1,10 @@
+
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }    
 
-
+ 
 // Fetch saved Mobile Accounts from the database or settings
 $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
 
@@ -70,7 +71,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <div class="colt rrwtp llbd">Mobile money details</div>
     <div class="colt rrwtp">Add the mobile money accounts your customers can use for payments.</div>
     <div class="colt rrwtp">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="modal" data-bs-target="#exampleModal"> <i class="bi bi-plus"></i> Add Account</button>
+        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button>
     </div>
   </div>
     </div>
@@ -84,7 +85,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             <th class="teeb">Details</th> 
             <th class="teeb">Phone Number</th> 
             <th class="teeb">Status</th> 
-            <th class="teeb text-end"><span class="btact" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="bi bi-plus"></i></span></th> <!-- Add this coltumn for action buttons -->
+            <th class="teeb text-end"><span class="btact" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" ><i class="bi bi-plus"></i></span></th> <!-- Add this coltumn for action buttons -->
         </tr>
     </thead>
     <tbody>
@@ -109,23 +110,21 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     <td class="text-end">
 
-    <span class="eedtbt edit-account" data-index="<?php echo esc_attr($index); ?>" data-bs-toggle="modal" data-bs-target="#editAccountModal">Edit</span> | 
+    <span class="eedtbt edit-account" data-index="<?php echo esc_attr($index); ?>" data-bs-toggle="digages_popup" data-bs-target="#editAccountModal">Edit</span> | 
     <span class="edeletbt delete-account" data-index="<?php echo esc_attr($index); ?>">Delete</span>
 
                     </td>  
                 </tr>
             <?php endforeach; ?>
-        <?php else: ?>
-            
+        <?php else: ?> 
           <tr>
           
           <td colspan="4">
               <div class="container text-center digages_no_recordstable d-none d-sm-block">
-                
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
     <div class="colt">Start by adding a Mobile Account below to accept payments via mobile transfer.<br/><br/></div>
     <div class="colt">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="modal" data-bs-target="#exampleModal"> <i class="bi bi-plus"></i> Add Account</button>
+        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button>
     </div>
 
   </div>
@@ -161,35 +160,36 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 include plugin_dir_path(__FILE__) . 'edit-form.php';
 ?>
     <form id="mobile_account_form">
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 
-<div class="modal-dialog modal-dialog-centered tumaz_details_pop">
-        <div class="modal-content">
+    <!-- for popup -->
 
-        <div class="modal-headerx modhe"> 
+    <div id="digages_addform" class="digages_popup">
+    <div class="digagesmaincontainer">  
+      
+        <div class="digages_popup-content digagesmaincenter"> 
+
+        
+        <div class="modhe"> 
 
         <div class="container text-center">
   <div class="rowt">
     <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel">Add Mobile Money Account</span></div>
     <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
-    <div class="colt-1t xcs"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="colt-1t xcs"><span class="digages_close"><i class="bi bi-x"></i></div>
   </div>
 </div>
 
       </div>
-      <div class="modal-body">
+       
         <?php
         if (count($saved_mobile_accounts) < 1) {
             include plugin_dir_path(__FILE__) . 'modal.php';
-            }
+            } 
             else {
               include plugin_dir_path(__FILE__) . 'modal2.php';
             } 
             ?>
-    </div>
-  </div>
+      </div>
 </div>
-
+          </div>
     </form>
-</div>
-</div> 

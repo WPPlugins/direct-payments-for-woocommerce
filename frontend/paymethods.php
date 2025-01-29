@@ -9,16 +9,20 @@ function digages_fetch_payment_methods() {
     // Fetch the WooCommerce cart total and currency
     $cart_total = WC()->cart->get_total();
     $currency = get_woocommerce_currency();
-    $image_url = plugins_url('../assets/img/copy.svg', __FILE__); 
+    $image_url = plugins_url('../assets/img/copy.svg', __FILE__);  
+$cart_total_float = WC()->cart->get_cart_contents_total();
 
     
     // Fetch the bank, mobile money, and P2P payments options from the database
 $bankTransfers = get_option('digages_direct_bank_accounts', []);
 $mobileMoney = get_option('digages_direct_mobile_accounts', []);
+$cryptoMoney = get_option('digages_direct_crypto_accounts', []);
 $p2pPayments = get_option('digages_direct_p2p_accounts', []);
-
+ 
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+ 
 // Transform bank transfers data
-$formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total, $image_url, $bankTransfers) {
+$formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $bankTransfers) {
     // Determine which wrapper to use based on availability of sort code, iban, or swift
     $wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift'])) ? 'btssr3' : 'btssr4';
     $outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift'])) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
@@ -47,7 +51,7 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                          <div class="colt bdttcxt">ACCOUNT NUMBER</div>
                          <div class="colt bdttcxtw">
                              <div class="rowt digagescopybank-container">
-                                 <div class="colt-10 numb digagestext-to-copybank digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
+                                 <div class="colt-10 numb digages_breakword digagestext-to-copybank" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
                                  <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
                              </div>
                          </div>
@@ -58,7 +62,7 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                          <div class="colt bdttcxt">AMOUNT</div>
                          <div class="colt bdttcxtw">
                              <div class="rowt digagescopybank-container">
-                                 <div class="colt-10 digagestext-to-copybank">' . $cart_total . '</div> 
+                                 <div class="colt-10 ">' . $cart_total . '<span class="digagestext-to-copybank" style="display: none;">'. $cart_total_float .'</span></div> 
                                  <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
                              </div>
                          </div>
@@ -130,7 +134,7 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
     //<div class="colt bdttcxt">' . WC()->session->get('order_id') . '</div>. esc_html($currency) 
     // Transform mobile money data
 // Transform mobile money data
-$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, $mobileMoney) {
+$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $mobileMoney) {
 
     $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
     // Set up the mobile money details
@@ -156,9 +160,9 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, 
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">PHONE NUMBER</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagescopy-container">
-                                <div class="colt-10 ssns digagestext-to-copy digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
-                                <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagesmobcopy-container">
+                                <div class="colt-10 ssns digages_breakword digagesmobtext-to-copy" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
@@ -167,9 +171,9 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, 
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">AMOUNT</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagescopy-container">
-                                <div class="colt-10 digagestext-to-copy">' . $cart_total . '</div> 
-                                <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagesmobcopy-container">
+                                <div class="colt-10">' . $cart_total . '<span class="digagesmobtext-to-copy" style="display: none;">'. $cart_total_float .'</span></div> 
+                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
@@ -191,6 +195,73 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, 
 }, $mobileMoney);
 
 
+
+// Transform crypto money data
+$formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $cryptoMoney) {
+
+    $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
+    // Set up the crypto money details
+    $details = '
+    <div class="btssr3">
+        <div class="rowt">
+            <div class="colt-7">
+                <div class="rowt rowt-colts-1">
+                    <div class="colt bdttcxt">CRYPTOCURRENCY</div>
+                    <div class="colt bdttcxtw">' . ($item['crypto_name'] ?? '') . '</div>
+                </div>
+            </div>';
+
+    // Only add the "Change" button if more than one record exists in crypto money options
+    if (count($cryptoMoney) > 1) {
+        $details .= '<div class="text-end colt-5 kjf">
+                        <span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">Change</span>
+                     </div>';
+    }
+
+    $details .= '</div> 
+    
+                <div class="colt tlks">
+                    <div class="rowt rowt-colts-1">
+                        <div class="colt bdttcxt">NETWORK</div>
+                        <div class="colt bdttcxtw cryptoaccntnam">' . ($item['account_name'] ?? '') . '</div> 
+                    </div>
+                </div> 
+
+                <div class="colt tlks">
+                    <div class="rowt rowt-colts-1">
+                        <div class="colt bdttcxt">WALLET ADDRESS</div>
+                        <div class="colt bdttcxtw">
+                            <div class="rowt digagescrypcopy-container">
+                                <div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="colt tlks">
+                    <div class="rowt rowt-colts-1">
+                        <div class="colt bdttcxt">AMOUNT</div>
+                        <div class="colt bdttcxtw">
+                            <div class="rowt digagescrypcopy-container">
+                                <div class="colt-10">' . $cart_total . '<span class="digagescryptext-to-copy" style="display: none;">'. $cart_total_float .'</span></div> 
+                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>';
+// phpcs:enable
+    // Combine all details
+    return [
+        'id' => uniqid(),
+        'name' => $item['crypto_name'] ?? '',
+        'details' => $details // closing wrapper div
+    ];
+}, $cryptoMoney);
+
+
+
     // Transform P2P payments data
     $formattedP2PPayments = array_map(function ($item) use ($currency, $cart_total) {
         return [
@@ -205,6 +276,7 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total, 
     $data = [
         'bankTransfers' => $formattedBankTransfers,
         'mobileMoney' => $formattedMobileMoney,
+        'cryptoMoney' => $formattedcryptoMoney,
         'p2pPayments' => $formattedP2PPayments,
     ];
 
@@ -222,38 +294,96 @@ function digages_send_p2p_confirmation() {
         
     // Verify nonce
     check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
-    
+ 
+
 // Check if the required POST variables are set before processing
 // Sanitize and unslash input in the same line, checking for existence
 $order_id = isset($_POST['order_id']) ? sanitize_text_field(wp_unslash($_POST['order_id'])) : '';
 $user_email = isset($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['user_email'])) : '';
+$bankName = isset($_POST['bankName']) ? wp_kses_post(wp_unslash($_POST['bankName'])) : '';
+$phoneNumber = isset($_POST['phoneNumber']) ? wp_kses_post(wp_unslash($_POST['phoneNumber'])) : '';
+$accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['accountName'])) : '';
 $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
+ 
+$paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
+$uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
+ 
+// Continue with processing $uploaded_url
 
+// error_log('details:'.$paymentdetailsmain);
+// error_log('upload:'.$uploaded_url);
+add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
 
 // Decode HTML entities for proper display of any currency symbol 
 $decoded_amount = html_entity_decode(wp_strip_all_tags(wc_price(WC()->cart->get_total(''))));
 
+$scrimg = $uploaded_url;
+$scrimglink = $scrimg;
+
+// Determine the image extension
+$image_extension = pathinfo($scrimg, PATHINFO_EXTENSION);
 
 
 // Send the email to the admin
 $admin_email = get_option('admin_email');  // Get the WordPress admin email
+//$admin_email = 'tumazfresh@gmail.com';  // Get the WordPress admin email
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
-$admin_message = '<p>' . $headerdetails . nl2br($p2p_details) . '</p>'; // nl2br for new lines
+$admin_message = '<p>'. html_entity_decode($p2p_details) . '</p>'; // nl2br for new lines
 
 // Set the email headers to send HTML
-$headers = array('Content-Type: text/html; charset=UTF-8');
+$headers = array('Content-Type: text/html; charset=UTF-8'); 
 
+// Fetch the image content for attachment
+// Fetch the image content for attachment
+$image_data = wp_remote_get($scrimglink);
+if (is_wp_error($image_data)) {
+    // Handle the error if the image couldn't be fetched
+    // error_log('Error fetching image data');
+} else {
+    global $wp_filesystem;
+
+    // Initialize the WP_Filesystem
+    if (!function_exists('WP_Filesystem')) {
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+    }
+    WP_Filesystem();
+
+    // Set the path for the temporary file with the correct extension
+    $temp_file = wp_tempnam() . '.' . $image_extension;
+
+    // Save the image to the temporary file
+    $wp_filesystem->put_contents($temp_file, wp_remote_retrieve_body($image_data));
+
+    // Add the attachment to the email
+    $attachments = array($temp_file);
 
     // Attempt to send the email to admin
     $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
 
+    // Clean up the temporary file
+    wp_delete_file($temp_file);
+
     if ($admin_mail_sent) {
         // Email was sent successfully
+        // error_log('Email sent');
     } else {
         // Email failed to send
+        // error_log('Email not sent');
     }
+}
+
+
+    // // Attempt to send the email to admin
+    // $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
+
+    // if ($admin_mail_sent) {
+    //     // Email was sent successfully
+    // } else {
+    //     // Email failed to send
+    // }
+
 
 
 

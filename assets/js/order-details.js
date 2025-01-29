@@ -145,7 +145,7 @@ $('.view-order').on('click', function() {
 
             <div class="text-start">
                 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                    <div class="colt"><p><strong>Payment Method</strong><br/>${data.payment_method}<p></div>
+                    <div class="colt"><p><strong>Payment Method</strong><br/>${data.payment_method} | ${data.paydata}<p></div>
                     <div class="colt"><p><strong>Payment proof</strong><br/>${screenshotHtml}<p></div> 
                 </div>
             </div>

@@ -2,25 +2,31 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 ?>
 <!-- Edit Account Modal -->
-<div class="modal fade" id="editAccountModal" tabindex="-1" aria-labelledby="editAccountModalLabel" aria-hidden="true">
-  
-<div class="modal-dialog modal-dialog-centered tumaz_details_pop">
-        <div class="modal-content" style="border-radius: 0px !important;">
-
-        <div class="modal-headerx modhe"> 
+ 
+<div id="editAccountModal" class="digages_popup">
+    <div class="digagesmaincontainer">  
+      
+        <div class="digages_popup-content digagesmaincenter"> 
+ 
+        <div class="modhe"> 
 
         <div class="container text-center">
   <div class="rowt">
     <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel">Update Bank Account Details</span></div>
     <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
-    <div class="colt-1t xcs"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="colt-1t xcs"><span class="digages_close"><i class="bi bi-x"></i></div>
   </div>
 </div>
 
       </div>
       
-      <div class="modal-body">
+       
       <form id="edit_bank_account_form">
+
+      
+<div class="digages-container digages-body-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
+
     <div class="container text-start">
   <div class="rowt rowt-colts-1 rowt-colts-sm-2 rowt-colts-md-2">
 
@@ -58,14 +64,24 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 </div>
 
 
-<br/>
+</div>
+</div>
+
 </form>
-      </div>
-      <div class="tumafontbtm"></div>
+
+<div class="tumafontbtm"></div>
+<div class="digages-container digages-btm-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
+
       <div class="modal-footer">
         <button type="button" class="trddbtn22" id="edit_account_button">Save changes</button>
 <div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
       </div>
+
+
     </div>
-  </div>
+</div>
+
+</div>
+</div>
 </div>

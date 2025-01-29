@@ -29,6 +29,10 @@ function digages_direct_payments_page_content() {
             echo '<h2>' . esc_html__('Mobile Money Settings', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for Mobile Money
             break;
+            case 'crypto':
+                echo '<h2>' . esc_html__('Cryptocurrency Settings', 'direct-payments-for-woocommerce') . '</h2>';
+                // Include specific content or settings for Mobile Money
+                break;
         case 'peer_to_peer':
             echo '<h2>' . esc_html__('Peer-to-Peer Settings', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for Peer-to-Peer
@@ -36,7 +40,7 @@ function digages_direct_payments_page_content() {
         case 'about':
             echo '<h2>' . esc_html__('About', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for About
-            break;
+            break; 
         default: 
             // Include default content or settings for General 
             break;
@@ -55,6 +59,10 @@ function digages_mobile_money_page_callback() {
     include_once(plugin_dir_path(__FILE__) . '../settings/pages/mobilemoney/mobile_transfer.php'); 
 }
 
+function digages_cryptocurrency_page_callback() {
+    digages_direct_payments_page_content();
+    include_once(plugin_dir_path(__FILE__) . '../settings/pages/crypto/crypto_transfer.php'); 
+}
 function digages_p2p_page_callback() {
     digages_direct_payments_page_content();
     include_once(plugin_dir_path(__FILE__) . '../settings/pages/p2p/p2p_transfer.php');
@@ -64,5 +72,6 @@ function digages_about_page_callback() {
     digages_direct_payments_page_content();
     include_once(plugin_dir_path(__FILE__) . '../settings/pages/about.php');
 }
+ 
 
 ?>

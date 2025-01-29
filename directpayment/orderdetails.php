@@ -66,6 +66,60 @@ if ($order instanceof WC_Order) {
     $screenshot_file = get_post_meta($order_id, '_screenshot_file', true);
     $screenshot_url = $screenshot_file ? esc_url($screenshot_file) : ''; // Ensure the URL is valid
 
+    
+    $paydata = get_post_meta($order_id, '_digages_paymentdetails', true);
+    $paydata = $paydata ? esc_attr($paydata) : ''; // Ensure the URL is valid
+
+// Input text
+$input = $paydata;
+
+// Split the string by the delimiter '|'
+$parts = array_map('trim', explode('|', $input));
+
+$results = [];
+
+foreach ($parts as $part) {
+    // Find the length of the possible duplicate
+    $length = strlen($part) / 2;
+    
+    // Get the first half of the string
+    $firstHalf = substr($part, 0, $length);
+    
+    // Get the second half of the string
+    $secondHalf = substr($part, $length);
+    
+    // Check if the two halves are identical
+    if ($firstHalf === $secondHalf) {
+        $results[] = $firstHalf;
+    } else {
+        // Try different lengths for the pattern
+        $foundPattern = false;
+        $textLength = strlen($part);
+        
+        for ($i = 1; $i <= $textLength / 2; $i++) {
+            $pattern = substr($part, 0, $i);
+            $remaining = str_replace($pattern, '', $part);
+            
+            // If the text consists entirely of repetitions of the pattern
+            if (empty($remaining)) {
+                $results[] = $pattern;
+                $foundPattern = true;
+                break;
+            }
+        }
+        
+        // If no pattern found, add the original part
+        if (!$foundPattern) {
+            $results[] = $part;
+        }
+    }
+}
+
+// Return the results joined by the delimiter
+//echo implode(' | ', $results);  // Will output: tron | rekejrekoejorejkremkmerer22211 | Timi Olabajo
+
+
+
     // Get the original status
     $original_status = $order->get_status();
     
@@ -85,7 +139,8 @@ if ($order instanceof WC_Order) {
         'phone' => $order->get_billing_phone(),
         'date_created' => $order->get_date_created()->date_i18n(get_option('date_format') . ' ' . get_option('time_format')),
         'payment_method' => $order->get_payment_method_title(),
-        'screenshot' => $screenshot_url // Add screenshot URL to response
+        'screenshot' => $screenshot_url, // Add screenshot URL to response
+        'paydata' => implode(' | ', $results), // Add paydata URL to response
     ]);
 } else {
     wp_send_json_error('Invalid order.');

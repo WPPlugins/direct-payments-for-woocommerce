@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div class="text-start">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt tumaz_ab29"><b>What you get with Pro for $29:</b></div>
+    <div class="colt tumaz_ab29"><b>What you get with Pro for $39:</b></div>
     <div class="colt tumazddet">
     Unlock the full features of Direct Payments for Woocommerce with the Pro version. Here’s what you get:<br/>
   </div>
@@ -68,7 +68,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 <div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>(Upcoming) Crypto Payments:</b> Get early access to crypto payment options, allowing your customers to pay with digital currencies.
+<span class="tumaz_bullpoint"></span><b>Crypto Payments:</b> Get early access to crypto payment options, allowing your customers to pay with digital currencies.
 </div> 
 
 <div class="colt tumazddet"> 

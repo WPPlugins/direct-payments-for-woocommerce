@@ -10,7 +10,7 @@ $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__);
 
 <!-- side tab -->
 <!-- side tab -->
-<div class="colt yusd allbtn digages_hidden"> 
+<div class="colt yusd digages_popmodal allbtn digages_hidden"> 
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
         <div class="colt d-sm-none"> 
         <div class="modal-headerx modhe">
@@ -71,6 +71,28 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <?php 
     if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
     } ?>
+    
+    
+
+    <!-- crypto Money -->
+    <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
+    <div class="colt">
+        <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+            <div class="rowt">
+               
+            <div class="colt">
+                        <div class="tumaz_mob_tab_menu">
+                        Crypto
+                        <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
+                        </div>
+                </div> 
+            </div>
+        </a>
+    </div>
+    <?php 
+    if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
+    } ?>
+    
 
     <!-- P2P Payments -->
     <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>
@@ -110,7 +132,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
 
 
 <!-- Content section --> 
-    <div class="colt llks">
+    <div class="colt digages_popmodal2 llks">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
     <div class="colt d-sm-none"> 
         <div class="modal-headerx modheq">
@@ -125,7 +147,11 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
         $activePaymentMethod = 'Bank Transfer';
     } elseif (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
         $activePaymentMethod = 'Mobile Money';
-    } elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
+    }
+     elseif (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
+        $activePaymentMethod = 'Cryptocurrency';
+    }
+    elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
         // For P2P, get the exact account name
         $p2pAccounts = get_option('digages_direct_p2p_accounts');
         if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
@@ -169,7 +195,13 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                         
                             <div class="upload-container">
                             <div class="image-placeholder kfls" id="imagePreview">
+                            <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?>
                                 <img class="kfls digage_popimgsize" id="previewImage" src="<?php echo esc_url($image_upl) ?>" alt="Placeholder">
+                                <?php
+                                            // phpcs:enable
+                                            ?>
                             </div>
 
                             <label class="file-input-container" for="screenshotFile">
@@ -195,12 +227,15 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     </div>
 
 
-                    <div class="colt kflsm">
+                    <div class="colt kflsm imageprocess">
                 <!-- Navigation Buttons for Step 2 -->
-                    <button type="button" class="ppopbtnq" id="nextToStep3">Submit for confirmation</button></div>
+                    <button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button></div>
                     </div>
-                        <div class="colt text-center qqwqm kllftyesp">
-                        <span class="trstxt crtts digage_stylecursor" id="backToStep1" >Show account details</span>
+                        <div class="colt text-center qqwqm">
+                        <span class="trstxt crtts digage_stylecursor" id="backToStep1" >Show account details</span> 
+                        </div> 
+                        <div class="colt text-center qqwqm kllftyesp ppsjqq"> 
+                        <div class="trstxt rettds digagesuploaderror"></div>
                         </div> 
   </div>
     </div> 

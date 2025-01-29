@@ -60,13 +60,16 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     </div>
 </div>
 
-<div class="tumaz-direct-container">
-    <div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
 
-        <div class="modal-dialog modal-dialog-centered tumaz_details_pop">
-            <div class="modal-content">
 
-                <div class="modal-headerx modhe">
+
+
+<div id="orderDetailsModal" class="digages_popup">
+    <div class="digagesmaincontainer">  
+      
+        <div class="digages_popup-content digagesmaincenter"> 
+        
+        <div class="modhe">  
                     <div class="container text-center">
                         <div class="rowt">
                             <div class="colt-6 text-start mtttp">
@@ -76,17 +79,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                 <div id="orderhead"></div>
                             </div>
                             <div class="colt-1t xcs">
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                <span class="digages_close"><i class="bi bi-x"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="modal-body">
+                 
+<div class="digages-container digages-body-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
+
                     <div id="orderDetails"></div>
+                </div>
                 </div>
 
                 <div class="tumafontbtm"></div>
+
+                                 
+<div class="digages-container digages-btm-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
 
                 <div class="modal-footer">
                     <div class="tumaz_des_foot">
@@ -105,8 +116,10 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                     </div>
                 </div>
 
-            </div>
-        </div>
+                </div>
+                </div>
+
     </div>
 </div>
+                </div>
                 </div>

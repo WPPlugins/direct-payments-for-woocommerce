@@ -18,7 +18,7 @@ function digages_direct_payments_gateway_init() {
             
             $this->id = 'digages_direct_payments';
             $this->method_title = 'Direct Payments for Woocommerce';
-            $this->method_description = 'Pay instantly with bank transfers, mobile money, and peer-to-peer apps.';
+            $this->method_description = 'Pay instantly with bank transfers, mobile money, crypto and peer-to-peer apps—zero transaction fees, just easy payments.';
 
             // Initialize form fields and settings
             $this->init_form_fields();
@@ -86,6 +86,20 @@ function digages_direct_payments_gateway_init() {
                                 ) . '"  >Mobile Money</a>.',
                         'class' => 'tumaz-payment-method-field payment-method-checkbox'
                     ),
+                    'enable_crypto_money' => array( 
+                        'type' => 'checkbox',
+                        'label' => 'Enable Crypto payments',
+                        'default' => 'no',
+                        'description' => 'Accept payments via Cryptocurrency. Configure <a href="' . esc_url(
+                            add_query_arg(
+                                ['page' => 'direct-payments-cryptocurrency', 
+                                '_wpnonce' => wp_create_nonce('digages_direct_payments_nonce')
+                                ], 
+                                admin_url('admin.php')
+                                )
+                                ) . '"  >Crypto</a>.',
+                        'class' => 'tumaz-payment-method-field payment-method-checkbox'
+                    ),
                     'enable_p2p_payments' => array(
                         'type' => 'checkbox',
                         'label' => 'Enable Peer-to-Peer Payments',
@@ -99,7 +113,7 @@ function digages_direct_payments_gateway_init() {
                                 )
                                 ) . '"  >Peer-to-Peer</a>.<br/><div class="container-fluid text-start digages_settings_notice_topspace upgrbgtum digages_settings_notice">
                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                    <div class="colt upgrbgtumtxt">Only 1 payment method is allowed in the Free version. Upgrade to Pro for just $29 to unlock all methods and more features.
+                    <div class="colt upgrbgtumtxt">Only 1 payment method is allowed in the Free version. Upgrade to Pro for just $39 to unlock all methods and more features.
                     </div>
                     <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce" target="_blank"><button type="button" class="trddbtn">Upgrade to Pro</button></a></div> 
                     </div>
@@ -116,14 +130,14 @@ function digages_direct_payments_gateway_init() {
                 'enable_payment_confirmations' => array(
                         'type' => 'checkbox',
                         'label' => 'Enable payment confirmations via email',
-                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$29</b> to enable email payment confirmation.',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$39</b> to enable email payment confirmation.',
                         'default' => 'no', 
                         'disabled' => true,
                     ),
                         'accent_color' => array(
                         'title' => 'Accent Color',
                         'type' => 'color',
-                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$29</b> to change the accent colors of your payment popup.',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">Upgrade to Pro</a> for just <b>$39</b> to change the accent colors of your payment popup.',
                         'default' => '#222222',
                         'class' => 'accent-color-readonly', // Custom class
                     ),
@@ -143,8 +157,11 @@ function digages_direct_payments_gateway_init() {
         public function process_admin_options() {   
 
                 // Get the options for each payment method
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Already verified above
                 $enabled_bank_transfer = isset($_POST['woocommerce_digages_direct_payments_enable_bank_transfers']) ? 'yes' : 'no';
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Already verified above
                 $enabled_mobile_money = isset($_POST['woocommerce_digages_direct_payments_enable_mobile_money']) ? 'yes' : 'no';
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Already verified above
                 $enabled_p2p_payments = isset($_POST['woocommerce_digages_direct_payments_enable_p2p_payments']) ? 'yes' : 'no';
         
                 // Check how many methods are enabled
@@ -258,6 +275,7 @@ add_action('plugins_loaded', 'digages_direct_payments_gateway_init');
     // this function prevents users from choosing more than one payment method
     function digages_enqueue_payment_method_script() {
         // Only enqueue on the settings page
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (isset($_GET['page']) && $_GET['page'] === 'wc-settings') {
             wp_enqueue_script(
                 'digages-payment-method-handler',

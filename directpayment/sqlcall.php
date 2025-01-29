@@ -116,6 +116,7 @@ if (!empty($orders)) {
         $order_status = $order->get_status();
         $status_icon = isset($status_icons[$order_status]) ? $status_icons[$order_status] : esc_html($order->get_status());
         $customer_name = $order->get_billing_first_name() . ' ' . $order->get_billing_last_name();
+        
     }
 }
 

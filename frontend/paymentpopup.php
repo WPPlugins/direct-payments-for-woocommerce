@@ -20,8 +20,7 @@ function digages_display_enabled_payment_methods() {
         include_once(plugin_dir_path(__FILE__) . 'step2.php'); 
         include_once(plugin_dir_path(__FILE__) . 'step3.php'); 
         include_once(plugin_dir_path(__FILE__) . 'step4.php'); 
-        ?> 
-        
+        ?>  
         <?php
         // Enqueue the jQuery script
         function digages_enqueue_scripts() {
@@ -29,7 +28,7 @@ function digages_display_enabled_payment_methods() {
                 'digages-pop-script', // Handle
                 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
                 array('jquery'), // Dependencies
-                1.8, // Version number
+                '1.5.0', // Version number
                 true // Load in footer
             ); 
  

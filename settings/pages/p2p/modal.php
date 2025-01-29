@@ -1,6 +1,10 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 ?>
+
+<div class="digages-container digages-body-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
+
 <div class="container text-start">
   <div class="rowt rowt-colts-1 rowt-colts-sm-2 rowt-colts-md-2">
 
@@ -36,13 +40,18 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
   </div>
 </div>
-
-<br/>
+<div>
+</div>
  
 
       <div class="tumafontbtm"></div>
+<div class="digages-container digages-btm-pad"> 
+    <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
+
       <div class="modal-footer">
 <button type="button" class="trddbtn22" id="save_account_button">Save changes</button>
 <div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
-
       </div>
+
+</div>
+</div>

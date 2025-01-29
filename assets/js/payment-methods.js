@@ -51,6 +51,11 @@ jQuery(document).ready(function ($) {
                     populateRecords('#mobileMoneyRecords', records.mobileMoney);
                     showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', records.mobileMoney);
 
+                    // Populate and bind events for crypto Money
+                    populateSelect('#cryptoMoneySelect', records.cryptoMoney);
+                    populateRecords('#cryptoMoneyRecords', records.cryptoMoney);
+                    showRecordDetails('#cryptoMoneySelect', '#cryptoMoneyRecords', records.cryptoMoney);
+
                     // Populate and bind events for P2P Payments
                     populateSelect('#p2pSelect', records.p2pPayments);
                     populateRecords('#p2pRecords', records.p2pPayments);
@@ -88,6 +93,10 @@ jQuery(document).ready(function ($) {
 
     $('#confirmMobileMoney').on('click', function () {
         alert('Mobile Money Confirmed');
+    });
+
+    $('#confirmcryptoMoney').on('click', function () {
+        alert('crypto Money Confirmed');
     });
 
     $('#confirmP2P').on('click', function () {

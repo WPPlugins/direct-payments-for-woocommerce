@@ -8,9 +8,9 @@ function digages_plugin_custom_admin_title( $admin_title, $title ) {
     $pages = [
         'direct-payments-bank-transfer' => 'Bank Transfer Settings',
         'direct-payments-mobile-money' => 'Mobile Money Settings',
+        'direct-payments-cryptocurrency' => 'Cryptocurrency Settings',
         'direct-payments-p2p' => 'Peer-to-peer Settings',
         'direct-payments-about' => 'About - Direct Payments For Woocommerce Settings',
-        'direct-payments-license' => 'License - Direct Payments For Woocommerce Settings',
         'wc-settings&tab=checkout&section=digages_direct_payments' => 'Direct Payments For Woocommerce Settings',
         'direct-payments' => 'Orders - Direct Payments For Woocommerce Settings',
         'direct-payments&status=wc-processing' => 'Processing Orders - Direct Payments For Woocommerce Settings',
@@ -21,8 +21,10 @@ function digages_plugin_custom_admin_title( $admin_title, $title ) {
     ];
 
     // Check if the 'page' parameter exists and is not empty
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     if ( isset( $_GET['page'] ) ) { 
         // Remove slashes and sanitize the 'page' parameter
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $page = sanitize_text_field( wp_unslash( $_GET['page'] ) );
         
         // Check if the page exists in the mapping

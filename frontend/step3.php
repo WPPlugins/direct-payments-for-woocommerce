@@ -8,7 +8,7 @@
 
 
 <!-- side tab -->
-<div class="colt yusd allbtn digages_hidden"> 
+<div class="colt yusd digages_popmodal allbtn digages_hidden"> 
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
         <div class="colt d-sm-none"> 
         <div class="modal-headerx modhe">
@@ -63,6 +63,25 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                     </div>
                     
                 <?php } ?> 
+                
+                
+                    <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
+                        <div class="colt">
+                 <a class="nav-linkt" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="false">
+                   
+                 <div class="rowt">
+                                
+                        <div class="colt">
+                        <div class="tumaz_mob_tab_menu">
+                            Crypto
+                        <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
+                        </div>
+                        </div> 
+                            </div> 
+                 </a>
+                    </div>
+                    
+                <?php } ?> 
  
               <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>   
                 <div class="colt">
@@ -96,7 +115,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <!-- side tab ends -->
 
 <!-- Content section --> 
-    <div class="colt llks">
+    <div class="colt digages_popmodal2 llks">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
     <div class="colt d-sm-none"> 
         <div class="modal-headerx modheq">
@@ -111,7 +130,11 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
         $activePaymentMethod = 'Bank Transfer';
     } elseif (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
         $activePaymentMethod = 'Mobile Money';
-    } elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
+    } 
+    elseif (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
+        $activePaymentMethod = 'Cryptocurrency';
+    }
+    elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
         // For P2P, get the exact account name
         $p2pAccounts = get_option('digages_direct_p2p_accounts');
         if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
@@ -161,12 +184,10 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                             <div class="ppsj24">
                             We’ll confirm your payment soon and start processing your order. The receipt will be sent to <span class="links"><span class="tumaz_displayEmail"></span></span>
                             </div> 
-    </div>
-
-
+    </div> 
                     <div class="colt text-center kfls">
-                <!-- Navigation Buttons for Step 2 -->
-                    <button type="button" class="ppopbtnq6" id="nextToStepm3">Close Window</button></div>
+                <!-- Navigation Buttons for Step 2 --> 
+                    <button type="button" class="ppopbtnq6 digageclosepop" id="nextToStepm3">Close Window</button></div>
                     <div class="qqwqm">
                         <div class="colt text-center qqwqr">
                         <span class="trstxt2y">Window closes in <span class="digages_countdownDisplay">5</span> seconds</span>

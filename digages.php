@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: Direct Payments for WooCommerce
-Description: Enable instant payments from your customers via bank transfers, mobile money, and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 1.0.8
+Plugin Name: Direct Payments for Woocommerce
+Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
+Version: 1.5.0
 Author: Digages
 Author URI: http://digages.com
 Plugin URI: https://digages.com/direct-payments-for-woocommerce
@@ -30,14 +30,17 @@ include_once(plugin_dir_path(__FILE__) . 'settings/gateway.php'); // General Set
 
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/banktransfer/bank_transfer_common.php');  // Checks if Bank transfer is selected from General settings, then shows options in frontend payment
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/mobilemoney/mobile_transfer_common.php');  // Checks if Mobile Money is selected from General settings, then shows options in frontend payment
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/crypto/crypto_transfer_common.php');  // Checks if Mobile Money is selected from General settings, then shows options in frontend payment
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/p2p/p2p_transfer_common.php');  // Checks if P2P is selected from General settings, then shows options in frontend payment
 
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/banktransfer/bank_transfer_backend.php'); // Calls Bank transfer Backend Processing
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/mobilemoney/mobile_transfer_backend.php'); // Calls Mobile Money Backend Processing
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/crypto/crypto_transfer_backend.php'); // Calls Mobile Money Backend Processing
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/p2p/p2p_transfer_backend.php'); // Calls P2P Backend Processing
 
 include_once(plugin_dir_path(__FILE__) . 'functions/bankenqueue.php'); //this line adds the Bank transfer enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/mobilequeue.php'); //this line adds the Mobile Money enqueue function
+include_once(plugin_dir_path(__FILE__) . 'functions/cryptoqueue.php'); //this line adds the Mobile Money enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/p2penqueue.php'); //this line adds the P2P enqueue function 
 
 //Frontend Popup payment codes
@@ -54,6 +57,9 @@ include_once(plugin_dir_path(__FILE__) . 'functions/sendmail.php'); // Calls ord
 include_once(plugin_dir_path(__FILE__) . 'functions/titles.php'); // sets custom page titles for all the admin pages
 
 include_once(plugin_dir_path(__FILE__) . 'functions/canceledpage.php'); // sets custom page titles for all the admin pages
+
+
+
 
 
 // Add custom links to the plugin row
@@ -82,6 +88,18 @@ function digages_dpwcm_settings_custom_links($links) {
 
 // Replace 'your-plugin-slug' with the correct plugin slug
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_settings_custom_links');
+
+
+// Add this code to your theme's functions.php file or a custom plugin.
+add_filter('woocommerce_email_subject_customer_completed_order', 'custom_completed_order_email_subject', 10, 2);
+add_filter('woocommerce_email_subject_customer_processing_order', 'custom_completed_order_email_subject', 10, 2);
+
+function custom_completed_order_email_subject($subject, $order) {
+    if (!is_object($order)) {
+        return $subject;
+    }
+    return sprintf('Thank You! Your order #%s has been confirmed', $order->get_order_number());
+}
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

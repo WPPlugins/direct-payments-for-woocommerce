@@ -5,23 +5,25 @@ jQuery(function ($) {
     /**
      * Function to populate a select dropdown with data
      */
-    function populateSelect(id, data) {
-        const $select = $(id);
-        $select.empty(); // Clear previous options to prevent duplication
+// Declare in the global scope
+window.populateSelect = function (id, data) {
+    const $select = jQuery(id);
+    $select.empty(); // Clear previous options to prevent duplication
 
-        // Append options from the data records
-        data.forEach((record) => {
-            $select.append(new Option(record.name, record.id));
-        });
+    // Append options from the data records
+    data.forEach((record) => {
+        $select.append(new Option(record.name, record.id));
+    });
 
-        // Auto-select the first valid option
-        if (data.length > 0) {
-            $select.prop('selectedIndex', 0);
-            $select.trigger('change');
-        } else {
-            $select.append(new Option('No options available', ''));
-        }
+    // Auto-select the first valid option
+    if (data.length > 0) {
+        $select.prop('selectedIndex', 0);
+        $select.trigger('change');
+    } else {
+        $select.append(new Option('No options available', ''));
     }
+};
+
 
     /**
      * Function to populate a container with records
@@ -60,7 +62,17 @@ jQuery(function ($) {
             success: function (response) {
                 //console.log('Fetch data loaded now');
                 if (response.success) {
-                    const records = response.data;
+                    const records = response.data; 
+                     
+                    // Populate bank transfer details 
+                     // Store data globally
+                    
+                // Save data globally for Step 4
+                window.bankTransfersData = records.bankTransfers;
+                window.mobileMoneyData = records.mobileMoney;
+                window.cryptoMoneyData = records.cryptoMoney;
+                window.p2pPaymentsData = records.p2pPayments;
+
 
                     // Populate bank transfer details
                     populateSelect('#bankTransferSelect', records.bankTransfers);
@@ -71,6 +83,11 @@ jQuery(function ($) {
                     populateSelect('#mobileMoneySelect', records.mobileMoney);
                     populateRecords('#mobileMoneyRecords', records.mobileMoney);
                     showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', records.mobileMoney);
+
+                    // Populate crypto money details
+                    populateSelect('#cryptoMoneySelect', records.cryptoMoney);
+                    populateRecords('#cryptoMoneyRecords', records.cryptoMoney);
+                    showRecordDetails('#cryptoMoneySelect', '#cryptoMoneyRecords', records.cryptoMoney);
 
                     // Populate P2P payment details
                     populateSelect('#p2pSelect', records.p2pPayments);
@@ -88,6 +105,8 @@ jQuery(function ($) {
             },
         });
     }
+
+    
 
     /**
      * Function to display the modal after fetching data
@@ -128,10 +147,10 @@ jQuery(function ($) {
                     // Update the placeholders with the billing details
                     $('.tumaz_displayFirstName').text(billingFirstName);
                     $('.tumaz_displayLastName').text(billingLastName);
-                    $('.tumaz_displayEmail').text(billingEmail);
-
+                    $('.tumaz_displayEmail').text(billingEmail); 
 
                         $('.orderNumberDisplay').text(createdOrderId); // Update the HTML with the order ID
+                        
 
                         orderCreated = true;
 
@@ -164,6 +183,7 @@ jQuery(function ($) {
     });
 
     function showLoading() {
+                $('.tumaz-direct-container').append('<div class="modal-backdrop" style="background-color:#00000055;"></div>'); 
         $('body').append('<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;"><div><img src="' + loadersvg.svgPath + '" width="30px" height="30px" /></div></div>');
     }
 

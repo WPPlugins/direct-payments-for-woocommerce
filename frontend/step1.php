@@ -1,18 +1,57 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
-?>
 
+$checkmobiletab = 'digages_hidden';
+$checkmobiledetails = 'digages_show';
+
+$enabled_options = 0;
+
+// Check each payment option and count how many are enabled
+if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') {
+    $enabled_options++;
+}
+if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
+    $enabled_options++;
+}
+
+if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
+    $enabled_options++;
+}
+
+
+// For P2P, get the accounts and count how many are enabled
+$p2pAccounts = get_option('digages_direct_p2p_accounts');
+if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
+    // Filter the accounts to count the enabled ones
+    $enabledP2PAccounts = array_filter($p2pAccounts, function($account) {
+        return isset($account['enabled']) && $account['enabled'] === 1 && isset($account['p2p_name']) && !empty($account['p2p_name']);
+    });
+    
+    // Increment the enabled options count based on the enabled P2P accounts
+    if (count($enabledP2PAccounts) > 0) {
+        $enabled_options++;
+    }
+}
+
+// If at least two options (including P2P) are enabled, adjust the values
+if ($enabled_options > 1) {
+    $checkmobiletab = '';
+    $checkmobiledetails = 'hidden';
+}
+
+?>
 <style>
         /* .modal { z-index: 1050 !important; position: fixed; } */
         .modal-backdrop { z-index: 6 !important; }
         #Content { z-index: revert-layer;} 
     </style>
+
 <!-- side bar -->
 <div class="conta step" id="step1">
   <div class="rowt rowt-colts-auto"> 
 <!-- side tab -->
-    <div class="colt yusd allbtn digages_hidden"> 
+    <div class="colt yusd digages_popmodal allbtn <?php echo wp_kses_post($checkmobiletab); ?>"> 
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
         <div class="colt d-sm-none"> 
         <div class="modal-headerx modhe">
@@ -74,6 +113,28 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
     } ?>
 
+
+    <!-- crypto Money -->
+    <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
+    <div class="colt">
+        <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+            <div class="rowt">
+               
+            <div class="colt">
+                        <div class="tumaz_mob_tab_menu">
+                        Crypto
+                        <span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
+                        </div>
+                </div> 
+            </div>
+        </a>
+    </div>
+    <?php 
+    if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
+    } ?>
+
+
+
     <!-- P2P Payments -->
     <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>
     <div class="colt">
@@ -110,7 +171,7 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
     <!-- side tab ends -->
 
 <!-- Content section --> 
-    <div class="colt llks allclass digages_show">
+    <div class="colt digages_popmodal2 llks allclass <?php echo wp_kses_post($checkmobiledetails); ?>">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 hidden-content">
     <div class="colt d-sm-none"> 
         <div class="modal-headerx modheq">
@@ -125,7 +186,11 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
         $activePaymentMethod = 'Bank Transfer';
     } elseif (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
         $activePaymentMethod = 'Mobile Money';
-    } elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
+    }
+    elseif (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
+        $activePaymentMethod = 'Cryptocurrency';
+    }
+     elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
         // For P2P, get the exact account name
         $p2pAccounts = get_option('digages_direct_p2p_accounts');
         if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
@@ -175,7 +240,11 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                 $firstActiveTab = 'bank'; // Set active tab to bank if enabled
             } elseif (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
                 $firstActiveTab = 'mobile'; // Set active tab to mobile if bank is not enabled
-            } elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
+            } 
+            elseif (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
+                $firstActiveTab = 'crypto'; // Set active tab to crypto if bank is not enabled
+            } 
+            elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
                 $firstActiveTab = 'p2p'; // Set active tab to P2P if both bank and mobile are not enabled
             }
             ?>
@@ -244,105 +313,150 @@ if (!empty($instructions)) {
                     <?php } ?>
                     
 
-                    <!-- P2P Content -->
-                   <!-- Display the P2P details in the content section -->
-                   <?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>
-           
-           <?php
-            // Fetch the P2P payment accounts data directly as an array
-            $p2pAccounts = get_option('digages_direct_p2p_accounts');
 
-            $image_urlz = plugins_url('../assets/img/copy.svg', __FILE__); 
-            // Check if the data is an array before proceeding
-            if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
-              // Display the P2P details in the content section
-              foreach ($p2pAccounts as $p2p) {
-                ?>
-                <div class="tab-pane fade <?php echo $firstActiveTab === 'p2p' ? 'show active' : ''; ?>" id="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" role="tabpanel" aria-labelledby="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>">
-                <div class="text-center ppsj trstxt">
-                Transfer <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the <?php echo esc_html($p2p['p2p_name']); ?> account details below
-                </div>
-                 
-                    
-    <div id="hidden-payment-container">
-    <div class="text-start rec1n digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p1.php');?> </div>
-    <div class="text-start rec2t digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p2.php');?> </div>
-    <div class="text-start rec3i digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p3.php');?> </div>
-    <div class="text-start rec4a digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p4.php');?> </div>
-    <div class="text-start custp2p digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custp2pemail.php');?> </div>
-                            
-      <div class="text-start rec digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2pemail.php');?> </div>
-    </div>
-                    
-               
-                <div class="ksllos csdstumaz"> 
-            <div class="btssr3">
-                
-                  <div class="rowt">
-                    <div class="colt-12">
-                      <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                <div class="colt bdttcxt">PLATFORM</div>
-                <div class="colt bdttcxtw ppname"><?php echo esc_html($p2p['p2p_name']); ?></div>
-                    </div>
-                    </div> 
-                </div>
-
- 
-            <div class="colt tlks">
-                      <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                <div class="colt bdttcxt ppityp"><?php echo esc_html($p2p['account_type']); ?></div>
-                <div class="colt bdttcxtw">
-                  <div class="rowt digagescopy-container">
-                    <div class="colt-10 ppid digagestext-to-copy digages_breakword" style="overflow-wrap: break-word !important;"><?php echo esc_html($p2p['account_id']); ?></div> 
-                   <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="<?php echo esc_url($image_urlz) ?>" /></span></div>
-                    </div></div></div></div>
-
-
-                    <div class="colt tlks">
-                    <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-              <div class="colt bdttcxt">AMOUNT</div>
-              <div class="colt bdttcxtw">
-                <div class="rowt digagescopy-container">
-                  <div class="colt-10 digagestext-to-copy"><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></div> 
-                 <div class="colt-2t digagescopy-button tumaz_hand_pointer"><span class=""><img src="<?php echo esc_url($image_urlz) ?>" /></span></div>
-                  </div></div></div></div>
- 
-
-                  <div class="colt tlks">
-                  <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-            <div class="colt bdttcxt">ACCOUNT NAME</div>
-            <div class="colt bdttcxtw ppcnme"><?php echo esc_html($p2p['account_name']); ?></div> 
-              </div></div>
-          
-              
-              </div>
-            
-              </div> 
-                            
-            
-            <div class="colt qqw tumaz_ppsss">
+                     <!-- crypto Money Content -->
+                     <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
+                        <div class="tab-pane fade <?php echo $firstActiveTab === 'crypto' ? 'show active' : ''; ?>" id="crypto" role="tabpanel" aria-labelledby="tab-crypto">
+                            <div class="text-center ppsj trstxt">
+                            Transfer equivalent of <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the wallet address below 
+                            </div>
+                            <select id="cryptoMoneySelect" class="form-select" hidden></select>
+                              <div id="hidden-payment-container">   
+                              <div class="text-start cet digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'cremail.php');?> </div>
+                                <div class="text-start custcrt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custcremail.php');?> </div>
+                            </div>
+                                 
+                            <div class="ksllos">
+                            <div class="text-start record-container" id="cryptoMoneyRecords"></div>  
+                            </div>  
+                        
+            <div class="colt qqw">
                     <?php
 // Fetch the saved instructions from the database
-$instructions = get_option('digages_p2p_transfer_instructions', '');
+$instructions = get_option('digages_crypto_transfer_instructions', '');
 
 // Echo the instructions if available
 if (!empty($instructions)) {
     echo esc_html(wp_strip_all_tags($instructions)); // wpautop() adds paragraph tags around the text for better formatting
-} else {
+} else { 
     echo 'After making the payment, make sure you take a screenshot or save your receipt.';
-    
 }
 ?></div>
+                        </div>
+                    <?php } ?>
+                    
+                    <!-- P2P Content -->
+                   <!-- Display the P2P details in the content section --> 
+<!-- P2P Content -->
+<?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { 
+    // Fetch the P2P payment accounts data directly as an array
+    $p2pAccounts = get_option('digages_direct_p2p_accounts');  
+    $image_urlz = plugins_url('../assets/img/copy.svg', __FILE__); 
 
-</div>
-              <?php
-              }
-            } else {
-            }
+    // Check if the data is an array and not empty
+    if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
+        foreach ($p2pAccounts as $index => $p2p) {
+            $isFirst = ($index === 0); // Check if this is the first P2P account
             ?>
-            
-       
-          <?php } ?>
+            <div class="tab-pane fade <?php echo $firstActiveTab === 'p2p' && $isFirst ? 'show active' : ''; ?>" 
+                 id="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" 
+                 role="tabpanel" 
+                 aria-labelledby="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>">
+                
+                <div class="text-center ppsj trstxt">
+                    Transfer <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> 
+                    to the <?php echo esc_html($p2p['p2p_name']); ?> account details below
+                </div>
+
+                <div id="hidden-payment-container">
+                    <?php if ($isFirst) { // Only show these divs for the first P2P account ?>
+                        <div class="text-start rec1n digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p1.php');?></div>
+                        <div class="text-start rec2t digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p2.php');?></div>
+                        <div class="text-start rec3i digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p3.php');?></div>
+                        <div class="text-start rec4a digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p4.php');?></div>
+                        <div class="text-start custp2p digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custp2pemail.php');?></div>
+                        <div class="text-start rec digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2pemail.php');?></div>
+                    <?php } ?>
+                </div>
+
+                <div class="ksllos csdstumaz"> 
+                    <div class="btssr3">
+                        <div class="rowt">
+                            <div class="colt-12">
+                                <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+                                    <div class="colt bdttcxt">PLATFORM</div>
+                                    <div class="colt bdttcxtw ppname"><?php echo esc_html($p2p['p2p_name']); ?></div>
+                                </div>
+                            </div> 
+                        </div>
+
+                        <div class="colt tlks">
+                            <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+                                <div class="colt bdttcxt ppityp"><?php echo esc_html($p2p['account_type']); ?></div>
+                                <div class="colt bdttcxtw">
+                                    <div class="rowt digagescopy-container">
+                                        <div class="colt-10 ppid digages_breakword digagestext-to-copy"><?php echo esc_html($p2p['account_id']); ?></div> 
+                                        <div class="colt-2t digagescopy-button tumaz_hand_pointer">  
+                                        <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?> 
+                                            <span class=""><img src="<?php echo esc_url($image_urlz) ?>" /></span>
+                                            <?php
+                                            // phpcs:enable
+                                            ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="colt tlks">
+                            <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+                                <div class="colt bdttcxt">AMOUNT</div>
+                                <div class="colt bdttcxtw">
+                                    <div class="rowt digagescopy-container">
+                                        <div class="colt-10">
+                                            <?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?><span class="digagestext-to-copy" style="display: none;"><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_cart_contents_total())); ?> </span>
+                                        </div> 
+                                        <div class="colt-2t digagescopy-button tumaz_hand_pointer">
+                                        <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?>
+                                            <span class=""><img src="<?php echo esc_url($image_urlz) ?>" /></span>
+                                            <?php
+                                            // phpcs:enable
+                                            ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="colt tlks">
+                            <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+                                <div class="colt bdttcxt">ACCOUNT NAME</div>
+                                <div class="colt bdttcxtw ppcnme"><?php echo esc_html($p2p['account_name']); ?></div> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="colt qqw tumaz_ppsss">
+                    <?php
+                    $instructions = get_option('digages_p2p_transfer_instructions', '');
+                    if (!empty($instructions)) {
+                        echo esc_html(wp_strip_all_tags($instructions));
+                    } else {
+                        echo 'After making the payment, make sure you take a screenshot or save your receipt.';
+                    }
+                    ?>
+                </div>
+            </div>
+            <?php
+        }
+    }
+} ?>
+
 
     </div>
 
@@ -365,16 +479,32 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        1.8, // Version number
+        '1.5.0', // Version number
         true // Load in footer
     );
 
     
     wp_enqueue_script(
+        'digages-pop-copycryp-script', // Handle
+        plugin_dir_url(__FILE__) . 'popcopycryp.js', // Path to your script
+        array('jquery'), // Dependencies
+        '1.5.0', // Version number
+        true // Load in footer
+    );
+
+    wp_enqueue_script(
+        'digages-pop-copymob-script', // Handle
+        plugin_dir_url(__FILE__) . 'popcopymob.js', // Path to your script
+        array('jquery'), // Dependencies
+        '1.5.0', // Version number
+        true // Load in footer
+    ); 
+    
+    wp_enqueue_script(
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        1.8, // Version number
+        '1.5.0', // Version number
         true // Load in footer
     );
 }

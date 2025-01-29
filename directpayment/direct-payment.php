@@ -12,5 +12,9 @@ include_once(plugin_dir_path(__FILE__) . 'mobileview.php'); //this line displays
 include_once(plugin_dir_path(__FILE__) . 'orderpopup.php'); //this line displays the order popup modal view
 
 echo '</form>';
+
+
+include_once(plugin_dir_path(__FILE__) . 'autocancel.php'); //this line displays the order popup modal view
+
 }
 ?>
