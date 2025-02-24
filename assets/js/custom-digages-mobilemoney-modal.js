@@ -130,6 +130,7 @@ window.populateSelect = function (id, data) {
 
             showLoading();
 
+            digagesaddzindex();
             $.ajax({
                 type: 'POST',
                 url: wc_checkout_params.checkout_url,
@@ -183,11 +184,18 @@ window.populateSelect = function (id, data) {
     });
 
     function showLoading() {
-                $('.tumaz-direct-container').append('<div class="modal-backdrop" style="background-color:#00000055;"></div>'); 
         $('body').append('<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;"><div><img src="' + loadersvg.svgPath + '" width="30px" height="30px" /></div></div>');
     }
 
     function hideLoading() {
         $('#loading-overlay').remove();
+    }
+    
+
+    function digagesaddzindex()
+    { 
+                $('#hw-footer').attr('style', 'z-index:-10 !important;'); 
+                $('hw-header').attr('style', 'z-index:-10 !important;');
+                $('header[class*="hw-bar"]').attr('style', 'z-index:-10 !important;');  
     }
 });

@@ -71,12 +71,12 @@
 </tr>      
 </table>      
 <div style="padding-top: 12px;">Upgrade to 
-<a href="https://digages.com/direct-payments-for-woocommerce" style="color: #3858E9;text-decoration: none;">Direct Payments for Woocommerce Pro
+<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #3858E9;text-decoration: none;">Direct Payments for Woocommerce Pro
 </a> to easily confirm or cancel payments via email!
 </div> 
 <div style="text-align: center;padding-top: 20px;padding-bottom: 0px;">
 <a href="
-<?php echo esc_html(site_url()); ?>/wp-admin/admin.php?page=digages-direct-payments" style="color: #3858E9;">View on Direct Payments for Woocommerce Page
+<?php echo esc_html(site_url()); ?>/wp-admin/admin.php?page=digages-direct-payments/" style="color: #3858E9;">View on Direct Payments for Woocommerce Page
 </a>
 </div> 
 <!-- body main -->    
@@ -85,7 +85,7 @@
     
         
 <?php echo esc_html( get_option( 'blogname' ) ); ?> — Powered by     
-<a href="https://digages.com/direct-payments-for-woocommerce" style="color: #50575E;">Direct Payments for Woocommerce    
+<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #50575E;">Direct Payments for Woocommerce    
 </a>    
 </div>       
 </div>     

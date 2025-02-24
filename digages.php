@@ -2,10 +2,10 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 1.5.0
+Version: 1.5.1
 Author: Digages
-Author URI: http://digages.com
-Plugin URI: https://digages.com/direct-payments-for-woocommerce
+Author URI: http://digages.com/
+Plugin URI: https://digages.com/direct-payments-for-woocommerce/
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -65,8 +65,8 @@ include_once(plugin_dir_path(__FILE__) . 'functions/canceledpage.php'); // sets 
 // Add custom links to the plugin row
 function digages_dpwcm_plugin_custom_meta($links, $file) { 
     if ($file === plugin_basename(__FILE__)) {
-        $links[] = '<a href="https://digages.com/docs" target="_blank">Docs</a>'; 
-        $links[] = '<a href="https://digages.com/contact" target="_blank">Support</a>';
+        $links[] = '<a href="https://digages.com/docs/" target="_blank">Docs</a>'; 
+        $links[] = '<a href="https://digages.com/contact/" target="_blank">Support</a>';
     }
     return $links;
 }
@@ -79,8 +79,8 @@ add_filter('plugin_row_meta', 'digages_dpwcm_plugin_custom_meta', 10, 2);
 function digages_dpwcm_settings_custom_links($links) {
     $custom_links = array(
         
-        '<a href="https://digages.com/direct-payments-for-woocommerce" target="_blank" class="tumaz_pro_pulg">Buy PRO Version</a>',
-        '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments">Settings</a>',
+        '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="tumaz_pro_pulg">Buy PRO Version</a>',
+        '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments/">Settings</a>',
     );
     
     return array_merge($links, $custom_links);

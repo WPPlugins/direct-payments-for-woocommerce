@@ -16,11 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
         <br/>for bank transfers, mobile money, peer-to-peer platforms and many ico, this plugin offers seamless 
         payment options that <br/>fit your business needs.<br/><br/></div>
     <div class="colt">   
-            <a href="https://digages.com/direct-payments-for-woocommerce" target="_blank">
+            <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
               <button type="button" class="trddbtn">Purchase Pro</button></a>&nbsp;&nbsp; 
-            <a href="https://digages.com/docs" target="_blank">
+            <a href="https://digages.com/docs/" target="_blank">
             <button type="button" class="trddbtnot">Docs</button></a> &nbsp;&nbsp;
-            <a href="https://digages.com/contact" target="_blank">
+            <a href="https://digages.com/contact/" target="_blank">
             <button type="button" class="trddbtnot">Support</button></a> 
              
 

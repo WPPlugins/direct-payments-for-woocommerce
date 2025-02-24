@@ -3,10 +3,10 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.0
 License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html/
 
 Direct Payments for WooCommerce allows your store to accept instant payments via bank transfers, mobile money, crypto and popular P2P platforms globally.
 
@@ -23,9 +23,9 @@ With Direct Payments for WooCommerce, you can accept payments via:
 * Crypto Payments - BTC, ETH, USDT, SOL, BNB, ADA, MATIC, and many more
 * Peer-to-Peer Platforms - Zelle, Venmo, PayPal, GCash, Cash App, Apple Pay, Google Pay, Payoneer, Skrill, Paytm, Wise, and many more
 
-Unlock all features with [Pro Version](https://digages.com/direct-payments-for-woocommerce)
+Unlock all features with [Pro Version](https://digages.com/direct-payments-for-woocommerce/)
 
-[Demo Direct Payments](https://digages.com/demo) | [Free vs PRO](https://digages.com/direct-payments-for-woocommerce/free-vs-pro)
+[Demo Direct Payments](https://digages.com/demo/) | [Free vs PRO](https://digages.com/direct-payments-for-woocommerce/free-vs-pro/)
 
 Why use Direct Payments for WooCommerce?
 ---------------------
@@ -96,13 +96,13 @@ Direct Payments for WooCommerce supports a wide range of payment options, includ
 Yes, with the Pro version, you can customize the payment popups to match your brand’s color.
 
 = What’s the difference between the Free and Pro versions? =
-The Free version allows you to accept one payment method, while the [Pro Version](https://digages.com/direct-payments-for-woocommerce) unlocks unlimited payment methods, email payment confirmations, payment popup customization, and premium support.
+The Free version allows you to accept one payment method, while the [Pro Version](https://digages.com/direct-payments-for-woocommerce/) unlocks unlimited payment methods, email payment confirmations, payment popup customization, and premium support.
 
 = Will Direct Payments for WooCommerce slow my website? =
 No, Direct Payments is optimized for performance and will not slow down your website. It integrates seamlessly with WooCommerce.
 
 = How can I upgrade to Pro? =
-You can purchase the Pro license from [our plugin website](https://digages.com/direct-payments-for-woocommerce) and the plugin's settings page. The [Pro Version](https://digages.com/direct-payments-for-woocommerce) offers unlimited payment methods, email confirmations, and advanced customization options for only $39.
+You can purchase the Pro license from [our plugin website](https://digages.com/direct-payments-for-woocommerce/) and the plugin's settings page. The [Pro Version](https://digages.com/direct-payments-for-woocommerce) offers unlimited payment methods, email confirmations, and advanced customization options for only $39.
 
 == Screenshots ==
 
@@ -113,11 +113,9 @@ You can purchase the Pro license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
-= 1.5.0 =
-* Added Cryptocurrency payment option.
-* Added email screenshot attachment.
-* Fixed pop-up theme compatiblity issues.
+= 1.5.1 =
+* Fixed theme compatiblity issues.
 
 == Upgrade Notice ==
-= 1.5.0 =
+= 1.5.1 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.

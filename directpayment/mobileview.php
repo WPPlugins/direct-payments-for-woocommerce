@@ -76,7 +76,7 @@ if ($date_created) {
 </span> 
                         </div>
                         <div class="colt-4">
-                            <button type="button" class="mtwov view-order" data-order-id="<?php echo esc_attr($order->id); ?>">
+                            <button type="button" class="mtwov view-order" data-bs-toggle="digages_popup" data-bs-target="#orderDetailsModal" data-order-id="<?php echo esc_attr($order->id); ?>">
                                 <span class="dashicons dashicons-visibility"></span> View
                             </button>
                         </div>

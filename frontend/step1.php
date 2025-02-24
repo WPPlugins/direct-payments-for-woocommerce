@@ -2,21 +2,34 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 
-$checkmobiletab = 'digages_hidden';
-$checkmobiledetails = 'digages_show';
+
+// $checkmobiletab = 'digages_hidden';
+// $checkmobiledetails = 'digages_show';
 
 $enabled_options = 0;
 
 // Check each payment option and count how many are enabled
 if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') {
-    $enabled_options++;
+    $enabled_optionsbank = 1;
 }
-if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
-    $enabled_options++;
+else
+{
+    $enabled_optionsbank = 0;
 }
 
+if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') {
+    $enabled_optionsmob = 1;
+}
+else
+{
+    $enabled_optionsmob = 0;
+}
 if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') {
-    $enabled_options++;
+    $enabled_optionscryp = 1;
+}
+else
+{
+    $enabled_optionscryp = 0;
 }
 
 
@@ -30,22 +43,36 @@ if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
     
     // Increment the enabled options count based on the enabled P2P accounts
     if (count($enabledP2PAccounts) > 0) {
-        $enabled_options++;
+        $enabled_optionsppp = 1;
+    }
+    else
+    {
+        $enabled_optionsppp = 0;
     }
 }
 
 // If at least two options (including P2P) are enabled, adjust the values
-if ($enabled_options > 1) {
-    $checkmobiletab = '';
-    $checkmobiledetails = 'hidden';
-}
+// if ($enabled_options > 1) {
+//     $checkmobiletab = '';
+//     $checkmobiledetails = 'digagageshidden';
+// }
+$enabled_options= $enabled_optionsbank + $enabled_optionsmob + $enabled_optionscryp + $enabled_optionsppp;
 
-?>
-<style>
-        /* .modal { z-index: 1050 !important; position: fixed; } */
-        .modal-backdrop { z-index: 6 !important; }
-        #Content { z-index: revert-layer;} 
-    </style>
+if ($enabled_options > 1) {
+        $checkmobiletab = '';
+        $checkmobiledetails = 'digagageshidden';
+    }
+elseif ($enabled_options == 1)
+{
+    $checkmobiletab = 'digagageshidden';
+    $checkmobiledetails = '';
+}
+    else {
+        $checkmobiletab = 'digagageshidden';
+        $checkmobiledetails = '';
+    }
+
+?> 
 
 <!-- side bar -->
 <div class="conta step" id="step1">
@@ -479,7 +506,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.0', // Version number
+        '1.5.1', // Version number
         true // Load in footer
     );
 
@@ -488,7 +515,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copycryp-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopycryp.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.0', // Version number
+        '1.5.1', // Version number
         true // Load in footer
     );
 
@@ -496,7 +523,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copymob-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopymob.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.0', // Version number
+        '1.5.1', // Version number
         true // Load in footer
     ); 
     
@@ -504,7 +531,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.0', // Version number
+        '1.5.1', // Version number
         true // Load in footer
     );
 }

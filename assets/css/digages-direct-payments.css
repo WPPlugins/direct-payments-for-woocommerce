@@ -5,7 +5,6 @@
         padding: 6px 12px;
         border-radius: 5px;
     }
-
     .digages_popmodal
     {
         border-radius: 5px 0px 0px 5px !important;
@@ -15,11 +14,10 @@
     {
         border-radius: 0px 5px 5px 0px !important;
     }
-   
     
     .digages_popmodal3
     {
-        margin-top:50px; 
+        margin-top:4%;
     }
     
     @media (max-width: 767px) {
@@ -31,7 +29,6 @@
     {
         margin-top:0px;
     }
-        
     .digages_popmodal
     {
         border-radius: 0px !important;
@@ -41,7 +38,6 @@
         border-radius: 0px !important;
     }
     }
-    
     .status-cancelled .status-text {
         background-color: #FCF0F1;
         color: #691C1C;        
@@ -279,16 +275,8 @@ color: #2271B1 !important;
     overflow-y: auto; /* Add scrolling if content overflows */
     position: relative;
     z-index: 9999999999999999999999;
-  }
-    /* Make the modal backdrop transparent */
-.modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.5) !important; /* Adjust the opacity as needed (0.5 is 50% opacity) */
-    z-index: -1 !important; /* Ensure the backdrop still covers the page */
-}
- 
-.modal-backdroptty { 
-    z-index: -4 !important; /* Ensure the backdrop still covers the page */
-}
+  } 
+
   }
 
 
@@ -1570,19 +1558,29 @@ height: 560px;
     }
 }
 
+@media (min-width: 768px) {
 
-@media only screen and (max-width: 767px) {
+.digages_popmodal3k
+{
+    width: 480px;
+}
+}
+@media (max-width: 767px) {
     .digages_hidden
     {
       display: none;
     }
     
+.digages_popmodal3k
+{
+    width: 100% !important;
+}
     .digages_show
     {
       display: block;
     }
   
-    .hidden {
+    .digagageshidden {
       display: none;
   }
   .show {
@@ -2104,4 +2102,13 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
   }
- 
+
+  
+@media (min-width: 600px) and (max-width: 899px) {
+.digagesclosex
+{
+    margin-left:380px;
+    color: #fff;
+}
+
+}

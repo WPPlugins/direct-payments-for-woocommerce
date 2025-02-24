@@ -158,7 +158,7 @@ $('.view-order').on('click', function() {
                 .toggleClass('btn-secondary', isCancelled)
                 .toggleClass('btn-danger', !isCancelled);
 
-            $('#orderDetailsModal').modal('show');
+            //$('#orderDetailsModal').modal('show');
         }
     );
 });
@@ -178,7 +178,7 @@ $('.view-order').on('click', function() {
                 },
                 function() {
                     alert('Order confirmed successfully!');
-                    $('#orderDetailsModal').modal('hide');
+                    //$('#orderDetailsModal').modal('hide');
                     location.reload(); // Reload the page to update the order status
                 }
             );
@@ -198,7 +198,7 @@ $('.view-order').on('click', function() {
                 },
                 function() {
                     alert('Order canceled successfully!');
-                    $('#orderDetailsModal').modal('hide');
+                    //$('#orderDetailsModal').modal('hide');
                     location.reload(); // Reload the page to update the order status
                 }
             );

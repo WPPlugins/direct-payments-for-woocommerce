@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
               <?php
               $customer_name = $order->get_billing_first_name() . ' ' . $order->get_billing_last_name();
         ?>
-                 <tr data-customer="<?php echo esc_attr($customer_name); ?>" class="view-order tumaz_hand_pointer" data-order-id="<?php echo esc_attr($order->get_id()); ?>">
+                 <tr data-bs-toggle="digages_popup" data-bs-target="#orderDetailsModal" data-customer="<?php echo esc_attr($customer_name); ?>" class="view-order tumaz_hand_pointer" data-order-id="<?php echo esc_attr($order->get_id()); ?>">
               <th><input type="checkbox" name="post[]" value="<?php echo esc_attr( $order->get_id() ); ?>"></th> 
               
               <td>  
