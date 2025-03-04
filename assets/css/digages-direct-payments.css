@@ -799,7 +799,18 @@ font-size: 11px;
 line-height: 16px;
 color: #646970;
 width: 280px;
+margin-left:auto;
+margin-right:auto;
 }
+
+/* For screens smaller than lg */
+@media (max-width: 767px) {
+.iiopsimg
+{ 
+width: 100%;
+}
+} 
+
 .srrtxtq
 {
 font-weight: 500;
@@ -1224,11 +1235,26 @@ text-align: center;
     position: relative;
     display: flex;
     align-items: center; 
-    padding-top: 20px !important;
+    padding-top: 20px !important; 
   }
   .file-input-container::after {
     content: '';
 }
+
+@media (max-width: 767px) {
+    .file-input-container {
+      padding-right: 2px !important;
+      padding-left: 4px !important;
+    }
+    .imageprocess
+    {
+        margin-left:auto;
+        margin-right:auto;
+        padding-right: 22px !important;
+    }
+}
+    
+
   .file-input {
     position: absolute;
     top: 0;
@@ -1996,16 +2022,21 @@ margin-right: auto !important;
     margin-left: auto !important; 
   }
   .tumaz_mob_tab_menu2 {
-      display: flex !important; 
-      align-items: start !important; 
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100%; 
+    } 
+    
+    .tumaz_mob_tab_menu_start2 {
+        margin-left: 0 !important;
     }
     
-    span.tumaz_mob_tab_menu_end2 {
-      margin-right: 0 !important; 
+    .tumaz_mob_tab_menu_end2 {
+        margin-left: auto !important;
     }
-    span.tumaz_mob_tab_menu_start2 {
-      margin-left: 0 !important; 
-    }
+
+    
 .tumaz_pro_pulg
 {
     color: #00A32A !important;
@@ -2112,3 +2143,68 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
 }
 
 }
+
+.digagagesuploadfilename
+{
+font-weight: 400;font-size: 12px;line-height: 20px;color: #2C3338;
+}
+
+.digagagesuploadfilesize
+{
+font-weight: 400;font-size: 12px;line-height: 16px;color: #8C8F94;
+}
+
+
+.digagagesuploadprogress
+{ 
+    background-color: var(--accent-color) !important; 
+    border-color: transparent !important;  
+    border-radius: 6px !important;
+    
+}
+
+.digagagesuploadimg
+{
+width: 48px !important; 
+height: 48px !important;
+max-width: 48px !important;
+max-height: 48px !important;
+border-radius: 5px;
+}
+
+
+#uploadProgress {  
+    border-radius: 6px;
+    height: 6px;
+    background: #DCDCDE; /* Background for unfilled portion */
+    width:100% !important;
+}
+
+/* Webkit (Chrome, Safari) */
+#uploadProgress::-webkit-progress-bar {
+    border-radius: 6px;
+    height: 6px;
+    background: #DCDCDE; /* Unfilled portion */
+}
+
+#uploadProgress::-webkit-progress-value {
+    background: var(--accent-color); 
+    border-radius: 6px !important;
+}
+
+/* Firefox */
+#uploadProgress::-moz-progress-bar {
+    background: var(--accent-color); 
+    border-radius: 6px !important;
+}
+
+/* Optional: Add a smooth transition effect */
+#uploadProgress::-webkit-progress-value,
+#uploadProgress::-moz-progress-bar {
+    transition: width 0.3s ease; /* Smoothly animate the width change */
+}
+.digages-leftpad
+{
+    padding-left: 22px !important;
+}
+ 

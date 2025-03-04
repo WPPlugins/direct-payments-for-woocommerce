@@ -69,7 +69,7 @@ function digages_direct_payments_gateway_init() {
                                 ], 
                                 admin_url('admin.php')
                                 )
-                                ) . '/"  >Bank Transfer</a>.',
+                                ) . '"  >Bank Transfer</a>.',
                         'class' => 'tumaz-payment-method-field payment-method-checkbox'
                     ),
                     'enable_mobile_money' => array( 
@@ -83,7 +83,7 @@ function digages_direct_payments_gateway_init() {
                                 ], 
                                 admin_url('admin.php')
                                 )
-                                ) . '/"  >Mobile Money</a>.',
+                                ) . '"  >Mobile Money</a>.',
                         'class' => 'tumaz-payment-method-field payment-method-checkbox'
                     ),
                     'enable_crypto_money' => array( 
@@ -97,7 +97,7 @@ function digages_direct_payments_gateway_init() {
                                 ], 
                                 admin_url('admin.php')
                                 )
-                                ) . '/"  >Crypto</a>.',
+                                ) . '"  >Crypto</a>.',
                         'class' => 'tumaz-payment-method-field payment-method-checkbox'
                     ),
                     'enable_p2p_payments' => array(
@@ -111,7 +111,7 @@ function digages_direct_payments_gateway_init() {
                                 ], 
                                 admin_url('admin.php')
                                 )
-                                ) . '/"  >Peer-to-Peer</a>.<br/><div class="container-fluid text-start digages_settings_notice_topspace upgrbgtum digages_settings_notice">
+                                ) . '"  >Peer-to-Peer</a>.<br/><div class="container-fluid text-start digages_settings_notice_topspace upgrbgtum digages_settings_notice">
                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
                     <div class="colt upgrbgtumtxt">Only 1 payment method is allowed in the Free version. Upgrade to Pro for just $39 to unlock all methods and more features.
                     </div>

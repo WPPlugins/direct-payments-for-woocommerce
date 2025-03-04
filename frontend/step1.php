@@ -506,7 +506,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.1', // Version number
+        '1.5.2', // Version number
         true // Load in footer
     );
 
@@ -515,7 +515,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copycryp-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopycryp.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.1', // Version number
+        '1.5.2', // Version number
         true // Load in footer
     );
 
@@ -523,7 +523,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copymob-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopymob.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.1', // Version number
+        '1.5.2', // Version number
         true // Load in footer
     ); 
     
@@ -531,7 +531,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copybank-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.1', // Version number
+        '1.5.2', // Version number
         true // Load in footer
     );
 }

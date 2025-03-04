@@ -127,6 +127,8 @@ jQuery(document).ready(function($) {
         
             // Use event delegation for the nextToStep2 button
             $(document).on('click', '#nextToStep2', function() {
+                
+    $('.digagagesuploadimg').hide();
                // console.log('#nextToStep2 clicked'); // Debugging log
  
             let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
@@ -389,400 +391,330 @@ jQuery(document).ready(function($) {
         
             
             // Use event delegation for the nextToStep2 button
- 
-            $(document).on('change', '#screenshotFile', function (e) {
-                // Check if a file is selected
-                if ($('#screenshotFile').val() === '') {
-                    $('#file-upload-error').text('Please select a file to upload');
-                    return false;
+
+            // Handle file selection and upload
+// Handle file selection and upload
+$(document).on('change', '#screenshotFile', function (e) {
+    if (!this.value) {
+        $('#file-upload-error').text('Please select a file to upload');
+        return;
+    }
+    $('#file-upload-error').text('');
+
+    const uploadedFile = e.target.files[0];
+    if (uploadedFile) {
+        // Hide initial placeholder and show preview
+        $('#imagePreviewi').hide();
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            $('#previewImage').attr('src', e.target.result);
+            $('#imagePreview').show();
+            $('.digagagesuploadimg').show();
+            
+        };
+        reader.readAsDataURL(uploadedFile);
+
+        // Show file name and progress bar
+        // Show file name (truncate to 30 characters with "..." if longer)
+        const fileName = uploadedFile.name;
+        const maxLength = 31;
+        const truncatedFileName = fileName.length > maxLength 
+            ? fileName.substring(0, maxLength - 3) + '...' 
+            : fileName;
+        $('#fileName').text(truncatedFileName);
+
+        // $('#fileName').text(uploadedFile.name);
+        $('#uploadDetails').show();
+        $('.uploaddetailsww').show();
+        $('.digagagesuploadimg').show();
+        $('#progressWrapper').show();
+        $('#fileSize').hide();
+        $('#deleteUpload').hide();
+
+        // Prepare FormData for upload
+        const formData = new FormData();
+        formData.append('action', 'digages_upload_screenshot');
+        formData.append('order_id', $('.orderNumberDisplay').first().text().trim());
+        formData.append('payment_method_title', $('.nav-linkt.active').first().text().trim());
+        formData.append('status', 'on-hold');
+        formData.append('nonce', ajax_object.nonce);
+        formData.append('screenshot', uploadedFile);
+
+        // AJAX upload with progress and cancel
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', ajax_object.ajaxurl, true);
+
+        // Progress bar
+        xhr.upload.onprogress = function (e) {
+            if (e.lengthComputable) {
+                const percentComplete = (e.loaded / e.total) * 100;
+                $('#uploadProgress').val(percentComplete);
+            }
+        };
+
+        // Cancel upload
+        let isCancelled = false;
+        $('#cancelUpload').on('click', function () {
+            xhr.abort();
+            isCancelled = true;
+            resetUploadUI();
+        });
+
+        // On upload complete
+        xhr.onload = function () {
+            if (xhr.status === 200 && !isCancelled) {
+                const response = JSON.parse(xhr.responseText);
+                if (response.success) {
+                    let redirectUrl = response.data.redirect; // Store the redirect value from backend
+                    $('#progressWrapper').hide();
+                    $('#fileSize').text(`${(uploadedFile.size / 1024).toFixed(2)} KB`).show();
+                    $('#deleteUpload').show();
+                    $('.imageprocess').html(`<button type="button" class="ppopbtnq" id="nextToStep3">Submit for confirmation</button>`);
+
+                    // Store redirectUrl globally or pass it via data attribute
+                    window.redirectUrl = redirectUrl; // Store globally for later use
                 } else {
-                    $('#file-upload-error').text('');
+                    $('#file-upload-error').text('Upload failed: ' + (response.data.message || 'Unknown error'));
+                    resetUploadUI();
                 }
-            
-                let uploadedFile = e.target.files[0];
-                if (uploadedFile) {
-                    // Display preview of the uploaded image
-                    var reader = new FileReader();
-                    reader.onload = function (e) {
-                        $('#previewImage').attr('src', e.target.result);
-                        $('#imagePreview').show();
-                    };
-                    reader.readAsDataURL(uploadedFile);
-            
-                    // Proceed to upload the file and perform AJAX request
-                    let orderId = $('.orderNumberDisplay').first().text().trim();
-                    let selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-                    let screenshotFilename = uploadedFile.name;
-            
-                    // Form data for the AJAX request
-                    let formData = new FormData();
-                    formData.append('action', 'digages_upload_screenshot');
-                    formData.append('order_id', orderId);
-                    formData.append('payment_method_title', selectedMethodTitle);
-                    formData.append('status', 'on-hold');
-                    formData.append('nonce', ajax_object.nonce); // Add the nonce here
-                    formData.append('screenshot', uploadedFile);
-            
-                    // Update the button to show processing status
-                    $('.imageprocess').html(`<button type="button" class="ppopbtnq" disabled>Uploading...</button>`);
-            
-                    // Perform the AJAX request
-                    $.ajax({
-                        url: ajax_object.ajaxurl,
-                        method: 'POST',
-                        data: formData,
-                        processData: false,
-                        contentType: false,
-                        success: function (response) {
-                            if (response.success) {
-                                let redirectUrl = response.data.redirect; // Store the redirect value
-                                $('.imageprocess').html(`
-                                    <button type="button" class="ppopbtnq" id="nextToStep3">Submit for confirmation</button>
-                                `);
+            }
+        };
 
+        xhr.onerror = function () {
+            $('#file-upload-error').text('Upload error occurred.');
+            resetUploadUI();
+        };
 
-                                
-            
+        xhr.send(formData);
 
-            // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#nextToStep3', function() {
-                // console.log('#nextToStep3 clicked'); // Debugging log  
-                 
- 
-                 let countdown = 5; // Initialize countdown value
-                 
-                 // Create a countdown function
-                 const countdownInterval = setInterval(function() {
-                     
-                     // Update countdown UI element (optional)
-                     $('.digages_countdownDisplay').text(countdown); // Assuming you have an element to display the countdown
-             
-                     // Decrease countdown value
-                     countdown--;
-             
-                     // Check if countdown has reached 0
-                     if (countdown < 1) {
-                         clearInterval(countdownInterval); // Clear the interval
-                         // Proceed to the next step (e.g., change to the next step)
-                        }
-                 }, 1000); // Update every second
-             
-                 
-             // Fetch order ID and payment method title
-             let orderId = $('.orderNumberDisplay').first().text().trim();
-             let selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-             
-          
-             
-             //update status 
-             // Fetch order ID 
-         
-             // Send AJAX request to update order status
-             $.ajax({
-                 url: ajax_object.ajaxurl,
-                 method: 'POST',
-                 data: {
-                     action: 'digages_update_order_status',
-                     order_id: orderId,
-                     status: 'on-hold'
-                 },
-                 success: function(response) {
-                     if (response.success) {
-                     } else {
-                     }
-                 },
-                 error: function(xhr, status, error) {
-                 }
-             }); 
- 
- 
-         
-         
-             // Additional logic: Send P2P details via email if the selected method is a P2P payment
-             if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {  // Check if active tab ID starts with 'tab-p2p'
-                 let p2pDetails = $('.tab-pane.active .rec').html();  // Get P2P payment details
-                 let p2pName = $('.tab-pane.active .rec1n').html();  // Fetch P2P details from the active tab
-                 let p2pType = $('.tab-pane.active .rec2t').html();  // Fetch P2P details from the active tab
-                 let p2pId = $('.tab-pane.active .rec3i').html();  // Fetch P2P details from the active tab
-                 let p2pAccount = $('.tab-pane.active .rec4a').html();  // Fetch P2P details from the active tab
-                 let custp2pDetails = $('.tab-pane.active .custp2p').html();  // Get P2P payment details 
-                 let userEmail = $('.tumaz_displayEmail').first().text().trim();  // Get user email
-                 let dtumamount = digagesData.dtumamount;  // Get total amount
-                 
-                             
-                 let bankName = '';  // Fetch the selected bank name from the hidden select
-                 let accountNumber = p2pId;  // Get account number from the DOM
-                 let accountName = p2pAccount;  // Get account name from the DOM
-                 
-         //         console.log(bankName);
-         // console.log(accountNumber);
-         // console.log(accountName);
-         
-                 // Ensure p2pDetails is not empty
-                 if (p2pDetails) {
-                     
-                     // Send P2P details via AJAX to the server for emailing
-                     let emailFormData = {
-                         action: 'digages_send_p2p_confirmation',  // Action that handles the email
-                         order_id: orderId,  // Use the correct Order ID
-                         user_email: userEmail,
-                         bankName : bankName,
-                         phoneNumber : accountNumber,
-                         accountName : accountName,
-                         p2p_details: p2pDetails,  // Include the P2P details
-                         p2p_cusdetails: custp2pDetails,
-                         
-                         dtum_amount: dtumamount, // total amount
-                         nonce: ajax_object.nonce // Include the nonce here
-                     };
-         
-                 // Send p2p details for session
-                 // Check if all bank details are available 
-                     // Send details to PHP via AJAX
-                     
-                 // Send p2p details for session ends
-             
-                     $.ajax({
-                         url: ajax_object.ajaxurl,  // WordPress AJAX URL
-                         method: 'POST',
-                         data: emailFormData,
-                         success: function(response) {
-                             if (response.success) {
-                                 
-                        setTimeout(() => {
-                         window.location.href = redirectUrl; // Redirect to the URL
-                         }, 5000);
-                             } else {
-                             }
-                         },
-                         error: function(xhr, status, error) {
-                         }
-                     });
-                 } else {
-                 }
-             }
-         
-          
-         
-             $.ajax({
-                 url: ajax_object.ajaxurl,
-                 method: 'POST',
-                 data: {
-                     action: 'digages_resend_order_email', // Action for resending email
-                     order_id: orderId, // Pass the order ID
-                     nonce: ajax_object.nonce // Pass the nonce for security
-                 },
-                 success: function(response) {
-                     if (response.success) {
-                         setTimeout(() => {
-                          window.location.href = redirectUrl; // Redirect to the URL
-                          }, 5000);
-                     } else {
-                     }
-                 },
-                 error: function(xhr, status, error) {
-                 }
-             });
-         
-          
-             // Additional logic: Send P2P details via email if the selected method is a P2P payment
-             if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {  // Check if active tab ID starts with 'tab-p2p'
-                 let btDetails = $('.tab-pane.active .bankt').html();  // Get P2P payment details
-                 let custbtDetails = $('.tab-pane.active .custbankt').html();  // Get P2P payment details
-                 let userEmail = $('.tumaz_displayEmail').first().text().trim();  // Get user email
-                 
-                 let bankName = $('.tumazbankname').text().trim();  // Fetch the selected bank name from the hidden select
-                 let accountNumber = $('.tumazbanknumber').text().trim();  // Get account number from the DOM
-                 let accountName = $('.tumazbankaccount').text().trim();  // Get account name from the DOM
-                 
-         //         console.log(bankName);
-         // console.log(accountNumber);
-         // console.log(accountName);
-                 
-         let dtumamount = digagesData.dtumamount;  // Get total amount  
-         
-                 // Ensure p2pDetails is not empty
-                 if (btDetails) {
-         
-                     // Send P2P details via AJAX to the server for emailing
-                     let emailFormData = {
-                         action: 'digages_send_p2p_confirmation',  // Action that handles the email
-                         order_id: orderId,  // Use the correct Order ID
-                         user_email: userEmail,
-                         bankName : bankName,
-                         phoneNumber : accountNumber,
-                         accountName : accountName,
-                         p2p_details: btDetails,  // Include the P2P details
-                         p2p_cusdetails: custbtDetails,
-                         
-                         dtum_amount: dtumamount, // total amount
-                         nonce: ajax_object.nonce // Include the nonce here
-                     };
-         
-                     $.ajax({
-                         url: ajax_object.ajaxurl,  // WordPress AJAX URL
-                         method: 'POST',
-                         data: emailFormData,
-                         success: function(response) {
-                             if (response.success) {
-                                 setTimeout(() => {
-                                  window.location.href = redirectUrl; // Redirect to the URL
-                                  }, 5000);
-                             } else {
-                             }
-                         },
-                         error: function(xhr, status, error) {
-                         }
-                     });
-                 } else {
-                 }
-             }
-         
-         
-             
-             // Additional logic: Send Mobile money details via email if the selected method is a P2P payment
-             if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {  // Check if active tab ID starts with 'tab-p2p'
-                 let mmDetails = $('.tab-pane.active .mmt').html();  // Get P2P payment details
-                 let custmmDetails = $('.tab-pane.active .custmmt').html();  // Get P2P payment details
-                 let userEmail = $('.tumaz_displayEmail').first().text().trim();  // Get user email
-                 
-                    let bankName = $('.tumazmobname').text().trim();  // Fetch the selected bank name from the hidden select
-                 let phoneNumber = $('.tumazmobnumber').text().trim();  // Get account number from the DOM
-                 let accountName = $('.tumazmobaccount').text().trim();  // Get account name from the DOM
-                 let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID 
-         //         console.log(bankName);
-         // console.log(phoneNumber);
-         // console.log(accountName);
-         let dtumamount = digagesData.dtumamount;  // Get total amount  
-         
-                 // Ensure p2pDetails is not empty
-                 if (mmDetails) {
-         
-                     // Send P2P details via AJAX to the server for emailing
-                     let emailFormData = {
-                         action: 'digages_send_p2p_confirmation',  // Action that handles the email
-                         order_id: orderId,  // Use the correct Order ID
-                         user_email: userEmail,
-                         bankName : bankName,
-                         phoneNumber : phoneNumber,
-                         accountName : accountName,
-                         p2p_details: mmDetails,  // Include the P2P details
-                         p2p_cusdetails: custmmDetails,
-                         
-                         dtum_amount: dtumamount, // total amount
-                         nonce: ajax_object.nonce // Include the nonce here
-                     };
-         
-                     $.ajax({
-                         url: ajax_object.ajaxurl,  // WordPress AJAX URL
-                         method: 'POST',
-                         data: emailFormData,
-                         success: function(response) {
-                             if (response.success) {
-                                 setTimeout(() => {
-                                  window.location.href = redirectUrl; // Redirect to the URL
-                                  }, 5000);
-                             } else {
-                             }
-                         },
-                         error: function(xhr, status, error) {
-                         }
-                     });
-                 } else {
-                 }
-             }
-             
-             // Additional logic: Send crypto money details via email if the selected method is a P2P payment
-             if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {  // Check if active tab ID starts with 'tab-p2p'
-                 let crDetails = $('.tab-pane.active .cet').html();  // Get P2P payment details
-                 let custcrDetails = $('.tab-pane.active .custcrt').html();  // Get P2P payment details
-                 let userEmail = $('.tumaz_displayEmail').first().text().trim();  // Get user email
-                 //console.log(crDetails);
-                 //console.log(custcrDetails);
-         let dtumamount = digagesData.dtumamount;  // Get total amount  
-         
- 
-         let bankName = $('.tumazcrypname').text().trim();  // Fetch the selected bank name from the hidden select
-         let phoneNumber = $('.tumazcrypnumber').text().trim();  // Get account number from the DOM
-         let accountName = $('.tumazcrypaccount').text().trim();  // Get account name from the DOM
-         let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID
-         // console.log(bankName);
-         // console.log(phoneNumber);
-         // console.log(accountName);
-         
-                 // Ensure p2pDetails is not empty
-                 if (crDetails) {
-         
-                     // Send P2P details via AJAX to the server for emailing
-                     let emailFormData = {
-                         action: 'digages_send_p2p_confirmation',  // Action that handles the email
-                         order_id: orderId,  // Use the correct Order ID
-                         user_email: userEmail,
-                         bankName : bankName,
-                         phoneNumber : phoneNumber,
-                         accountName : accountName,
-                         p2p_details: crDetails,  // Include the P2P details
-                         p2p_cusdetails: custcrDetails,
-                         
-                         dtum_amount: dtumamount, // total amount
-                         nonce: ajax_object.nonce // Include the nonce here
-                     };
-         
-                     $.ajax({
-                         url: ajax_object.ajaxurl,  // WordPress AJAX URL
-                         method: 'POST',
-                         data: emailFormData,
-                         success: function(response) {
-                             if (response.success) {
-                                 setTimeout(() => {
-                                  window.location.href = redirectUrl; // Redirect to the URL
-                                  }, 5000);
-                             } else {
-                             }
-                         },
-                         error: function(xhr, status, error) {
-                         }
-                     });
-                 } else {
-                 }
-             }
-              
-             $('#step2').hide();
-             $('#step3').show();
-         });
- 
- 
-         
- // Use the global variable in another handler
- $(document).on('click', '#nextToStepm3', function(e) {
-     e.preventDefault();
-     //console.log(redirectUrl);
-     if (redirectUrl) {
-         window.location.href = redirectUrl; // Redirect to the stored URL
-     } else {
-        // console.error('Redirect URL is not set');
-     }
- });
-         
-                            } else {
-                                // Handle error state if needed
-                                $('.imageprocess').html(`
-                                    <button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button>
-                                `);
-                                $('.digagesuploaderror').text('Wrong file format! Please upload a file in one of the following formats: .jpg, .png, or .pdf');
-                            }
-                        },
-                        error: function (xhr, status, error) {
-                            // Handle error case
-                            $('.imageprocess').html(`
-                                <button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button>
-                            `);
-                            $('.digagesuploaderror').text('Wrong file format! Please upload a file in one of the following formats: .jpg, .png, or .pdf');
-                        }
-                    });
-                }
-            });
-            
+        // Delete uploaded file
+        $('#deleteUpload').on('click', function () {
+            resetUploadUI();
+        });
+    }
+});
+
+// Handle "Submit for confirmation" button click
+$(document).on('click', '#nextToStep3', function () {
+    let redirectUrl = window.redirectUrl; // Retrieve the redirect URL set during upload
+
+    // Fetch order ID and payment method title
+    const orderId = $('.orderNumberDisplay').first().text().trim();
+    const selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
+
+    // Countdown logic (optional UI feedback)
+    let countdown = 5;
+    const countdownInterval = setInterval(function () {
+        $('.digages_countdownDisplay').text(countdown); // Update countdown display if element exists
+        countdown--;
+        if (countdown < 1) {
+            clearInterval(countdownInterval);
+        }
+    }, 1000);
+
+    // Update order status via AJAX
+    $.ajax({
+        url: ajax_object.ajaxurl,
+        method: 'POST',
+        data: {
+            action: 'digages_update_order_status',
+            order_id: orderId,
+            status: 'on-hold',
+            nonce: ajax_object.nonce
+        },
+        success: function (response) {
+            if (!response.success) {
+                console.error('Failed to update order status:', response.data);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error updating order status:', error);
+        }
+    });
+
+    // Handle P2P payment details if applicable
+    if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {
+        const p2pDetails = $('.tab-pane.active .rec').html();
+        const p2pName = $('.tab-pane.active .rec1n').html();
+        const p2pType = $('.tab-pane.active .rec2t').html();
+        const p2pId = $('.tab-pane.active .rec3i').html();
+        const p2pAccount = $('.tab-pane.active .rec4a').html();
+        const custp2pDetails = $('.tab-pane.active .custp2p').html();
+        const userEmail = $('.tumaz_displayEmail').first().text().trim();
+        const dtumamount = digagesData.dtumamount;
+
+        const emailFormData = {
+            action: 'digages_send_p2p_confirmation',
+            order_id: orderId,
+            user_email: userEmail,
+            bankName: p2pName || '',
+            phoneNumber: p2pId || '',
+            accountName: p2pAccount || '',
+            p2p_details: p2pDetails || '',
+            p2p_cusdetails: custp2pDetails || '',
+            dtum_amount: dtumamount,
+            nonce: ajax_object.nonce
+        };
+
+        if (p2pDetails) {
+            sendEmailAndRedirect(emailFormData, redirectUrl);
+        }
+    }
+
+    // Handle Bank Transfer payment details
+    if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {
+        const btDetails = $('.tab-pane.active .bankt').html();
+        const custbtDetails = $('.tab-pane.active .custbankt').html();
+        const userEmail = $('.tumaz_displayEmail').first().text().trim();
+        const bankName = $('.tumazbankname').text().trim();
+        const accountNumber = $('.tumazbanknumber').text().trim();
+        const accountName = $('.tumazbankaccount').text().trim();
+        const dtumamount = digagesData.dtumamount;
+
+        const emailFormData = {
+            action: 'digages_send_p2p_confirmation',
+            order_id: orderId,
+            user_email: userEmail,
+            bankName: bankName,
+            phoneNumber: accountNumber,
+            accountName: accountName,
+            p2p_details: btDetails || '',
+            p2p_cusdetails: custbtDetails || '',
+            dtum_amount: dtumamount,
+            nonce: ajax_object.nonce
+        };
+
+        if (btDetails) {
+            sendEmailAndRedirect(emailFormData, redirectUrl);
+        }
+    }
+
+    // Handle Mobile Money payment details
+    if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {
+        const mmDetails = $('.tab-pane.active .mmt').html();
+        const custmmDetails = $('.tab-pane.active .custmmt').html();
+        const userEmail = $('.tumaz_displayEmail').first().text().trim();
+        const bankName = $('.tumazmobname').text().trim();
+        const phoneNumber = $('.tumazmobnumber').text().trim();
+        const accountName = $('.tumazmobaccount').text().trim();
+        const dtumamount = digagesData.dtumamount;
+
+        const emailFormData = {
+            action: 'digages_send_p2p_confirmation',
+            order_id: orderId,
+            user_email: userEmail,
+            bankName: bankName,
+            phoneNumber: phoneNumber,
+            accountName: accountName,
+            p2p_details: mmDetails || '',
+            p2p_cusdetails: custmmDetails || '',
+            dtum_amount: dtumamount,
+            nonce: ajax_object.nonce
+        };
+
+        if (mmDetails) {
+            sendEmailAndRedirect(emailFormData, redirectUrl);
+        }
+    }
+
+    // Handle Crypto payment details
+    if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {
+        const crDetails = $('.tab-pane.active .cet').html();
+        const custcrDetails = $('.tab-pane.active .custcrt').html();
+        const userEmail = $('.tumaz_displayEmail').first().text().trim();
+        const bankName = $('.tumazcrypname').text().trim();
+        const phoneNumber = $('.tumazcrypnumber').text().trim();
+        const accountName = $('.tumazcrypaccount').text().trim();
+        const dtumamount = digagesData.dtumamount;
+
+        const emailFormData = {
+            action: 'digages_send_p2p_confirmation',
+            order_id: orderId,
+            user_email: userEmail,
+            bankName: bankName,
+            phoneNumber: phoneNumber,
+            accountName: accountName,
+            p2p_details: crDetails || '',
+            p2p_cusdetails: custcrDetails || '',
+            dtum_amount: dtumamount,
+            nonce: ajax_object.nonce
+        };
+
+        if (crDetails) {
+            sendEmailAndRedirect(emailFormData, redirectUrl);
+        }
+    }
+
+    // Resend order email and redirect
+    $.ajax({
+        url: ajax_object.ajaxurl,
+        method: 'POST',
+        data: {
+            action: 'digages_resend_order_email',
+            order_id: orderId,
+            nonce: ajax_object.nonce
+        },
+        success: function (response) {
+            if (response.success) {
+                redirectUrl = response.data.redirect || redirectUrl; // Update redirect URL if provided
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 5000);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error resending order email:', error);
+        }
+    });
+
+    // Transition to step 3 (if applicable)
+    $('#step2').hide();
+    $('#step3').show();
+});
+
+// Reset UI function
+function resetUploadUI() {
+    $('#imagePreview').hide();
+    $('#imagePreviewi').show();
+    $('#uploadDetails').hide();
+    $('.digagagesuploadimg').hide();
+    $('.uploaddetailsww').hide();
+    $('#screenshotFile').val('');
+    $('.imageprocess').html(`<button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button>`);
+}
+
+// Helper function to send email and redirect
+function sendEmailAndRedirect(emailFormData, redirectUrl) {
+    $.ajax({
+        url: ajax_object.ajaxurl,
+        method: 'POST',
+        data: emailFormData,
+        success: function (response) {
+            if (response.success) {
+                redirectUrl = response.data.redirect || redirectUrl; // Update redirect URL if provided
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 5000);
+            } else {
+                console.error('Email sending failed:', response.data);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error sending email:', error);
+        }
+    });
+}
+
+// Handle manual redirect button (if needed)
+$(document).on('click', '#nextToStepm3', function (e) {
+    e.preventDefault();
+    const redirectUrl = window.redirectUrl; // Retrieve stored redirect URL
+    if (redirectUrl) {
+        window.location.href = redirectUrl;
+    } else {
+        console.error('Redirect URL is not set');
+    }
+});
          
             
          

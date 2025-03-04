@@ -189,38 +189,109 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                         <div class="ppsj trstxt">
                             Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.
                             </div> 
-                            <div class="text-start kfls ppsj2">
+                            <div class="text-start kflsqq ppsj2">
                             
                             <div class="trstxt rettds" id="file-upload-error"></div>
                         
-                            <div class="upload-container">
-                            <div class="image-placeholder kfls" id="imagePreview">
+        <div class="upload-container">
+            
+            
+        <div class="image-placeholder kfls" id="imagePreviewi">
                             <?php
                                         // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                                         ?>
-                                <img class="kfls digage_popimgsize" id="previewImage" src="<?php echo esc_url($image_upl) ?>" alt="Placeholder">
+                                <img class="kfls digage_popimgsize" src="<?php echo esc_url($image_upl) ?>" alt="Placeholder">
                                 <?php
                                             // phpcs:enable
                                             ?>
                             </div>
+                            <div class="rowt">
+<!-- show uploaded img -->
+                            <div class="colt-2t">
 
-                            <label class="file-input-container" for="screenshotFile">
-                                <input type="file" class="form-control digage_stylenone" id="screenshotFile" accept="image/*" required>
-                                <div class="text-center iiopsimg">
-                                    <div class="rowt">
+<div class="image-placeholder kflsqq" id="imagePreview">
+                    <?php
+                                // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                ?>
+                        <img class="kfls digagagesuploadimg" id="previewImage" src="">
+                        <?php
+                                    // phpcs:enable
+                                    ?>
+                    </div>
+                            </div>
+<!-- show uploaded image -->
 
-                                    <div class="colt">
-                        <div class="tumaz_mob_tab_menu2">
-                        <span class="tumaz_mob_tab_menu_start2">
-                        <i class="bi bi-arrow-bar-up"></i>
-                            <span class="chtxtdrc">Choose file</span>
-                        </span>
-                        <span class="tumaz_mob_tab_menu_end2 text-end">Max size: 10MB</span>
+<!-- Image details -->
+                            <div class="colt-10 d-flex align-items-center" id="uploadDetails" style="display: none;">
+                            <div class="rowt uploaddetailsww">
+                                <!-- Image name -->
+                            <div class="colt-11 text-start digages-leftpad">
+                            <span id="fileName" style="font-weight: 400;font-size: 12px;line-height: 20px;color: #2C3338;"></span>
+                            </div>
+                            
+                            <div class="colt-1"></div>
+
+                            <!-- Progress bar and x -->
+                            <div class="colt-12 digages-leftpad" id="progressWrapper" style="display: none;">
+                            <div class="rowt"> 
+
+                            <div class="colt-10 text-start">
+                            <progress id="uploadProgress" value="10" max="100" style=" border-radius: 6px;height: 6px;"></progress>
+                            </div>
+                            <div class="colt-2t d-flex align-items-center">
+                            <span id="cancelUpload" class="cancel-icon" style="cursor: pointer;margin-top:-15px;"><i class="bi bi-x-lg"></i></span>
+                            </div>
+
+                            </div> 
+                            </div>
+                            <!-- Progress bar and x -->
+
+                            <!-- after upload image size and delete icon -->
+                            <div class="colt-12 digages-leftpad">
+                            <div class="rowt"> 
+
+                            <div class="colt-10 text-start">
+                            <div id="fileSize" style="display: none;font-weight: 400;font-size: 12px;line-height: 16px;color: #8C8F94;"></div>
+                            </div>
+                            <div class="colt-2t d-flex align-items-center">
+                            <span id="deleteUpload" class="delete-icon" style="display: none; cursor: pointer;margin-top:-15px;"><span class="icon-trash"></span></span>
+                            </div>
+
+                            </div> 
+                            </div>
+                            <!-- after upload image size and delete icon -->
+ 
+
+                            </div>
+                            </div>
+ 
+<!-- image details -->
+                            </div>
+
+            <!--  -->
+
+            <label class="file-input-container" for="screenshotFile">
+                <input type="file" class="form-control digage_stylenone" id="screenshotFile" accept="image/*" required>
+                <div class="text-center iiopsimg">
+                    <div class="rowt">
+                        <div class="colt">
+                            <div class="tumaz_mob_tab_menu2">
+                                <span class="tumaz_mob_tab_menu_start2">
+                                    <i class="bi bi-arrow-bar-up"></i>
+                                    <span class="chtxtdrc">Choose file&nbsp;&nbsp;&nbsp;</span>
+                                </span>
+                                <span class="tumaz_mob_tab_menu_end2 text-end">Max size: 10MB</span>
+                            </div>
                         </div>
-                </div>  
-                                    </div>
-                                </div>
-                            </label>
+                    </div>
+                </div>
+            </label>
+
+            <!--  -->
+                        
+
+
+
                         </div>
 
                             </div> 
@@ -237,6 +308,8 @@ Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_
                         <div class="colt text-center qqwqm kllftyesp ppsjqq"> 
                         <div class="trstxt rettds digagesuploaderror"></div>
                         </div> 
+
+
   </div>
     </div> 
  

@@ -80,68 +80,68 @@ function digages_upload_screenshot_and_update_order() {
             $order->set_payment_method_title($payment_method_title);
 
             // Handle the file upload
-            if ($uploaded_file) {
-                // Sanitize the file name
-                $file_name = sanitize_file_name($uploaded_file['name']);
-                $uploaded_file['name'] = $file_name;
-            
-                // Allowed file types
-                $allowed_file_types = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
-            
-                // Validate the file type
-                $file_type = wp_check_filetype($file_name); 
-            
-                if (in_array($file_type['ext'], $allowed_file_types)) {
-                    // Upload the file to the WordPress uploads directory
-                    require_once(ABSPATH . 'wp-admin/includes/file.php');
-                    require_once(ABSPATH . 'wp-admin/includes/image.php');
-                    require_once(ABSPATH . 'wp-admin/includes/media.php');
-                    
-                    $uploaded = wp_handle_upload($uploaded_file, ['test_form' => false]);
-            
-                    if (!isset($uploaded['error']) && isset($uploaded['url'])) {
-                        // File was uploaded successfully, now add it to the Media Library
-                        $file_path = $uploaded['file'];
-                        $file_url = $uploaded['url'];
-                        
-                        // Prepare attachment data
-                        $wp_filetype = wp_check_filetype(basename($file_path), null);
-                        $attachment = array(
-                            'guid' => $file_url,
-                            'post_mime_type' => $wp_filetype['type'],
-                            'post_title' => sanitize_file_name(basename($file_path)),
-                            'post_content' => '',
-                            'post_status' => 'inherit',
-                        );
-                        
-                        //error_log('order id:'.$order_id .'file url'. $file_url);
-                        add_post_meta($order_id, '_screenshot_file', $file_url);
+if ($uploaded_file) {
+    // Sanitize the file name
+    $file_name = sanitize_file_name($uploaded_file['name']);
+    $uploaded_file['name'] = $file_name;
 
-                        // Insert the attachment into the database
-                        $attachment_id = wp_insert_attachment($attachment, $file_path, $order_id);
-                        
-                        // Generate and update attachment metadata
-                        if (!is_wp_error($attachment_id)) {
-                            $attachment_metadata = wp_generate_attachment_metadata($attachment_id, $file_path);
-                            wp_update_attachment_metadata($attachment_id, $attachment_metadata);
-                            
-                            // Save the screenshot URL to the order's metadata
-                            // //update_post_meta($order_id, '_screenshot_file', $file_url);
-                            // error_log('order id:'.$order_id .'file url'. $file_url);
-                            // add_post_meta($order_id, '_screenshot_file', $file_url);
+    // Allowed file types
+    $allowed_file_types = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
 
-                        }
-                    } else {
-                        // File upload failed
-                        wp_send_json_error('File upload failed: ' . $uploaded['error']);
-                    }
+    // Validate the file type
+    $file_type = wp_check_filetype($file_name); 
+
+    if (in_array($file_type['ext'], $allowed_file_types)) {
+        // Upload the file to the WordPress uploads directory
+        require_once(ABSPATH . 'wp-admin/includes/file.php');
+        require_once(ABSPATH . 'wp-admin/includes/image.php');
+        require_once(ABSPATH . 'wp-admin/includes/media.php');
+        
+        $uploaded = wp_handle_upload($uploaded_file, ['test_form' => false]);
+
+        if (!isset($uploaded['error']) && isset($uploaded['url'])) {
+            // File was uploaded successfully, now add it to the Media Library
+            $file_path = $uploaded['file'];
+            $file_url = $uploaded['url'];
+            
+            // Prepare attachment data
+            $wp_filetype = wp_check_filetype(basename($file_path), null);
+            $attachment = array(
+                'guid' => $file_url,
+                'post_mime_type' => $wp_filetype['type'],
+                'post_title' => sanitize_file_name(basename($file_path)),
+                'post_content' => '',
+                'post_status' => 'inherit',
+            );
+            
+            // Insert the attachment into the database
+            $attachment_id = wp_insert_attachment($attachment, $file_path, $order_id);
+            
+            // Generate and update attachment metadata
+            if (!is_wp_error($attachment_id)) {
+                $attachment_metadata = wp_generate_attachment_metadata($attachment_id, $file_path);
+                wp_update_attachment_metadata($attachment_id, $attachment_metadata);
+                
+                // Check if metadata exists for '_screenshot_file'
+                if (metadata_exists('post', $order_id, '_screenshot_file')) {
+                    // Update existing metadata
+                    update_post_meta($order_id, '_screenshot_file', $file_url);
                 } else {
-                    // Invalid file type
-                    wp_send_json_error('Invalid file type. Please upload a valid file (jpg, jpeg, png, gif, pdf).');
+                    // Add new metadata
+                    add_post_meta($order_id, '_screenshot_file', $file_url, true); // 'true' ensures it's unique
                 }
-            } else {
-                wp_send_json_error('No file uploaded or an error occurred.');
             }
+        } else {
+            // File upload failed
+            wp_send_json_error('File upload failed: ' . $uploaded['error']);
+        }
+    } else {
+        // Invalid file type
+        wp_send_json_error('Invalid file type. Please upload a valid file (jpg, jpeg, png, gif, pdf).');
+    }
+} else {
+    wp_send_json_error('No file uploaded or an error occurred.');
+}
 
             // Save the updated order
             $order->save();

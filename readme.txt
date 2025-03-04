@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
@@ -102,7 +102,7 @@ The Free version allows you to accept one payment method, while the [Pro Version
 No, Direct Payments is optimized for performance and will not slow down your website. It integrates seamlessly with WooCommerce.
 
 = How can I upgrade to Pro? =
-You can purchase the Pro license from [our plugin website](https://digages.com/direct-payments-for-woocommerce/) and the plugin's settings page. The [Pro Version](https://digages.com/direct-payments-for-woocommerce) offers unlimited payment methods, email confirmations, and advanced customization options for only $39.
+You can purchase the Pro license from [our plugin website](https://digages.com/direct-payments-for-woocommerce/) and the plugin's settings page. The [Pro Version](https://digages.com/direct-payments-for-woocommerce/) offers unlimited payment methods, email confirmations, and advanced customization options for only $39.
 
 == Screenshots ==
 
@@ -113,9 +113,9 @@ You can purchase the Pro license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
-= 1.5.1 =
-* Fixed theme compatiblity issues.
+= 1.5.2 =
+* Minor Changes.
 
 == Upgrade Notice ==
-= 1.5.1 =
+= 1.5.2 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.

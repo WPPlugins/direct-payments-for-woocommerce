@@ -115,7 +115,7 @@ window.populateSelect = function (id, data) {
         //console.log('Fetching data for Order ID:', orderId);
         fetchData(function () {
            // console.log('Data loaded. Displaying modal...');
-            $('#exampleModal').modal('show'); // Show the modal after data is ready
+            $('#exampleModal').show(); // Show the modal after data is ready
             $('.orderNumberDisplay').text(orderId); // Update modal with order ID
         });
     }
