@@ -199,9 +199,9 @@ include plugin_dir_path(__FILE__) . 'edit-form.php';
 
         <div class="container text-center">
   <div class="rowt">
-    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel">Add Bank Account</span></div>
+    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;">Add Bank Account</span></div>
     <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
-    <div class="colt-1t xcs"><span class="digages_close"><i class="bi bi-x"></i></div>
+    <div class="colt-1t xcsqq"><span class="digages_close" style="padding-right:7px;"><i class="bi bi-x"></i></div>
   </div>
 </div>
       </div>

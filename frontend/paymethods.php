@@ -5,7 +5,6 @@ add_action('wp_ajax_nopriv_digages_fetch_payment_methods', 'digages_fetch_paymen
 
 function digages_fetch_payment_methods() {
     
-    
     // Fetch the WooCommerce cart total and currency
     $cart_total = WC()->cart->get_total();
     $currency = get_woocommerce_currency();
@@ -17,10 +16,10 @@ $cart_total_float = WC()->cart->get_cart_contents_total();
 $bankTransfers = get_option('digages_direct_bank_accounts', []);
 $mobileMoney = get_option('digages_direct_mobile_accounts', []);
 $cryptoMoney = get_option('digages_direct_crypto_accounts', []);
-$p2pPayments = get_option('digages_direct_p2p_accounts', []);
- 
+$p2pPayments = get_option('digages_direct_p2p_accounts', []); 
+
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
- 
+
 // Transform bank transfers data
 $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $bankTransfers) {
     // Determine which wrapper to use based on availability of sort code, iban, or swift
@@ -50,8 +49,8 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                      <div class="rowt rowt-colts-1">
                          <div class="colt bdttcxt">ACCOUNT NUMBER</div>
                          <div class="colt bdttcxtw">
-                             <div class="rowt digagescopybank-container">
-                                 <div class="colt-10 numb digages_breakword digagestext-to-copybank" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
+                             <div class="rowt digagescopybank-container account-container">
+                                 <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
                                  <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
                              </div>
                          </div>
@@ -61,9 +60,9 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                      <div class="rowt rowt-colts-1">
                          <div class="colt bdttcxt">AMOUNT</div>
                          <div class="colt bdttcxtw">
-                             <div class="rowt digagescopybank-container">
-                                 <div class="colt-10 ">' . $cart_total . '<span class="digagestext-to-copybank" style="display: none;">'. $cart_total_float .'</span></div> 
-                                 <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
+                             <div class="rowt digagescopybank-container account-container">
+                                 <div class="colt-10 ">' . $cart_total . '<span class="digagestext-to-copybank accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+                                 <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
                              </div>
                          </div>
                      </div>
@@ -84,7 +83,7 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
                 <div class="colt bdttcxt">SORT CODE</div>
                 <div class="colt bdttcxtw">
                     <div class="rowt digagescopybank-container">
-                        <div class="colt-10 digagestext-to-copybank">' . ($item['sort_code'] ?? '') . '</div> 
+                        <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
                         <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
                     </div>
                 </div>
@@ -98,9 +97,9 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
             <div class="rowt rowt-colts-1">
                 <div class="colt bdttcxt">IBAN</div>
                 <div class="colt bdttcxtw">
-                    <div class="rowt digagescopybank-container">
-                        <div class="colt-10 digagestext-to-copybank">' . ($item['iban'] ?? '') . '</div> 
-                        <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
+                    <div class="rowt digagescopybank-container account-container">
+                        <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
+                        <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
                     </div>
                 </div>
             </div>
@@ -113,9 +112,9 @@ $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total
             <div class="rowt rowt-colts-1">
                 <div class="colt bdttcxt">BIC/SWIFT</div>
                 <div class="colt bdttcxtw">
-                    <div class="rowt digagescopybank-container">
-                        <div class="colt-10 digagestext-to-copybank">' . ($item['bic_swift'] ?? '') . '</div> 
-                        <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
+                    <div class="rowt digagescopybank-container account-container">
+                        <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
+                        <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
                     </div>
                 </div>
             </div>
@@ -160,9 +159,9 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_f
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">PHONE NUMBER</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagesmobcopy-container">
-                                <div class="colt-10 ssns digages_breakword digagesmobtext-to-copy" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
-                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagesmobcopy-container account-container">
+                                <div class="colt-10 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
@@ -171,9 +170,9 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_f
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">AMOUNT</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagesmobcopy-container">
-                                <div class="colt-10">' . $cart_total . '<span class="digagesmobtext-to-copy" style="display: none;">'. $cart_total_float .'</span></div> 
-                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagesmobcopy-container account-container">
+                                <div class="colt-10">' . $cart_total . '<span class="digagesmobtext-to-copy accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+                                <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
@@ -231,9 +230,9 @@ $formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_f
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">WALLET ADDRESS</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagescrypcopy-container">
-                                <div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
-                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagescrypcopy-container account-container">
+                                <div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
@@ -242,15 +241,16 @@ $formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_f
                     <div class="rowt rowt-colts-1">
                         <div class="colt bdttcxt">AMOUNT</div>
                         <div class="colt bdttcxtw">
-                            <div class="rowt digagescrypcopy-container">
-                                <div class="colt-10">' . $cart_total . '<span class="digagescryptext-to-copy" style="display: none;">'. $cart_total_float .'</span></div> 
-                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_urlw) . '" /></span></div>
+                            <div class="rowt digagescrypcopy-container account-container">
+                                <div class="colt-10">' . $cart_total . '<span class="digagescryptext-to-copy accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+                                <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
             </div>';
+
 // phpcs:enable
     // Combine all details
     return [
@@ -283,6 +283,7 @@ $formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_f
     // Return the data as a successful AJAX response
     wp_send_json_success($data);
 } 
+
 
 
 add_action('wp_ajax_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');

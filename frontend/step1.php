@@ -506,34 +506,10 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.2', // Version number
+        '1.5.3', // Version number
         true // Load in footer
     );
 
-    
-    wp_enqueue_script(
-        'digages-pop-copycryp-script', // Handle
-        plugin_dir_url(__FILE__) . 'popcopycryp.js', // Path to your script
-        array('jquery'), // Dependencies
-        '1.5.2', // Version number
-        true // Load in footer
-    );
-
-    wp_enqueue_script(
-        'digages-pop-copymob-script', // Handle
-        plugin_dir_url(__FILE__) . 'popcopymob.js', // Path to your script
-        array('jquery'), // Dependencies
-        '1.5.2', // Version number
-        true // Load in footer
-    ); 
-    
-    wp_enqueue_script(
-        'digages-pop-copybank-script', // Handle
-        plugin_dir_url(__FILE__) . 'popcopybank.js', // Path to your script
-        array('jquery'), // Dependencies
-        '1.5.2', // Version number
-        true // Load in footer
-    );
 }
 add_action('wp_footer', 'digages_enqueue_scriptsnn');
 

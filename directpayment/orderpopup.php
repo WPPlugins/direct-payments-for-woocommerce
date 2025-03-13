@@ -73,13 +73,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                     <div class="container text-center">
                         <div class="rowt">
                             <div class="colt-6 text-start mtttp">
-                                <span class="xcsse" id="staticBackdropLabel"><?php echo esc_html__('Payment Details', 'direct-payments-for-woocommerce'); ?></span>
+                                <span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;"><?php echo esc_html__('Payment Details', 'direct-payments-for-woocommerce'); ?></span>
                             </div>
                             <div class="colt-5 text-end mtttp text-capitalize">
                                 <div id="orderhead"></div>
                             </div>
-                            <div class="colt-1t xcs">
-                                <span class="digages_close"><i class="bi bi-x"></i>
+                            <div class="colt-1t xcsqq">
+                                <span class="digages_close" style="padding-right:7px;"><i class="bi bi-x"></i>
                             </div>
                         </div>
                     </div>

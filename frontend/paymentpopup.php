@@ -28,7 +28,7 @@ function digages_display_enabled_payment_methods() {
                 'digages-pop-script', // Handle
                 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
                 array('jquery'), // Dependencies
-                '1.5.2.1', // Version number
+                '1.5.3.1', // Version number
                 true // Load in footer
             ); 
  

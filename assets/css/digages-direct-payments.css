@@ -356,6 +356,15 @@ padding-bottom: 20px;
 {
     background-color: #ccc !important;
 }
+
+.xcsqq
+{ 
+box-sizing: border-box; 
+border-left: 1px solid #DCDCDE; 
+padding-top: 20px;
+padding-bottom: 20px;
+}  
+
 .xcsxt
 { 
 box-sizing: border-box; 
@@ -1552,7 +1561,7 @@ height: 560px;
 }
 
 @media (max-width: 767px) {
-    .mobile-sidebar {
+    /* .mobile-sidebar {
         position: fixed;
         top: 0;
         left: 0;
@@ -1561,7 +1570,7 @@ height: 560px;
         z-index: 1000;
         background-color: #fff;
         overflow-y: auto;
-    }
+    } */
  
     .content-section {
         display: none; /* Hide content sections by default */
@@ -1572,8 +1581,8 @@ height: 560px;
             display: block; /* Display content sections on desktop devices */
         }
     }
-    .mobile-sidebar .nav-linkt.active,
-    .mobile-sidebar .nav-linkt:hover {
+    .nav-linkt.active,
+    .nav-linkt:hover {
         background-color: #fff;
         border-color: #EDEDED;
         color: #1D2327;

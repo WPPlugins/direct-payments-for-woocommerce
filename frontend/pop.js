@@ -727,9 +727,47 @@ $(document).on('click', '#nextToStepm3', function (e) {
 
 
 
-
-
-
+ // Add the copy functionality using jQuery
+ $(document).on('click', '.copybank', function(e) {
+    e.preventDefault();
+    
+    // Store reference to the clicked button
+    let $copyButton = $(this);
+    
+    // Store original text
+    let originalText = $copyButton.html();
+    
+    // Find the related accounnumber div
+    let $accountNumberDiv = $(this).closest('.account-container').find('.accounnumber');
+    
+    if ($accountNumberDiv.length) {
+        let textToCopy = $accountNumberDiv.text().trim();
+        
+        // Try using Clipboard API
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    // Show check icon
+                    $copyButton.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+                    
+                    // Revert back to original text after 2 seconds
+                    setTimeout(() => {
+                        $copyButton.html(originalText);
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                    // Fallback method
+                    fallbackCopyText(textToCopy, $copyButton, originalText);
+                });
+        } else {
+            // Fallback for older browsers
+            fallbackCopyText(textToCopy, $copyButton, originalText);
+        }
+    } else {
+        console.error('Account number element not found');
+    }
+});
 
 
             
@@ -738,6 +776,34 @@ $(document).on('click', '#nextToStepm3', function (e) {
     }
 
     
+    
+    // Fallback method for older browsers
+    function fallbackCopyText(text, $button, originalText) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.top = '0';
+        textArea.style.left = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            // Show check icon
+            $button.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+            
+            // Revert back to original text after 2 seconds
+            setTimeout(() => {
+                $button.html(originalText);
+            }, 2000);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+
         // Call a function that does something
         //digagespoppay();
 
