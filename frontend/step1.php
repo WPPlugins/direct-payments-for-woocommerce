@@ -506,7 +506,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script', // Handle
         plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
         array('jquery'), // Dependencies
-        '1.5.3', // Version number
+        '1.5.4', // Version number
         true // Load in footer
     );
 

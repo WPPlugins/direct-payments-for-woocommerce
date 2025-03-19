@@ -8,7 +8,7 @@ $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
     
     <!-- Modal -->
  
-<div id="exampleModal" class="digages_popup">
+<div id="exampleModal" class="digages_popup" style="z-index: 999999 !important;">
   <div class="digagesmaincontainer">
    
         <div class="digages_popup-contentw depopmet lsastum digagesmaincenter" style="background-color: transparent;border-color:transparent;border-radius: 0px !important;"> 
