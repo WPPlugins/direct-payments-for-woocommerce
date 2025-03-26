@@ -28,11 +28,15 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     if ( isset($_POST['digages_bank_transfer_instructions']) ) {
         // Unsplash and sanitize instructions
         $new_instructions = sanitize_textarea_field(wp_unslash($_POST['digages_bank_transfer_instructions'])); // Unsplash before sanitization
-        update_option('digages_bank_transfer_instructions', $new_instructions);
+        $updated = update_option('digages_bank_transfer_instructions', $new_instructions);
+        if ($updated) {
+          wp_redirect($_SERVER['REQUEST_URI']);
+          exit;
+      }
     }
     
     // Display success message
-     echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+     //echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
 }
 ?>
 

@@ -2,8 +2,8 @@
 document.addEventListener('DOMContentLoaded', function() {
     const successMessage = document.querySelector('.updated.notice');
     if (successMessage) {
-        setTimeout(function() {
-            window.location.reload();
-        }, 1000);
+        // setTimeout(function() {
+        //     window.location.reload();
+        // }, 1000);
     }
 });
