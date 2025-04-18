@@ -22,7 +22,7 @@ function digages_direct_payments_settings_tabs() {
         echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Mobile Money</a> | ';
         echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Crypto</a> | ';
         echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Peer-to-Peer</a> | ';
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" >About</a> | ';
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" >Help Center</a>';
         echo '</div>';
     }
 }
@@ -55,7 +55,7 @@ function digages_direct_payments_settings_tabyis() {
     echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Mobile Money</a> | ';
     echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Crypto</a> | ';
     echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Peer-to-Peer</a> | ';
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >About</a> | ';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Help Center</a>';
     echo '</div>';
 }
 

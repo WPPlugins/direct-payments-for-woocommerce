@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
     <div class="colt rrwtp">
     <label for="account_name">Network <span class="astre">*</span></label>
-    <input type="text" id="account_name" name="account_name" class="form-control regular-text">
+    <input type="text" id="account_namec" name="account_namec" class="form-control regular-text">
     <span class="byyt">Network associated with your wallet address</span>
     </div>
 
@@ -25,8 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
 
     <div class="colt rrwtp">
-    <label for="phone_number">Wallet Address <span class="astre">*</span></label>
-    <input type="text" id="phone_number" name="phone_number" class="form-control regular-text">
+    <label for="phone_numberc">Wallet Address <span class="astre">*</span></label>
+    <input type="text" id="phone_numberc" name="phone_numberc" class="form-control regular-text">
     </div>
      
 
@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
 
       <div class="modal-footer">
-<button type="button" class="trddbtn22" id="save_account_button">Save changes</button>
+<button type="button" class="trddbtn22" id="save_crypto_account_button">Save changes</button>
 <div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
 
       </div>

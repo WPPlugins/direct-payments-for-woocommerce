@@ -8,17 +8,17 @@ function digages_enqueue_frontadmin_scripts() {
         //Bootstrap js
         
         // Enqueue Bootstrap CSS and JS
-        wp_enqueue_style('digages-admin-direct-payments', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '1.5.6.1', 'all');
-        wp_enqueue_style('bootstrap-css', plugin_dir_url(__FILE__) . '../assets/css/bootstrap.min.css', array(), '1.5.6', 'all');
-        wp_enqueue_style('bootstrap-font', plugin_dir_url(__FILE__) . '../assets/css/bootstrap-icons.min.css', array(), '1.5.6', 'all');
-        wp_enqueue_script('bootstrap-js', plugin_dir_url(__FILE__) . '../assets/js/bootstrap.bundle.min.js', array('jquery'), '5.2.4', true);
-        wp_enqueue_style('icomoon-css', plugin_dir_url(__FILE__) . '../assets/css/icomoon.css', array(), '1.5.6', 'all');
+        wp_enqueue_style('digages-admin-direct-payments', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '2.0.0', 'all');
+        wp_enqueue_style('bootstrap-css', plugin_dir_url(__FILE__) . '../assets/css/bootstrap.min.css', array(), '2.0.0', 'all');
+        wp_enqueue_style('bootstrap-font', plugin_dir_url(__FILE__) . '../assets/css/bootstrap-icons.min.css', array(), '2.0.0', 'all');
+        wp_enqueue_script('bootstrap-js', plugin_dir_url(__FILE__) . '../assets/js/bootstrap.bundle.min.js', array('jquery'), '2.0.0', true);
+        wp_enqueue_style('icomoon-css', plugin_dir_url(__FILE__) . '../assets/css/icomoon.css', array(), '2.0.0', 'all');
         
         // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-new-popup-css', plugin_dir_url(__FILE__) . '../assets/css/popup.css', array(), '2.0.1', 'all');
-        wp_enqueue_script('digages-new-popup-js', plugin_dir_url(__FILE__) . '../assets/js/popup.js', array('jquery'), '2.0.1', true);
-        wp_enqueue_script('digages-auto-adjust-popup-js', plugin_dir_url(__FILE__) . '../assets/js/adjustpopup.js', array('jquery'), '2.0.1', true);
-        wp_enqueue_style('digages-new-grid-css', plugin_dir_url(__FILE__) . '../assets/css/grid.css', array(), '2.0.1', 'all');
+        wp_enqueue_style('digages-new-popup-css', plugin_dir_url(__FILE__) . '../assets/css/popup.css', array(), '2.0.0', 'all');
+        wp_enqueue_script('digages-new-popup-js', plugin_dir_url(__FILE__) . '../assets/js/popup.js', array('jquery'), '2.0.0', true);
+        wp_enqueue_script('digages-auto-adjust-popup-js', plugin_dir_url(__FILE__) . '../assets/js/adjustpopup.js', array('jquery'), '2.0.0', true);
+        wp_enqueue_style('digages-new-grid-css', plugin_dir_url(__FILE__) . '../assets/css/grid.css', array(), '2.0.0', 'all');
     }
 }
 
@@ -37,28 +37,48 @@ function digages_enqueue_frontadminw_scripts() {
         'direct-payments-mobile-money',
         'direct-payments-cryptocurrency',
         'direct-payments-about',
-        'digages-direct-payments'
+        'digages-direct-payments', 
     );
     
     // Check if we're on an admin page and on one of our specific pages
+
     if (is_admin() && $screen && (
         in_array($screen->base, array('toplevel_page_digages-direct-payments')) || 
+    
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         (isset($_GET['page']) && in_array($_GET['page'], $allowed_pages)) ||
+    
         ($screen->id === 'woocommerce_page_wc-settings' && 
-         isset($_GET['tab']) && $_GET['tab'] === 'checkout' && 
-         isset($_GET['section']) && $_GET['section'] === 'digages_direct_payments')
-    )) {
+    
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            isset($_GET['tab']) && $_GET['tab'] === 'checkout' && 
+    
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            isset($_GET['section']) && $_GET['section'] === 'digages_direct_payments')
+    ))
+        {
         // Enqueue Bootstrap CSS and JS
-        wp_enqueue_style('digages-admin-direct-payments', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '1.5.6.1', 'all');
-        wp_enqueue_style('bootstrap-css', plugin_dir_url(__FILE__) . '../assets/css/bootstrap.min.css', array(), '1.5.6', 'all');
-        wp_enqueue_style('bootstrap-font', plugin_dir_url(__FILE__) . '../assets/css/bootstrap-icons.min.css', array(), '1.5.6', 'all');
-        wp_enqueue_script('bootstrap-js', plugin_dir_url(__FILE__) . '../assets/js/bootstrap.bundle.min.js', array('jquery'), '5.2.4', true);
-        wp_enqueue_style('icomoon-css', plugin_dir_url(__FILE__) . '../assets/css/icomoon.css', array(), '1.5.6', 'all');
+        wp_enqueue_style('digages-admin-direct-payments', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '2.0.0', 'all');
+        wp_enqueue_style('bootstrap-css', plugin_dir_url(__FILE__) . '../assets/css/bootstrap.min.css', array(), '2.0.0', 'all');
+        wp_enqueue_style('bootstrap-font', plugin_dir_url(__FILE__) . '../assets/css/bootstrap-icons.min.css', array(), '2.0.0', 'all');
+        wp_enqueue_script('bootstrap-js', plugin_dir_url(__FILE__) . '../assets/js/bootstrap.bundle.min.js', array('jquery'), '2.0.0', true);
+        wp_enqueue_style('icomoon-css', plugin_dir_url(__FILE__) . '../assets/css/icomoon.css', array(), '2.0.0', 'all');
         
         // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-new-popup-css', plugin_dir_url(__FILE__) . '../assets/css/popup.css', array(), '2.0.1', 'all');
-        wp_enqueue_script('digages-new-popup-js', plugin_dir_url(__FILE__) . '../assets/js/popup.js', array('jquery'), '2.0.1', true);
-        wp_enqueue_style('digages-new-grid-css', plugin_dir_url(__FILE__) . '../assets/css/grid.css', array(), '2.0.1', 'all');
+        wp_enqueue_style('digages-new-popup-css', plugin_dir_url(__FILE__) . '../assets/css/popup.css', array(), '2.0.0', 'all');
+        wp_enqueue_script('digages-new-popup-js', plugin_dir_url(__FILE__) . '../assets/js/popup.js', array('jquery'), '2.0.0', true);
+        wp_enqueue_style('digages-new-grid-css', plugin_dir_url(__FILE__) . '../assets/css/grid.css', array(), '2.0.0', 'all');
+
+
+        wp_enqueue_script('digages-woodp-script', plugin_dir_url(__FILE__) . '../assets/js/plugin-install.js', array('jquery'), '2.0.0', true);
+    
+        // Localize script for AJAX
+        wp_localize_script('digages-woodp-script', 'woodpAjax', array(
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('woodp_nonce')
+        ));
+
+
     }
 }
 

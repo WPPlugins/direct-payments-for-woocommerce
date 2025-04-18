@@ -38,7 +38,7 @@ function digages_direct_payments_page_content() {
             // Include specific content or settings for Peer-to-Peer
             break;
         case 'about':
-            echo '<h2>' . esc_html__('About', 'direct-payments-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('Help Center', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for About
             break; 
         default: 

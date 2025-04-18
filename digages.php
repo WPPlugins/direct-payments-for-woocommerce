@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 1.5.6
+Version: 2.0.0
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -65,7 +65,7 @@ include_once(plugin_dir_path(__FILE__) . 'functions/canceledpage.php'); // sets 
 function digages_dpwcm_plugin_custom_meta($links, $file) { 
     if ($file === plugin_basename(__FILE__)) {
         $links[] = '<a href="https://digages.com/docs/" target="_blank">Docs</a>'; 
-        $links[] = '<a href="https://digages.com/contact/" target="_blank">Support</a>';
+        $links[] = '<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb1" target="_blank">Support</a>';
     }
     return $links;
 }
@@ -78,7 +78,7 @@ add_filter('plugin_row_meta', 'digages_dpwcm_plugin_custom_meta', 10, 2);
 function digages_dpwcm_settings_custom_links($links) {
     $custom_links = array(
         
-        '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="tumaz_pro_pulg">Buy PRO Version</a>',
+        '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="color: #00A32A !important;font-weight: 600 !important;">Buy PRO Version</a>',
         '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments">Settings</a>',
     );
     
@@ -99,6 +99,58 @@ function custom_completed_order_email_subject($subject, $order) {
     }
     return sprintf('Thank You! Your order #%s has been confirmed', $order->get_order_number());
 }
+
+
+// Hook for plugin activation
+function digages_plugin_on_activation() {
+    update_option('digages_wdpp_data_usage', 'yes'); 
+    update_option('digages_wdpp_onboard_interest', 'none'); 
+    add_option('digages_plugin_onboarding_redirect', true);
+}
+register_activation_hook(__FILE__, 'digages_plugin_on_activation');
+
+add_action('admin_init', 'digages_plugin_redirect_on_activation');
+
+
+
+include_once(plugin_dir_path(__FILE__) . 'onboarding/main.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/allpages.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/bank.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/crypto.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/mobile.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/p2p.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/save-methods.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/data-usage.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/save-interests.php'); //this line adds the wordpress enqueue function
+include_once(plugin_dir_path(__FILE__) . 'onboarding/current-page.php'); //this line adds the wordpress enqueue function
+
+
+register_activation_hook(__FILE__, 'digages_save_info_create_table');
+include_once(plugin_dir_path(__FILE__) . 'functions/data.php'); //this line adds the wordpress enqueue function
+
+
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/install_plugin.php');
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/activate_plugin.php');
+
+
+// All notifications
+include_once(plugin_dir_path(__FILE__) . 'notice/enqueue.php');
+
+include_once(plugin_dir_path(__FILE__) . 'notice/firstpay.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/tenpay.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/home.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/interests.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/available.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/addaccountsmain.php');
+
+function digages_woodp_check_install_time_option() {
+    if ( get_option( 'digages_woodp_install_time' ) === false ) {
+        $current_time = current_time('mysql'); // Get current time in site timezone
+        add_option( 'digages_woodp_install_time', $current_time );
+    }
+}
+add_action('admin_init', 'digages_woodp_check_install_time_option');
+
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

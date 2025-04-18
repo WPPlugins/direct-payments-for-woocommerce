@@ -120,7 +120,7 @@ $('.view-order').on('click', function() {
  
                     <div class="colt tuma_desttp"> 
                 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                <div class="colt tuma_desttp2">Amount</div><div class="colt tuma_desttp3">${data.order_total} | <span class="links">Order #${data.order_id}</span></div></div></div>
+                <div class="colt tuma_desttp2">Amount</div><div class="colt tuma_desttp3">${data.order_total} | <a href="./admin.php?page=wc-orders&action=edit&id=${data.order_id}"><span class="links">Order #${data.order_id}</span></a></div></div></div>
  
                     <div class="colt tuma_desttp"> 
                 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">

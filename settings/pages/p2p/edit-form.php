@@ -36,8 +36,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     </div>
 
     <div class="colt rrwtp">
-    <label for="edit_account_name">Account Name <span class="astre">*</span></label>
-    <input type="text" id="edit_account_name" name="account_name" class="form-control regular-text">
+    <label for="edit_account_namep">Account Name <span class="astre">*</span></label>
+    <input type="text" id="edit_account_namep" name="account_namep" class="form-control regular-text">
     <span class="byyt">The name associated with the P2P account</span>
     </div>
 
@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
 
       <div class="modal-footer">
-        <button type="button" class="trddbtn22" id="edit_account_button">Save changes</button>
+        <button type="button" class="trddbtn22" id="edit_p2p_account_button">Save changes</button>
 <div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
       </div>
 

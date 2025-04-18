@@ -2,89 +2,315 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
+$logohelp = plugins_url('../../assets/img/logohelp.svg', __FILE__); 
+$settingshelp = plugins_url('../../assets/img/settings.svg', __FILE__);  
+$list = plugins_url('../../assets/img/list.svg', __FILE__);  
+$bug = plugins_url('../../assets/img/bug.svg', __FILE__);  
+$play = plugins_url('../../assets/img/play.svg', __FILE__);  
+$light = plugins_url('../../assets/img/light.svg', __FILE__);  
+$question = plugins_url('../../assets/img/question.svg', __FILE__); 
+$logohelpp = plugins_url('../../assets/img/logohelpp.svg', __FILE__);  
 ?>
 
-<div class="tumaz-direct-container">
- 
 <div class="wrap">
-    <h1><b>About Direct Payments for Woocommerce</b></h1><br/>
-    
 
-    <div class="text-start">
-    <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt">Direct Payments for Woocommerce is designed to give your WooCommerce store more flexibility in accepting payments. With support 
-        <br/>for bank transfers, mobile money, peer-to-peer platforms and many ico, this plugin offers seamless 
-        payment options that <br/>fit your business needs.<br/><br/></div>
-    <div class="colt">   
-            <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-              <button type="button" class="trddbtn">Purchase Pro</button></a>&nbsp;&nbsp; 
-            <a href="https://digages.com/docs/" target="_blank">
-            <button type="button" class="trddbtnot">Docs</button></a> &nbsp;&nbsp;
-            <a href="https://digages.com/contact/" target="_blank">
-            <button type="button" class="trddbtnot">Support</button></a> 
-             
+<div class="digages-woodp-help-container">
 
-</div> 
+<div class="digages-woodp-help-container2">
 
+<div class="digages-woodp-help-item1">
+<div class="digages-woodp-help-container-txt1">
+Upgrade to PRO for only $39:
+</div>
+<div class="">
+Direct Payments for WooCommerce lets you accept direct payments on  your website via bank transfers, mobile money, cryptocurrency and popular P2P platforms. Upgrade to Pro for just <b>$39</b> to unlock all methods and more features.
+</div>
+
+<div class="digages-woodp-help-btn-container">
+
+<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
+<button class="digages-woodp-help-btn1">
+Purchase Pro 
+</button>
+</a>
+
+<a href="./admin.php?page=digages-woodp-onboarding" target="_blank">
+<button class="button digages-woodp-help-btn2">
+
+<div class="digages-woodp-help-btn2-img">
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($settingshelp) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div class="digages-woodp-help-btn2-txt">
+Run Setup Wizard
+</div>
+</button>
+</a>
+<a href="https://digages.com/docs/" target="_blank">
+<button class="digages-woodp-help-button">
+Docs
+</button>
+</a>
+
+</div>
+
+
+</div>
+
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($logohelp) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- second part -->
+
+
+<div class="digages-woodp-help-container3">
+<div class="digages-woodp-help-item2">
+
+<div class="digages-woodp-help-container-txt1">
+Help Center
+</div>
+
+<div class="digages-woodp-help-item-inner1">
+<!-- 1 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzu49" target="_blank">How to Confirm or Cancel Direct Payments on WooCommerce</a>
 </div>
 </div>
 
-<div class="text-start">
-  <div class="rowt">
-    <div class="colt"><br/><br/><hr/></div>
+<!-- 2 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzm95" target="_blank">
+How to Fix Website Compatibility Issues  
+</a>
 </div>
 </div>
 
-<div class="text-start">
-<div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt tumaz_ab29"><b>What you get with Pro for $39:</b></div>
-    <div class="colt tumazddet">
-    Unlock the full features of Direct Payments for Woocommerce with the Pro version. Here’s what you get:<br/>
-  </div>
-    <div class="colt tumazddet"> 
-    <span class="tumaz_bullpoint"></span><b>Multiple Payment Methods:</b> Only 1 payment method is allowed in the Free version. With Pro, you can enable all payment methods - bank transfers, mobile money and peer-to-peer for maximum flexibility.
+<!-- 3 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzv11" target="_blank">
+Upgrading to Direct Payments for Woocommerce PRO
+</a>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($play) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdztm8" target="_blank">
+Free vs PRO
+</a>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzqz2" target="_blank">
+How to Integrate Different Payment Methods
+</a>
+</div>
+</div>
+
+
+<!-- 6 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzyj8" target="_blank">
+Report a Bug
+</a>
+</div>
+</div>
+
+
+<!-- 7 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($light) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzyo2" target="_blank">
+Suggest a Feature
+</a>
+</div>
+</div>
+
+
+<!-- 8 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($question) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb1" target="_blank">
+Create a Support Ticket</a> <span class="digages_help_blue">(PRO only)</span>
+</div>
+</div>
+
+<!--  -->
+</div>
+
+<!--  -->
+
+<div class="digages-woodp-help-container-txt1">
+Other Plugins by Digages
+</div>
+        <?php        
+        include(plugin_dir_path(__FILE__) . 'fetch.php'); 
+        ?> 
+<!--  -->
+
+</div>
+
+<div class="digages-woodp-help-container-left1">
+  <div class="digages-woodp-help-container-left1-item1">
+    <div class="digages-woodp-help-star">
+      ★★★★★
     </div>
+    <div class="digages-woodp-help-container-txt1">
+    Write a Review
+    </div>
+    <div>
+    Encourage us to keep building this plugin and spread the world.
+    </div>
+    <div>
+      <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank">
+    <button class="digages-woodp-help-button">Leave a Review</button>
+    </a>
+    </div>
+</div>
 
-
-<div class="colt tumazddet">
-<span class="tumaz_bullpoint"></span><b>Payment Confirmations:</b> Allow admins to securely confirm payments directly from emails without logging in.
+<div class="digages-woodp-help-container-left1-item2">
+    <div class="digages-woodp-help-star">
+          <?php
+      // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+      ?> 
+      <img src="<?php echo esc_url($logohelpp) ?>" />
+      <?php
+      // phpcs:enable
+      ?>
+    </div>
+    <div class="digages-woodp-help-container-txt1">
+    About Digages
+    </div>
+    <div>
+    Digages empowers your sales and drives business growth by creating WordPress and WooCommerce plugins that help your business thrive.
+    </div>
+    <div>
+    <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chef3u9" target="_blank">
+    <button class="digages-woodp-help-button">Visit Website</button></a>
+    </div>
 </div>
 
 
-
-<div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>Unlimited Bank Accounts:</b> Only 1 bank account is allowed in the Free version. With Pro, you can add as many bank accounts as you need for payments.
-</div>
- 
-
-<div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>Unlimited Mobile Money Accounts:</b> Only 1 bank account is allowed in the Free version. With Pro, you can add as many mobile money accounts as you need for payments.
 </div>
 
 
-<div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>Unlimited Peer-to-Peer Platforms:</b> Only 1 P2P platform is allowed in the Free version. With Pro, you can add Venmo, Zelle, Skrill, GCash and as many P2P platforms you need for payments.
-</div> 
-
-
-<div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>Crypto Payments:</b> Get early access to crypto payment options, allowing your customers to pay with digital currencies.
-</div> 
-
-<div class="colt tumazddet"> 
-<span class="tumaz_bullpoint"></span><b>Premium Support:</b> Create support tickets and receive priority support to resolve issues and receive updates faster.
-</div>
- 
-
-
-</div>
 </div>
 
-
-
-
-
- 
+<!-- end -->
 </div>
 
-</div>
+<?php
+        
+        // Check if plugin is installed
+        function digages_woodp_is_plugin_installed($plugin_path) {
+            if (empty($plugin_path)) {
+                return false;
+            }
+        
+            // Get all installed plugins
+            $all_plugins = get_plugins();
+            
+            // Check if the exact plugin path exists in the list of installed plugins
+            return array_key_exists($plugin_path, $all_plugins);
+        }
+        
+        
+        ?>

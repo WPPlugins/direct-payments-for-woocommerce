@@ -263,72 +263,14 @@ $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
  
-
-// 
-
 $paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
 $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
  
-
-$paydata = $paymentdetailsmain; // Ensure the URL is valid
-
-// Input text
-$input = $paydata;
-
-// Split the string by the delimiter '|'
-$parts = array_map('trim', explode('|', $input));
-
-$results = [];
-
-foreach ($parts as $part) {
-// Find the length of the possible duplicate
-$length = strlen($part) / 2;
-
-// Get the first half of the string
-$firstHalf = substr($part, 0, $length);
-
-// Get the second half of the string
-$secondHalf = substr($part, $length);
-
-// Check if the two halves are identical
-if ($firstHalf === $secondHalf) {
-    $results[] = $firstHalf;
-} else {
-    // Try different lengths for the pattern
-    $foundPattern = false;
-    $textLength = strlen($part);
-    
-    for ($i = 1; $i <= $textLength / 2; $i++) {
-        $pattern = substr($part, 0, $i);
-        $remaining = str_replace($pattern, '', $part);
-        
-        // If the text consists entirely of repetitions of the pattern
-        if (empty($remaining)) {
-            $results[] = $pattern;
-            $foundPattern = true;
-            break;
-        }
-    }
-    
-    // If no pattern found, add the original part
-    if (!$foundPattern) {
-        $results[] = $part;
-    }
-}
-}
-
-
-// Convert array back to string for readable storage
-$final_string = implode(' | ', $results);
-
 // Continue with processing $uploaded_url
 
 // error_log('details:'.$paymentdetailsmain);
 // error_log('upload:'.$uploaded_url);
-add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update the post meta with the payment details
-
-// 
- 
+add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
 
 // Decode HTML entities for proper display of any currency symbol 
 $decoded_amount = html_entity_decode(wp_strip_all_tags(wc_price(WC()->cart->get_total(''))));

@@ -28,15 +28,11 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     if ( isset($_POST['digages_bank_transfer_instructions']) ) {
         // Unsplash and sanitize instructions
         $new_instructions = sanitize_textarea_field(wp_unslash($_POST['digages_bank_transfer_instructions'])); // Unsplash before sanitization
-        $updated = update_option('digages_bank_transfer_instructions', $new_instructions);
-        if ($updated) {
-          wp_redirect($_SERVER['REQUEST_URI']);
-          exit;
-      }
+        update_option('digages_bank_transfer_instructions', $new_instructions);
     }
     
     // Display success message
-     //echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+     echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
 }
 ?>
 
@@ -136,9 +132,9 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     <td class="text-end">
 
-    <span class="eedtbt edit-account" data-index="<?php echo esc_attr($index); ?>"
+    <span class="eedtbt edit-account-bank" data-index="<?php echo esc_attr($index); ?>"
      data-bs-toggle="digages_popup" data-bs-target="#editAccountModal">Edit</span> | 
-    <span class="edeletbt delete-account" data-index="<?php echo esc_attr($index); ?>">Delete</span>
+    <span class="edeletbt delete-account-bank" data-index="<?php echo esc_attr($index); ?>">Delete</span>
 
                     </td>  
                 </tr>

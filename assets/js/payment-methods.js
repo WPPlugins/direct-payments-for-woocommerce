@@ -114,13 +114,13 @@ jQuery(document).ready(function ($) {
             let customerFullName = $('input[name="billing_full_name"]').val(); // Assuming this field exists
             let paymentDate = new Date().toISOString();
     
-            console.log('Collected data:', {
-                selectedMethodTitle,
-                orderId,
-                selectedDetails,
-                customerFullName,
-                paymentDate
-            }); // For debugging
+            // console.log('Collected data:', {
+            //     selectedMethodTitle,
+            //     orderId,
+            //     selectedDetails,
+            //     customerFullName,
+            //     paymentDate
+            // }); // For debugging
     
             // Perform AJAX request to send the email
             $.ajax({
@@ -136,7 +136,7 @@ jQuery(document).ready(function ($) {
                     payment_date: paymentDate
                 },
                 success: function(response) {
-                    console.log('AJAX response:', response); // Debugging
+                    //console.log('AJAX response:', response); // Debugging
                     if (response.success) {
                         alert('Payment details sent successfully!');
                         // You can add more logic here if needed, like redirect or UI update

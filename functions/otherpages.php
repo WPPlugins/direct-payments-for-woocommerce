@@ -15,7 +15,7 @@ function digages_direct_payments_register_hidden_pages() {
     add_submenu_page(null, 'Peer-to-Peer Payments', 'Peer-to-Peer Payments', 'manage_woocommerce', 'direct-payments-p2p', 'digages_p2p_page_callback');
 
     // About Payments page
-    add_submenu_page(null, 'About', 'About', 'manage_woocommerce', 'direct-payments-about', 'digages_about_page_callback');
+    add_submenu_page(null, 'Help', 'Help', 'manage_woocommerce', 'direct-payments-about', 'digages_about_page_callback');
  
 }
 add_action('admin_menu', 'digages_direct_payments_register_hidden_pages');

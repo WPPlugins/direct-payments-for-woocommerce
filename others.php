@@ -149,7 +149,7 @@ if ($uploaded_file) {
             // Prepare the response with a redirect URL
             $order_key = $order->get_order_key();
             $checkout_url = wc_get_page_permalink('checkout');
-            $redirect_url = $checkout_url . 'order-received/' . $order_id . '/?key=' . $order_key;
+            $redirect_url = $checkout_url . '/order-received/' . $order_id . '/?key=' . $order_key;
 
             // Send a success response with the redirect URL
             wp_send_json_success(array(

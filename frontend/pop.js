@@ -238,8 +238,8 @@ jQuery(document).ready(function($) {
             if (selectedMethod.startsWith('tab-mobile')) {
                 // Use the hidden select to get the selected bank details
                 let bankName = $('#mobileMoneySelect option:selected').text();  // Fetch the selected bank name from the hidden select
-                let phoneNumber = $('.cryptossns').text().trim();  // Get account number from the DOM
-                let accountName = $('.cryptoaccntnam').text().trim();  // Get account name from the DOM
+                let phoneNumber = $('.ssns').text().trim();  // Get account number from the DOM
+                let accountName = $('.accntnam').text().trim();  // Get account name from the DOM
                 let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID
          
                 $('.tumazmobname').text(bankName);

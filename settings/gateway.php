@@ -281,7 +281,7 @@ add_action('plugins_loaded', 'digages_direct_payments_gateway_init');
                 'digages-payment-method-handler',
                 plugins_url('../assets/js/settings-payment-method-handler.js', __FILE__),
                 array('jquery'),
-                '1.0.0',
+                time(),
                 true
             );
         }
