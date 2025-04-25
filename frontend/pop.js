@@ -541,6 +541,8 @@ $(document).on('click', '#nextToStep3', function () {
         const p2pAccount = $('.tab-pane.active .rec4a').html();
         const custp2pDetails = $('.tab-pane.active .custp2p').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
+        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
+        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -553,6 +555,8 @@ $(document).on('click', '#nextToStep3', function () {
             p2p_details: p2pDetails || '',
             p2p_cusdetails: custp2pDetails || '',
             dtum_amount: dtumamount,
+            woodpcurrency: woodpcurrency,
+            woodpcurrencyamount: woodpcurrencyamount,
             nonce: ajax_object.nonce
         };
 
@@ -569,6 +573,8 @@ $(document).on('click', '#nextToStep3', function () {
         const bankName = $('.tumazbankname').text().trim();
         const accountNumber = $('.tumazbanknumber').text().trim();
         const accountName = $('.tumazbankaccount').text().trim();
+        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
+        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -581,6 +587,8 @@ $(document).on('click', '#nextToStep3', function () {
             p2p_details: btDetails || '',
             p2p_cusdetails: custbtDetails || '',
             dtum_amount: dtumamount,
+            woodpcurrency: woodpcurrency,
+            woodpcurrencyamount: woodpcurrencyamount,
             nonce: ajax_object.nonce
         };
 
@@ -597,6 +605,8 @@ $(document).on('click', '#nextToStep3', function () {
         const bankName = $('.tumazmobname').text().trim();
         const phoneNumber = $('.tumazmobnumber').text().trim();
         const accountName = $('.tumazmobaccount').text().trim();
+        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
+        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -609,6 +619,8 @@ $(document).on('click', '#nextToStep3', function () {
             p2p_details: mmDetails || '',
             p2p_cusdetails: custmmDetails || '',
             dtum_amount: dtumamount,
+            woodpcurrency: woodpcurrency,
+            woodpcurrencyamount: woodpcurrencyamount,
             nonce: ajax_object.nonce
         };
 
@@ -625,6 +637,8 @@ $(document).on('click', '#nextToStep3', function () {
         const bankName = $('.tumazcrypname').text().trim();
         const phoneNumber = $('.tumazcrypnumber').text().trim();
         const accountName = $('.tumazcrypaccount').text().trim();
+        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
+        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -637,6 +651,8 @@ $(document).on('click', '#nextToStep3', function () {
             p2p_details: crDetails || '',
             p2p_cusdetails: custcrDetails || '',
             dtum_amount: dtumamount,
+            woodpcurrency: woodpcurrency,
+            woodpcurrencyamount: woodpcurrencyamount,
             nonce: ajax_object.nonce
         };
 

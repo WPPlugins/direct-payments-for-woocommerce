@@ -17,7 +17,7 @@ $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__);
 </div> 
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_tags($cart_total)); ?></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
+<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
 <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
 <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -135,7 +135,7 @@ echo esc_html($activePaymentMethod);
 <div class="rowt">
 <div class="colt-12 text-center xzzs">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-<div class="colt tumaz_paaeer">Pay <span class="ppurl"><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></span></div>
+<div class="colt tumaz_paaeer">Pay <span class="ppurl"><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></span></div>
 <div class="colt dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
 </div>
 </div>

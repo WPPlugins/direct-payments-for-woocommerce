@@ -70,7 +70,7 @@ $checkmobiledetails = '';
 </div> 
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><?php echo esc_html(wp_strip_all_tags($cart_total)); ?></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
+<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
 <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
 <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -190,7 +190,7 @@ echo esc_html($activePaymentMethod);
 <div class="rowt">
 <div class="colt-12 text-center xzzs">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-<div class="colt tumaz_paaeer">Pay <span class="ppurl"><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></span></div>
+<div class="colt tumaz_paaeer">Pay <span class="ppurl"><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></span></div>
 <div class="colt dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
 </div>
 </div>
@@ -216,7 +216,7 @@ $firstActiveTab = 'p2p'; // Set active tab to P2P if both bank and mobile are no
 ?>
 <?php if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'bank' ? 'show active' : ''; ?>" id="bank" role="tabpanel" aria-labelledby="tab-bank">
-<div class="ppsj trstxt">Transfer <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the bank account details below</div>
+<div class="ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the bank account details below</div>
 <select id="bankTransferSelect" class="form-select" hidden></select> 
 <div id="hidden-payment-container">   
 <div class="text-start bankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'btemail.php');?> </div>
@@ -241,7 +241,7 @@ echo 'After making the payment, make sure you take a screenshot or save your rec
 ?>
 <?php if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'mobile' ? 'show active' : ''; ?>" id="mobile" role="tabpanel" aria-labelledby="tab-mobile">
-<div class="text-center ppsj trstxt">Transfer <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the mobile money account details below</div>
+<div class="text-center ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the mobile money account details below</div>
 <select id="mobileMoneySelect" class="form-select" hidden></select>
 <div id="hidden-payment-container">   
 <div class="text-start mmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'mmemail.php');?> </div>
@@ -267,7 +267,7 @@ echo 'After making the payment, make sure you take a screenshot or save your rec
 ?>
 <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'crypto' ? 'show active' : ''; ?>" id="crypto" role="tabpanel" aria-labelledby="tab-crypto">
-<div class="text-center ppsj trstxt">Transfer equivalent of <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the wallet address below </div>
+<div class="text-center ppsj trstxt">Transfer equivalent of <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the wallet address below </div>
 <select id="cryptoMoneySelect" class="form-select" hidden></select>
 <div id="hidden-payment-container">   
 <div class="text-start cet digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'cremail.php');?> </div>
@@ -304,7 +304,7 @@ $isFirst = ($index === 0); // Check if this is the first P2P account
 id="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" 
 role="tabpanel" 
 aria-labelledby="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>">
-<div class="text-center ppsj trstxt">Transfer <b><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?></b> to the <?php echo esc_html($p2p['p2p_name']); ?> account details below</div>
+<div class="text-center ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the <?php echo esc_html($p2p['p2p_name']); ?> account details below</div>
 <div id="hidden-payment-container">
 <?php if ($isFirst) { // Only show these divs for the first P2P account ?>
 <div class="text-start rec1n digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p1.php');?></div>
@@ -350,7 +350,7 @@ aria-labelledby="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_nam
 <div class="colt bdttcxtw">
 <div class="rowt digagescopy-container">
 <div class="colt-10">
-<?php echo esc_html(wp_strip_all_tags(WC()->cart->get_total())); ?><span class="digagestext-to-copy" style="display: none;"><?php echo esc_html(wp_strip_all_tags(WC()->cart->get_cart_contents_total())); ?> </span>
+<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagestext-to-copy" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span>
 </div> 
 <div class="colt-2t digagescopy-button tumaz_hand_pointer">
 <?php
@@ -404,7 +404,7 @@ wp_enqueue_script(
 'digages-pop-copy-script', // Handle
 plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
 array('jquery'), // Dependencies
-'2.0.1', // Version number
+'2.0.2', // Version number
 true // Load in footer
 );
 

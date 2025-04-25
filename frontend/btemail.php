@@ -11,7 +11,7 @@
 </span>
 </div>    
 <div style="font-weight: 700;font-size: 24px;line-height: 29px;color: #1D2327;">
-<?php echo esc_html(wp_strip_all_tags( WC()->cart->get_total() )); ?>
+<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span>
 </div>
 </div>   
 <!-- header info -->   

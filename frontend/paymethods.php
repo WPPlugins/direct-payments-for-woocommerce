@@ -48,7 +48,8 @@ $details .= '</div>
  <div class="colt bdttcxt">AMOUNT</div>
  <div class="colt bdttcxtw">
  <div class="rowt digagescopybank-container account-container">
- <div class="colt-10 ">' . $cart_total . '<span class="digagestext-to-copybank accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+ <div class="colt-10 ">
+ <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagestext-to-copybank accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
  <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
  </div>
  </div>
@@ -146,7 +147,8 @@ $details .= '</div>
 <div class="colt bdttcxt">AMOUNT</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
-<div class="colt-10">' . $cart_total . '<span class="digagesmobtext-to-copy accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+<div class="colt-10">
+<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagesmobtext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
 <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
@@ -206,7 +208,8 @@ $details .= '</div>
 <div class="colt bdttcxt">AMOUNT</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">
-<div class="colt-10">' . $cart_total . '<span class="digagescryptext-to-copy accounnumber" style="display: none;">'. $cart_total_float .'</span></div> 
+<div class="colt-10">
+<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagescryptext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
 <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
@@ -262,6 +265,9 @@ $accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['ac
 $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
+$woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
+$woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
+
  
 $paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
 $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
@@ -272,8 +278,17 @@ $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
 // error_log('upload:'.$uploaded_url);
 add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
 
-// Decode HTML entities for proper display of any currency symbol 
-$decoded_amount = html_entity_decode(wp_strip_all_tags(wc_price(WC()->cart->get_total(''))));
+ 
+// Clean the currency - extract only the first symbol
+$clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
+
+// Clean the amount - extract only the first occurrence
+preg_match('/(\d{1,3}(?:,\d{3})*)/', $woodpcurrencyamount, $matches);
+$clean_amount = $matches[0];
+
+// Create the clean decoded amount
+$decoded_amount = $clean_currency . $clean_amount;
+
 
 $scrimg = $uploaded_url;
 $scrimglink = $scrimg;
