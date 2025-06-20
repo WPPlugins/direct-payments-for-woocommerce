@@ -117,6 +117,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                         <span class="">
                             <?php echo esc_html($account['iban']); ?>
                         </span>
+                         <?php 
+                        if (!empty($account['routing_number'])) { 
+                            echo '<span class="btdots"> • </span>'; 
+                            echo esc_html($account['routing_number']); 
+                        }
+                        ?>
 
                     </td> 
                     

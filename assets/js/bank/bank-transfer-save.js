@@ -16,6 +16,7 @@ jQuery(document).ready(function($) {
         $('#sort_code').val(account.sort_code);
         $('#iban').val(account.iban);
         $('#bic_swift').val(account.bic_swift);
+        $('#routing_number').val(account.routing_number);
     }
 
     // Client-side form validation (utility function, no delegation)
@@ -41,6 +42,7 @@ jQuery(document).ready(function($) {
             sort_code: $('#sort_code').val(),
             iban: $('#iban').val(),
             bic_swift: $('#bic_swift').val(),
+            routing_number: $('#routing_number').val(),
             index: index,
             bank_transfer_nonce: bankTransferData.nonce // Use localized nonce
         };

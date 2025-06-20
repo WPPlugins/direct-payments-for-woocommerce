@@ -17,8 +17,8 @@ $p2pPayments = get_option('digages_direct_p2p_accounts', []);
 // Transform bank transfers data
 $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $bankTransfers) {
 // Determine which wrapper to use based on availability of sort code, iban, or swift
-$wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift'])) ? 'btssr3' : 'btssr4';
-$outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift'])) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
+$wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'btssr3' : 'btssr4';
+$outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
 $details = '<div class="' . $outerwrapperClass . '"><div class="' . $wrapperClass . '">
 <div class="rowt">
 <div class="colt-7">
@@ -100,6 +100,20 @@ $conditionalDetails .= '
 <div class="colt bdttcxtw">
 <div class="rowt digagescopybank-container account-container">
 <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
+<div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+</div>
+</div>
+</div>
+</div>';
+}
+if (!empty($item['routing_number'])) {
+$conditionalDetails .= '
+<div class="colt tlks">
+<div class="rowt rowt-colts-1">
+<div class="colt bdttcxt">Routing Number</div>
+<div class="colt bdttcxtw">
+<div class="rowt digagescopybank-container account-container">
+<div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
 <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
 </div>
 </div>
@@ -268,15 +282,83 @@ $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_P
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
 
- 
+
+
+// 
+
 $paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
 $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
  
+
+$paydata = $paymentdetailsmain; // Ensure the URL is valid
+
+// Input text
+$input = $paydata;
+
+// Split the string by the delimiter '|'
+$parts = array_map('trim', explode('|', $input));
+
+$results = [];
+
+foreach ($parts as $part) {
+// Find the length of the possible duplicate
+$length = strlen($part) / 2;
+
+// Get the first half of the string
+$firstHalf = substr($part, 0, $length);
+
+// Get the second half of the string
+$secondHalf = substr($part, $length);
+
+// Check if the two halves are identical
+if ($firstHalf === $secondHalf) {
+    $results[] = $firstHalf;
+} else {
+    // Try different lengths for the pattern
+    $foundPattern = false;
+    $textLength = strlen($part);
+    
+    for ($i = 1; $i <= $textLength / 2; $i++) {
+        $pattern = substr($part, 0, $i);
+        $remaining = str_replace($pattern, '', $part);
+        
+        // If the text consists entirely of repetitions of the pattern
+        if (empty($remaining)) {
+            $results[] = $pattern;
+            $foundPattern = true;
+            break;
+        }
+    }
+    
+    // If no pattern found, add the original part
+    if (!$foundPattern) {
+        $results[] = $part;
+    }
+}
+}
+
+
+// Convert array back to string for readable storage
+$final_string = implode(' | ', $results);
+
 // Continue with processing $uploaded_url
 
 // error_log('details:'.$paymentdetailsmain);
 // error_log('upload:'.$uploaded_url);
-add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
+add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update the post meta with the payment details
+
+// 
+
+
+// $paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
+// $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
+ 
+// // Continue with processing $uploaded_url
+
+// // error_log('details:'.$paymentdetailsmain);
+// // error_log('upload:'.$uploaded_url);
+// add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
+
 
  
 // Clean the currency - extract only the first symbol

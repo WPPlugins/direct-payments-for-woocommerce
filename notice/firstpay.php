@@ -63,7 +63,7 @@ for detailed instructions.
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-direct-payments/"><button class="btn1">Manage Payments</button></a>
+<a href="admin.php?page=digages-direct-payments"><button class="btn1">Manage Payments</button></a>
 </div>
 <div class="">
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">

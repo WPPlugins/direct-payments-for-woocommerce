@@ -52,6 +52,12 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">BIC / Swift</span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_bic_swift" name="bic_swift" />
             </div>
+
+            <!-- address -->
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Routing Number</span>
+                <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_routing_number" name="edit_routing_number" />
+            </div>
             
 
             <div class="digages-onboard-addacnt-popup-input-containpdm"></div>

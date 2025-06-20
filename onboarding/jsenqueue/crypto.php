@@ -12,10 +12,10 @@ function digages_enqueue_woodp_onboarding_crypto_scripts() {
      
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.0.2', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.0.3', true);
      
         // Enqueue crypto transfer JavaScript for the modal
-        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.0.2', true);
+        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.0.3', true);
 
         $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -32,7 +32,7 @@ function digages_enqueue_woodp_onboarding_crypto_scripts() {
             'crypto-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/crypto/crypto-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.0.2',
+            '2.0.3',
             true // Load in the footer
         );
 

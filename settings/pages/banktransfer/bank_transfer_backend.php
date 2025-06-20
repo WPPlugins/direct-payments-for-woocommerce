@@ -36,7 +36,7 @@ function digages_save_bank_account() {
 
     // Sanitize and prepare bank account data
     if (isset($_POST['bank_name']) && isset($_POST['account_name']) && isset($_POST['account_number']) &&
-        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift'])) {
+        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) ) {
 
         // Unsplash before sanitizing
         $new_account = array(
@@ -46,6 +46,7 @@ function digages_save_bank_account() {
             'sort_code'     => sanitize_text_field(wp_unslash($_POST['sort_code'])),
             'iban'          => sanitize_text_field(wp_unslash($_POST['iban'])),
             'bic_swift'     => sanitize_text_field(wp_unslash($_POST['bic_swift'])),
+            'routing_number'     => sanitize_text_field(wp_unslash($_POST['routing_number'])),
             'enabled'       => 1 // Default enabled
         );
 
@@ -79,7 +80,7 @@ function digages_edit_bank_account() {
 
     // Sanitize and prepare updated account data
     if (isset($_POST['bank_name']) && isset($_POST['account_name']) && isset($_POST['account_number']) &&
-        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift'])) {
+        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) ) {
 
         // Unsplash before sanitizing
         $updated_account = array(
@@ -89,6 +90,7 @@ function digages_edit_bank_account() {
             'sort_code'     => sanitize_text_field(wp_unslash($_POST['sort_code'])),
             'iban'          => sanitize_text_field(wp_unslash($_POST['iban'])),
             'bic_swift'     => sanitize_text_field(wp_unslash($_POST['bic_swift'])),
+            'routing_number'     => sanitize_text_field(wp_unslash($_POST['routing_number'])),
             'enabled'       => isset($bank_accounts[$index]['enabled']) ? $bank_accounts[$index]['enabled'] : 1
         );
 

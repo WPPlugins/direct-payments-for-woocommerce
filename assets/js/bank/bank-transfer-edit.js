@@ -7,6 +7,7 @@ jQuery(document).ready(function($) {
         $('#edit_sort_code').val(account.sort_code);
         $('#edit_iban').val(account.iban);
         $('#edit_bic_swift').val(account.bic_swift);
+        $('#edit_routing_number').val(account.routing_number);
     }
 
     // Event delegation for all click events
@@ -33,6 +34,7 @@ jQuery(document).ready(function($) {
                 sort_code: $('#edit_sort_code').val(),
                 iban: $('#edit_iban').val(),
                 bic_swift: $('#edit_bic_swift').val(),
+                routing_number: $('#edit_routing_number').val(),
                 index: index,
                 bank_transfer_nonce: $('#bank_transfer_nonce').val()
             };

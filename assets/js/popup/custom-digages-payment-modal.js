@@ -25,6 +25,7 @@ jQuery(document).ready(function ($) {
                         '<td>' + account.sort_code + '</td>' +
                         '<td>' + account.iban + '</td>' +
                         '<td>' + account.bic_swift + '</td>' +
+                        '<td>' + account.routing_number + '</td>' +
                         '</tr>'
                     );
                 });

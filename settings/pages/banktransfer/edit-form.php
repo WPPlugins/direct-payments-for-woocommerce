@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <div class="container text-start">
   <div class="rowt rowt-colts-1 rowt-colts-sm-2 rowt-colts-md-2">
 
-  <div class="colt rrwtp">
+    <div class="colt rrwtp">
      <label for="edit_bank_name">Bank Name <span class="astre">*</span></label>
      <input type="text" id="edit_bank_name" name="bank_name" class="form-control regular-text">
     </div>
@@ -62,6 +62,20 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
   </div>
 </div>
+
+
+<!-- Routing Number -->
+<div class="container text-start">
+<div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+
+<div class="colt">
+<label for="edit_routing_number">Routing Number</label>
+<input type="text" id="edit_routing_number" name="edit_routing_number" class="form-control regular-text">
+</div>
+
+</div>
+</div>
+<!-- Routing Number -->
 
 
 </div>

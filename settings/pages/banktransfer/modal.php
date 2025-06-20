@@ -40,6 +40,19 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 </div>
 </div>
 
+<!-- Routing Number -->
+<div class="container text-start">
+<div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
+
+<div class="colt">
+<label for="routing_number">Routing Number</label>
+<input type="text" id="routing_number" name="routing_number" class="form-control regular-text">
+</div>
+
+</div>
+</div>
+<!-- Routing Number -->
+
 
 </div>
 </div>
