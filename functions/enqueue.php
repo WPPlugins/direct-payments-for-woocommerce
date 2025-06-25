@@ -8,7 +8,7 @@ function digages_enqueue_admin_scripts() {
      
     //popup order views 
     // Enqueue order-details script
-    wp_enqueue_script('order-details-js', plugin_dir_url(__FILE__) . '../assets/js/order-details.js', array('jquery'), '2.0.5', true);
+    wp_enqueue_script('order-details-js', plugin_dir_url(__FILE__) . '../assets/js/order-details.js', array('jquery'), '2.0.6', true);
     wp_localize_script('order-details-js', 'orderDetailsAjax', array(
         'ajax_url' => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('get_order_details_nonce')
@@ -17,7 +17,7 @@ function digages_enqueue_admin_scripts() {
      
  
     
-    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), '2.0.5', true);
+    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), '2.0.6', true);
     wp_localize_script('payment-methods', 'ajax_object', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'nonce'   => wp_create_nonce('digages_fetch_payment_methods_nonce')
