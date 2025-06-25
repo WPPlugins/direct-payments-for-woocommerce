@@ -9,20 +9,43 @@ function digages_direct_payments_settings_tabs() {
         }
     }
 
+    $current_pagq='style="font-weight: 800;color:#070707;"';
+$current_page = '';
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'wc-settings'){
+     $current_pagea = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-bank-transfer'){
+     $current_pageb = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-mobile-money'){
+     $current_pagec = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-cryptocurrency'){
+     $current_paged = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-p2p'){
+     $current_pagee = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-about'){
+     $current_pagef = $current_pagq;
+}
+
+
     // Show subsection links if on the digages_direct_payments settings page
     if (isset($_GET['section']) && in_array(sanitize_text_field(wp_unslash($_GET['section'])), ['digages_direct_payments', 'direct-payments-bank-transfer', 'direct-payments-mobile-money'])) {
-        echo '<h2 class="nav-tab-wrapper"></h2>';
+       // echo '<h2 class="nav-tab-wrapper"></h2>';
 
         // Links to subsections
      
-        echo '<div class="digage_tabahref">';
+        echo '<div class="digage_tabahref" style="padding-bottom:12px;">';
         $nonce = wp_create_nonce('digages_direct_payments_nonce');
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >General</a> | ';        
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-bank-transfer', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Bank Transfer</a> | ';
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Mobile Money</a> | ';
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Crypto</a> | ';
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Peer-to-Peer</a> | ';
-        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" >Help Center</a>';
+        
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" '.($current_pagea).' >General</a> | ';     
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-bank-transfer', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pageb).' >Bank Transfer</a> | ';
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagec).' >Mobile Money</a> | ';
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_paged).' >Crypto</a> | ';
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagee).' >Peer-to-Peer</a> | ';
+        echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagef).' >Help Center</a>';
         echo '</div>';
     }
 }
@@ -44,18 +67,41 @@ function digages_direct_payments_settings_tabys() {
 }
 
 function digages_direct_payments_settings_tabyis() {
-    echo '<h2 class="nav-tab-wrapper"></h2>';
+
+    
+    $current_pagq='style="font-weight: 800;color:#070707;"';
+$current_page = '';
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'wc-settings'){
+     $current_pagea = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-bank-transfer'){
+     $current_pageb = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-mobile-money'){
+     $current_pagec = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-cryptocurrency'){
+     $current_paged = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-p2p'){
+     $current_pagee = $current_pagq;
+}
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-about'){
+     $current_pagef = $current_pagq;
+}
+
+   // echo '<h2 class="nav-tab-wrapper"></h2>';
         
     // Links to subsections
    
-    echo '<div class="digage_tabahref">';
+    echo '<div class="digage_tabahref" style="padding-bottom:12px;">';
     $nonce = wp_create_nonce('digages_direct_payments_nonce');
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >General</a> | ';        
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-bank-transfer', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Bank Transfer</a> | ';
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Mobile Money</a> | ';
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Crypto</a> | ';
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Peer-to-Peer</a> | ';
-    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Help Center</a>';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagea).' >General</a> | ';        
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-bank-transfer', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pageb).' >Bank Transfer</a> | ';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-mobile-money', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagec).' >Mobile Money</a> | ';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-cryptocurrency', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_paged).' >Crypto</a> | ';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-p2p', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagee).' >Peer-to-Peer</a> | ';
+    echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagef).' >Help Center</a>';
     echo '</div>';
 }
 

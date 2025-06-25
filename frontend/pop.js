@@ -28,29 +28,28 @@ jQuery(document).ready(function($) {
             let createdOrderId = null; // Declare it here to be accessible globally 
             // Define a global variable
             let redirectUrl = '';
-        
             // dfdsd
-            $(document).ready(function() {
+            // $(document).ready(function() {
             
-              // Check screen width before handling the click events 
-                $(document).on('click', '.btnx', function() {
-                if (window.matchMedia("(max-width: 767px)").matches) {
-                  // For mobile view, hide .allbtn and show .allclass
-                  $(".allbtn").hide();
-                  $(".allclass").removeClass("hidden").addClass("show");
-                } else {
-                }
-              });
+            //   // Check screen width before handling the click events 
+            //     $(document).on('click', '.btnx', function() {
+            //         console.log('yes clicked');
+            //     //if (window.matchMedia("(max-width: 767px)").matches) {
+            //       // For mobile view, hide .allbtn and show .allclass
+            //       $(".allbtn").hide();
+            //       $(".allclass").removeClass("hidden").addClass("show");
+            //     //} else {
+            //     //}
+            //   });
         
-              // Hide .allclass when .goback is clicked, show .allbtn again 
-                $(document).on('click', '.goback', function() {
-                $(".allclass").removeClass("show").addClass("hidden");
-                $(".allbtn").show();
-              });
+            //   // Hide .allclass when .goback is clicked, show .allbtn again 
+            //     $(document).on('click', '.goback', function() {
+            //     $(".allclass").removeClass("show").addClass("hidden");
+            //     $(".allbtn").show();
+            //   });
               
-            });
-        
-            // dsjdbjb
+            // });
+            // // dsjdbjb
             
             jQuery(document).ready(function ($) {
                 // Remove any previously attached handler before adding a new one

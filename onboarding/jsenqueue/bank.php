@@ -13,10 +13,10 @@ function digages_enqueue_woodp_onboarding_bank_scripts() {
 
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.0.3', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.0.4', true);
      
         // Enqueue bank transfer JavaScript for the modal
-        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.0.3', true);
+        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.0.4', true);
 
         $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -32,7 +32,7 @@ function digages_enqueue_woodp_onboarding_bank_scripts() {
             'bank-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.0.3',
+            '2.0.4',
             true // Load in the footer.
         );
  

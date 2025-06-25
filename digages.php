@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.0.3
+Version: 2.0.4
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -90,10 +90,10 @@ add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_se
 
 
 // Add this code to your theme's functions.php file or a custom plugin.
-add_filter('woocommerce_email_subject_customer_completed_order', 'custom_completed_order_email_subject', 10, 2);
-add_filter('woocommerce_email_subject_customer_processing_order', 'custom_completed_order_email_subject', 10, 2);
+add_filter('woocommerce_email_subject_customer_completed_order', 'digages_custom_completed_order_email_subject', 10, 2);
+add_filter('woocommerce_email_subject_customer_processing_order', 'digages_custom_completed_order_email_subject', 10, 2);
 
-function custom_completed_order_email_subject($subject, $order) {
+function digages_custom_completed_order_email_subject($subject, $order) {
     if (!is_object($order)) {
         return $subject;
     }
@@ -151,6 +151,15 @@ function digages_woodp_check_install_time_option() {
 }
 add_action('admin_init', 'digages_woodp_check_install_time_option');
 
+
+// allow users to upload files
+function add_upload_capability_to_subscribers() {
+    $role = get_role('subscriber');
+    if ($role && ! $role->has_cap('upload_files')) {
+        $role->add_cap('upload_files');
+    }
+}
+add_action('init', 'add_upload_capability_to_subscribers');
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

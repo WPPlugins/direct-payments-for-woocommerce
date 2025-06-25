@@ -72,7 +72,7 @@ $checkmobiledetails = '';
 </div>
 <div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
 <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
-<div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
+<div class="colt nav-pills c" id="myTab" role="tablist">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
 <?php 
 $activeSet = false; // Track if an active option has been set
@@ -81,7 +81,7 @@ if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'
 $activeSet = true; // Set active since Bank Transfer is enabled
 ?>
 <div class="colt">
-<a class="nav-linkt active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
+<a class="nav-linkt btnx active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
 <div class="rowt">
 <div class="colt">
 <div class="tumaz_mob_tab_menu">Bank Transfer<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
@@ -95,7 +95,7 @@ $activeSet = true; // Set active since Bank Transfer is enabled
 //Mobile Money
 if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
 <div class="colt">
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+<a class="nav-linkt btnx <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
 <div class="rowt">   
 <div class="colt">
 <div class="tumaz_mob_tab_menu">Mobile Money<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
@@ -111,7 +111,7 @@ if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't avai
 //crypto Money
 if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
 <div class="colt">
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+<a class="nav-linkt btnx <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
 <div class="rowt">   
 <div class="colt">
 <div class="tumaz_mob_tab_menu">Crypto<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
@@ -132,7 +132,7 @@ $p2pAccounts = get_option('digages_direct_p2p_accounts');
 if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
 foreach ($p2pAccounts as $p2p) { 
 ?>
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" data-bs-toggle="tab" href="#p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" role="tab" aria-controls="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+<a class="nav-linkt btnx <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" data-bs-toggle="tab" href="#p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" role="tab" aria-controls="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
 <div class="rowt">
 <div class="colt">
 <div class="tumaz_mob_tab_menu">
@@ -404,10 +404,11 @@ wp_enqueue_script(
 'digages-pop-copy-script', // Handle
 plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
 array('jquery'), // Dependencies
-'2.0.3', // Version number
+'2.0.4', // Version number
 true // Load in footer
 );
 
 }
 add_action('wp_footer', 'digages_enqueue_scriptsnn');
 ?>
+ 
