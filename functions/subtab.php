@@ -34,10 +34,11 @@ if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-about'){
     // Show subsection links if on the digages_direct_payments settings page
     if (isset($_GET['section']) && in_array(sanitize_text_field(wp_unslash($_GET['section'])), ['digages_direct_payments', 'direct-payments-bank-transfer', 'direct-payments-mobile-money'])) {
        // echo '<h2 class="nav-tab-wrapper"></h2>';
+       echo '<div class=""><br/></div>';
 
         // Links to subsections
      
-        echo '<div class="digage_tabahref" style="padding-bottom:12px;">';
+        echo '<div class="digage_tabahref" style="padding-bottom:12px;margin-top:-8px;">';
         $nonce = wp_create_nonce('digages_direct_payments_nonce');
         
         echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" '.($current_pagea).' >General</a> | ';     
@@ -88,13 +89,13 @@ if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-p2p'){
 }
 if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-about'){
      $current_pagef = $current_pagq;
-}
-
-   // echo '<h2 class="nav-tab-wrapper"></h2>';
-        
-    // Links to subsections
+} 
    
-    echo '<div class="digage_tabahref" style="padding-bottom:12px;">';
+       echo '<div class=""><br/></div>';
+
+        // Links to subsections
+     
+        echo '<div class="digage_tabahref" style="padding-bottom:12px;margin-top:-8px;">';
     $nonce = wp_create_nonce('digages_direct_payments_nonce');
     echo '<a href="' . esc_url(add_query_arg(['page' => 'wc-settings', 'tab' => 'checkout', 'section' => 'digages_direct_payments', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pagea).' >General</a> | ';        
     echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-bank-transfer', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.($current_pageb).' >Bank Transfer</a> | ';
