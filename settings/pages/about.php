@@ -20,17 +20,17 @@ $logohelpp = plugins_url('../../assets/img/logohelpp.svg', __FILE__);
 
 <div class="digages-woodp-help-item1">
 <div class="digages-woodp-help-container-txt1">
-Upgrade to PRO for only $39:
+Upgrade to PRO:
 </div>
 <div class="">
-Direct Payments for WooCommerce lets you accept direct payments on  your website via bank transfers, mobile money, cryptocurrency and popular P2P platforms. Upgrade to Pro for just <b>$39</b> to unlock all methods and more features.
+Direct Payments for WooCommerce lets you accept direct payments on your website via bank transfers, mobile money, cryptocurrency and popular P2P platforms. Upgrade to PRO to unlock all methods and more features.
 </div>
 
 <div class="digages-woodp-help-btn-container">
 
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
 <button class="digages-woodp-help-btn1">
-Purchase Pro 
+Purchase PRO 
 </button>
 </a>
 

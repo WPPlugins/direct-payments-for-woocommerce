@@ -178,7 +178,7 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
     <div class="digages-intrest-methods-wall">
         <div>
         Only <b>one (1)</b> payment method can be enabled in the Free version. 
-        <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"> Upgrade to Pro</a> for just <b>$39</b> to unlock unlimited payment methods and more features.
+        <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"> Upgrade to PRO</a> to unlock unlimited payment methods and more features.
         </div>
     </div>
 

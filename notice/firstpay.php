@@ -78,7 +78,7 @@ for detailed instructions.
 ?>
 </div>
 <div>
-Buy PRO for $39
+Buy PRO
 </div>
 </button></a>
 </div>

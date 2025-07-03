@@ -3,6 +3,23 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }    
+
+
+// Ensure WooCommerce is active
+    // Check if WooCommerce is active
+    if ( class_exists( 'WooCommerce' ) ) {
+        // Optional: Check if you're on your specific admin page
+        $screen = get_current_screen();
+        //if ( $screen->id === 'your_plugin_admin_page' ) { // Replace with your admin page ID
+            // Enqueue WooCommerce admin styles
+            wp_enqueue_style( 'woocommerce_admin_styles', plugins_url( '/woocommerce/assets/css/admin.css', WC_PLUGIN_FILE ), array(), WC_VERSION );
+       // }
+    }
+
+    // Enqueue popup CSS and JS
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.0.7', 'all');
+      
+//     http://localhost/wordpress/wp-content/plugins/woocommerce/assets/css/admin.css?ver=9.9.5
   
 // Fetch saved bank accounts from the database or settings
 $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());

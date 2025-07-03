@@ -8,9 +8,9 @@
 
 <div class="container-fluid text-start upgrbgtum">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt upgrbgtumtxt">Only 1 account is allowed in the Free version. Upgrade to Pro for just <b>$39</b> to add unlimited accounts and unlock more features.
+    <div class="colt upgrbgtumtxt">Only 1 account is allowed in the Free version. Upgrade to PRO to add unlimited accounts and unlock more features.
     </div>
-    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"><button type="button" class="trddbtn">Upgrade to Pro</button></a></div> 
+    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"><button type="button" class="trddbtn">Upgrade to PRO</button></a></div> 
   </div>
 </div>
 
@@ -26,7 +26,7 @@
 
 <div class="modal-footer">
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-      <button type="button" class="trddbtn22">Upgrade to Pro</button></a>
+      <button type="button" class="trddbtn22">Upgrade to PRO</button></a>
 <div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
 </div>
 

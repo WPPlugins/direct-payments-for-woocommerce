@@ -144,7 +144,7 @@ else
 <div class="digages-onboard-addacnt-popup-content3">
             <!-- currency -->
             <div class="digages-onboard-paywallbold">
-            Upgrade to PRO for only $39:
+            Upgrade to PRO:
             </div>
 
             <!-- platform name -->

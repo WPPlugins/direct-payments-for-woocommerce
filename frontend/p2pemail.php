@@ -74,7 +74,7 @@
 </tr>     
 </table>      
 <div style="padding-top: 12px;">Upgrade to 
-<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #3858E9;text-decoration: none;">Direct Payments for Woocommerce Pro
+<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #3858E9;text-decoration: none;">Direct Payments for Woocommerce PRO
 </a> to easily confirm or cancel payments via email!
 </div> 
 <div style="text-align: center;padding-top: 20px;padding-bottom: 0px;">

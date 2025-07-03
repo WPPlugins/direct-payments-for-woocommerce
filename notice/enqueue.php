@@ -7,8 +7,8 @@ function digages_notice_enqueue_admin_scripts($hook) {
     //     return;
     // }
 
-    wp_enqueue_style('digages-notice-css', plugin_dir_url(__FILE__) . 'css/notice.css', array(), '2.0.6', 'all');
-    wp_enqueue_script('digages-admin-script', plugin_dir_url(__FILE__) . 'js/digages-admin.js', ['jquery'], '2.0.6', true);
+    wp_enqueue_style('digages-notice-css', plugin_dir_url(__FILE__) . 'css/notice.css', array(), '2.0.7', 'all');
+    wp_enqueue_script('digages-admin-script', plugin_dir_url(__FILE__) . 'js/digages-admin.js', ['jquery'], '2.0.7', true);
     wp_localize_script('digages-admin-script', 'digagesAdmin', [
         'ajaxurl'  => admin_url('admin-ajax.php'),
         'security' => wp_create_nonce('digages-dismiss-notice')
