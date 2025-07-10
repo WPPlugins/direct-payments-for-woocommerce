@@ -11,7 +11,14 @@ function digages_direct_payments_settings_tabs() {
     }
 
     $current_pagq='style="font-weight: 800;color:#3858E9 !important;border-bottom:2px solid #3858E9"';
-$current_page = '';
+     $current_page = '';
+     $current_pagea = '';
+     $current_pageb = '';
+     $current_pagec = '';
+     $current_paged =  '';
+     $current_pagef = '';
+     $current_pagee = '';
+
 if ( isset( $_GET['page'] ) && $_GET['page'] === 'wc-settings'){
      $current_pagea = $current_pagq;
      ?>
@@ -81,6 +88,12 @@ function digages_direct_payments_settings_tabys() {
 
 function digages_direct_payments_settings_tabyis() {
 
+     $current_pagea = '';
+     $current_pageb = '';
+     $current_pagec = '';
+     $current_paged =  '';
+     $current_pagef = '';
+     $current_pagee = '';
 
     $current_pagq='style="font-weight: 600;color:#3858E9 !important;border-bottom:2px solid #3858E9;padding-bottom:12px;"';
 $current_page = '';
