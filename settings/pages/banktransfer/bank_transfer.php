@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
 
     // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.0.9', 'all');
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.1.0', 'all');
       
   
 // Fetch saved bank accounts from the database or settings
@@ -221,7 +221,7 @@ include plugin_dir_path(__FILE__) . 'bank/edit.php';
             include plugin_dir_path(__FILE__) . 'bank/add.php';
             } 
             else {
-            include plugin_dir_path(__FILE__) . '../others/paywall.php';
+            include plugin_dir_path(__FILE__) . 'bank/paywall.php';
               ?> 
         <?php } ?>
 

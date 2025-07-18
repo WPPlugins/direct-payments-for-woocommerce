@@ -185,7 +185,7 @@ include plugin_dir_path(__FILE__) . 'cypto/edit.php';
             include plugin_dir_path(__FILE__) . 'cypto/add.php';
             } 
             else {
-            include plugin_dir_path(__FILE__) . '../others/paywall.php';
+            include plugin_dir_path(__FILE__) . 'cypto/paywall.php';
             } 
             ?> 
     </form> 

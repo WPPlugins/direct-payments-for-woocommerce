@@ -180,7 +180,7 @@ include plugin_dir_path(__FILE__) . 'p2p/edit.php';
             include plugin_dir_path(__FILE__) . 'p2p/add.php';
             }  
             else {
-            include plugin_dir_path(__FILE__) . '../others/paywall.php';
+            include plugin_dir_path(__FILE__) . 'p2p/paywall.php';
             } 
             ?> 
     </form>

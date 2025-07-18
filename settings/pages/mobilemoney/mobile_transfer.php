@@ -180,7 +180,7 @@ include plugin_dir_path(__FILE__) . 'mob/edit.php';
             include plugin_dir_path(__FILE__) . 'mob/add.php';
             } 
             else {
-            include plugin_dir_path(__FILE__) . '../others/paywall.php';
+            include plugin_dir_path(__FILE__) . 'mob/paywall.php';
             } 
             ?>
     </form>
