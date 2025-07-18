@@ -9,12 +9,11 @@ function digages_enqueue_crypto_scripts() {
             wp_die(esc_html__('Nonce verification failed', 'direct-payments-for-woocommerce'));
         }
      
-        // Enqueue Notice Update
-
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.0.8', true);
+        // Enqueue Notice Update 
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.0.9', true);
      
         // Enqueue crypto transfer JavaScript for the modal
-        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.0.8', true);
+        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.0.9', true);
 
         $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -31,7 +30,7 @@ function digages_enqueue_crypto_scripts() {
             'crypto-transfer-save',
             plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.0.8',
+            '2.0.9',
             true // Load in the footer
         );
 
@@ -41,6 +40,18 @@ function digages_enqueue_crypto_scripts() {
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('save_crypto_transfer_settings')
         ));
+
+        
+        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.0.9', 'all'); 
+
+        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.0.9', 'all'); 
+        wp_enqueue_script(
+            'digages-admin-script-onboaard-popup',
+            plugin_dir_url(__FILE__) . '../onboarding/assets/js/popup.js',
+            array('jquery'), 
+            '2.0.9', 
+            true
+        );
     }
 }
 

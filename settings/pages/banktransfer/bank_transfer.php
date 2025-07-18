@@ -17,16 +17,15 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
 
     // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.0.8', 'all');
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.0.9', 'all');
       
-//     http://localhost/wordpress/wp-content/plugins/woocommerce/assets/css/admin.css?ver=9.9.5
   
 // Fetch saved bank accounts from the database or settings
 $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_bank_transfer_title', 'Bank Transfer')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_bank_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
-
+include plugin_dir_path(__FILE__) . '../others/conditions.php';
 
 // Handle form submission
 if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' && 
@@ -85,9 +84,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
     <div class="colt rrwtp llbd">Account details</div>
     <div class="colt rrwtp">Add the bank accounts your customers can use for payments.</div>
-    <div class="colt rrwtp">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button> 
-
+    <div class="colt rrwtp"> 
+        <?php if($banklimits > 0) { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+        <?php }  else { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer" > <i class="bi bi-plus"></i> Add Account</button>
+          <?php } ?>   
     </div>
   </div>
     </div>
@@ -100,8 +102,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         <tr>
             <th class="teeb">Bank Account</th> 
             <th class="teeb">Account Number</th> 
-            <th class="teeb">Status</th> 
-            <th class="teeb text-end"><span class="btact" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" ><i class="bi bi-plus"></i></span></th> <!-- Add this coltumn for action buttons -->
+            <th class="teeb">Status</th>
+              <?php if($banklimits > 0) { ?>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall"><span class="btact"><i class="bi bi-plus"></i></span></th>
+              <?php }  else { ?>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <?php } ?> 
         </tr>
     </thead>
     <tbody>
@@ -155,8 +161,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     <td class="text-end">
 
-    <span class="eedtbt edit-account-bank" data-index="<?php echo esc_attr($index); ?>"
-     data-bs-toggle="digages_popup" data-bs-target="#editAccountModal">Edit</span> | 
+    <span class="eedtbt edit-account-bank digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editbanktransfer">Edit</span> | 
     <span class="edeletbt delete-account-bank" data-index="<?php echo esc_attr($index); ?>">Delete</span>
 
                     </td>  
@@ -169,8 +174,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                 <div class="container text-center digages_no_recordstable d-none d-sm-block">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
     <div class="colt">Start by adding a bank account below to accept payments via bank transfer.<br/><br/></div>
-    <div class="colt">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button>
+    <div class="colt"> 
+        <?php if($banklimits > 0) { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+        <?php }  else { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer" > <i class="bi bi-plus"></i> Add Account</button>
+          <?php } ?>  
     </div>
 
   </div>
@@ -203,45 +212,17 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 <!-- Modal --> 
 
 <?php
-include plugin_dir_path(__FILE__) . 'edit-form.php';
+include plugin_dir_path(__FILE__) . 'bank/edit.php';
 ?>
     <form id="bank_account_form">
-
-    <!-- for popup -->
-
-
-    <div id="digages_addform" class="digages_popup">
-    <div class="digagesmaincontainer">
-      
-        <div class="digages_popup-content digagesmaincenter"> 
-
-
-
-        
-        <div class="modhe"> 
-
-        <div class="container text-center">
-  <div class="rowt">
-    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;">Add Bank Account</span></div>
-    <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
-    <div class="colt-1t xcsqq"><span class="digages_close" style="padding-right:7px;"><i class="bi bi-x"></i></div>
-  </div>
-</div>
-      </div>
-       
-
+        <!-- for popup -->
       <?php
-            if (count($saved_bank_accounts) < 1) {
-            include plugin_dir_path(__FILE__) . 'modal.php';
+            if (count($saved_bank_accounts) < 1) { 
+            include plugin_dir_path(__FILE__) . 'bank/add.php';
             } 
             else {
-              include plugin_dir_path(__FILE__) . 'modal2.php';
-            } 
-            ?>
-            
-
-  </div>
-</div>
-          </div>
+            include plugin_dir_path(__FILE__) . '../others/paywall.php';
+              ?> 
+        <?php } ?>
 
     </form>

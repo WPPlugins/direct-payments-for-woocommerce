@@ -9,6 +9,7 @@ $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_crypto_transfer_title', 'Crypto')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+include plugin_dir_path(__FILE__) . '../others/conditions.php';
 
 
 // Handle form submission
@@ -69,7 +70,11 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <div class="colt rrwtp llbd">Crypto details</div>
     <div class="colt rrwtp">Add the wallet addresses your customers can use for payments.</div>
     <div class="colt rrwtp">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button>
+              <?php if($cryptolimits > 0) { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+        <?php }  else { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="crypto" > <i class="bi bi-plus"></i> Add Account</button>
+          <?php } ?> 
     </div>
   </div>
     </div>
@@ -83,7 +88,13 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             <th class="teeb">Details</th> 
             <th class="teeb">Network</th> 
             <th class="teeb">Status</th> 
-            <th class="teeb text-end"><span class="btact" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" ><i class="bi bi-plus"></i></span></th> <!-- Add this coltumn for action buttons -->
+            
+              <?php if($cryptolimits > 0) { ?>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall"><span class="btact"><i class="bi bi-plus"></i></span></th>
+              <?php }  else { ?>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="crypto"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <?php } ?> 
+                
         </tr>
     </thead>
     <tbody>
@@ -108,7 +119,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     <td class="text-end">
 
-    <span class="eedtbt edit-account-crypto" data-index="<?php echo esc_attr($index); ?>" data-bs-toggle="digages_popup" data-bs-target="#editAccountModal">Edit</span> | 
+    <span class="eedtbt edit-account-crypto digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editcrypto">Edit</span> | 
     <span class="edeletbt delete-account-crypto" data-index="<?php echo esc_attr($index); ?>">Delete</span>
 
                     </td>  
@@ -124,8 +135,14 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
     <div class="colt">Start by adding a Cryptocurrency below to accept payments via Crypto transfer.<br/><br/></div>
     <div class="colt">
-        <button type="button" id="add_account_button" class="trddbtnot22" data-bs-toggle="digages_popup" data-bs-target="#digages_addform" > <i class="bi bi-plus"></i> Add Account</button>
-    </div>
+      
+        <?php if($cryptolimits > 0) { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+        <?php }  else { ?>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="crypto" > <i class="bi bi-plus"></i> Add Account</button>
+          <?php } ?>  
+
+      </div>
 
   </div>
 </div>    
@@ -157,39 +174,18 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 <!-- Modal -->
   
 <?php
-include plugin_dir_path(__FILE__) . 'edit-form.php';
+include plugin_dir_path(__FILE__) . 'cypto/edit.php';
 ?>
     <form id="crypto_account_form">
 
-    <!-- for popup -->
-
-    <div id="digages_addform" class="digages_popup">
-    <div class="digagesmaincontainer">  
-      
-        <div class="digages_popup-content digagesmaincenter"> 
-
-        
-        <div class="modhe"> 
-
-        <div class="container text-center">
-  <div class="rowt">
-    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;">Add Cryptocurrency</span></div>
-    <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
-    <div class="colt-1t xcsqq"><span class="digages_close" style="padding-right:7px;"><i class="bi bi-x"></i></div>
-  </div>
-</div>
-
-      </div>
+    <!-- for popup --> 
         
              <?php
         if (count($saved_crypto_accounts) < 1) {
-            include plugin_dir_path(__FILE__) . 'modal.php';
+            include plugin_dir_path(__FILE__) . 'cypto/add.php';
             } 
             else {
-              include plugin_dir_path(__FILE__) . 'modal2.php';
+            include plugin_dir_path(__FILE__) . '../others/paywall.php';
             } 
-            ?>
-      </div>
-</div>
-          </div>
+            ?> 
     </form> 

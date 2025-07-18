@@ -11,6 +11,7 @@ body.no-scroll {
     height: 100vh;
     background: rgba(0, 0, 0, 0.5);
     display: none;
+    z-index: 99999 !important;
 }
 
 .digages-onboard-addacnt-popup-container {
@@ -24,6 +25,7 @@ body.no-scroll {
     transition: right 0.3s ease-in-out;
     display: flex;
     flex-direction: column;
+    z-index: 999999 !important;
 }
 
 .digages-onboard-addacnt-popup-footer{

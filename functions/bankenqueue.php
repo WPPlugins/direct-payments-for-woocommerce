@@ -11,11 +11,10 @@ function digages_enqueue_bank_scripts() {
         }
 
         // Enqueue Notice Update
-
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.0.8', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.0.9', true);
      
         // Enqueue bank transfer JavaScript for the modal
-        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.0.8', true);
+        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.0.9', true);
 
         $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -31,7 +30,7 @@ function digages_enqueue_bank_scripts() {
             'bank-transfer-save',
             plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.0.8',
+            '2.0.9',
             true // Load in the footer.
         );
  
@@ -40,6 +39,20 @@ function digages_enqueue_bank_scripts() {
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('save_bank_transfer_settings')
         ));
+
+
+        
+        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.0.9', 'all'); 
+
+        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.0.9', 'all'); 
+        wp_enqueue_script(
+            'digages-admin-script-onboaard-popup',
+            plugin_dir_url(__FILE__) . '../onboarding/assets/js/popup.js',
+            array('jquery'), 
+            '2.0.9', 
+            true
+        );
+
     }
 }
 

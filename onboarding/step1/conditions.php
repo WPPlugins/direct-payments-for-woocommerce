@@ -7,7 +7,19 @@ $mobilelimits = count($saved_mobile_accounts);
 $cryptolimits = count($saved_crypto_accounts);
 $p2plimits = count($saved_p2p_accounts);
 
-$bankmclass = '';
+    $bankmclass = '';
+    $bankminp ='';
+    $bankform ='';
+    $mobilemclass = '';
+    $mobileminp ='';
+    $mobileform ='';
+    $cryptomclass = '';
+    $cryptominp ='';
+    $cryptoform ='';
+    $p2pmclass = '';
+    $p2pminp ='';
+    $p2pform ='';
+//
 
 if($banklimits > 0)
 {
