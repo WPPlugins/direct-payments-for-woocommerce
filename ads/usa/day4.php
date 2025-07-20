@@ -29,7 +29,7 @@ Get 50% Discount
 </button></a>
 </div>
 <div class="">
-<a href="<?php echo esc_url($skip_url);?>" ><button class="btn2">Maybe Later</button></a>
+<a href="<?php echo esc_url($skip_url);?>" ><button type="button" class="btn2">Maybe Later</button></a>
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="<?php echo esc_url($dismiss_url);?>" class="digages-dismiss-notice-firstpay">

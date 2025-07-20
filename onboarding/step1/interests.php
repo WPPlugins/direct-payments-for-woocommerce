@@ -110,7 +110,7 @@ Select the features that interest you most. This helps us understand what matter
     <!-- Continue button -->
 
 <div>
-    <button class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'>Continue</button>
 </div> 
     
 </div>

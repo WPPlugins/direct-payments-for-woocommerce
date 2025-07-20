@@ -404,7 +404,7 @@ wp_enqueue_script(
 'digages-pop-copy-script', // Handle
 plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
 array('jquery'), // Dependencies
-'2.1.0', // Version number
+'2.1.1', // Version number
 true // Load in footer
 );
 

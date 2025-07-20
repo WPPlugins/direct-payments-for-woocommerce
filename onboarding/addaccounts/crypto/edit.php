@@ -44,10 +44,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
                 <?php wp_nonce_field('save_crypto_transfer_settings', 'crypto_transfer_nonce'); ?>
-                    <button class="digages-onboard-addacnt-popup-save" id="edit_crypto_account_button">Update</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-save" id="edit_crypto_account_button">Update</button>
                 </div>
                 <div class="">
-                    <button class="digages-onboard-addacnt-popup-cancel">Cancel</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel">Cancel</button>
                 </div>
         </div>
     </div>

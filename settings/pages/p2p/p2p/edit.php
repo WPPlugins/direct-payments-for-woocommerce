@@ -57,10 +57,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
                 <?php wp_nonce_field('save_p2p_transfer_settings', 'p2p_transfer_nonce'); ?>
-                    <button class="digages-onboard-addacnt-popup-save" id="edit_p2p_account_button">Save</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-save" id="edit_p2p_account_button">Save</button>
                 </div>
                 <div class="">
-                    <button class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
                 </div>
         </div>
     </div>

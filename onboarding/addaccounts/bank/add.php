@@ -69,10 +69,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         </div>
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
-                    <button class="digages-onboard-addacnt-popup-save" id="save_bank_account_button" >Save</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-save" id="save_bank_account_button" >Save</button>
                 </div>
                 <div class="">
-                    <button class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
                 </div>
         </div>
     </div>

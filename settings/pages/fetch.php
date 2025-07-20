@@ -58,7 +58,7 @@ if (!defined('ABSPATH')) {
                         <div>
                         <?php if ($is_active) { ?>
                                     <a href="<?php echo esc_url($plugin_settingslink); ?>" target="_blank">
-                                        <button class="button woodp-deactivate"><i class="bi bi-gear-fill"></i></button>
+                                        <button type="button" class="button woodp-deactivate"><i class="bi bi-gear-fill"></i></button>
                                     </a>
                                 <?php } elseif ($is_installed) { ?>
                                     <button class="button woodp-activate" data-slug="<?php echo esc_attr($plugin_slug); ?>" data-path="<?php echo esc_attr($plugin_path); ?>"><i class="bi bi-check-circle-fill"></i></button>
@@ -68,7 +68,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div>
                         <a href="<?php echo esc_url($plugin['learn_more']); ?>" target="_blank">
-                                    <button class="button">Learn More</button>
+                                    <button type="button" class="button">Learn More</button>
                                 </a>
                         </div>
 

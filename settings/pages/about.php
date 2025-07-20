@@ -29,13 +29,13 @@ Direct Payments for WooCommerce lets you accept direct payments on your website 
 <div class="digages-woodp-help-btn-container">
 
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-<button class="digages-woodp-help-btn1">
+<button type="button" class="digages-woodp-help-btn1">
 Purchase PRO 
 </button>
 </a>
 
 <a href="./admin.php?page=digages-woodp-onboarding" target="_blank">
-<button class="button digages-woodp-help-btn2">
+<button type="button" class="button digages-woodp-help-btn2">
 
 <div class="digages-woodp-help-btn2-img">
 <?php
@@ -52,7 +52,7 @@ Run Setup Wizard
 </button>
 </a>
 <a href="https://digages.com/docs/" target="_blank">
-<button class="digages-woodp-help-button">
+<button type="button" class="digages-woodp-help-button">
 Docs
 </button>
 </a>
@@ -261,7 +261,7 @@ Other Plugins by Digages
     </div>
     <div>
       <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank">
-    <button class="digages-woodp-help-button">Leave a Review</button>
+    <button type="button" class="digages-woodp-help-button">Leave a Review</button>
     </a>
     </div>
 </div>
@@ -284,7 +284,7 @@ Other Plugins by Digages
     </div>
     <div>
     <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chef3u9" target="_blank">
-    <button class="digages-woodp-help-button">Visit Website</button></a>
+    <button type="button" class="digages-woodp-help-button">Visit Website</button></a>
     </div>
 </div>
 

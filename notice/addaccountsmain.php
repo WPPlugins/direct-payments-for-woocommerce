@@ -31,7 +31,7 @@ Click the <span class="digages-notice-blue">Add account</span> button to add you
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-woodp-onboarding"><button class="btn1">Continue Setup</button></a>
+<a href="admin.php?page=digages-woodp-onboarding"><button type="button" class="btn1">Continue Setup</button></a>
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-addaccountsmain">

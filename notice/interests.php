@@ -31,7 +31,7 @@ Select the features that interest you most. This helps us understand what matter
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-woodp-onboarding"><button class="btn1">Continue Setup</button></a>
+<a href="admin.php?page=digages-woodp-onboarding"><button type="button" class="btn1">Continue Setup</button></a>
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-interests">

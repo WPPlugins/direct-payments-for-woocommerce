@@ -183,7 +183,7 @@ else
         </div>
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
-                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: none;"> <button class="digages-onboard-addacnt-popup-save">Upgrade to PRO</button></a>
+                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: none;"> <button type="button" class="digages-onboard-addacnt-popup-save">Upgrade to PRO</button></a>
                 </div>
                 <div class="">
                     <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Close</button>

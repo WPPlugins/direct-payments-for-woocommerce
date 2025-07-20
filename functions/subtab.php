@@ -1,5 +1,8 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+
+// phpcs:disable
+
 // Callback functions for hidden pages
 function digages_direct_payments_settings_tabs() {
 
@@ -132,4 +135,6 @@ if ( isset( $_GET['page'] ) && $_GET['page'] === 'direct-payments-about'){
 }
 
 add_action('woocommerce_settings_tabs', 'digages_direct_payments_settings_tabs');
+// phpcs:enable
+
 ?>

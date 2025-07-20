@@ -63,11 +63,11 @@ for detailed instructions.
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-direct-payments"><button class="btn1">Manage Payments</button></a>
+<a href="admin.php?page=digages-direct-payments"><button type="button" class="btn1">Manage Payments</button></a>
 </div>
 <div class="">
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-<button class="btn2">
+<button type="button" class="btn2">
 <div>
 <?php
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
@@ -83,7 +83,7 @@ Buy PRO
 </button></a>
 </div>
 <div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button class="btn2">Leave a Review</button></a>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button type="button" class="btn2">Leave a Review</button></a>
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-firstpay">

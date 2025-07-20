@@ -42,10 +42,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
                 <?php wp_nonce_field('save_mobile_transfer_settings', 'mobile_transfer_nonce'); ?>
-                    <button class="digages-onboard-addacnt-popup-save" id="edit_mobile_account_button">Update</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-save" id="edit_mobile_account_button">Update</button>
                 </div>
                 <div class="">
-                    <button class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
                 </div>
         </div>
     </div>

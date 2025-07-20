@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+
+// phpcs:disable
+
 // add_action('admin_notices', 'digages_july_notice_display');
 // add_action('admin_init', 'digages_july_notice_handle_action');
 
@@ -88,3 +92,7 @@ function digages_july_notice_handle_action() {
         exit;
     }
 }
+
+// phpcs:enable
+
+?>

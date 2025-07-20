@@ -27,11 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <?php 
         if($cryptolimits > 0)
         {
-            echo '<button class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
+            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
         }
         else
         {
-            echo '<button class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="crypto">+ Add account</button>';
+            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="crypto">+ Add account</button>';
         }
 ?>  
 

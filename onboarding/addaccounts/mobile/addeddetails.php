@@ -27,11 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <?php 
         if($mobilelimits > 0)
         {
-            echo '<button class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
+            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
         }
         else
         {
-            echo '<button class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="mobile">+ Add account</button>';
+            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="mobile">+ Add account</button>';
         }
 ?>  
 

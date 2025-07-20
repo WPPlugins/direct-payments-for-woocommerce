@@ -66,10 +66,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <div class="digages-onboard-addacnt-popup-footer">
                 <div> 
         <?php wp_nonce_field('save_bank_transfer_settings', 'bank_transfer_nonce'); ?>
-                    <button class="digages-onboard-addacnt-popup-save" id="edit_bank_account_button">Update</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-save" id="edit_bank_account_button">Update</button>
                 </div>
                 <div class="">
-                    <button class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Cancel</button>
                 </div>
         </div>
     </div>

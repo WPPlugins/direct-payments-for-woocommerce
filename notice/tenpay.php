@@ -69,10 +69,10 @@ Need help? See
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chcfc87" target="_blank"><button class="btn1">Get $10 Coupon</button></a>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chcfc87" target="_blank"><button type="button" class="btn1">Get $10 Coupon</button></a>
 </div>
 <div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button class="btn2">Leave a Review</button></a>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button type="button" class="btn2">Leave a Review</button></a>
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-tenpay">

@@ -168,7 +168,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
     <!-- Continue button -->
 
 <div>
-    <button class="digages-onboard-continuebtn" data-page='methods'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn" data-page='methods'>Continue</button>
 </div> 
     
 
