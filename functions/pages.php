@@ -73,5 +73,10 @@ function digages_about_page_callback() {
     include_once(plugin_dir_path(__FILE__) . '../settings/pages/about.php');
 }
  
+function digages_messages_page_callback() {
+    digages_direct_payments_page_content();
+    include_once(plugin_dir_path(__FILE__) . '../settings/pages/messages.php');
+}
+ 
 
 ?>

@@ -16,6 +16,9 @@ function digages_direct_payments_register_hidden_pages() {
 
     // About Payments page
     add_submenu_page(null, 'Help', 'Help', 'manage_woocommerce', 'direct-payments-about', 'digages_about_page_callback');
+
+    // message Payments page
+    add_submenu_page(null, 'Messages', 'Messages', 'manage_woocommerce', 'direct-payments-messages', 'digages_messages_page_callback');
  
 }
 add_action('admin_menu', 'digages_direct_payments_register_hidden_pages');

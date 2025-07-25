@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
 
     // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.1.1', 'all');
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.1.3', 'all');
       
   
 // Fetch saved bank accounts from the database or settings
@@ -48,7 +48,8 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     }
     
     // Display success message
-     echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+          echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+ 
 }
 ?>
 

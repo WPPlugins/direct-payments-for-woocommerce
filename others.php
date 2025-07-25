@@ -165,6 +165,65 @@ if ($uploaded_file) {
     }
 }
 
+//Do action when screenshot is skipped
+
+
+// Hook to handle the AJAX requests for both logged-in and non-logged-in users
+add_action('wp_ajax_digages_upload_screenshot_skip', 'digages_upload_screenshot_and_update_order_skip');
+add_action('wp_ajax_nopriv_digages_upload_screenshot_skip', 'digages_upload_screenshot_and_update_order_skip');
+
+function digages_upload_screenshot_and_update_order_skip() {
+    // Check if the required POST parameters are set
+    if (isset($_POST['order_id']) && isset($_POST['payment_method_title'])) {    
+            
+        check_ajax_referer('digages_send_p2p_confirmation', 'nonce');     
+        // The uploaded file 
+        
+        // Sanitize the input data
+        $order_id = intval($_POST['order_id']);
+        $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
+        $Ord_status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : '';  // "on-hold"
+
+        // Load the WooCommerce order
+        $order = wc_get_order($order_id);
+
+        if ($order) {
+            // Check if the status is valid before setting it
+            if (!empty($Ord_status)) {
+                if (in_array('wc-' . $Ord_status, array_keys(wc_get_order_statuses()))) {
+                    if ($order->get_status() !== $Ord_status) {
+                        $order->set_status($Ord_status);
+                    }
+                }
+            }
+
+            // Update the payment method title
+            $order->set_payment_method_title($payment_method_title); 
+             
+
+            // Save the updated order
+            $order->save();
+
+            // Prepare the response with a redirect URL
+            $order_key = $order->get_order_key();
+            $checkout_url = wc_get_page_permalink('checkout');
+            $redirect_url = $checkout_url . '/order-received/' . $order_id . '/?key=' . $order_key;
+
+            // Send a success response with the redirect URL
+            wp_send_json_success(array(
+                'redirect' => $redirect_url
+            ));
+        } else {
+            // Order not found
+            wp_send_json_error('Order not found');
+        }
+    } else {
+        // Missing required parameters
+        wp_send_json_error('Missing order ID or payment method title');
+    }
+}
+
+
 
 
 //send bank transfer email

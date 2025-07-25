@@ -342,24 +342,9 @@ if ($firstHalf === $secondHalf) {
 $final_string = implode(' | ', $results);
 
 // Continue with processing $uploaded_url
-
-// error_log('details:'.$paymentdetailsmain);
-// error_log('upload:'.$uploaded_url);
-add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update the post meta with the payment details
-
-// 
-
-
-// $paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
-// $uploaded_url = get_post_meta($order_id, '_screenshot_file', true);
  
-// // Continue with processing $uploaded_url
-
-// // error_log('details:'.$paymentdetailsmain);
-// // error_log('upload:'.$uploaded_url);
-// add_post_meta($order_id, '_digages_paymentdetails', $paymentdetailsmain); // Update the post meta with the payment details
-
-
+add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update the post meta with the payment details
+ 
  
 // Clean the currency - extract only the first symbol
 $clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
@@ -455,6 +440,8 @@ wp_send_json_error('Invalid data provided.');
 
 wp_die();// Terminate the script
 }
+
+
 
 // Add P2P Customer Details to the Customer Email
 add_filter('woocommerce_email_order_meta', 'digages_add_p2p_cusdetails_to_email', 20, 3);

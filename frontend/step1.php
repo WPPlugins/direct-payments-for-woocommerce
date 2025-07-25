@@ -217,7 +217,7 @@ $firstActiveTab = 'p2p'; // Set active tab to P2P if both bank and mobile are no
 <?php if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'bank' ? 'show active' : ''; ?>" id="bank" role="tabpanel" aria-labelledby="tab-bank">
 <div class="ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the bank account details below</div>
-<select id="bankTransferSelect" class="form-select" hidden></select> 
+<div style="display: none !important;"><select id="bankTransferSelect" class="form-select" hidden></select> </div>
 <div id="hidden-payment-container">   
 <div class="text-start bankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'btemail.php');?> </div>
 <div class="text-start custbankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custbtemail.php');?> </div>
@@ -242,7 +242,7 @@ echo 'After making the payment, make sure you take a screenshot or save your rec
 <?php if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'mobile' ? 'show active' : ''; ?>" id="mobile" role="tabpanel" aria-labelledby="tab-mobile">
 <div class="text-center ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the mobile money account details below</div>
-<select id="mobileMoneySelect" class="form-select" hidden></select>
+<div style="display: none !important;"><select id="mobileMoneySelect" class="form-select" hidden></select></div>
 <div id="hidden-payment-container">   
 <div class="text-start mmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'mmemail.php');?> </div>
 <div class="text-start custmmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custmmemail.php');?> </div>
@@ -268,7 +268,7 @@ echo 'After making the payment, make sure you take a screenshot or save your rec
 <?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
 <div class="tab-pane <?php echo $firstActiveTab === 'crypto' ? 'show active' : ''; ?>" id="crypto" role="tabpanel" aria-labelledby="tab-crypto">
 <div class="text-center ppsj trstxt">Transfer equivalent of <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the wallet address below </div>
-<select id="cryptoMoneySelect" class="form-select" hidden></select>
+<div style="display: none !important;"><select id="cryptoMoneySelect" class="form-select" hidden></select></div>
 <div id="hidden-payment-container">   
 <div class="text-start cet digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'cremail.php');?> </div>
 <div class="text-start custcrt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custcremail.php');?> </div>
@@ -389,7 +389,7 @@ echo 'After making the payment, make sure you take a screenshot or save your rec
 }
 } ?>
 </div>
-<div class="colt text-center kfls"> 
+<div class="colt text-center kfls digages-check-skip-success"> 
 <button type="button" class="ppopbtn" id="nextToStep2">I have sent the money</button>
 </div>
 <div class="colt text-center kllftyesp d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> Change payment method</span></div>
@@ -404,7 +404,7 @@ wp_enqueue_script(
 'digages-pop-copy-script', // Handle
 plugin_dir_url(__FILE__) . 'popcopy.js', // Path to your script
 array('jquery'), // Dependencies
-'2.1.1', // Version number
+'2.1.3', // Version number
 true // Load in footer
 );
 

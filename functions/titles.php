@@ -11,6 +11,7 @@ function digages_plugin_custom_admin_title( $admin_title, $title ) {
         'direct-payments-cryptocurrency' => 'Cryptocurrency Settings',
         'direct-payments-p2p' => 'Peer-to-peer Settings',
         'direct-payments-about' => 'Help Center - Direct Payments For Woocommerce Settings',
+        'direct-payments-messages' => 'Messages - Direct Payments For Woocommerce Settings',
         'wc-settings&tab=checkout&section=digages_direct_payments' => 'Direct Payments For Woocommerce Settings',
         'direct-payments' => 'Orders - Direct Payments For Woocommerce Settings',
         'direct-payments&status=wc-processing' => 'Processing Orders - Direct Payments For Woocommerce Settings',

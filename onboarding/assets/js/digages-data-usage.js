@@ -1,7 +1,9 @@
 jQuery(document).ready(function($) {
-    $('.digages-onboard-checkbox-containerdataus input[type="checkbox"]').on('change', function() {
+    // This works even if the element is added dynamically
+    $(document).on('change', '#digages_data_usage_checkbox', function() {
+        
         let data_usage = $(this).is(':checked') ? 'yes' : 'no';
-
+        
         $.ajax({
             url: digages_ajax.ajax_url,
             type: 'POST',

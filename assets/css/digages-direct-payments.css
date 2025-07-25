@@ -2544,6 +2544,9 @@ padding-left: 4px;
     margin-left: -24px !important;
     position: fixed !important;
     padding: 0 0 0 30px;
+    top: 0;
+    padding-top: 30px !important;
+    padding-bottom: 5px !important;
     height: 60px;
     background: #fff;
     font-weight: 600;
@@ -2555,3 +2558,8 @@ padding-left: 4px;
 
 }
 
+
+.digages-woodp-order-amount-simplified
+{
+    display: none !important;
+}

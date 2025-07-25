@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.1.1
+Version: 2.1.3
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -106,6 +106,9 @@ function digages_plugin_on_activation() {
     update_option('digages_wdpp_data_usage', 'yes'); 
     update_option('digages_wdpp_onboard_interest', 'none'); 
     add_option('digages_plugin_onboarding_redirect', true);
+
+    add_option('digages_wdpp_data_usage_second', 'no');
+    add_option('digages_wdpp_optional_proof', 'no');
 }
 register_activation_hook(__FILE__, 'digages_plugin_on_activation');
 
@@ -166,6 +169,15 @@ add_action('admin_notices', 'digages_july_notice_display');
 add_action('admin_init', 'digages_july_notice_handle_action');
 include_once(plugin_dir_path(__FILE__) . 'ads/usa/main.php');
 
+//Help improve Ads
+add_action('admin_notices', 'digages_data_usage_notice_help_improve');
+add_action('admin_init', 'digages_handle_data_usage_actions_help_improve');
+include_once(plugin_dir_path(__FILE__) . 'ads/others/help-improve.php');
+
+//Help improve Ads
+add_action('admin_notices', 'digages_optional_proof_notice_optional_proof');
+add_action('admin_init', 'digages_handle_optional_proof_actions_optional_proof');
+include_once(plugin_dir_path(__FILE__) . 'ads/others/optional-proof.php');
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

@@ -134,6 +134,14 @@ function digages_direct_payments_gateway_init() {
                         'default' => 'no', 
                         'disabled' => true,
                     ),
+                'enable_payment_proof' => array(
+                        'type' => 'checkbox',
+                        'label' => 'Collect payment proof from customers',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to make payment proof upload optional.',
+                        'default' => 'yes', 
+                        'disabled' => true,
+                        'class' => 'digages_enable_payment_proof'
+                    ),
                         'accent_color' => array(
                         'title' => 'Accent Color',
                         'type' => 'color',

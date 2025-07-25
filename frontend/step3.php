@@ -1,6 +1,16 @@
 <?php
  if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
+ 
+$successheading = get_option('digages_popup_messages_title');
+$successheading = !empty($successheading) ? $successheading : 'Success! Your payment proof has been submitted.';
+
+$instruction = get_option('digages_popup_messages_instructions');
+// If it's empty or null, use a default
+$instruction = !empty($instruction) ? $instruction : 'We’ll confirm your payment soon and start processing your order. The receipt will be sent to [Customer_email]';
+// Replace placeholder with HTML
+$instruction = str_replace('[Customer_email]', '<span class="links"><span class="tumaz_displayEmail"></span></span>', $instruction);
+
 ?>
 <div class="conta step digage_stylenone" id="step3"><!-- side bar -->
 <div class="rowt rowt-colts-auto"><!-- side tab -->
@@ -131,8 +141,8 @@ echo esc_html($activePaymentMethod);
 <div class="ppsj trstxt2e">
 <i class="bi bi-check-circle-fill"></i>
 </div> 
-<div class="ppsj23">Success! Your payment proof has been submitted.</div> 
-<div class="ppsj24">We’ll confirm your payment soon and start processing your order. The receipt will be sent to <span class="links"><span class="tumaz_displayEmail"></span></span></div> 
+<div class="ppsj23"><?php echo wp_kses_post( $successheading ); ?></div> 
+<div class="ppsj24"><?php echo wp_kses_post( $instruction ); ?></div> 
 </div> 
 <div class="colt text-center kfls"><!-- Navigation Buttons for Step 2 --> 
 <button type="button" class="ppopbtnq6 digageclosepop" id="nextToStepm3">Close Window</button></div>

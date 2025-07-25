@@ -35,7 +35,8 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     }
     
     // Display success message
-     echo '<div class="updated notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+          echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
+ 
 }
 ?>
 
