@@ -28,7 +28,7 @@ wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
 array('jquery'), // Dependencies
-'2.1.3', // Version number
+'2.1.4', // Version number
 true // Load in footer
 ); 
  

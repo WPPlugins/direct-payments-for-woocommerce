@@ -14,14 +14,14 @@ wp_enqueue_script(
     'digages-admin-script-onboaard-overlaywait',
     plugin_dir_url(__FILE__) . 'onboading/assets/js/overlaywait.js',
     array('jquery'), 
-    '2.1.3', 
+    '2.1.4', 
     true
 );
     wp_enqueue_script(
         'digages-admin-script-allpages',
         plugin_dir_url(__FILE__) . 'onboarding/assets/js/allpages.js',
         array('jquery'), 
-        '2.1.3', 
+        '2.1.4', 
         true
     );
 
