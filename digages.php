@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.1.4
+Version: 2.2.0
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -15,6 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 ob_start(); // Start output buffering
+
+include_once(plugin_dir_path(__FILE__) . 'functions/allcrypto.php'); //this line adds the wordpress enqueue 
+include_once(plugin_dir_path(__FILE__) . 'functions/cryptofiat.php'); //this line adds the wordpress enqueue 
+include_once(plugin_dir_path(__FILE__) . 'functions/cryptoidsymbol.php'); //this line adds the wordpress enqueue 
+include_once(plugin_dir_path(__FILE__) . 'functions/cryptpopamount.php'); //this line adds the wordpress enqueue 
 
 include_once(plugin_dir_path(__FILE__) . 'functions/enqueue.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/frontadminenqueue.php'); //this line adds the wordpress enqueue function
@@ -105,7 +110,7 @@ function digages_custom_completed_order_email_subject($subject, $order) {
 // Hook for plugin activation
 function digages_plugin_on_activation() {
     
-    $current_version = '2.1.4'; // your plugin's current version
+    $current_version = '2.2.0'; // your plugin's current version
     update_option('digages_woodp_option_plugin_version', $current_version);
 
     update_option('digages_wdpp_data_usage', 'yes'); 
@@ -113,7 +118,7 @@ function digages_plugin_on_activation() {
     add_option('digages_plugin_onboarding_redirect', true);
 
     add_option('digages_wdpp_data_usage_second', 'no');
-    add_option('digages_wdpp_optional_proof', 'no');
+    add_option('digages_wdpp_optional_managecurrency', 'no');
 }
 register_activation_hook(__FILE__, 'digages_plugin_on_activation');
 
@@ -123,10 +128,10 @@ add_action('admin_init', 'digages_plugin_redirect_on_activation');
 
 include_once(plugin_dir_path(__FILE__) . 'onboarding/main.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/allpages.php'); //this line adds the wordpress enqueue function
-include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/bank.php'); //this line adds the wordpress enqueue function
-include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/crypto.php'); //this line adds the wordpress enqueue function
-include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/mobile.php'); //this line adds the wordpress enqueue function
-include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/p2p.php'); //this line adds the wordpress enqueue function
+// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/bank.php'); //this line adds the wordpress enqueue function
+// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/crypto.php'); //this line adds the wordpress enqueue function
+// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/mobile.php'); //this line adds the wordpress enqueue function
+// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/p2p.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/save-methods.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/data-usage.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/save-interests.php'); //this line adds the wordpress enqueue function
@@ -183,6 +188,124 @@ include_once(plugin_dir_path(__FILE__) . 'ads/others/help-improve.php');
 add_action('admin_notices', 'digages_optional_proof_notice_optional_proof');
 add_action('admin_init', 'digages_handle_optional_proof_actions_optional_proof');
 include_once(plugin_dir_path(__FILE__) . 'ads/others/optional-proof.php');
+
+
+//Currency management AJAX handlers
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/currencies/functions.php');
+
+
+include_once(plugin_dir_path(__FILE__) . 'frontend/realtime-currency.php');
+
+add_action('init', 'digages_schedule_rate_updates'); 
+include_once(plugin_dir_path(__FILE__) . 'settings/pages/currencies/rate-autoupdate.php');
+
+
+add_action('init', 'digages_check_and_fix_accounts_once'); 
+include_once(plugin_dir_path(__FILE__) . 'functions/missing-payment-options.php'); // sets custom page titles for all the admin 
+include_once(plugin_dir_path(__FILE__) . 'frontend/realtime-currency.php');
+
+
+
+// Get currency symbols
+function digages_woodp_get_currency_symbol($currency_code) {
+    if (!function_exists('get_woocommerce_currency_symbol')) {
+        return $currency_code;
+    }
+    return get_woocommerce_currency_symbol($currency_code);
+}
+
+
+
+ 
+/**
+ * Create or update the digages_fiat_currencies option with WooCommerce default currency
+ * This function runs on both plugin activation and update
+ */
+function digages_create_fiat_currencies_option() {
+    // Get the existing option
+    $existing_option = get_option('digages_fiat_currencies', '');
+    
+    // Check if option doesn't exist or is empty
+    if (empty($existing_option)) {
+        // Get WooCommerce default currency, fallback to 'USD' if WooCommerce is not active
+        $default_currency = 'USD';
+        
+        if (function_exists('get_woocommerce_currency')) {
+            $default_currency = get_woocommerce_currency();
+        } elseif (class_exists('WC')) {
+            $default_currency = get_option('woocommerce_currency', 'USD');
+        }
+        
+        // Create the serialized array with the default currency
+        $fiat_currencies = array($default_currency);
+        
+        // Add or update the option
+        update_option('digages_fiat_currencies', $fiat_currencies);
+        
+        // Optional: Log the action for debugging
+        if (WP_DEBUG) {
+           // error_log('digages_fiat_currencies option created/updated with currency: ' . $default_currency);
+        }
+    }
+}
+
+/**
+ * Plugin activation hook
+ */
+function digages_plugin_activate() {
+    digages_create_fiat_currencies_option();
+    
+    // Flush rewrite rules if needed
+    flush_rewrite_rules();
+}
+
+/**
+ * Plugin update/upgrade hook
+ */
+function digages_plugin_update() {
+    digages_create_fiat_currencies_option();
+}
+
+// Hook the functions to WordPress actions
+register_activation_hook(__FILE__, 'digages_plugin_activate');
+
+// For plugin updates, you can use the upgrader_process_complete hook
+add_action('upgrader_process_complete', function($upgrader_object, $options) {
+    // Check if this is a plugin update and it's our plugin
+    if ($options['action'] == 'update' && $options['type'] == 'plugin') {
+        // Get the plugin basename (adjust this to your actual plugin file)
+        $our_plugin = plugin_basename(__FILE__);
+        
+        if (isset($options['plugins'])) {
+            foreach ($options['plugins'] as $plugin) {
+                if ($plugin == $our_plugin) {
+                    digages_plugin_update();
+                    break;
+                }
+            }
+        }
+    }
+}, 10, 2);
+
+// Alternative method for updates using version checking
+add_action('plugins_loaded', function() {
+    $plugin_version = '2.2.0'; // Set your current plugin version
+    $stored_version = get_option('digages_plugin_version', '0.0.0');
+    
+    if (version_compare($stored_version, $plugin_version, '<')) {
+        digages_plugin_update();
+        update_option('digages_plugin_version', $plugin_version);
+    }
+});
+
+/**
+ * Helper function to manually trigger the option creation (for testing)
+ * You can call this function from anywhere in your code if needed
+ */
+function digages_force_create_fiat_option() {
+    delete_option('digages_fiat_currencies'); // Remove existing option
+    digages_create_fiat_currencies_option(); // Recreate it
+}
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

@@ -1,3 +1,4 @@
+
 // Function to monitor WooCommerce order total and split into currency and amount
 function monitorOrderTotal() {
     // Function to extract and update the values
@@ -109,3 +110,5 @@ function monitorOrderTotal() {
   } else {
     monitorOrderTotal();
   }
+
+

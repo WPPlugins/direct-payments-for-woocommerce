@@ -35,13 +35,15 @@ function digages_save_p2p_account() {
     $p2p_accounts = get_option('digages_direct_p2p_accounts', array());
 
     // Sanitize and prepare p2p account data
-    if (isset($_POST['p2p_name']) && isset($_POST['account_name']) && isset($_POST['account_id']) ) {
+    if (isset($_POST['p2p_name']) && isset($_POST['account_name']) && isset($_POST['account_id']) && isset($_POST['p2p_currency']) && isset($_POST['p2p_country']) ) {
 
         // Unsplash before sanitizing
         $new_account = array(
             'p2p_name'     => sanitize_text_field(wp_unslash($_POST['p2p_name'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'account_id'=> sanitize_text_field(wp_unslash($_POST['account_id'])),
+            'p2p_currency'     => sanitize_text_field(wp_unslash($_POST['p2p_currency'])),
+            'p2p_country' => array_map('sanitize_text_field', wp_unslash($_POST['p2p_country'])),
             'account_type' => isset($_POST['account_type']) ? sanitize_text_field(wp_unslash($_POST['account_type'])) : '',
             'enabled'       => 1 // Default enabled
         );
@@ -75,12 +77,14 @@ function digages_edit_p2p_account() {
     }
 
     // Sanitize and prepare updated account data
-    if (isset($_POST['p2p_name']) && isset($_POST['account_name']) && isset($_POST['account_id']) ) {
+    if (isset($_POST['p2p_name']) && isset($_POST['account_name']) && isset($_POST['account_id']) && isset($_POST['p2p_currency']) && isset($_POST['p2p_country']) ) {
 
         // Unsplash before sanitizing
         $updated_account = array(
             'p2p_name'     => sanitize_text_field(wp_unslash($_POST['p2p_name'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
+            'p2p_currency'     => sanitize_text_field(wp_unslash($_POST['p2p_currency'])),
+            'p2p_country' => array_map('sanitize_text_field', wp_unslash($_POST['p2p_country'])),
             'account_id'=> sanitize_text_field(wp_unslash($_POST['account_id'])),'account_type' => isset($_POST['account_type']) ? sanitize_text_field(wp_unslash($_POST['account_type'])) : '',
             'enabled'       => isset($p2p_accounts[$index]['enabled']) ? $p2p_accounts[$index]['enabled'] : 1
         );

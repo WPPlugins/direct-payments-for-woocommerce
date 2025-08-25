@@ -13,6 +13,8 @@ jQuery(document).ready(function($) {
         $('#mobile_name').val(account.mobile_name);
         $('#account_namem').val(account.account_name);
         $('#phone_numberm').val(account.phone_number); 
+        $('#mobile_currency').val(account.mobile_currency);
+        $('#mobile_country').val(account.mobile_country);
     }
 
     // Client-side form validation (utility function, no delegation)
@@ -34,6 +36,8 @@ jQuery(document).ready(function($) {
             action: action === 'edit' ? 'edit_mobile_account' : 'save_mobile_account',
             mobile_name: $('#mobile_name').val(),
             account_name: $('#account_namem').val(),
+            mobile_currency: $('#mobile_currency').val(),
+            mobile_country: $('#mobile_country').val(),
             phone_number: $('#phone_numberm').val(), 
             index: index,
             mobile_transfer_nonce: mobileTransferData.nonce // Use localized nonce

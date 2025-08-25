@@ -11,6 +11,8 @@ jQuery(document).ready(function($) {
     // Populate form fields with account data for editing (utility function, no delegation)
     function populateForm(account) {
         $('#bank_name').val(account.bank_name);
+        $('#bank_currency').val(account.bank_currency);
+        $('#bank_country').val(account.bank_country);
         $('#account_name').val(account.account_name);
         $('#account_number').val(account.account_number);
         $('#sort_code').val(account.sort_code);
@@ -21,7 +23,7 @@ jQuery(document).ready(function($) {
 
     // Client-side form validation (utility function, no delegation)
     function validateForm() {
-        const requiredFields = ['#bank_name', '#account_name', '#account_number'];
+        const requiredFields = ['#bank_name', '#account_name', '#account_number', '#bank_currency', '#bank_country'];
         let isValid = true;
         requiredFields.forEach(function(field) {
             if (!$(field).val()) {
@@ -37,6 +39,8 @@ jQuery(document).ready(function($) {
         const accountData = {
             action: action === 'edit' ? 'edit_bank_account' : 'save_bank_account',
             bank_name: $('#bank_name').val(),
+            bank_currency: $('#bank_currency').val(),
+            bank_country: $('#bank_country').val(),
             account_name: $('#account_name').val(),
             account_number: $('#account_number').val(),
             sort_code: $('#sort_code').val(),

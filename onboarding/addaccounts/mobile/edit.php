@@ -1,8 +1,10 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) { exit; }
+if ( ! defined( 'ABSPATH' ) ) { exit; } 
+
+// Get all mobile accounts 
 ?>
-<div class="digages-onboard-addacnt-popup-container-adjust">
-<div class="digages-onboard-addacnt-popup-overlay"></div>
+<div class="digages-onboard-addacnt-popup-container-adjustw">
+<div class="digages-onboard-addacnt-popup-overlay" data-target="editmobile"></div>
     
     <div class="digages-onboard-addacnt-popup-container" id="editmobile">
         <div class="digages-onboard-addacnt-popup-header">
@@ -15,6 +17,20 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 </div>
         </div>
         <div class="digages-onboard-addacnt-popup-content"> 
+
+            <!-- currency -->
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Currency <span class="digages-onboard-addacnt-popup-required-red">*</span></span> 
+
+                <select id="edit_mobile_currency" name="mobile_currency" class="digages_general_form_selects">                    
+                <?php foreach ($currencies as $currency): ?>
+                    <option value="<?php echo esc_attr($currency); ?>">
+                        <?php echo esc_html($all_currencies[$currency] . ' (' . $currency . ')'); ?>
+                    </option>
+                <?php endforeach; ?>
+                </select>
+            </div>
+            
             <!-- currency -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Mobile Money Provider <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
@@ -34,6 +50,20 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Phone Number <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_phone_numberm" name="phone_number" />
             </div>
+
+            <!-- currency -->
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Countries <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
+                       
+                        <select id="edit_mobile_country" name="mobile_country[]" multiple="multiple" class="digages_general_form_selects">
+                    <option value="all">All countries</option>
+                    <?php foreach ($countries as $code => $name) : ?>
+                        <option value="<?php echo esc_attr($code); ?>"><?php echo esc_html($name); ?></option>
+                    <?php endforeach; ?>
+                    </select>  
+                <span class="digages-onboard-addacnt-popup-input-containtxt">Select countries where this account is available</span>
+            </div>
+             
 
             
             <div class="digages-onboard-addacnt-popup-input-containpdm"></div>

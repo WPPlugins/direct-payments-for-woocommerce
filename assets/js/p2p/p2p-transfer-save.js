@@ -14,6 +14,8 @@ jQuery(document).ready(function($) {
         $('#account_namep').val(account.account_name);
         $('#account_id').val(account.account_id);
         $('#account_type').val(account.account_type); 
+        $('#p2p_currency').val(account.p2p_currency);
+        $('#p2p_country').val(account.p2p_country);
     }
 
     // Client-side form validation (utility function, no delegation)
@@ -36,6 +38,8 @@ jQuery(document).ready(function($) {
             p2p_name: $('#p2p_name').val(),
             account_name: $('#account_namep').val(),
             account_id: $('#account_id').val(),
+            p2p_currency: $('#p2p_currency').val(),
+            p2p_country: $('#p2p_country').val(),
             account_type: $('#account_type').val(), 
             index: index,
             p2p_transfer_nonce: p2pTransferData.nonce // Use localized nonce

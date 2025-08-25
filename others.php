@@ -11,8 +11,7 @@ function digages_update_order_status() {
     check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
 
         $order_id = isset($_POST['order_id']) ? sanitize_text_field(wp_unslash($_POST['order_id'])) : '';
-        $status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : ''; 
-
+        $status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : '';  
         //error_log('Updating order status for order ID ' . $order_id . ' to ' . $status);
 
         // Load the WooCommerce order
@@ -21,7 +20,7 @@ function digages_update_order_status() {
         //error_log('Order object: ' . var_export($order, true));
 
         if ($order) {
-            try {
+            try { 
                 // Update the order status
                 $order->update_status($status, 'Order status updated via AJAX.');
                 $order->save(); // Save the changes to the order

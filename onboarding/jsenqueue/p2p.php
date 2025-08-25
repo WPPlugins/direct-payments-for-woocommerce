@@ -14,10 +14,10 @@ function digages_enqueue_woodp_onboarding_p2p_scripts() {
      
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.1.4', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.2.0', true);
      
         // Enqueue p2p transfer JavaScript for the modal
-        wp_enqueue_script('p2p-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-edit.js', array('jquery'), '2.1.4', true);
+        wp_enqueue_script('p2p-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-edit.js', array('jquery'), '2.2.0', true);
 
         $saved_p2p_accounts = get_option('digages_direct_p2p_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -29,12 +29,12 @@ function digages_enqueue_woodp_onboarding_p2p_scripts() {
             'savedp2pAccounts' => wp_json_encode($saved_p2p_accounts) // Add saved P2P accounts to the localized object
         ));
  
-
+         
         wp_enqueue_script(
             'p2p-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.1.4',
+            '2.2.0',
             true // Load in the footer.
         );
 

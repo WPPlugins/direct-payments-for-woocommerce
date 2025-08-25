@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", function () {
         fetch(digages_admin_ajax.ajax_url + "?action=digages_load_page&digages_page=" + page)
             .then(response => response.text())
             .then(data => {
-                document.getElementById("digages-content").innerHTML = data; 
-                
+                document.getElementById("digages-content").innerHTML = data;  
+                digagesInitSelects(); // <--- re-run here
                 // Only save the page if it's not already loading from saved state
                 if (!window.digages_initial_load) {
                     savePage(page);

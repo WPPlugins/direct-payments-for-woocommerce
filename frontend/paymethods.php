@@ -2,133 +2,304 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 add_action('wp_ajax_digages_fetch_payment_methods', 'digages_fetch_payment_methods');
 add_action('wp_ajax_nopriv_digages_fetch_payment_methods', 'digages_fetch_payment_methods'); // For non-logged-in users
-function digages_fetch_payment_methods() {
-// Fetch the WooCommerce cart total and currency
-$cart_total = WC()->cart->get_total();
-$currency = get_woocommerce_currency();
-$image_url = plugins_url('../assets/img/copy.svg', __FILE__);
-$cart_total_float = WC()->cart->get_cart_contents_total();
-// Fetch the bank, mobile money, and P2P payments options from the database
-$bankTransfers = get_option('digages_direct_bank_accounts', []);
-$mobileMoney = get_option('digages_direct_mobile_accounts', []);
-$cryptoMoney = get_option('digages_direct_crypto_accounts', []);
-$p2pPayments = get_option('digages_direct_p2p_accounts', []); 
-// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-// Transform bank transfers data
-$formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $bankTransfers) {
-// Determine which wrapper to use based on availability of sort code, iban, or swift
-$wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'btssr3' : 'btssr4';
-$outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
-$details = '<div class="' . $outerwrapperClass . '"><div class="' . $wrapperClass . '">
-<div class="rowt">
-<div class="colt-7">
-<div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">BANK NAME</div>
-<div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div>
-</div>
-</div>';
-// Only add the "Change" button if more than one record exists in bank transfers
-if (count($bankTransfers) > 1) {
-$details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">Change</span></div>';
-}
-$details .= '</div>
- <div class="colt tlks">
- <div class="rowt rowt-colts-1">
- <div class="colt bdttcxt">ACCOUNT NUMBER</div>
- <div class="colt bdttcxtw">
- <div class="rowt digagescopybank-container account-container">
- <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
- <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
- </div>
- </div>
- </div>
- </div>
- <div class="colt tlks">
- <div class="rowt rowt-colts-1">
- <div class="colt bdttcxt">AMOUNT</div>
- <div class="colt bdttcxtw">
- <div class="rowt digagescopybank-container account-container">
- <div class="colt-10 ">
- <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagestext-to-copybank accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
- <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
- </div>
- </div>
- </div>
- </div>
- <div class="colt tlks">
- <div class="rowt rowt-colts-1">
- <div class="colt bdttcxt">ACCOUNT NAME</div>
- <div class="colt bdttcxtw accntnamv">' . ($item['account_name'] ?? '') . '</div> 
- </div>
- </div>';
-// Append conditional details for sort code, iban, swift
-$conditionalDetails = '';
-if (!empty($item['sort_code'])) {
-$conditionalDetails .= '
-<div class="colt tlks">
-<div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">SORT CODE</div>
-<div class="colt bdttcxtw">
-<div class="rowt digagescopybank-container">
-<div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
-<div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
-</div>
-</div>
-</div>
-</div>';
+
+
+
+// Add this function after your existing digages_filter_by_country function
+function digages_prioritize_by_currency($items, $user_country, $currency_field, $country_currency_map) {
+    // Get user's currency based on their country
+    $user_currency = isset($country_currency_map[$user_country]) ? $country_currency_map[$user_country] : null;
+    
+    if (!$user_currency) {
+        // If no currency mapping found, return items as-is
+        return $items;
+    }
+    
+    // Separate items that match user's currency from those that don't
+    $matching_currency = [];
+    $other_items = [];
+    
+    foreach ($items as $item) {
+        $item_currency = isset($item[$currency_field]) ? $item[$currency_field] : null;
+        
+        if ($item_currency && strtoupper($item_currency) === strtoupper($user_currency)) {
+            $matching_currency[] = $item;
+        } else {
+            $other_items[] = $item;
+        }
+    }
+    
+    // Return matching currency items first, then others
+    return array_merge($matching_currency, $other_items);
 }
 
-if (!empty($item['iban'])) {
-$conditionalDetails .= '
-<div class="colt tlks">
-<div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">IBAN</div>
-<div class="colt bdttcxtw">
-<div class="rowt digagescopybank-container account-container">
-<div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
-<div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
-</div>
-</div>
-</div>
-</div>';
-}
-if (!empty($item['bic_swift'])) {
-$conditionalDetails .= '
-<div class="colt tlks">
-<div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">BIC/SWIFT</div>
-<div class="colt bdttcxtw">
-<div class="rowt digagescopybank-container account-container">
-<div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
-<div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
-</div>
-</div>
-</div>
-</div>';
-}
-if (!empty($item['routing_number'])) {
-$conditionalDetails .= '
-<div class="colt tlks">
-<div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">Routing Number</div>
-<div class="colt bdttcxtw">
-<div class="rowt digagescopybank-container account-container">
-<div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
-<div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
-</div>
-</div>
-</div>
-</div>';
-}
-// Combine all details
-return [
-'id' => uniqid(),
-'name' => $item['bank_name'] ?? '',
-'details' => $details . $conditionalDetails . '</div></div>' // closing wrapper div
- ];
-}, $bankTransfers);
-// Transform mobile money data
-$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $mobileMoney) {
+// Modified version of your digages_fetch_payment_methods function
+function digages_fetch_payment_methods() {
+    // Fetch the WooCommerce cart total and currency
+    $cart_total = WC()->cart->get_total();
+    $currency = get_woocommerce_currency();
+    $image_url = plugins_url('../assets/img/copy.svg', __FILE__);
+    $cart_total_float = WC()->cart->get_cart_contents_total();
+
+    $user_country = 'Unknown';
+    $customer = WC()->customer;
+
+    if ( $customer ) {
+        // Try billing country first
+        $billing_country = $customer->get_billing_country();
+        if ( !empty( $billing_country ) ) {
+            $user_country = $billing_country;
+        } else {
+            // Fallback to shipping country
+            $shipping_country = $customer->get_shipping_country();
+            if ( !empty( $shipping_country ) ) {
+                $user_country = $shipping_country;
+            }
+        }
+    }
+
+    // Add your currency-country mapping
+    $country_currency_map = array(
+        'AD' => 'EUR', 'AE' => 'AED', 'AF' => 'AFN', 'AG' => 'XCD', 'AI' => 'XCD',
+        'AL' => 'ALL', 'AM' => 'AMD', 'AO' => 'AOA', 'AQ' => 'USD', 'AR' => 'ARS',
+        'AS' => 'USD', 'AT' => 'EUR', 'AU' => 'AUD', 'AW' => 'AWG', 'AX' => 'EUR',
+        'AZ' => 'AZN', 'BA' => 'BAM', 'BB' => 'BBD', 'BD' => 'BDT', 'BE' => 'EUR',
+        'BF' => 'XOF', 'BG' => 'BGN', 'BH' => 'BHD', 'BI' => 'BIF', 'BJ' => 'XOF',
+        'BL' => 'EUR', 'BM' => 'BMD', 'BN' => 'BND', 'BO' => 'BOB', 'BQ' => 'USD',
+        'BR' => 'BRL', 'BS' => 'BSD', 'BT' => 'BTN', 'BV' => 'NOK', 'BW' => 'BWP',
+        'BY' => 'BYN', 'BZ' => 'BZD', 'CA' => 'CAD', 'CC' => 'AUD', 'CD' => 'CDF',
+        'CF' => 'XAF', 'CG' => 'XAF', 'CH' => 'CHF', 'CI' => 'XOF', 'CK' => 'NZD',
+        'CL' => 'CLP', 'CM' => 'XAF', 'CN' => 'CNY', 'CO' => 'COP', 'CR' => 'CRC',
+        'CU' => 'CUP', 'CV' => 'CVE', 'CW' => 'ANG', 'CX' => 'AUD', 'CY' => 'EUR',
+        'CZ' => 'CZK', 'DE' => 'EUR', 'DJ' => 'DJF', 'DK' => 'DKK', 'DM' => 'XCD',
+        'DO' => 'DOP', 'DZ' => 'DZD', 'EC' => 'USD', 'EE' => 'EUR', 'EG' => 'EGP',
+        'EH' => 'MAD', 'ER' => 'ERN', 'ES' => 'EUR', 'ET' => 'ETB', 'FI' => 'EUR',
+        'FJ' => 'FJD', 'FK' => 'FKP', 'FM' => 'USD', 'FO' => 'DKK', 'FR' => 'EUR',
+        'GA' => 'XAF', 'GB' => 'GBP', 'GD' => 'XCD', 'GE' => 'GEL', 'GF' => 'EUR',
+        'GG' => 'GBP', 'GH' => 'GHS', 'GI' => 'GIP', 'GL' => 'DKK', 'GM' => 'GMD',
+        'GN' => 'GNF', 'GP' => 'EUR', 'GQ' => 'XAF', 'GR' => 'EUR', 'GS' => 'GBP',
+        'GT' => 'GTQ', 'GU' => 'USD', 'GW' => 'XOF', 'GY' => 'GYD', 'HK' => 'HKD',
+        'HM' => 'AUD', 'HN' => 'HNL', 'HR' => 'HRK', 'HT' => 'HTG', 'HU' => 'HUF',
+        'ID' => 'IDR', 'IE' => 'EUR', 'IL' => 'ILS', 'IM' => 'GBP', 'IN' => 'INR',
+        'IO' => 'USD', 'IQ' => 'IQD', 'IR' => 'IRR', 'IS' => 'ISK', 'IT' => 'EUR',
+        'JE' => 'GBP', 'JM' => 'JMD', 'JO' => 'JOD', 'JP' => 'JPY', 'KE' => 'KES',
+        'KG' => 'KGS', 'KH' => 'KHR', 'KI' => 'AUD', 'KM' => 'KMF', 'KN' => 'XCD',
+        'KP' => 'KPW', 'KR' => 'KRW', 'KW' => 'KWD', 'KY' => 'KYD', 'KZ' => 'KZT',
+        'LA' => 'LAK', 'LB' => 'LBP', 'LC' => 'XCD', 'LI' => 'CHF', 'LK' => 'LKR',
+        'LR' => 'LRD', 'LS' => 'LSL', 'LT' => 'EUR', 'LU' => 'EUR', 'LV' => 'EUR',
+        'LY' => 'LYD', 'MA' => 'MAD', 'MC' => 'EUR', 'MD' => 'MDL', 'ME' => 'EUR',
+        'MF' => 'EUR', 'MG' => 'MGA', 'MH' => 'USD', 'MK' => 'MKD', 'ML' => 'XOF',
+        'MM' => 'MMK', 'MN' => 'MNT', 'MO' => 'MOP', 'MP' => 'USD', 'MQ' => 'EUR',
+        'MR' => 'MRU', 'MS' => 'XCD', 'MT' => 'EUR', 'MU' => 'MUR', 'MV' => 'MVR',
+        'MW' => 'MWK', 'MX' => 'MXN', 'MY' => 'MYR', 'MZ' => 'MZN', 'NA' => 'NAD',
+        'NC' => 'XPF', 'NE' => 'XOF', 'NF' => 'AUD', 'NG' => 'NGN', 'NI' => 'NIO',
+        'NL' => 'EUR', 'NO' => 'NOK', 'NP' => 'NPR', 'NR' => 'AUD', 'NU' => 'NZD',
+        'NZ' => 'NZD', 'OM' => 'OMR', 'PA' => 'PAB', 'PE' => 'PEN', 'PF' => 'XPF',
+        'PG' => 'PGK', 'PH' => 'PHP', 'PK' => 'PKR', 'PL' => 'PLN', 'PM' => 'EUR',
+        'PN' => 'NZD', 'PR' => 'USD', 'PS' => 'ILS', 'PT' => 'EUR', 'PW' => 'USD',
+        'PY' => 'PYG', 'QA' => 'QAR', 'RE' => 'EUR', 'RO' => 'RON', 'RS' => 'RSD',
+        'RU' => 'RUB', 'RW' => 'RWF', 'SA' => 'SAR', 'SB' => 'SBD', 'SC' => 'SCR',
+        'SD' => 'SDG', 'SE' => 'SEK', 'SG' => 'SGD', 'SH' => 'SHP', 'SI' => 'EUR',
+        'SJ' => 'NOK', 'SK' => 'EUR', 'SL' => 'SLL', 'SM' => 'EUR', 'SN' => 'XOF',
+        'SO' => 'SOS', 'SR' => 'SRD', 'SS' => 'SSP', 'ST' => 'STN', 'SV' => 'USD',
+        'SX' => 'ANG', 'SY' => 'SYP', 'SZ' => 'SZL', 'TC' => 'USD', 'TD' => 'XAF',
+        'TF' => 'EUR', 'TG' => 'XOF', 'TH' => 'THB', 'TJ' => 'TJS', 'TK' => 'NZD',
+        'TL' => 'USD', 'TM' => 'TMT', 'TN' => 'TND', 'TO' => 'TOP', 'TR' => 'TRY',
+        'TT' => 'TTD', 'TV' => 'AUD', 'TW' => 'TWD', 'TZ' => 'TZS', 'UA' => 'UAH',
+        'UG' => 'UGX', 'UM' => 'USD', 'US' => 'USD', 'UY' => 'UYU', 'UZ' => 'UZS',
+        'VA' => 'EUR', 'VC' => 'XCD', 'VE' => 'VES', 'VG' => 'USD', 'VI' => 'USD',
+        'VN' => 'VND', 'VU' => 'VUV', 'WF' => 'XPF', 'WS' => 'WST', 'YE' => 'YER',
+        'YT' => 'EUR', 'ZA' => 'ZAR', 'ZM' => 'ZMW', 'ZW' => 'ZWL'
+    );
+
+    // Helper function to filter enabled accounts
+    function filterEnabledAccounts($accounts) {
+        $filtered = array_filter($accounts, function($account) {
+            $isEnabled = isset($account['enabled']) && $account['enabled'] == 1;
+            return $isEnabled;
+        });
+        return $filtered;
+    }
+ 
+    // Fetch all payment options from the database
+    $allBankTransfers = get_option('digages_direct_bank_accounts', []);
+    $allMobileMoney = get_option('digages_direct_mobile_accounts', []);
+    $allCryptoMoney = get_option('digages_direct_crypto_accounts', []); 
+    $allP2pPayments = get_option('digages_direct_p2p_accounts', []);
+     
+    // Filter for enabled ones
+    $bankTransfers = filterEnabledAccounts($allBankTransfers);
+    $mobileMoney = filterEnabledAccounts($allMobileMoney);
+    $cryptoMoney = filterEnabledAccounts($allCryptoMoney);
+    $p2pPayments = filterEnabledAccounts($allP2pPayments);
+ 
+    // Helper function to filter records by country
+    function digages_filter_by_country($items, $user_country, $country_field) {
+        $geo_currency_enabled = get_option('digages_geo_currency', 0);
+        if ($geo_currency_enabled != 1) {
+            return $items;
+        }
+
+        $filtered = array_filter($items, function($item) use ($user_country, $country_field) {
+            if (!isset($item[$country_field]) || !is_array($item[$country_field])) {
+                return true;
+            }
+
+            $countries = array_map('strtolower', array_map('trim', $item[$country_field]));
+
+            if (in_array('all', $countries, true) || in_array(strtolower($user_country), $countries, true)) {
+                return true;
+            }
+
+            return false;
+        });
+
+        return $filtered;
+    }
+
+    // Filter all payment methods by user country
+    $filteredBankTransfers = digages_filter_by_country($bankTransfers, $user_country, 'bank_country');
+    $filteredMobileMoney = digages_filter_by_country($mobileMoney, $user_country, 'mobile_country');
+    $filteredCryptoMoney = digages_filter_by_country($cryptoMoney, $user_country, 'crypto_country');
+    $filteredP2PPayments = digages_filter_by_country($p2pPayments, $user_country, 'p2p_country'); 
+
+    // NEW: Apply currency-based prioritization to filtered results
+    $filteredBankTransfers = digages_prioritize_by_currency($filteredBankTransfers, $user_country, 'bank_currency', $country_currency_map);
+    $filteredMobileMoney = digages_prioritize_by_currency($filteredMobileMoney, $user_country, 'mobile_currency', $country_currency_map);
+    $filteredP2PPayments = digages_prioritize_by_currency($filteredP2PPayments, $user_country, 'p2p_currency', $country_currency_map);
+
+    // Re-index arrays to fix potential issues with array_map
+    $filteredBankTransfers = array_values($filteredBankTransfers);
+    $filteredMobileMoney = array_values($filteredMobileMoney);
+    $filteredCryptoMoney = array_values($filteredCryptoMoney);
+    $filteredP2PPayments = array_values($filteredP2PPayments);  
+
+
+$popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
+$digagespopcyp = 'no'; 
+    
+
+// Transform bank transfers data
+// if (empty($filteredBankTransfers)) {
+//     $formattedBankTransfers = [];
+// } else {
+    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+    $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $user_country, $filteredBankTransfers) {
+    // Determine which wrapper to use based on availability of sort code, iban, or swift
+    $wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'btssr3' : 'btssr4';
+    $outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
+    $details = '<div class="' . $outerwrapperClass . '"><div class="' . $wrapperClass . '">
+    <div class="rowt">
+    <div class="colt-7">
+    <div class="rowt rowt-colts-1">
+    <div class="colt bdttcxt">BANK NAME</div>
+    <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div>
+    </div>
+    </div>';
+    // Only add the "Change" button if more than one record exists in filtered bank transfers
+    if (count($filteredBankTransfers) > 1) {
+    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">Change</span></div>';
+    }
+    $details .= '</div>
+     <div class="colt tlks">
+     <div class="rowt rowt-colts-1">
+     <div class="colt bdttcxt">ACCOUNT NUMBER</div>
+     <div class="colt bdttcxtw">
+     <div class="rowt digagescopybank-container account-container">
+     <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
+     <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
+     </div>
+     </div>
+     </div>
+     </div>
+     <div class="colt tlks">
+     <div class="rowt rowt-colts-1">
+     <div class="colt bdttcxt">AMOUNT</div>
+     <div class="colt bdttcxtw">
+     <div class="rowt digagescopybank-container account-container">
+     <div class="colt-10 ">
+     <span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span><span class="digagestext-to-copybank accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
+     <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+     </div>
+     </div>
+     </div>
+     </div>
+     <div class="colt tlks">
+     <div class="rowt rowt-colts-1">
+     <div class="colt bdttcxt">ACCOUNT NAME</div>
+     <div class="colt bdttcxtw accntnamv">'. ($item['account_name'] ?? '') . '</div> 
+     </div>
+     </div>';
+    // Append conditional details for sort code, iban, swift
+    $conditionalDetails = '';
+    if (!empty($item['sort_code'])) {
+    $conditionalDetails .= '
+    <div class="colt tlks">
+    <div class="rowt rowt-colts-1">
+    <div class="colt bdttcxt">SORT CODE</div>
+    <div class="colt bdttcxtw">
+    <div class="rowt digagescopybank-container">
+    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
+    </div>
+    </div>
+    </div>
+    </div>';
+    }
+
+    if (!empty($item['iban'])) {
+    $conditionalDetails .= '
+    <div class="colt tlks">
+    <div class="rowt rowt-colts-1">
+    <div class="colt bdttcxt">IBAN</div>
+    <div class="colt bdttcxtw">
+    <div class="rowt digagescopybank-container account-container">
+    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    </div>
+    </div>
+    </div>
+    </div>';
+    }
+    if (!empty($item['bic_swift'])) {
+    $conditionalDetails .= '
+    <div class="colt tlks">
+    <div class="rowt rowt-colts-1">
+    <div class="colt bdttcxt">BIC/SWIFT</div>
+    <div class="colt bdttcxtw">
+    <div class="rowt digagescopybank-container account-container">
+    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    </div>
+    </div>
+    </div>
+    </div>';
+    }
+    if (!empty($item['routing_number'])) {
+    $conditionalDetails .= '
+    <div class="colt tlks">
+    <div class="rowt rowt-colts-1">
+    <div class="colt bdttcxt">Routing Number</div>
+    <div class="colt bdttcxtw">
+    <div class="rowt digagescopybank-container account-container">
+    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    </div>
+    </div>
+    </div>
+    </div>';
+    }
+    // Combine all details
+    return [
+    'id' => uniqid(),
+    'name' => $item['bank_name'] ?? '',
+    'details' => $details . $conditionalDetails . '</div></div>' // closing wrapper div
+     ];
+    }, $filteredBankTransfers); 
+//}
+
+// Transform mobile money data (only filtered records)
+$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredMobileMoney) {
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
 // Set up the mobile money details
 $details = '
@@ -140,8 +311,8 @@ $details = '
 <div class="colt bdttcxtw">' . ($item['mobile_name'] ?? '') . '</div>
 </div>
 </div>';
-// Only add the "Change" button if more than one record exists in mobile money options
-if (count($mobileMoney) > 1) {
+// Only add the "Change" button if more than one record exists in filtered mobile money options
+if (count($filteredMobileMoney) > 1) {
 $details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd mobmonchangeSelection tumaz_hand_pointer">Change</span></div>';
 }
 $details .= '</div>
@@ -162,7 +333,7 @@ $details .= '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-10">
-<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagesmobtext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
+<span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span><span class="digagesmobtext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
 <div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
@@ -181,9 +352,10 @@ return [
 'name' => $item['mobile_name'] ?? '',
 'details' => $details // closing wrapper div
 ];
-}, $mobileMoney);
-// Transform crypto money data
-$formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $cryptoMoney) {
+}, $filteredMobileMoney);
+
+// Transform crypto money data (only filtered records)
+$formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredCryptoMoney, $popconvertoptiondb) {
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
 // Set up the crypto money details
 $details = '
@@ -192,11 +364,11 @@ $details = '
 <div class="colt-7">
 <div class="rowt rowt-colts-1">
 <div class="colt bdttcxt">CRYPTOCURRENCY</div>
-<div class="colt bdttcxtw">' . ($item['crypto_name'] ?? '') . '</div>
+<div class="colt bdttcxtw">' . (!empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name']) . '</div>
 </div>
 </div>';
-// Only add the "Change" button if more than one record exists in crypto money options
-if (count($cryptoMoney) > 1) {
+// Only add the "Change" button if more than one record exists in filtered crypto money options
+if (count($filteredCryptoMoney) > 1) {
 $details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">Change</span></div>';
 }
 $details .= '</div> 
@@ -221,9 +393,25 @@ $details .= '</div>
 <div class="rowt rowt-colts-1">
 <div class="colt bdttcxt">AMOUNT</div>
 <div class="colt bdttcxtw">
-<div class="rowt digagescrypcopy-container account-container">
-<div class="colt-10">
-<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagescryptext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
+<div class="rowt digagescrypcopy-container account-container">';
+if ($popconvertoptiondb =='yes' ) 
+    {
+$details .= '<div class="colt-10">
+<span class="digagescryptext-to-copy accounnumber">
+<span class="digages-woodp-crypto-amount">0.0 </span></span>
+<span class="digages-woodp-crypto-currencyr">' . ($item['crypto_symbol'] ?? '') . '</span>
+<span class="digages-woodp-crypto-currency">' . ($item['crypto_name'] ?? '') . '</span>
+<span style="display: none;">
+<span class="digages-woodp-order-amount-simplifiedqq">'. ($cart_total_float).'</span>
+<span class="digages-woodp-order-currency"></span>
+<span class="digages-woodp-order-amount-simplified"></span></span></div>';
+    } 
+    else 
+        {
+$details .= '<div class="colt-10">
+<span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagescryptext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div>';
+        }        
+$details .= '
 <div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
@@ -232,20 +420,23 @@ $details .= '</div>
 </div>';
 // phpcs:enable
 // Combine all details
+
 return [
 'id' => uniqid(),
-'name' => $item['crypto_name'] ?? '',
+'name' => !empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name'],
 'details' => $details // closing wrapper div
 ];
-}, $cryptoMoney);
-// Transform P2P payments data
+}, $filteredCryptoMoney);
+
+// Transform P2P payments data (only filtered records)
 $formattedP2PPayments = array_map(function ($item) use ($currency, $cart_total) {
 return [
 'id' => uniqid(),
 'name' => $item['p2p_name'] ?? '',
 'details' => ''
 ];
-}, $p2pPayments);
+}, $filteredP2PPayments);
+
 // Prepare the data structure
 $data = [
 'bankTransfers' => $formattedBankTransfers,
@@ -253,9 +444,11 @@ $data = [
 'cryptoMoney' => $formattedcryptoMoney,
 'p2pPayments' => $formattedP2PPayments,
 ];
+
 // Return the data as a successful AJAX response
 wp_send_json_success($data);
-} 
+}
+
 
 
 add_action('wp_ajax_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');

@@ -19,6 +19,9 @@ function digages_direct_payments_register_hidden_pages() {
 
     // message Payments page
     add_submenu_page(null, 'Messages', 'Messages', 'manage_woocommerce', 'direct-payments-messages', 'digages_messages_page_callback');
+
+    // message Payments page
+    add_submenu_page(null, 'Currencies', 'Currencies', 'manage_woocommerce', 'direct-payments-currencies', 'digages_currencies_page_callback');
  
 }
 add_action('admin_menu', 'digages_direct_payments_register_hidden_pages');

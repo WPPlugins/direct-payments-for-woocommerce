@@ -54,7 +54,7 @@ else
 ?>
 <div class="digages-onboard-addacnt-popup-container-adjust">
 
-<div class="digages-onboard-addacnt-popup-overlay"></div>
+<div class="digages-onboard-addacnt-popup-overlay" data-target="paywall"></div>
     
     <div class="digages-onboard-addacnt-popup-container" id="paywall">
         <div class="digages-onboard-addacnt-popup-header">

@@ -159,6 +159,25 @@ Free vs PRO
 </div>
 </div>
 
+<!-- 4 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c1yvjp2" target="_blank">
+How to Use Multiple Currencies in Direct Payments for WooCommerce
+</a>
+</div>
+</div>
+
+
 <!-- 5 -->
 <div class="digages-woodp-help-item-inner-item1">
 <div>

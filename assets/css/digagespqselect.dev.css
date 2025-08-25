@@ -1,0 +1,179 @@
+/*!
+ * ParamQuery Select v2.0.0
+ *
+ * Copyright (c) 2015-2022 Paramvir Dhindsa (http://paramquery.com)
+ * Released under GNU General Public License v3
+ * http://paramquery.com/license
+ *
+ */
+div.pq-select-button{
+    display:inline-block;
+    min-height: 16px;
+    min-width: 50px;
+    line-height: 20px;
+    text-align: left;
+    padding: 1px 3px 0px;
+    cursor: pointer;
+    position:relative;
+    box-sizing: border-box;
+    box-shadow: 0px 1px 1px 0px rgba(0,0,0,0.1);
+}
+.digagespq-select-button .digagespq-icon{
+    float:right;
+}
+.digagespq-select-single .digagespq-select-text,.digagespq-select-single .digagespq-select-item-text{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space:nowrap;
+}
+.digagespq-select-single .digagespq-select-item-text{
+    display:inline-block;
+}
+.digagespq-select-popup-cont{
+    position:absolute;
+    z-index:9999999 !important;
+    overflow: visible;
+    display:none;
+    box-sizing: border-box;
+    outline:none;
+}
+.digagespq-select-popup-cont *{
+    box-sizing: border-box;
+}
+.digagespq-select-popup{
+    padding: 1px;
+    overflow:visible;
+    box-shadow: 0px 3px 5px 1px rgba(0,0,0,0.1);
+    outline:none;
+    max-height: 300px;
+    box-sizing: content-box;
+}
+.digagespq-select-shadow-fix{
+    height:8px;
+    width:120%;
+    margin-left:-10%;
+    position: absolute;
+}
+.digagespq-select-popup *{
+    outline: none;
+}
+.digagespq-select-all{
+    position: relative;
+    margin-bottom: 1px;
+    display:block;
+    cursor: pointer;
+}
+.digagespq-select-all > .ui-icon-close{
+    float:right;
+}
+.digagespq-select-search-div{
+    position:relative;
+    padding-left:2px;
+    border:1px solid #ccc;
+    margin-bottom: 1px; 
+}
+.digagespq-select-search-div1{
+    overflow:hidden;
+    margin-top: -17px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.digagespq-select-search-input{
+    padding: 1px 2px;
+    border-width:0px;
+    box-sizing: border-box;
+    width: 100%;
+    font-size:inherit;
+}
+.digagespq-select-search-div > .ui-icon{
+    float:right;
+    margin-top:2px;
+}
+.digagespq-select-search-highlight{
+    text-decoration:underline;margin:0;padding:0;
+}
+.digagespq-select-menu{
+    position: relative;
+    -webkit-overflow-scrolling:touch;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+div.digagespq-select-menu .digagespq-select-option, div.digagespq-select-menu .digagespq-select-optgroup{
+    display:block;
+    min-height: 18px;
+    border:1px solid transparent;
+    position: relative;
+}
+.digagespq-select-option > span, .digagespq-select-optgroup > span{
+    margin-left: 2px;
+    display: inline-block;
+    position: relative;
+    top:50%;
+    transform: translateY(-50%);
+    white-space:nowrap;overflow:hidden;
+}
+.digagespq-select-optgroup > span{
+    font-weight: bold;
+}
+.digagespq-select-option > input + span{
+    margin-left: 20px;
+}
+.digagespq-select-search-div .glyphicon{
+    margin: 2px;
+}
+.digagespq-select-option > span.digagespq-left-group{
+    margin-left: 13px;
+}
+.digagespq-select-all > input{
+    position:relative;
+    top:1px;
+    margin:2px 5px 0px 2px;
+}
+.digagespq-select-option > input{
+    margin:0;padding:0;
+    position: absolute;
+    left: 2px;
+    top:50%;
+    transform: translateY(-50%);
+}
+.digagespq-select-search-input{
+    padding: 1px 2px;
+    border-width:0px;
+}
+.digagespq-select-text > .digagespq-select-item{
+    padding:2px 0px 2px 3px;
+    margin: 1px;
+    line-height: 16px;
+    display:inline-block;
+    font-size: 100%;
+    font-weight: normal; 
+    border-bottom-color: #0000ff00 !important;
+    border-top-color: #0000ff00 !important;
+    border-left: #0000ff00 !important;
+    border-right: #0000ff00 !important;
+    background: #0000ff00 !important;
+    margin-top:-10px !important;
+
+}
+
+.digagespq-select-item > .ui-icon-close{
+    float: right;
+}
+.digagespq-select-popup label.digagespq-state-hover{
+    border:1px dotted darkblue;
+}
+.digagespq-select-popup label{
+    font-weight: normal;
+    margin-bottom: 0;
+    text-align: left;
+    vertical-align: middle;
+    font-size:inherit;
+    white-space:normal;
+}
+
+/* .digages-ui-state-highlight-single
+{
+    background: #f0f0f0 !important;
+    border-color: #dcdcdc !important;
+} */
+

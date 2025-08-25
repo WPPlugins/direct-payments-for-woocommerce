@@ -18,11 +18,11 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-                🎉🎉 Update: Custom Success Messages + Optional Payment Proof
+                🎉🎉 v2.2 Update: Country Rules, Multi-Currency, Crypto Auto-Convert and More
             </div>
 
             <div>
-                Good news! The features you requested are here. You can now customize the success messages your customers see during payment and choose whether to collect payment proof.
+               Good news! You can now set country rules for payment methods, add multi-currency with manual or automatic rates, auto-convert fiat to crypto amounts, and let customers pick their currency in the improved checkout popup. All v2.2 features and next steps are listed in our <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c1rdby2" target="_blank">blog announcement</a>
             </div>
 
             <div class="digages-notice-container-item1-btn">
@@ -32,14 +32,12 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                         add_query_arg(
                             $action_param,
                             add_query_arg([
-                                'page' => 'wc-settings',
-                                'tab' => 'checkout',
-                                'section' => 'digages_direct_payments',
+                                'page' => 'direct-payments-currencies',
                                 '_wpnonce' => $nonce,
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn1">Settings</button>
+                        <button type="button" class="btn1">Manage Currencies</button>
                     </a>
                 </div>
 
@@ -48,12 +46,12 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                         add_query_arg(
                             $action_param,
                             add_query_arg([
-                                'page' => 'direct-payments-messages',
+                                'page' => 'direct-payments-cryptocurrency',
                                 '_wpnonce' => $nonce,
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn2">Customise Messages</button>
+                        <button type="button" class="btn2">Crypto Accounts</button>
                     </a>
                 </div>
 

@@ -10,10 +10,10 @@ function digages_enqueue_mobile_scripts() {
         }
      
         // Enqueue Notice Update  
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.1.4', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.2.0', true);
      
         // Enqueue mobile transfer JavaScript for the modal
-        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), '2.1.4', true);
+        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), '2.2.0', true);
 
         $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
         // Localize the script with data for AJAX and translation
@@ -30,7 +30,7 @@ function digages_enqueue_mobile_scripts() {
             'mobile-transfer-save',
             plugin_dir_url(__FILE__) . '../assets/js/mobilemon/mobile-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.1.4',
+            '2.2.0',
             true // Load in the footer
         );
 
@@ -43,14 +43,41 @@ function digages_enqueue_mobile_scripts() {
         
 
         
-        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.1.4', 'all'); 
+        wp_enqueue_script(
+            'digages-bank-transfer-fixaccountselect',
+            plugins_url('../assets/js/fixaccountselect.js', __FILE__), 
+            array('jquery'), 
+            '2.2.0', 
+            true
+        );
 
-        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.1.4', 'all'); 
+        
+        wp_enqueue_script(
+            'digages-mob-transfer-checkbox',
+            plugins_url('../assets/js/mobilemon/mobile-transfer-checkbox.js', __FILE__), 
+            array('jquery'), 
+            '2.2.0', 
+            true
+        );
+
+        wp_localize_script(
+            'digages-mob-transfer-checkbox',
+            'digages_ajax',
+            array(
+                'ajax_url' => admin_url('admin-ajax.php'),
+                'nonce'    => wp_create_nonce('digages_ajax_nonce')
+            )
+        );
+
+        
+        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.2.0', 'all'); 
+
+        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.2.0', 'all'); 
         wp_enqueue_script(
             'digages-admin-script-onboaard-popup',
             plugin_dir_url(__FILE__) . '../onboarding/assets/js/popup.js',
             array('jquery'), 
-            '2.1.4', 
+            '2.2.0', 
             true
         );
     }

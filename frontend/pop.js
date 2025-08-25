@@ -698,6 +698,8 @@ $(document).on('click', '#nextToStep3', function () {
     // Fetch order ID and payment method title
     const orderId = $('.orderNumberDisplay').first().text().trim();
     const selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
+    const ordercurrency = $('.digages-woodp-order-currency').first().text().trim();
+    const orderamount = $('.digages-woodp-order-amount').first().text().trim();
 
     // Countdown logic (optional UI feedback)
     let countdown = 5;
@@ -716,6 +718,8 @@ $(document).on('click', '#nextToStep3', function () {
         data: {
             action: 'digages_update_order_status',
             order_id: orderId,
+            orderamount: orderamount,
+            ordercurrency: ordercurrency,
             status: 'on-hold',
             nonce: ajax_object.nonce
         },
@@ -834,8 +838,19 @@ $(document).on('click', '#nextToStep3', function () {
         const bankName = $('.tumazcrypname').text().trim();
         const phoneNumber = $('.tumazcrypnumber').text().trim();
         const accountName = $('.tumazcrypaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
+        const digagespopcyp = ajax_object.digagespopcyp;
+        
+        let woodpcurrencye = '';
+        let woodpcurrencyamounte = '';
+
+        if (digagespopcyp === 'yes') {
+            woodpcurrencye = $('.digages-woodp-crypto-currency-gen').text().trim();
+            woodpcurrencyamounte = $('.digages-woodp-crypto-amount-gen').text().trim();
+        } else {
+            woodpcurrencye = $('.digages-woodp-order-currency').text().trim();
+            woodpcurrencyamounte = $('.digages-woodp-order-amount').text().trim();
+        }
+
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -848,12 +863,13 @@ $(document).on('click', '#nextToStep3', function () {
             p2p_details: crDetails || '',
             p2p_cusdetails: custcrDetails || '',
             dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
+            woodpcurrency: woodpcurrencye,
+            woodpcurrencyamount: woodpcurrencyamounte,
             nonce: ajax_object.nonce
         };
 
         if (crDetails) {
+            
             sendEmailAndRedirect(emailFormData, redirectUrl);
         }
     }
@@ -894,6 +910,8 @@ function nextToStep3skipped() {
     // Fetch order ID and payment method title
     const orderId = $('.orderNumberDisplay').first().text().trim();
     const selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
+    const ordercurrency = $('.digages-woodp-order-currency').first().text().trim();
+    const orderamount = $('.digages-woodp-order-amount').first().text().trim();
 
     // Countdown logic (optional UI feedback)
     let countdown = 5;
@@ -912,6 +930,8 @@ function nextToStep3skipped() {
         data: {
             action: 'digages_update_order_status',
             order_id: orderId,
+            orderamount: orderamount,
+            ordercurrency: ordercurrency,
             status: 'on-hold',
             nonce: ajax_object.nonce
         },
@@ -1030,8 +1050,18 @@ function nextToStep3skipped() {
         const bankName = $('.tumazcrypname').text().trim();
         const phoneNumber = $('.tumazcrypnumber').text().trim();
         const accountName = $('.tumazcrypaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
+        
+        const digagespopcyp = ajax_object.digagespopcyp;        
+        let woodpcurrencye = '';
+        let woodpcurrencyamounte = '';
+
+        if (digagespopcyp === 'yes') {
+            woodpcurrencye = $('.digages-woodp-crypto-currency-gen').text().trim();
+            woodpcurrencyamounte = $('.digages-woodp-crypto-amount-gen').text().trim();
+        } else {
+            woodpcurrencye = $('.digages-woodp-order-currency').text().trim();
+            woodpcurrencyamounte = $('.digages-woodp-order-amount').text().trim();
+        }
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
@@ -1044,8 +1074,8 @@ function nextToStep3skipped() {
             p2p_details: crDetails || '',
             p2p_cusdetails: custcrDetails || '',
             dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
+            woodpcurrency: woodpcurrencye,
+            woodpcurrencyamount: woodpcurrencyamounte,
             nonce: ajax_object.nonce
         };
 

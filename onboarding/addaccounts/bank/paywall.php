@@ -56,7 +56,7 @@ else
 ?>
 <div class="digages-onboard-addacnt-popup-container-adjust">
 
-<div class="digages-onboard-addacnt-popup-overlay"></div>
+<div class="digages-onboard-addacnt-popup-overlay" data-target="paywall"></div>
     
     <div class="digages-onboard-addacnt-popup-container" id="paywall">
         <div class="digages-onboard-addacnt-popup-header">
@@ -71,7 +71,7 @@ else
         <div class="digages-onboard-addacnt-popup-content2 ">
 
             <div class="digages-onboard-addacnt-popup-input-containtxt1 digages-onboard-addacnt-popup-content3"> 
-            Free users can add <b>one (1) wallet address.</b> <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> for unlimited accounts. Add other payment methods below.
+            Free users can add <b>one (1) account per payment method.</b> <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> for unlimited accounts. Add other payment methods below.
             </div>
             
             <div class="digages-onboard-addacnt-popup-content4">

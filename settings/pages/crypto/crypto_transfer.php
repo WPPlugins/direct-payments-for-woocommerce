@@ -9,7 +9,17 @@ $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_crypto_transfer_title', 'Crypto')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+$convert = sanitize_textarea_field(get_option('digages_crypto_transfer_convert', 'no')); // Sanitize the convert
+$convertoptiondb = get_option( 'digages_crypto_transfer_convert' );
+
 include plugin_dir_path(__FILE__) . '../others/conditions.php';
+$webimg = plugins_url('../../../assets/img/coin.svg', __FILE__);
+
+include plugin_dir_path(__FILE__) . './cypto/disclaimer.php';
+
+$currencies = get_option( 'digages_fiat_currencies', [] ); 
+$countries = WC()->countries->get_countries();  
+$all_currencies = get_woocommerce_currencies();  
 
 
 // Handle form submission
@@ -32,6 +42,15 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         update_option('digages_crypto_transfer_instructions', $new_instructions);
     }
     
+    // Sanitize and save convert
+
+    if ( isset($_POST['digages_crypto_transfer_convert']) ) {
+        // Unsplash and sanitize convert
+        $new_convert = sanitize_textarea_field(wp_unslash($_POST['digages_crypto_transfer_convert'])); // Unsplash before sanitization
+        update_option('digages_crypto_transfer_convert', $new_convert);
+    }
+    
+
     // Display success message
           echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
  
@@ -63,6 +82,46 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 </div>
 
 
+<!-- Convert -->
+
+
+<div class="text-start">
+  <div class="rowt">
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_convert">Conversion options</label></div>
+    <!-- <div class="colt-2t"></div> -->
+    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp">
+      <div class="digage_crypto_checkbg">
+        <div class="digage_crypto_checkbg_item">
+          <div><input type="radio" name="digages_crypto_transfer_convert" value="no" 
+          <?php
+          if($convert =='no') 
+          echo 'checked'; ?> /></div>
+          <div>Don't Convert</div>
+        </div>
+        <div class="digage_crypto_checkbg_item">
+          Displays the order amount in your store’s currency (fiat) and instructs customers to send the equivalent in crypto.
+        </div>
+        <div class="digage_crypto_checkbg_item" style="margin-top:12px">
+          <div><input type="radio" name="digages_crypto_transfer_convert" value="yes" <?php echo esc_attr($convert); ?> 
+          <?php
+          if($convert =='yes') 
+          echo 'checked'; ?> /></div>
+          <div>Auto-Convert</div>
+        </div>
+        <div class="digage_crypto_checkbg_item2">
+          Automatically converts the order amount from fiat to crypto and display the exact crypto amount. 
+          <span class="open-add-popup-pay-import digagagescryptdisclaim" >View Important Disclaimer</span>
+           
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
 
 <div class="text-start">
   <div class="rowt">
@@ -86,14 +145,21 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <table class="wp-list-table widefat striped">
     <thead>
         <tr>
-            <th class="teeb">Details</th> 
-            <th class="teeb">Network</th> 
-            <th class="teeb">Status</th> 
-            
+            <th class="teeb" style="padding:16px 20px !important;">
+              <?php
+                // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                ?> 
+                <img src="<?php echo esc_url($webimg) ?>" />
+                <?php
+                // phpcs:enable
+              ?>
+            </th>
+            <th class="teeb" style="padding:16px 20px !important; width:50%;">Payment Details</th> 
+            <th class="teeb" style="padding:16px 20px !important;">Countries</th> 
               <?php if($cryptolimits > 0) { ?>
-                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
               <?php }  else { ?>
-                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="crypto"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="crypto" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
                 <?php } ?> 
                 
         </tr>
@@ -101,27 +167,68 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <tbody>
         <?php if (!empty($saved_crypto_accounts)): ?>
             <?php foreach ($saved_crypto_accounts as $index => $account): ?>
-                <tr>
-                    <td>  
-                        <span class=""><?php echo esc_html($account['crypto_name']); ?></span><br/> 
-                        <span class="acntname text-uppercase"><?php echo esc_html($account['phone_number']); ?></span>
-                        
-                    </td> 
-                    
-     <td><?php echo esc_html($account['account_name']); ?></td>
-    <td>
+                <tr> 
+     
+                    <td style="padding:16px 20px !important;">
+                      <span class="digages-woodp-table-currency">
+                        <?php
+                        $convertoption = ($account['crypto_symbol']);
+                        if ( ! empty( $convertoption ) ) {
+                                // Value exists
+                                echo  esc_html($account['crypto_symbol']);
+                            } else {
+                                // Value is empty or not set
+                                echo esc_html( '❓' );
+                            }
+                            ?></span> 
+                     
+                    </td>
+                    <td style="padding:16px 20px !important;">  
+                        <span class="digages-woodp-table-texts"><?php echo esc_html($account['phone_number']); ?>  <span class="digages-woodp-table-slash"> | </span> 
+                        <?php echo esc_html($account['account_name']); ?>     
+                        <?php
+                        if ( ! empty( $convertoption ) ) {
+                                // Value exists
+                            } else {
+                                // Value is empty or not set
+                                echo ' ('. esc_html($account['crypto_name']).')';
+                            }
+                            ?> 
+                        </span> 
+                    </td>  
+                    <td style="padding:16px 20px !important;">
+                        <?php
+                        if (!empty($account['crypto_country']) && is_array($account['crypto_country'])) {
+                            if (in_array('all', $account['crypto_country'])) {
+                                echo 'All';
+                            } else {
+                                echo count($account['crypto_country']) ;
+                            }
+                        } else {
+                            echo 'N/A';
+                        }
+                        ?>  
+                        </td>  
+    <td class="text-end" style="padding:16px 20px !important;"> 
+      
+      <div class="tumaz_mob_tab_menu2">
+        <div>
     <input type="checkbox" id="tbkp" name="status" 
            value="1" 
-           class="form-check-input" 
+           class="digages-form-check-input" 
            data-account="<?php echo esc_attr($index); ?>" 
            <?php checked($account['enabled'], 1); ?> checked disabled>
-    </td>
+            </div>
+          <div class="digages-pay-table-actionbg">
 
-
-    <td class="text-end">
 
     <span class="eedtbt edit-account-crypto digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editcrypto">Edit</span> | 
     <span class="edeletbt delete-account-crypto" data-index="<?php echo esc_attr($index); ?>">Delete</span>
+    
+            </div>
+                      </div>
+
+                    </td> 
 
                     </td>  
                 </tr>
@@ -130,7 +237,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             
           <tr>
           
-          <td colspan="4">
+          <td colspan="4" style="padding:16px 20px !important;">
               <div class="container text-center digages_no_recordstable d-none d-sm-block">
                 
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 

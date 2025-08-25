@@ -36,11 +36,13 @@ function digages_save_bank_account() {
 
     // Sanitize and prepare bank account data
     if (isset($_POST['bank_name']) && isset($_POST['account_name']) && isset($_POST['account_number']) &&
-        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) ) {
+        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) && isset($_POST['bank_currency']) && isset($_POST['bank_country']) ) {
 
         // Unsplash before sanitizing
         $new_account = array(
             'bank_name'     => sanitize_text_field(wp_unslash($_POST['bank_name'])),
+            'bank_currency'     => sanitize_text_field(wp_unslash($_POST['bank_currency'])),
+            'bank_country' => array_map('sanitize_text_field', wp_unslash($_POST['bank_country'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'account_number'=> sanitize_text_field(wp_unslash($_POST['account_number'])),
             'sort_code'     => sanitize_text_field(wp_unslash($_POST['sort_code'])),
@@ -80,11 +82,13 @@ function digages_edit_bank_account() {
 
     // Sanitize and prepare updated account data
     if (isset($_POST['bank_name']) && isset($_POST['account_name']) && isset($_POST['account_number']) &&
-        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) ) {
+        isset($_POST['sort_code']) && isset($_POST['iban']) && isset($_POST['bic_swift']) && isset($_POST['routing_number']) && isset($_POST['bank_currency']) && isset($_POST['bank_country']) ) {
 
         // Unsplash before sanitizing
         $updated_account = array(
             'bank_name'     => sanitize_text_field(wp_unslash($_POST['bank_name'])),
+            'bank_currency'     => sanitize_text_field(wp_unslash($_POST['bank_currency'])),
+            'bank_country' => array_map('sanitize_text_field', wp_unslash($_POST['bank_country'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'account_number'=> sanitize_text_field(wp_unslash($_POST['account_number'])),
             'sort_code'     => sanitize_text_field(wp_unslash($_POST['sort_code'])),

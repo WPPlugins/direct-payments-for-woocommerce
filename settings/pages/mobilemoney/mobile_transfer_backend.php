@@ -35,13 +35,15 @@ function digages_save_mobile_account() {
     $mobile_accounts = get_option('digages_direct_mobile_accounts', array());
 
     // Sanitize and prepare mobile account data
-    if (isset($_POST['mobile_name']) && isset($_POST['account_name']) && isset($_POST['phone_number']) ) {
+    if (isset($_POST['mobile_name']) && isset($_POST['account_name']) && isset($_POST['phone_number']) && isset($_POST['mobile_currency']) && isset($_POST['mobile_country']) ) {
 
         // Unsplash before sanitizing
         $new_account = array(
             'mobile_name'     => sanitize_text_field(wp_unslash($_POST['mobile_name'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'phone_number'=> sanitize_text_field(wp_unslash($_POST['phone_number'])), 
+            'mobile_currency'     => sanitize_text_field(wp_unslash($_POST['mobile_currency'])),
+            'mobile_country' => array_map('sanitize_text_field', wp_unslash($_POST['mobile_country'])),
             'enabled'       => 1 // Default enabled
         );
 
@@ -74,13 +76,15 @@ function digages_edit_mobile_account() {
     }
 
     // Sanitize and prepare updated account data
-    if (isset($_POST['mobile_name']) && isset($_POST['account_name']) && isset($_POST['phone_number']) ) {
+    if (isset($_POST['mobile_name']) && isset($_POST['account_name']) && isset($_POST['phone_number']) && isset($_POST['mobile_currency']) && isset($_POST['mobile_country']) ) {
 
         // Unsplash before sanitizing
         $updated_account = array(
             'mobile_name'     => sanitize_text_field(wp_unslash($_POST['mobile_name'])),
             'account_name'  => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'phone_number'=> sanitize_text_field(wp_unslash($_POST['phone_number'])), 
+            'mobile_currency'     => sanitize_text_field(wp_unslash($_POST['mobile_currency'])),
+            'mobile_country' => array_map('sanitize_text_field', wp_unslash($_POST['mobile_country'])),
             'enabled'       => isset($mobile_accounts[$index]['enabled']) ? $mobile_accounts[$index]['enabled'] : 1
         );
 

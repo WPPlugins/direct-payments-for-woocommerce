@@ -12,7 +12,11 @@ $saved_p2p_accounts = get_option('digages_direct_p2p_accounts', array());
 $title = sanitize_text_field(get_option('digages_p2p_transfer_title', 'P2P Transfer')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_p2p_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
 include plugin_dir_path(__FILE__) . '../others/conditions.php';
+$webimg = plugins_url('../../../assets/img/web.svg', __FILE__);
 
+$currencies = get_option( 'digages_fiat_currencies', [] ); 
+$countries = WC()->countries->get_countries();  
+$all_currencies = get_woocommerce_currencies();  
 
 // Handle form submission
 if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' && 
@@ -66,7 +70,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
 
 
-<div class="text-start">
+<div class="text-start" style="margin-top:17px">
   <div class="rowt">
     <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -88,40 +92,66 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <table class="wp-list-table widefat striped">
     <thead>
         <tr>
-            <th class="teeb">P2P Details</th> 
-            <th class="teeb">ID</th> 
-            <th class="teeb">Status</th> 
+            <th class="teeb" style="padding:16px 20px !important;">
+              <?php
+                // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                ?> 
+                <img src="<?php echo esc_url($webimg) ?>" />
+                <?php
+                // phpcs:enable
+              ?>
+            </th>
+            <th class="teeb" style="padding:16px 20px !important; width:50%;">Payment Details</th> 
+            <th class="teeb" style="padding:16px 20px !important;">Countries</th>  
               <?php if($p2plimits > 0) { ?>
-                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
               <?php }  else { ?>
-                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="peer"><span class="btact"><i class="bi bi-plus"></i></span></th>
+                <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="peer" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
                 <?php } ?> 
         </tr>
     </thead>
     <tbody>
         <?php if (!empty($saved_p2p_accounts)): ?>
             <?php foreach ($saved_p2p_accounts as $index => $account): ?>
-                <tr>
-                    <td>  
-                        <span class=""><?php echo esc_html($account['p2p_name']); ?></span><br/>
-                        <span class="acntname text-uppercase"><?php echo esc_html($account['account_name']); ?></span>
-                      
-                    </td> 
-                    
-     <td><?php echo esc_html($account['account_id']); ?></td>
-    <td>
-    <input type="checkbox" id="tbkp" name="status" 
+                <tr> 
+                    <td style="padding:16px 20px !important;">
+                      <span class="digages-woodp-table-currency"><?php echo esc_html($account['p2p_currency']); ?></span>
+                    </td>
+                    <td style="padding:16px 20px !important;">  
+                        <span class="digages-woodp-table-texts"><?php echo esc_html($account['p2p_name']); ?> <span class="digages-woodp-table-slash"> | </span> 
+                        <?php echo esc_html($account['account_id']); ?> <span class="digages-woodp-table-slash"> | </span> 
+                        <?php echo esc_html($account['account_name']); ?>  
+                        </span> 
+                    </td>  
+                    <td style="padding:16px 20px !important;">
+                        <?php
+                        if (!empty($account['p2p_country']) && is_array($account['p2p_country'])) {
+                            if (in_array('all', $account['p2p_country'])) {
+                                echo 'All';
+                            } else {
+                                echo count($account['p2p_country']) ;
+                            }
+                        } else {
+                            echo 'N/A';
+                        }
+                        ?>  
+                        </td>  
+                        
+    <td class="text-end" style="padding:16px 20px !important;">
+      <div class="tumaz_mob_tab_menu2">
+        <div>
+          <input type="checkbox" id="tbkp" name="status" 
            value="1" 
-           class="form-check-input" 
+           class="digages-form-check-input" 
            data-account="<?php echo esc_attr($index); ?>" 
            <?php checked($account['enabled'], 1); ?> checked disabled>
-    </td>
-
-
-    <td class="text-end">
+            </div>
+          <div class="digages-pay-table-actionbg">
 
     <span class="eedtbt edit-account-p2p digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editpeer">Edit</span> | 
     <span class="edeletbt delete-account-p2p" data-index="<?php echo esc_attr($index); ?>">Delete</span>
+            </div>
+                      </div>
 
                     </td>  
                 </tr>
@@ -129,7 +159,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         <?php else: ?>
             <tr>
           
-            <td colspan="4">
+            <td colspan="4" style="padding:16px 20px !important;">
                 <div class="container text-center digages_no_recordstable d-none d-sm-block">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
     <div class="colt">Start by adding a P2P account below to accept payments via P2P transfer.<br/><br/></div>

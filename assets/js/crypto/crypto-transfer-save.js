@@ -12,7 +12,8 @@ jQuery(document).ready(function($) {
     function populateForm(account) {
         $('#crypto_name').val(account.crypto_name);
         $('#account_namec').val(account.account_name);
-        $('#phone_numberc').val(account.phone_number); 
+        $('#phone_numberc').val(account.phone_number);  
+        $('#crypto_country').val(account.crypto_country);
     }
 
     // Client-side form validation (utility function, no delegation)
@@ -33,7 +34,8 @@ jQuery(document).ready(function($) {
         const accountData = {
             action: action === 'edit' ? 'edit_crypto_account' : 'save_crypto_account',
             crypto_name: $('#crypto_name').val(),
-            account_name: $('#account_namec').val(),
+            account_name: $('#account_namec').val(), 
+            crypto_country: $('#crypto_country').val(),
             phone_number: $('#phone_numberc').val(), 
             index: index,
             crypto_transfer_nonce: cryptoTransferData.nonce // Use localized nonce

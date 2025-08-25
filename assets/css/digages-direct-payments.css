@@ -36,7 +36,7 @@
     .digages_popmodal2
     {
         border-radius: 0px !important;
-    }
+    } 
     }
     .status-cancelled .status-text {
         background-color: #FCF0F1;
@@ -629,6 +629,10 @@ line-height: 22px;
 color:  var(--accent-color);
 text-align: center;
 }
+.trstxt2e2
+{
+    margin-bottom: 8px;
+}
 .trstxt2y
 {
 font-style: normal;
@@ -645,7 +649,7 @@ color: #787C82;
     padding: 0;
     padding-bottom: 20px !important;
     margin-top: 20px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -656,7 +660,7 @@ color: #787C82;
     /* padding-left: 4px;
     padding-right: 24px; */
     padding: 0; 
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -670,7 +674,7 @@ color: #787C82;
     padding: 0;
     padding-bottom: 24px !important;
     margin-top: 20px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -679,7 +683,7 @@ color: #787C82;
 {
     padding: 0;
     padding-bottom: 20px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -690,7 +694,7 @@ color: #787C82;
     padding-right: 24px; */
     padding: 0;
     padding-bottom: 20px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -701,7 +705,7 @@ color: #787C82;
     padding-right: 24px; */
     padding: 0;
     padding-bottom: 0px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -719,7 +723,7 @@ color: #787C82;
     padding: 0;
     padding-bottom: 24px !important;
     padding-top: 8px !important;
-    width: 280px !important;
+    width: 320px !important;
     margin-left: auto;
     margin-right: auto;
     font-style: normal;
@@ -752,7 +756,7 @@ padding: 12px 16px !important;
 /* background: #6D61DF; */
 background-color: var(--accent-color) !important;
 border-radius: 5px !important;
-width: 280px !important;
+width: 320px !important;
 border-color: transparent !important;
 color: #fff !important;
 margin-left: 24px !important;
@@ -770,7 +774,7 @@ padding: 12px 16px !important;
 /* background: #6D61DF; */
 background-color: var(--accent-color) !important;
 border-radius: 5px !important;
-width: 280px !important;
+width: 320px !important;
 border-color: transparent !important;
 color: #fff !important;
 margin-left: 24px !important;
@@ -787,11 +791,11 @@ line-height: 20px !important;
     /* background: #6D61DF; */
     background-color: var(--accent-color) !important;
     border-radius: 5px !important;
-    width: 280px !important;
+    width: 320px !important;
     border-color: transparent !important;
     color: #fff !important;
-    margin-left: 24px !important;
-    margin-right: 24px !important;  
+    margin-left: 30px !important;
+    margin-right: auto !important;  
 font-style: normal !important;
 font-weight: 600 !important;
 font-size: 14px !important;
@@ -801,7 +805,7 @@ line-height: 20px !important;
 {
 padding: 12px 16px !important;
 border-radius: 5px !important;
-width: 280px !important;
+width: 320px !important;
 border-color: transparent !important;
 color: #1D2327 !important;
 margin-left: 24px !important;
@@ -820,7 +824,7 @@ font-weight: 400;
 font-size: 11px;
 line-height: 16px;
 color: #646970;
-width: 280px;
+width: 320px;
 margin-left:auto;
 margin-right:auto;
 }
@@ -848,14 +852,14 @@ color: #fff;
 }
 .llks
 {
-    width: 328px !important;
+    width: 384px !important;
     background-color: #fff !important;
     padding: 0;
 }
 
 .yusd
 {
-width: 152px !important;
+width: 153px !important;
 height: auto !important;
 background: #f7f7f6;
 border-right: 1px solid #F0F0F1 !important;
@@ -916,6 +920,21 @@ padding: 0;
         margin-left:15px;
         margin-top:-3px;
     }
+    .digages-woodp-payment-popup-currency-item-left
+    {
+        margin-left: -26px !important;
+    }
+    .digages-woodp-payment-popup-currency-item-right2
+    {
+        margin-right: -26px !important;
+    }
+    
+    /* .imageprocess
+    {
+        padding-left: 40px !important;
+    } */
+
+
   }
 /* For screens smaller than lg */
 @media (max-width: 767px) {
@@ -950,11 +969,11 @@ color: #D63638 !important;
         width: 90% !important;
     }
     .ppopbtnq
-    { 
+    {  
         margin-bottom: 0px !important;
-        width:90% !important;
-        margin-left:auto;
-        margin-right:auto; 
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
     .ppopbtn
     {
@@ -1011,7 +1030,7 @@ color: #D63638 !important;
 
 .ppsj24
 { 
-    margin-top: 32px !important; 
+    margin-top: 0px !important; 
     width: 100% !important;
     padding-left: 20px !important;
     padding-right: 20px !important; 
@@ -1076,21 +1095,16 @@ border-radius: 0px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     width: calc(100% - 3px); /* Subtract 25px to make room for space and scrollbar */
-}
-.ppopbtnq
-{
-    /* margin-left: 12% !important;
-    margin-right: auto !important; */
-}
+} 
 .crtts
 {
     cursor: pointer !important;
 }
 .ppopbtnq6
 {
-
         width:90% !important; 
-        margin-right:auto; 
+        margin-right:auto !important; 
+        margin-left: auto !important;
 }
 .conta
 { 
@@ -1157,7 +1171,7 @@ padding-bottom: 16px !important;
 padding: 0;
 margin-left: auto;
 margin-right: auto;
-width: 280px !important;
+width: 320px !important;
 text-align: center;
 }
 .tumaz_ppsss
@@ -1194,6 +1208,11 @@ width: 280px !important;
 text-align: center;
 }
 .kfls * 
+{
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+.kflsw * 
 {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1270,9 +1289,10 @@ text-align: center;
     }
     .imageprocess
     {
-        margin-left:auto;
-        margin-right:auto;
-        padding-right: 22px !important;
+        margin-left:auto !important;
+        margin-right:auto !important; 
+        padding-left: 36px !important;
+        padding-right: 36px !important;
     }
 }
     
@@ -1373,7 +1393,7 @@ color: #1D2327;
 .lpll
 {
     border-bottom: 1px solid #F0F0F1 !important; 
-    width: 340px !important; 
+    width: 396px !important; 
     margin-right: auto;
 }
 .lpllx
@@ -1381,6 +1401,7 @@ color: #1D2327;
     border-bottom: 1px solid #F0F0F1 !important; 
     width: 140px !important; 
     margin-left: 12px;
+    padding-bottom: 21px !important;
 }
 
 
@@ -1445,6 +1466,9 @@ padding-top: 0px !important;
 .dvvcsb
 { 
     padding-top: 16px !important;
+    width: 100% !important; 
+    padding-left: 40px !important;
+    padding-right: 40px !important;
 }
     .lpll
     {
@@ -1610,7 +1634,7 @@ height: 560px;
 
 .digages_popmodal3k
 {
-    width: 480px;
+    width: 536px !important;
 }
 }
 @media (max-width: 767px) {
@@ -1940,7 +1964,7 @@ line-height: 20px !important;
         width: 100% !important;
         margin-left: auto !important;
         margin-right: auto !important;
-    }
+    } 
 }
 
 .tumaz-sccrrit
@@ -2562,4 +2586,469 @@ padding-left: 4px;
 .digages-woodp-order-amount-simplified
 {
     display: none !important;
+}
+
+.digages-woodp-table-currency
+{
+font-weight: 700;
+font-size: 14px;
+line-height: 20px;
+color: #1E1E1E;
+}
+
+.digages-woodp-table-texts
+{
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+color: #1E1E1E;
+}
+
+.digages-woodp-table-slash
+{
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+color: #BBBBBB;
+}
+
+.digages-woodp-payment-popup-currency-bg
+{   
+    display: flex !important;
+    gap: 20px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+.digages-woodp-payment-popup-currency-item-left
+{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+}
+
+.digages-woodp-payment-popup-currency-item-right
+{
+border: 1px solid #E0E0E0 !important;
+border-radius: 5px !important;
+height: 32px !important;
+}
+
+.digages-woodp-no-currency-textt{
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 24px; 
+background: #F6F7F7;
+border: 1px dashed #C3C4C7;
+border-radius: 5px;
+margin-bottom: 46px;
+font-weight: 400 !important;
+font-size: 14px !important;
+line-height: 22px !important;
+text-align: center !important;
+color: #1D2327 !important;
+width: 320px !important;
+margin-left: auto !important;
+margin-right: auto !important;
+max-width: 100% !important;
+margin-top: 20px !important;
+}
+
+
+.digages-woodp-no-currency-text{
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 24px; 
+background: #F6F7F7;
+border: 1px dashed #C3C4C7;
+border-radius: 5px;
+margin-bottom: 46px;
+font-weight: 400 !important;
+font-size: 14px !important;
+line-height: 22px !important;
+text-align: center !important;
+color: #1D2327 !important;
+width: 320px !important;
+margin-left: auto !important;
+margin-right: auto !important;
+max-width: 100% !important;
+margin-top: 2px !important;
+}
+
+
+.digages-woodp-no-currency-textw{
+display: flex;
+flex-direction: column;
+align-items: flex-start; 
+gap: 16px;    
+}
+
+.digages-woodp-payment-popup-instructions
+{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: center; 
+    margin-bottom: 16px; 
+}
+
+.digages_currency_single_bg
+{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    color: #BBBBBB;
+}
+.digages_currency_single_save
+{
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 16px !important;
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    color: #3858E9 !important;
+}
+
+.digages_currency_single_fetch
+{
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 16px !important;
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    color: #008A20 !important;
+}
+
+
+.digages_currency_single_fetch2
+{
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 16px !important;
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    color: #008A20 !important;
+    filter: opacity(0.5) !important; /* Make it semi-transparent */
+    pointer-events: none !important; /* Disable pointer events */
+}
+ 
+.digages_currency_all_fetch
+{
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.digages_currency_submit_bg
+{
+    display: flex;
+    gap: 20px;
+    align-items: left !important;
+    justify-content: left !important;
+    margin-top: 32px;
+}
+
+
+
+
+.digages-woodp-messages-bg-item {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: start;
+}
+
+.digages-woodp-messages-bg-item-left {
+    width: 200px; 
+}
+
+.digages-woodp-messages-bg-item-right {
+    flex: 1;
+}
+
+#currency-rates-table {
+    margin-top: 10px;
+}
+
+#currency-rates-table th,
+#currency-rates-table td {
+    padding:16px 20px !important;
+    text-align: left;
+}
+
+.drag-handle {
+    font-size: 18px;
+    color: #666;
+    text-align: center;
+    cursor: move;
+}
+
+#sortable-currencies tr {
+    transition: all 0.3s ease;
+}
+
+#sortable-currencies .ui-state-highlight {
+    height: 50px;
+    background: #f0f8ff;
+    border: 2px dashed #0073aa;
+}
+
+#sortable-currencies .ui-sortable-helper {
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+ 
+
+/* Make sure jQuery UI styles are available */
+.ui-sortable {
+    list-style-type: none;
+}
+
+.ui-sortable tr {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+  
+
+#sortable-currencies tr:hover {
+    background-color: #f8f8f8;
+}
+
+#sortable-currencies .ui-sortable-helper {
+    background: #fff !important;
+    border: 2px solid #0073aa !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3) !important;
+}
+
+
+/* Hide the default checkbox */
+.digages-form-check-input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 36px !important;
+  height: 18px !important;
+  background-color: #fff !important;
+  border: 1px solid #1E1E1E !important;
+  border-radius: 100px !important;
+  position: relative !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s !important;
+}
+
+.digages-form-check-input[type="checkbox"]:checked {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 36px !important;
+  height: 18px !important;
+  background-color: #3858E9 !important;
+  border: 1px solid #3858E9 !important;
+  border-radius: 100px !important;
+  position: relative !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s !important;
+}
+
+
+/* Knob */
+.digages-form-check-input[type="checkbox"]::before {
+  content: "" !important;
+  position: absolute !important;
+      top: 2px !important;
+    left: 3px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: #1E1E1E !important;
+  border-radius: 50% !important;
+  transition: transform 0.3s !important;
+}
+
+
+/* Knob */
+.digages-form-check-input[type="checkbox"]:checked::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 5px !important;
+  left: -1px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: #fff !important;
+  border-radius: 50% !important;
+  transition: transform 0.3s !important;
+}
+
+
+
+/* Checked state */
+.digages-form-check-input[type="checkbox"]:checked {
+  background-color: #3858E9 !important;
+}
+
+.digages-form-check-input[type="checkbox"]:checked::before {
+  transform: translateX(24px) !important;
+}
+
+/* Disabled styling */
+.digages-form-check-input[type="checkbox"]:disabled {
+  opacity: 1.0 !important;
+  cursor: not-allowed !important;
+}
+
+.digages-pay-table-actionbg
+{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: #BBBBBB;
+}
+
+.digages-woodp-crypto-currency-gen
+{
+    text-transform: uppercase !important;
+}
+.digages-woodp-crypto-currency
+{
+    text-transform: uppercase !important;
+}
+
+
+
+.digages-onboard-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.digages-onboard-checkbox-container input {
+    display: none;
+}
+
+.digages-onboard-checkmark {
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;    
+    background-color: #fff;
+    border: 2px solid #3858E9;
+    display: inline-block; 
+    position: relative;
+}
+
+.digages-onboard-checkbox-container input:checked + .digages-onboard-checkmark::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background-image: url('../../onboarding/assets/img/checkmark.svg'); /* Replace with your image */
+    background-size: cover;
+    transform: translate(-50%, -50%);
+}
+
+.digages-onboard-checkbox-container input:checked + .digages-onboard-checkmark {
+    background-color: #3858E9;
+    border-color: #3858E9;
+}
+
+
+.digages-onboard-text {
+    text-align: start;
+}
+
+.digages-onboard-text-main
+{
+    width: 584px !important;
+}
+
+.digages-woodp-no-currency-textwew
+{
+    display: none;
+}
+.digages-woodp-no-currency-textwew-mob
+{
+    display: none;
+}
+.digages-woodp-no-currency-textwew-crypto
+{
+    display: none;
+}
+.digages-woodp-no-currency-textwew-ppp
+{
+    display: none;
+}
+
+.digages-woodp-crypto-currency
+{
+color: #fff;
+display: none;
+
+}
+
+.digage_crypto_checkbg
+{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.digage_crypto_checkbg_item
+{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    max-width: 640px !important;
+}
+
+.digage_crypto_checkbg_item2
+{ 
+    max-width: 640px !important;
+
+}
+.digagagescryptdisclaim
+{
+    color: #3858E9 !important;
+    text-decoration: underline !important;
+    cursor: pointer;
 }

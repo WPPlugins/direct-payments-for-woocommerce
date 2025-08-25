@@ -19,82 +19,7 @@ $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__);
 </div>
 <div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
 <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
-<div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
-<div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-<?php 
-$activeSet = false; // Track if an active option has been set
-// Bank Transfer
-if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') { 
-$activeSet = true; // Set active since Bank Transfer is enabled
-?>
-<div class="colt">
-<a class="nav-linkt active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
-<div class="rowt">
-<div class="colt">
-<div class="tumaz_mob_tab_menu">Bank Transfer<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
-</div>
-</div> 
-</div>
-</a>
-</div>
-<?php } 
-//<!-- Mobile Money -->
-?>
-<?php if (isset($options['enable_mobile_money']) && $options['enable_mobile_money'] === 'yes') { ?>
-<div class="colt">
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
-<div class="rowt"> 
-<div class="colt">
-<div class="tumaz_mob_tab_menu">Mobile Money<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
-</div> 
-</div>
-</a>
-</div>
-<?php 
-if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
-} 
-//<!-- crypto Money -->
-?>
-<?php if (isset($options['enable_crypto_money']) && $options['enable_crypto_money'] === 'yes') { ?>
-<div class="colt">
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
-<div class="rowt"> 
-<div class="colt">
-<div class="tumaz_mob_tab_menu">Crypto<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
-</div> 
-</div>
-</a>
-</div>
-<?php 
-if (!$activeSet) $activeSet = true; // Set as active if Bank Transfer isn't available
-} 
-//<!-- P2P Payments -->
-?>
-<?php if (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') { ?>
-<div class="colt">
-<?php
-$p2pAccounts = get_option('digages_direct_p2p_accounts');
-if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
-foreach ($p2pAccounts as $p2p) { 
-?>
-<a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" data-bs-toggle="tab" href="#p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" role="tab" aria-controls="p2p-<?php echo esc_attr(str_replace(' ', '-', $p2p['p2p_name'])); ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
-<div class="rowt">
-<div class="colt">
-<div class="tumaz_mob_tab_menu">
-<?php echo esc_html($p2p['p2p_name']); ?>
-<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span>
-</div>
-</div>
-</div>
-</a>
-<?php 
-if (!$activeSet) $activeSet = true; // Set as active if no previous method was active
-}
-} ?>
-</div>
-<?php } ?>
-</div>
-</div>
+<?php include(plugin_dir_path(__FILE__) . 'sidebar.php');  ?>
 </div> 
 </div> 
 <div class="colt digages_popmodal2 llks"><!-- side tab ends --><!-- Content section -->
@@ -135,14 +60,25 @@ echo esc_html($activePaymentMethod);
 <div class="rowt">
 <div class="colt-12 text-center xzzs">
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-<div class="colt tumaz_paaeer">Pay <span class="ppurl"><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></span></div>
-<div class="colt dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
+    
+<div class="colt digages-woodp-payment-popup-currency-bg">
+    <div class="digages-woodp-payment-popup-currency-item-left">
+        <div class="tumaz_paaeer">
+            Order #<span class="orderNumberDisplay"></span> 
+        </div>
+        <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
+    </div>
+    <div class="digages-woodp-payment-popup-currency-item-right2">
+      <?php include(plugin_dir_path(__FILE__) . 'geocurrencies.php');  ?>
+    </div>
+</div> 
+
 </div>
 </div>
 </div>
 </div> 
 <div class="lpll"></div>
-<div class="colt tab-content" id="myTabContent"><!-- Top details ends --><!-- Payment details --><!-- Bank transfer content --> 
+<div class="colt tab-content " id="myTabContent"><!-- Top details ends --><!-- Payment details --><!-- Bank transfer content --> 
 <div class="ppsj trstxt">Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.</div> 
 <div class="text-start kflsqq ppsj2">
 <div class="trstxt rettds" id="file-upload-error"></div>
@@ -159,7 +95,7 @@ echo esc_html($activePaymentMethod);
 <div class="rowt">
 <!-- show uploaded img -->
 <div class="colt-2t">
-<div class="image-placeholder kflsqq" id="imagePreview">
+<div class="image-placeholder kflsqq " id="imagePreview">
 <?php
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 ?>
@@ -180,7 +116,7 @@ echo esc_html($activePaymentMethod);
 <div class="colt-10 text-start">
 <progress id="uploadProgress" value="10" max="100" style=" border-radius: 6px;height: 6px;"></progress>
 </div>
-<div class="colt-2t d-flex align-items-center">
+<div class="colt-2t" style="margin-top:-7px;">
 <span id="cancelUpload" class="cancel-icon" style="cursor: pointer;margin-top:-15px;"><i class="bi bi-x-lg"></i></span>
 </div>
 </div> 
@@ -190,7 +126,7 @@ echo esc_html($activePaymentMethod);
 <div class="colt-10 text-start">
 <div id="fileSize" style="display: none;font-weight: 400;font-size: 12px;line-height: 16px;color: #8C8F94;"></div>
 </div>
-<div class="colt-2t d-flex align-items-center">
+<div class="colt-2t" style="margin-top:-7px;">
 <span id="deleteUpload" class="delete-icon" style="display: none; cursor: pointer;margin-top:-15px;"><span class="icon-trash"></span></span>
 </div>
 </div> 
@@ -217,14 +153,15 @@ echo esc_html($activePaymentMethod);
 </div>
 </div> 
 </div>
-<div class="colt kflsm imageprocess"><!-- Navigation Buttons for Step 2 -->
+<div class="colt kflsm  imageprocess"><!-- Navigation Buttons for Step 2 -->
 <button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button></div>
 </div>
 <div class="colt text-center qqwqm">
-<span class="trstxt crtts digage_stylecursor" id="backToStep1" >Show account details</span> 
+<span class="trstxt crtts digage_stylecursor " id="backToStep1" >Show account details</span> 
 </div> 
+ 
 <div class="colt text-center qqwqm kllftyesp ppsjqq"> 
-<div class="trstxt rettds digagesuploaderror"></div>
+<div class="trstxt rettds digagesuploaderror "></div>
 </div> 
 </div>
 </div>

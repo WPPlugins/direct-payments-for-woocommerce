@@ -1,9 +1,12 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+                        // Get all bank accounts
+                        $all_accounts = get_option('digages_direct_bank_accounts', []);  
 ?>
 <div class="digages-onboard-addacnt-popup-container-adjust">
 
-<div class="digages-onboard-addacnt-popup-overlay"></div>
+<div class="digages-onboard-addacnt-popup-overlay" data-target="editbanktransfer"></div>
     
     <div class="digages-onboard-addacnt-popup-container" id="editbanktransfer">
         <div class="digages-onboard-addacnt-popup-header">
@@ -16,6 +19,19 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 </div>
         </div>
         <div class="digages-onboard-addacnt-popup-content">
+
+            <!-- currency -->
+          <div class="digages-onboard-addacnt-popup-input-contain">
+    <span class="digages-onboard-addacnt-popup-input-containtxt2">Currency <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
+    <select id="edit_bank_currency" name="bank_currency" class="digages_general_form_selects">
+        <?php foreach ($currencies as $currency): ?>
+            <option value="<?php echo esc_attr($currency); ?>">
+                <?php echo esc_html($all_currencies[$currency] . ' (' . $currency . ')'); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+</div>
+
  
             <!-- currency -->
             <div class="digages-onboard-addacnt-popup-input-contain">
@@ -58,6 +74,19 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Routing Number</span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_routing_number" name="edit_routing_number" />
             </div>
+
+            <!-- currency -->
+           <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Countries <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
+                <select id="edit_bank_country" name="bank_country[]" multiple="multiple" class="digages_general_form_selects">
+                    <option value="all">All countries</option>
+                    <?php foreach ($countries as $code => $name) : ?>
+                        <option value="<?php echo esc_attr($code); ?>"><?php echo esc_html($name); ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <span class="digages-onboard-addacnt-popup-input-containtxt">Select countries where this account is available</span>
+            </div>
+             
             
 
             <div class="digages-onboard-addacnt-popup-input-containpdm"></div>
