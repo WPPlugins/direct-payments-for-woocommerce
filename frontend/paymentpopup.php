@@ -42,7 +42,7 @@ wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
 array('jquery'), // Dependencies
-'2.2.0', // Version number
+'2.2.1', // Version number
 true // Load in footer
 ); 
  
@@ -57,7 +57,7 @@ wp_localize_script('digages-pop-script', 'ajax_object', array(
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'country.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.0', // Version number
+        '2.2.1', // Version number
         true // Load in footer
     ); 
      

@@ -387,7 +387,7 @@ $digages_check_prof_id="nextToStep2";
                                 <div class="colt tlks">
                                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
                                         <div class="colt bdttcxt">ACCOUNT NAME</div>
-                                        <div class="colt bdttcxtw ppcnme"><?php echo esc_html($p2p['p2p_name']); ?></div>
+                                        <div class="colt bdttcxtw ppcnme"><?php echo esc_html($p2p['account_name']); ?></div>
                                     </div>
                                 </div>
                             </div>
@@ -425,7 +425,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script',
         plugin_dir_url(__FILE__) . 'popcopy.js',
         array('jquery'),
-        '2.2.0',
+        '2.2.1',
         true
     );
 }
