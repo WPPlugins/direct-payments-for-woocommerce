@@ -14,6 +14,7 @@ $user_email = $user->user_email;
 $options = get_option('woocommerce_digages_direct_payments_settings');
 $currencies = get_option( 'digages_fiat_currencies', [] ); 
 
+$digages_currency_conversion = get_option('digages_currency_conversion');
 ?> 
 <?php
 // Check if the gateway itself is enabled
@@ -42,7 +43,7 @@ wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
 array('jquery'), // Dependencies
-'2.2.1', // Version number
+'2.2.2', // Version number
 true // Load in footer
 ); 
  
@@ -53,19 +54,36 @@ wp_localize_script('digages-pop-script', 'ajax_object', array(
 'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
 ));
 
+
+$digages_currency_conversiona = get_option('digages_currency_conversion');
+
+if ($digages_currency_conversiona =='1')
+{
  wp_enqueue_script(
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'country.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.1', // Version number
+        '2.2.2', // Version number
         true // Load in footer
     ); 
-     
     wp_localize_script('digages-country-script', 'ajax_object', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'site_url' => site_url(),
         'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
     ));
+
+ }
+ else
+    {
+ wp_enqueue_script(
+        'digages-country-script', // Handle
+        plugin_dir_url(__FILE__) . 'countrya.js', // Path to your script
+        array('jquery'), // Dependencies
+        '2.2.2', // Version number
+        true // Load in footer
+    ); 
+    }    
+    
 
 
 // Get the total amount from the cart

@@ -160,6 +160,11 @@ $digages_check_prof_id="nextToStep2";
                                 <div class="colt digage_stylenone">
                                     <span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span>
                                 </div>
+
+                                <?php                                
+                                    if ($digages_currency_conversion =='1')
+                                    { ?>
+                                    
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
                                         <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
@@ -169,6 +174,20 @@ $digages_check_prof_id="nextToStep2";
                                         <?php include(plugin_dir_path(__FILE__) . 'geocurrencies.php'); ?>
                                     </div>
                                 </div>
+
+                                  <?php  }
+                                    else
+                                    { ?>
+                                    
+                                <div class="colt digages-woodp-payment-popup-currency-bg2">
+                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 5px;">
+                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                        <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
+                                    </div> 
+                                </div>
+
+                                    <?php }
+                                ?>
                             </div>
                         </div>
                     </div>
@@ -394,7 +413,7 @@ $digages_check_prof_id="nextToStep2";
                             <div class="colt qqw tumaz_ppsss">
                                 <?php
                                 $instructions = get_option('digages_p2p_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.');
-                                echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
+                                echo '<div class="digages-woodp-payment-popup-instructions2">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                                 ?>
                             </div>
                         </div>
@@ -425,7 +444,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script',
         plugin_dir_url(__FILE__) . 'popcopy.js',
         array('jquery'),
-        '2.2.1',
+        '2.2.2',
         true
     );
 }

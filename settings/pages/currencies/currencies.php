@@ -26,6 +26,7 @@ $all_currencies = get_woocommerce_currencies();
 $selected_currencies = get_option('digages_fiat_currencies', array($default_currency));
 $exchange_rate_mode = get_option('digages_exchange_rate_mode', 'auto-update');
 $geo_currency = get_option('digages_geo_currency', false);
+$digages_currency_conversion = get_option('digages_currency_conversion', false);
 $currency_rates = get_option('digages_currency_rates', array());
 $currency_order = get_option('digages_currency_order', array());
 
@@ -62,6 +63,9 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &&
             // Save geo currency
             $geo_currency_value = isset($_POST['digages_geo_currency']) ? true : false;
             update_option('digages_geo_currency', $geo_currency_value);
+
+            $digages_currency_conversion_value = isset($_POST['digages_currency_conversion']) ? true : false;
+            update_option('digages_currency_conversion', $digages_currency_conversion_value);
             
             if ($action === 'save_and_update') {
                 // Save input values from the form (not fetch from API)
@@ -93,6 +97,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &&
     $selected_currencies = get_option('digages_fiat_currencies', array($default_currency));
     $exchange_rate_mode = get_option('digages_exchange_rate_mode', 'auto-update');
     $geo_currency = get_option('digages_geo_currency', false);
+    $digages_currency_conversion = get_option('digages_geo_currency', true); 
     $currency_rates = get_option('digages_currency_rates', array());
 }
 
@@ -186,6 +191,26 @@ $selected_currencies = $ordered_currencies;
                     </div>
                     <div class="digages-onboard-text-main"> 
                         This automatically selects the payment currency using the customer’s billing location when multiple currencies are available.
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Geo-currency Checkbox -->
+            <div class="digages-woodp-messages-bg-item">
+                <div class="digages-woodp-messages-bg-item-left"><b>Currency Switcher</b></div>
+                <div class="digages-woodp-messages-bg-item-right">
+                    <div class="digages-onboard-agree">
+                        <label class="digages-onboard-checkbox-container digages-onboard-checkbox-containerdataus">
+                            <input type="checkbox" name="digages_currency_conversion" value="1" <?php checked($digages_currency_conversion, true); ?>  /> 
+                            <span class="digages-onboard-checkmark"></span>
+                            <span class="digages-onboard-text">
+                                Show Currency Switcher
+                            </span>
+                        </label>
+                    </div>
+                    <div class="digages-onboard-text-main"> 
+                        This allows customers to switch to different currencies on the payment popup.
                     </div>
                 </div>
             </div>

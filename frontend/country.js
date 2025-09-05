@@ -1,3 +1,4 @@
+
 jQuery(document).ready(function($) {
     // Store the original amount when page loads
     var originalAmount = 0;
@@ -7,6 +8,12 @@ jQuery(document).ready(function($) {
     var customAmount = '';
     var customAmountt = '';
     var lastProcessedCurrency = ''; // Track the last processed currency to avoid unnecessary AJAX calls
+
+    function truncateToDecimals(num, decimals) {
+    const factor = Math.pow(10, decimals);
+    return Math.floor(num * factor) / factor;
+}
+
     
     // Find the first element with actual content to get original values
     $('.digages-woodp-order-amount').each(function() {
@@ -138,7 +145,8 @@ jQuery(document).ready(function($) {
                     
                     // Set custom values and activate custom currency mode
                     customCurrency = availability.selected_currency;
-                    customAmount = newAmount.toFixed(decimals);
+                                        // Truncate instead of rounding
+                    customAmount = truncateToDecimals(newAmount, decimals).toString();
                     
                     //console.log('Setting custom currency:', customCurrency);
                     //console.log('Setting custom amount:', customAmount);

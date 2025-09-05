@@ -3,6 +3,17 @@
     display: none !important;
 }
 
+.ha-notice
+{
+    display: none !important;
+}
+
+.error
+{
+    display: none !important;
+}
+
+
 .digages-svg-onboard-container-bg2
 {
     display: none !important;
