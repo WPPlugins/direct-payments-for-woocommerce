@@ -18,11 +18,11 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-                🎉🎉 v2.2 Update: Country Rules, Multi-Currency, Crypto Auto-Convert and More
+              🚀 Direct Payments v2.2.3 is live with Telegram Payment Alerts!
             </div>
 
             <div>
-               Good news! You can now set country rules for payment methods, add multi-currency with manual or automatic rates, auto-convert fiat to crypto amounts, and let customers pick their currency in the improved checkout popup. All v2.2 features and next steps are listed in our <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c1rdby2" target="_blank">blog announcement</a>
+                Get instant payment alerts via our <a href="https://t.me/DigagesBot" target="_blank">@DigagesBot</a> on Telegram. Easily confirm or cancel payments on the go. See our <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c3eh9p1" target="_blank">step-by-step guide</a> to set it up, and read the <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c3fcgk5" target="_blank">blog announcement</a>. 
             </div>
 
             <div class="digages-notice-container-item1-btn">
@@ -32,26 +32,19 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                         add_query_arg(
                             $action_param,
                             add_query_arg([
-                                'page' => 'direct-payments-currencies',
+                                'page' => 'wc-settings&tab=checkout&section=digages_direct_payments',
                                 '_wpnonce' => $nonce,
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn1">Manage Currencies</button>
+                        <button type="button" class="btn1">Settings</button>
                     </a>
                 </div>
 
                 <div class="">
-                    <a href="<?php echo esc_url(
-                        add_query_arg(
-                            $action_param,
-                            add_query_arg([
-                                'page' => 'direct-payments-cryptocurrency',
-                                '_wpnonce' => $nonce,
-                            ], admin_url('admin.php'))
-                        )
-                    ); ?>">
-                        <button type="button" class="btn2">Crypto Accounts</button>
+                    <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
+                        <button type="button" class="btn2"><div><img src="<?php echo esc_url($crown); ?>" /></div>
+                        <div>Buy PRO to Unlock All</div></button>
                     </a>
                 </div>
 

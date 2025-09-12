@@ -138,6 +138,7 @@ jQuery(document).ready(function($) {
             // Handle the selected payment method
             if (selectedMethod.startsWith('tab-bank')) {
                 let btDetails = $('.tab-pane.active .bankt').html();  // Fetch P2P details from the active tab
+                let bttelDetails = $('.tab-pane.active .bankttel').html();
                 selectedValue = btDetails ? 'Bank transfer Payment Selected' : '';  // Ensure it's not empty 
         
                 selectedValue = $('#bankTransferSelect').val();
@@ -146,6 +147,7 @@ jQuery(document).ready(function($) {
             } else if (selectedMethod.startsWith('tab-mobile')) {
                 
                 let mmDetails = $('.tab-pane.active .mmt').html();  // Fetch P2P details from the active tab
+                let mmtelDetails = $('.tab-pane.active .mmttel').html(); 
                 selectedValue = mmDetails ? 'Mobile Money Payment Selected' : '';  // Ensure it's not empty
         
                 selectedValue = $('#mobileMoneySelect').val(); 
@@ -155,6 +157,7 @@ jQuery(document).ready(function($) {
             else if (selectedMethod.startsWith('tab-crypto')) {
                 
                 let crDetails = $('.tab-pane.active .cet').html();  // Fetch P2P details from the active tab
+                let crtelDetails = $('.tab-pane.active .cettel').html();
                 selectedValue = crDetails ? 'crypto Money Payment Selected' : '';  // Ensure it's not empty
         
                 selectedValue = $('#cryptoMoneySelect').val(); 
@@ -178,6 +181,7 @@ jQuery(document).ready(function($) {
              
                 // No dropdown for P2P, so fetch details directly from the P2P content section
                 let p2pDetails = $('.tab-pane.active .rec').html();  // Fetch P2P details from the active tab
+                let p2ptelDetails = $('.tab-pane.active .rectel').html();
                 let p2pName = $('.tab-pane.active .rec1n').html();  // Fetch P2P details from the active tab
                 let p2pType = $('.tab-pane.active .rec2t').html();  // Fetch P2P details from the active tab
                 let p2pId = $('.tab-pane.active .rec3i').html();  // Fetch P2P details from the active tab
@@ -316,6 +320,7 @@ jQuery(document).ready(function($) {
             // Handle the selected payment method
             if (selectedMethod.startsWith('tab-bank')) {
                 let btDetails = $('.tab-pane.active .bankt').html();  // Fetch P2P details from the active tab
+                let bttelDetails = $('.tab-pane.active .bankttel').html();
                 selectedValue = btDetails ? 'Bank transfer Payment Selected' : '';  // Ensure it's not empty 
         
                 selectedValue = $('#bankTransferSelect').val();
@@ -324,6 +329,7 @@ jQuery(document).ready(function($) {
             } else if (selectedMethod.startsWith('tab-mobile')) {
                 
                 let mmDetails = $('.tab-pane.active .mmt').html();  // Fetch P2P details from the active tab
+                let mmtelDetails = $('.tab-pane.active .mmttel').html();
                 selectedValue = mmDetails ? 'Mobile Money Payment Selected' : '';  // Ensure it's not empty
         
                 selectedValue = $('#mobileMoneySelect').val(); 
@@ -333,6 +339,7 @@ jQuery(document).ready(function($) {
             else if (selectedMethod.startsWith('tab-crypto')) {
                 
                 let crDetails = $('.tab-pane.active .cet').html();  // Fetch P2P details from the active tab
+                let crtelDetails = $('.tab-pane.active .cettel').html();
                 selectedValue = crDetails ? 'crypto Money Payment Selected' : '';  // Ensure it's not empty
         
                 selectedValue = $('#cryptoMoneySelect').val(); 
@@ -356,6 +363,7 @@ jQuery(document).ready(function($) {
              
                 // No dropdown for P2P, so fetch details directly from the P2P content section
                 let p2pDetails = $('.tab-pane.active .rec').html();  // Fetch P2P details from the active tab
+                let p2ptelDetails = $('.tab-pane.active .rectel').html();
                 let p2pName = $('.tab-pane.active .rec1n').html();  // Fetch P2P details from the active tab
                 let p2pType = $('.tab-pane.active .rec2t').html();  // Fetch P2P details from the active tab
                 let p2pId = $('.tab-pane.active .rec3i').html();  // Fetch P2P details from the active tab
@@ -736,6 +744,7 @@ $(document).on('click', '#nextToStep3', function () {
     // Handle P2P payment details if applicable
     if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {
         const p2pDetails = $('.tab-pane.active .rec').html();
+        const p2ptelDetails = $('.tab-pane.active .rectel').html();
         const p2pName = $('.tab-pane.active .rec1n').html();
         const p2pType = $('.tab-pane.active .rec2t').html();
         const p2pId = $('.tab-pane.active .rec3i').html();
@@ -754,6 +763,7 @@ $(document).on('click', '#nextToStep3', function () {
             phoneNumber: p2pId || '',
             accountName: p2pAccount || '',
             p2p_details: p2pDetails || '',
+            p2p_teldetails: p2ptelDetails || '',
             p2p_cusdetails: custp2pDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -769,6 +779,7 @@ $(document).on('click', '#nextToStep3', function () {
     // Handle Bank Transfer payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {
         const btDetails = $('.tab-pane.active .bankt').html();
+        const bttelDetails = $('.tab-pane.active .bankttel').html();
         const custbtDetails = $('.tab-pane.active .custbankt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazbankname').text().trim();
@@ -786,6 +797,7 @@ $(document).on('click', '#nextToStep3', function () {
             phoneNumber: accountNumber,
             accountName: accountName,
             p2p_details: btDetails || '',
+            p2p_teldetails: bttelDetails || '',
             p2p_cusdetails: custbtDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -801,6 +813,7 @@ $(document).on('click', '#nextToStep3', function () {
     // Handle Mobile Money payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {
         const mmDetails = $('.tab-pane.active .mmt').html();
+        const mmtelDetails = $('.tab-pane.active .mmttel').html();
         const custmmDetails = $('.tab-pane.active .custmmt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazmobname').text().trim();
@@ -818,6 +831,8 @@ $(document).on('click', '#nextToStep3', function () {
             phoneNumber: phoneNumber,
             accountName: accountName,
             p2p_details: mmDetails || '',
+            p2p_details: mmtelDetails || '',
+            p2p_teldetails: mmtelDetails || '',
             p2p_cusdetails: custmmDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -833,6 +848,7 @@ $(document).on('click', '#nextToStep3', function () {
     // Handle Crypto payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {
         const crDetails = $('.tab-pane.active .cet').html();
+        const crtelDetails = $('.tab-pane.active .cettel').html();
         const custcrDetails = $('.tab-pane.active .custcrt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazcrypname').text().trim();
@@ -861,6 +877,7 @@ $(document).on('click', '#nextToStep3', function () {
             phoneNumber: phoneNumber,
             accountName: accountName,
             p2p_details: crDetails || '',
+            p2p_teldetails: crtelDetails || '',
             p2p_cusdetails: custcrDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrencye,
@@ -948,6 +965,7 @@ function nextToStep3skipped() {
     // Handle P2P payment details if applicable
     if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {
         const p2pDetails = $('.tab-pane.active .rec').html();
+        const p2ptelDetails = $('.tab-pane.active .rectel').html();
         const p2pName = $('.tab-pane.active .rec1n').html();
         const p2pType = $('.tab-pane.active .rec2t').html();
         const p2pId = $('.tab-pane.active .rec3i').html();
@@ -966,6 +984,7 @@ function nextToStep3skipped() {
             phoneNumber: p2pId || '',
             accountName: p2pAccount || '',
             p2p_details: p2pDetails || '',
+            p2p_teldetails: p2ptelDetails || '',
             p2p_cusdetails: custp2pDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -981,6 +1000,7 @@ function nextToStep3skipped() {
     // Handle Bank Transfer payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {
         const btDetails = $('.tab-pane.active .bankt').html();
+        const bttelDetails = $('.tab-pane.active .bankttel').html();
         const custbtDetails = $('.tab-pane.active .custbankt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazbankname').text().trim();
@@ -998,6 +1018,7 @@ function nextToStep3skipped() {
             phoneNumber: accountNumber,
             accountName: accountName,
             p2p_details: btDetails || '',
+            p2p_teldetails: bttelDetails || '',
             p2p_cusdetails: custbtDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -1013,6 +1034,7 @@ function nextToStep3skipped() {
     // Handle Mobile Money payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {
         const mmDetails = $('.tab-pane.active .mmt').html();
+        const mmtelDetails = $('.tab-pane.active .mmttel').html();
         const custmmDetails = $('.tab-pane.active .custmmt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazmobname').text().trim();
@@ -1030,6 +1052,8 @@ function nextToStep3skipped() {
             phoneNumber: phoneNumber,
             accountName: accountName,
             p2p_details: mmDetails || '',
+            p2p_details: mmtelDetails || '',
+            p2p_teldetails: mmtelDetails || '',
             p2p_cusdetails: custmmDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrency,
@@ -1045,6 +1069,7 @@ function nextToStep3skipped() {
     // Handle Crypto payment details
     if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {
         const crDetails = $('.tab-pane.active .cet').html();
+        const crtelDetails = $('.tab-pane.active .cettel').html();
         const custcrDetails = $('.tab-pane.active .custcrt').html();
         const userEmail = $('.tumaz_displayEmail').first().text().trim();
         const bankName = $('.tumazcrypname').text().trim();
@@ -1072,6 +1097,7 @@ function nextToStep3skipped() {
             phoneNumber: phoneNumber,
             accountName: accountName,
             p2p_details: crDetails || '',
+            p2p_teldetails: crtelDetails || '',
             p2p_cusdetails: custcrDetails || '',
             dtum_amount: dtumamount,
             woodpcurrency: woodpcurrencye,

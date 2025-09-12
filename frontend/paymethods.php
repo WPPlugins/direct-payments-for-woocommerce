@@ -450,6 +450,22 @@ wp_send_json_success($data);
 }
 
 
+// Helper: remove duplicate consecutive words or values
+function digages_direct_clean_duplicate($value) {
+    // Trim first
+    $value = trim($value);
+
+    // If it’s email or looks like text duplicated, cut it in half
+    $len = strlen($value);
+    if ($len % 2 === 0) {
+        $half = substr($value, 0, $len / 2);
+        if ($half . $half === $value) {
+            return $half;
+        }
+    }
+
+    return $value;
+}
 
 add_action('wp_ajax_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');
 add_action('wp_ajax_nopriv_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');// For non-logged-in users
@@ -470,12 +486,31 @@ $bankName = isset($_POST['bankName']) ? wp_kses_post(wp_unslash($_POST['bankName
 $phoneNumber = isset($_POST['phoneNumber']) ? wp_kses_post(wp_unslash($_POST['phoneNumber'])) : '';
 $accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['accountName'])) : '';
 $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
+$p2p_teldetails = isset($_POST['p2p_teldetails']) ? wp_kses_post(wp_unslash($_POST['p2p_teldetails'])) : '';
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
 
 
+// Clean duplicates inside HTML
+$p2p_details = preg_replace_callback(
+    '/<span class="(tumazp2pname|tumazp2ptype|tumazp2pid|tumazp2paccount)">(.*?)<\/span>/is',
+    function ($matches) {
+        $clean = digages_direct_clean_duplicate($matches[2]);
+        return '<span class="' . esc_attr($matches[1]) . '">' . esc_html($clean) . '</span>';
+    },
+    $p2p_details
+);
+
+$p2p_teldetails = preg_replace_callback(
+    '/<span class="(tumazp2pname|tumazp2ptype|tumazp2pid|tumazp2paccount)">(.*?)<\/span>/is',
+    function ($matches) {
+        $clean = digages_direct_clean_duplicate($matches[2]);
+        return '<span class="' . esc_attr($matches[1]) . '">' . esc_html($clean) . '</span>';
+    },
+    $p2p_teldetails
+);
 
 // 
 
@@ -563,6 +598,8 @@ $admin_email = get_option('admin_email');// Get the WordPress admin email
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
 $admin_message = '<p>'. html_entity_decode($p2p_details) . '</p>'; // nl2br for new lines
 
+$telegram_message = '<p>'. html_entity_decode($p2p_teldetails) . '</p>'; // nl2br for new lines
+
 // Set the email headers to send HTML
 $headers = array('Content-Type: text/html; charset=UTF-8');
 
@@ -596,6 +633,59 @@ $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $header
 // Clean up the temporary file
 wp_delete_file($temp_file);
 
+//error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
+
+// Send Telegram message via API 
+// Get the option from the database
+$settings = get_option('woocommerce_digages_direct_payments_settings');
+
+
+// Make sure it's an array
+if (is_array($settings)) {
+    $enable_telegram       = isset($settings['enable_telegram']) ? sanitize_text_field($settings['enable_telegram']) : '';
+    $enable_telegram_proof = isset($settings['enable_telegram_proof']) ? sanitize_text_field($settings['enable_telegram_proof']) : '';
+    $telegram_chatid       = isset($settings['telegram_chatid']) ? sanitize_text_field($settings['telegram_chatid']) : ''; 
+}
+
+if ($enable_telegram === 'yes') {
+
+$teleimg = 'https://digages.com/img.png';
+
+if (!empty($scrimglink) ) {
+$teleimg = $scrimglink;
+}
+
+ 
+                $telegram_data = [ 
+                    'chat_id' => $telegram_chatid,
+                    'message' => $telegram_message,
+                    'image_url' => $teleimg
+                ];
+
+                    $time = date("His"); 
+                $ch = curl_init('https://digages.com/app/api/telegram/telegram.php?v='.$time); // Append time to URL to prevent caching 
+                curl_setopt($ch, CURLOPT_POST, true);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($telegram_data));
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+                $telegram_response = curl_exec($ch);
+                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                $curlError = curl_error($ch);
+                curl_close($ch);
+                
+                if ($telegram_response === false) {
+                   // error_log('Telegram API cURL Error: ' . $curlError . ' (HTTP ' . $httpCode . ')');
+                } else {
+                    $telegram_result = json_decode($telegram_response, true);
+                    if ($telegram_result['success']) {
+                        //error_log('Telegram message and photo sent successfully: ' . $telegram_result['message']);
+                    } else {
+                        //error_log('Telegram API Error: ' . $telegram_result['message']);
+                    }
+                }
+            }
+                
 if ($admin_mail_sent) {
 // Email was sent successfully
 // error_log('Email sent');
@@ -623,7 +713,7 @@ $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 
 $customer_email->trigger($order_id);
 }
 
-wp_send_json_success('Emails sent successfully.');
+wp_send_json_success('Emails and Telegram message sent successfully.'); 
 } else {
 wp_send_json_error('Admin email failed to send.');
 }

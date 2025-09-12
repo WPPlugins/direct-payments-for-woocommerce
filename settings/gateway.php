@@ -134,11 +134,32 @@ function digages_direct_payments_gateway_init() {
                         'default' => 'no', 
                         'disabled' => true,
                     ),
+                'enable_telegram' => array(
+                    'title' => 'Telegram Notifications',
+                        'type' => 'checkbox',
+                        'label' => 'Enable payment notifications via Telegram',
+                        'description' => 'Get alerts to telegram for every payment received.',
+                        'default' => 'no' 
+                    ),
+                'enable_telegram_proof' => array( 
+                        'type' => 'checkbox',
+                        'label' => 'Enable payment confirmations via Telegram',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to enable email payment confirmation via Telegram.',
+                        'default' => 'yes', 
+                        'disabled' => true, 
+                    ),
+                'telegram_chatid' => array( 
+                        'title' => 'Telegram Chat ID',
+                        'type' => 'text', 
+                        'description' => 'To get your Chat ID, send /start to <a href="https://t.me/DigagesBot" target="_blank">@DigagesBot</a> on Telegram',
+                        'default' => '',  
+                    ), 
                 'enable_payment_proof' => array(
+                        'title' => 'Payment Proof',
                         'type' => 'checkbox',
                         'label' => 'Collect payment proof from customers',
                         'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to make payment proof upload optional.',
-                        'default' => 'yes', 
+                        'default' => 'no', 
                         'disabled' => true,
                         'class' => 'digages_enable_payment_proof'
                     ),

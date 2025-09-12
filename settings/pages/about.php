@@ -197,6 +197,26 @@ How to Integrate Different Payment Methods
 </div>
 
 
+<!-- 5 -->
+<div class="digages-woodp-help-item-inner-item1">
+<div>
+<?php
+// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+?> 
+<img src="<?php echo esc_url($list) ?>" />
+<?php
+// phpcs:enable
+?>
+</div>
+<div>
+<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c3eh9p1" target="_blank">
+How to set up Telegram Notification for Instant Payments Alerts
+</a>
+</div>
+</div>
+
+
+
 <!-- 6 -->
 <div class="digages-woodp-help-item-inner-item1">
 <div>

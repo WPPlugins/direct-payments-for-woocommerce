@@ -17,6 +17,7 @@ $currencies = get_option( 'digages_fiat_currencies', [] );
 $digages_currency_conversion = get_option('digages_currency_conversion');
 ?> 
 <?php
+
 // Check if the gateway itself is enabled
 if (isset($options['enabled']) && $options['enabled'] === 'yes') {
 include_once(plugin_dir_path(__FILE__) . 'step1.php'); 
@@ -43,7 +44,7 @@ wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
 array('jquery'), // Dependencies
-'2.2.2', // Version number
+'2.2.3', // Version number
 true // Load in footer
 ); 
  
@@ -63,7 +64,7 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'country.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.2', // Version number
+        '2.2.3', // Version number
         true // Load in footer
     ); 
     wp_localize_script('digages-country-script', 'ajax_object', array(
@@ -79,7 +80,7 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'countrya.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.2', // Version number
+        '2.2.3', // Version number
         true // Load in footer
     ); 
     }    

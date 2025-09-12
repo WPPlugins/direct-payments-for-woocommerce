@@ -212,6 +212,7 @@ $digages_check_prof_id="nextToStep2";
                         <div style="display: none !important;"><select id="bankTransferSelect" class="form-select" hidden></select></div>
                         <div id="hidden-payment-container">
                             <div class="text-start bankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'btemail.php');?></div>
+                            <div class="text-start bankttel digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'btetel.php');?></div>
                             <div class="text-start custbankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custbtemail.php');?></div>
                         </div>
                         <div class="ksllos digages-bank-country-cal">
@@ -249,6 +250,7 @@ $digages_check_prof_id="nextToStep2";
                         <div style="display: none !important;"><select id="mobileMoneySelect" class="form-select" hidden></select></div>
                         <div id="hidden-payment-container">
                             <div class="text-start mmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'mmemail.php');?></div>
+                            <div class="text-start mmttel digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'mmtel.php');?></div>
                             <div class="text-start custmmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custmmemail.php');?></div>
                         </div>
                         <div class="ksllos digages-mob-country-cal">
@@ -307,6 +309,7 @@ $digages_check_prof_id="nextToStep2";
                         <div style="display: none !important;"><select id="cryptoMoneySelect" class="form-select" hidden></select></div>
                         <div id="hidden-payment-container">
                             <div class="text-start cet digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'cremail.php');?></div>
+                            <div class="text-start cettel digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'cretel.php');?></div>
                             <div class="text-start custcrt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custcremail.php');?></div>
                         </div>
                         <div class="ksllos">
@@ -363,6 +366,7 @@ $digages_check_prof_id="nextToStep2";
                             <div class="text-start rec4a digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p4.php');?></div>
                             <div class="text-start custp2p digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'custp2pemail.php');?></div>
                             <div class="text-start rec digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2pemail.php');?></div>
+                            <div class="text-start rectel digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2ptel.php');?></div>
                         </div>
                         <div class="ksllos digages-pppm-country-cal csdstumaz">
                             <div class="btssr3">
@@ -444,7 +448,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script',
         plugin_dir_url(__FILE__) . 'popcopy.js',
         array('jquery'),
-        '2.2.2',
+        '2.2.3',
         true
     );
 }
