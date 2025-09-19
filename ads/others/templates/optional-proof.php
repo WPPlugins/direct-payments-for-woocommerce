@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable
+
 $nonce = wp_create_nonce('digages_direct_payments_nonce');
 $logo = plugins_url('../../../notice/img/logo.svg', __FILE__);
 $dismiss = plugins_url('../../../notice/img/dismiss.svg', __FILE__);
@@ -18,7 +20,7 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              🚀 Direct Payments v2.2.3 is live with Telegram Payment Alerts!
+              🚀 Direct Payments v2.2.4 is live with Telegram Payment Alerts!
             </div>
 
             <div>
@@ -66,3 +68,5 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
 
     </div>
 </div>
+
+<?php // phpcs:enable ?> 

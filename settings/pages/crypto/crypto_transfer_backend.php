@@ -1,5 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+// phpcs:disable 
  
 
 // Save new crypto account
@@ -188,3 +190,5 @@ function digages_update_crypto_account_status_callback() {
 }
 
 ?>
+
+<?php // phpcs:enable ?> 

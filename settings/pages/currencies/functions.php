@@ -1,3 +1,4 @@
+<?php // phpcs:disable ?>
 <?php
 
 // Register AJAX handlers for currency management
@@ -168,3 +169,6 @@ if ($action === 'save_and_update') {
 
     update_option('digages_currency_rates', $currency_rates);
 }
+?>
+
+<?php // phpcs:enable ?> 

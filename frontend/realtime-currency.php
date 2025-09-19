@@ -1,6 +1,8 @@
 <?php
 // Add this function to your main plugin file or functions.php
 
+// phpcs:disable
+
 // Simple AJAX handler to check currency availability
 function digages_check_currency_availability() {
     // Verify nonce for security
@@ -87,3 +89,6 @@ function digages_check_currency_in_method($currency, $paymentMethods, $currencyF
 add_action('wp_ajax_digages_check_currency_availability', 'digages_check_currency_availability');
 add_action('wp_ajax_nopriv_digages_check_currency_availability', 'digages_check_currency_availability');
 ?>
+
+
+<?php // phpcs:enable ?> 

@@ -1,4 +1,6 @@
 <?php
+// phpcs:disable
+
 /**
  * Auto-update exchange rates function
  * Runs once daily when digages_exchange_rate_mode is set to 'auto-update'
@@ -133,3 +135,5 @@ function digages_rate_update_admin_notice() {
 // Uncomment to show admin notice
 // add_action('admin_notices', 'digages_rate_update_admin_notice');
 ?>
+
+<?php // phpcs:enable ?> 

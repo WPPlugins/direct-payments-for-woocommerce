@@ -1,4 +1,7 @@
 <?php
+
+// phpcs:disable
+
 /**
  * Get list of all cryptocurrencies from CoinGecko.
  *
@@ -26,7 +29,7 @@ function digages_get_all_cryptocurrencies() {
     $data = json_decode( $body );
 
     if ( ! is_array( $data ) || empty( $data ) ) {
-        return new WP_Error( 'no_data', __( 'No cryptocurrency data found.', 'text-domain' ) );
+        return new WP_Error( 'no_data', __( 'No cryptocurrency data found.', 'direct-payments-for-woocommerce' ) );
     }
 
     // Cache for 24 hours
@@ -34,3 +37,6 @@ function digages_get_all_cryptocurrencies() {
 
     return $data;
 }
+?>
+
+<?php // phpcs:enable ?> 

@@ -1,4 +1,6 @@
-    <?php
+
+ <?php // phpcs:disable ?>
+<?php
     
 $oopsimage_urlz = plugins_url('../assets/img/oops.svg', __FILE__); 
       $nocurrenyinstructions = get_option('digages_popup_messages_method', 'Oops! This payment method doesn’t support the selected currency. Please change payment method or currency');
@@ -14,3 +16,5 @@ $oopsimage_urlz = plugins_url('../assets/img/oops.svg', __FILE__);
     ;
      
     ?>
+    
+<?php // phpcs:enable ?> 

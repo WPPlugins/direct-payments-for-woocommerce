@@ -2,6 +2,15 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__); 
+
+
+$instruction = get_option('digages_popup_messages_instructions');
+// If it's empty or null, use a default
+$instruction = !empty($instruction) ? $instruction : 'We’ll confirm your payment soon and start processing your order. The receipt will be sent to [Customer_email]';
+// Replace placeholder with HTML
+$instruction = str_replace('[Customer_email]', '<span class="links"><span class="tumaz_displayEmail"></span></span>', $instruction);
+
+
 ?>
 <div class="conta step digage_stylenone" id="step2" ><!-- side bar -->
 <div class="rowt rowt-colts-auto">
@@ -11,14 +20,14 @@ $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__);
 <div class="modal-headerx modhe">
 <div class="container text-center">
 <div class="rowt">
-<div class="colt-10 text-start urtmidkk">Direct Payments</div>
+<div class="colt-10 text-start urtmidkk"><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce') ;?></div>
 <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
 </div>
 </div> 
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
-<div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
+<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce') ;?> <b> <span class="orderNumberDisplay"></span></b></div>
+<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce') ;?></div>
 <?php include(plugin_dir_path(__FILE__) . 'sidebar.php');  ?>
 </div> 
 </div> 
@@ -69,7 +78,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div>
                                     <div class="digages-woodp-payment-popup-currency-item-right2">
@@ -82,8 +91,8 @@ echo esc_html($activePaymentMethod);
                                     { ?>
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg2">
-                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 5px;">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 1px;">
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div> 
                                 </div>
@@ -97,7 +106,12 @@ echo esc_html($activePaymentMethod);
 </div> 
 <div class="lpll"></div>
 <div class="colt tab-content " id="myTabContent"><!-- Top details ends --><!-- Payment details --><!-- Bank transfer content --> 
-<div class="ppsj trstxt">Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.</div> 
+<div class="ppsj trstxt">
+<?php
+$paymentproofinstructions = get_option('digages_popup_messages_paymentproof', __('Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.', 'direct-payments-for-woocommerce') );
+echo esc_html(wp_strip_all_tags($paymentproofinstructions)) ;
+?>    
+</div> 
 <div class="text-start kflsqq ppsj2">
 <div class="trstxt rettds" id="file-upload-error"></div>
 <div class="upload-container">
@@ -160,9 +174,9 @@ echo esc_html($activePaymentMethod);
 <div class="tumaz_mob_tab_menu2">
 <span class="tumaz_mob_tab_menu_start2">
 <i class="bi bi-arrow-bar-up"></i>
-<span class="chtxtdrc">Choose file&nbsp;&nbsp;&nbsp;</span>
+<span class="chtxtdrc"><?php echo esc_html__('Choose file', 'direct-payments-for-woocommerce') ;?>&nbsp;&nbsp;&nbsp;</span>
 </span>
-<span class="tumaz_mob_tab_menu_end2 text-end">Max size: 10MB</span>
+<span class="tumaz_mob_tab_menu_end2 text-end"><?php echo esc_html__('Max size: 10MB', 'direct-payments-for-woocommerce') ;?></span>
 </div>
 </div>
 </div>
@@ -172,10 +186,10 @@ echo esc_html($activePaymentMethod);
 </div> 
 </div>
 <div class="colt kflsm  imageprocess"><!-- Navigation Buttons for Step 2 -->
-<button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button></div>
+<button type="button" class="ppopbtnq" id="sendimagedetails" disabled><?php echo esc_html__('Submit for confirmation', 'direct-payments-for-woocommerce') ;?></button></div>
 </div>
 <div class="colt text-center qqwqm">
-<span class="trstxt crtts digage_stylecursor " id="backToStep1" >Show account details</span> 
+<span class="trstxt crtts digage_stylecursor " id="backToStep1" ><?php echo esc_html__('Show account details', 'direct-payments-for-woocommerce') ;?></span> 
 </div> 
  
 <div class="colt text-center qqwqm kllftyesp ppsjqq"> 

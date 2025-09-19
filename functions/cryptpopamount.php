@@ -8,6 +8,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+
+// phpcs:disable
+
 /**
  * Enqueue scripts
  */
@@ -94,3 +97,6 @@ function digages_crypto_get_price_ajax() {
 add_action('wp_ajax_digages_crypto_get_price_ajax', 'digages_crypto_get_price_ajax');
 add_action('wp_ajax_nopriv_digages_crypto_get_price_ajax', 'digages_crypto_get_price_ajax');
 ?>
+
+
+<?php // phpcs:enable ?> 

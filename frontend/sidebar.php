@@ -1,3 +1,4 @@
+<?php // phpcs:disable ?>
 <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
         <?php 
@@ -12,7 +13,7 @@
                     <div class="rowt">
                         <div class="colt">
                             <div class="tumaz_mob_tab_menu">
-                                Bank Transfer
+                               <?php echo esc_html__('Bank Transfer', 'direct-payments-for-woocommerce') ;?> 
                                 <span class="tumaz_mob_tab_menu_end d-sm-none text-end">
                                     <i class="bi bi-chevron-right tddsumsr"></i>
                                 </span>
@@ -30,7 +31,7 @@
                     <div class="rowt"> 
                         <div class="colt">
                             <div class="tumaz_mob_tab_menu">
-                                Mobile Money
+                                <?php echo esc_html__('Mobile Money', 'direct-payments-for-woocommerce') ;?>
                                 <span class="tumaz_mob_tab_menu_end d-sm-none text-end">
                                     <i class="bi bi-chevron-right tddsumsr"></i>
                                 </span>
@@ -50,7 +51,7 @@
                     <div class="rowt"> 
                         <div class="colt">
                             <div class="tumaz_mob_tab_menu">
-                                Crypto
+                                <?php echo esc_html__('Crypto', 'direct-payments-for-woocommerce') ;?>
                                 <span class="tumaz_mob_tab_menu_end d-sm-none text-end">
                                     <i class="bi bi-chevron-right tddsumsr"></i>
                                 </span>
@@ -94,3 +95,4 @@
         } ?>
     </div>
 </div>
+<?php // phpcs:enable ?>

@@ -1,6 +1,14 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
+
+$changepayment = get_option('digages_popup_messages_changepayment');
+// If it's empty or null, use a default
+$changepayment = !empty($changepayment) ? $changepayment : 'Choose your preferred [Payment_method] to make payment';
+// Replace placeholder with HTML
+$changepayment = str_replace('[Payment_method]', '<span class="digagechangepay"></span>', $changepayment);
+
+
 ?>
 <div class="conta step digage_stylenone" id="step4" ><!-- side bar -->
 <div class="rowt rowt-colts-auto"><!-- side tab -->
@@ -10,14 +18,14 @@ $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 <div class="modal-headerx modhe">
 <div class="container text-center">
 <div class="rowt">
-<div class="colt-10 text-start urtmidkk">Direct Payments</div>
+<div class="colt-10 text-start urtmidkk"><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce') ;?></div>
 <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs tumaz_closeModalIcon" data-bs-dismiss="modal" aria-label="Close"></i></div>
 </div>
 </div> 
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
-<div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div>
+<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce') ;?><b><span class="orderNumberDisplay"></span></b></div>
+<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce') ;?></div>
 
 <?php include(plugin_dir_path(__FILE__) . 'sidebar.php');  ?>
 
@@ -72,7 +80,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div>
                                     <div class="digages-woodp-payment-popup-currency-item-right2">
@@ -85,8 +93,8 @@ echo esc_html($activePaymentMethod);
                                     { ?>
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg2">
-                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 5px;">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 1px;">
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div> 
                                 </div>
@@ -99,8 +107,8 @@ echo esc_html($activePaymentMethod);
 </div>
 </div> 
 <div class="lpll"></div><!-- Top details ends --><!-- Payment details -->
-<div class="colt tab-content" id="myTabContent"><!-- Bank transfer content --> 
-<div class="ppsj trstxt">Choose your preferred <span class="digagechangepay"></span> to make payment</div> 
+<div class="colt tab-content" id="myTabContent"><!-- Bank transfer content -->  
+<div class="ppsj trstxt"><?php echo wp_kses_post($changepayment) ;?> </div> 
 <div class="text-start ppsjq"> 
 <div class="custom-select"><select id="changeSelectionSelect" class="qaarr pp"></select></div>
 </div> 
@@ -108,7 +116,7 @@ echo esc_html($activePaymentMethod);
 <div class="colt text-center kfls"><!-- Navigation Buttons for Step 2 -->
 <button type="button" class="ppopbtnzza" id="proceedToStep1"><span class="digagechangepaybtn"></span></button></div> 
 </div>
-<div class="colt text-center d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> Change payment method</span></div>
+<div class="colt text-center d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> <?php echo esc_html__('Change payment method', 'direct-payments-for-woocommerce') ;?></span></div>
 </div> 
 </div>
 </div> 

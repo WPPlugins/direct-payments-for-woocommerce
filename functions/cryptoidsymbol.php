@@ -21,5 +21,5 @@ function digages_get_crypto_name_by_id( $id ) {
         }
     }
 
-    return new WP_Error( 'not_found', __( 'Cryptocurrency ID not found.', 'text-domain' ) );
+    return new WP_Error( 'not_found', __( 'Cryptocurrency ID not found.', 'direct-payments-for-woocommerce' ) );
 }

@@ -9,6 +9,9 @@ $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_crypto_transfer_title', 'Crypto')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+
+$instructions_transaction = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions_transaction', 'Transfer [Amount] to the wallet address below')); // Sanitize the instructions
+
 $convert = sanitize_textarea_field(get_option('digages_crypto_transfer_convert', 'no')); // Sanitize the convert
 $convertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 
@@ -50,6 +53,13 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         update_option('digages_crypto_transfer_convert', $new_convert);
     }
     
+    
+    if ( isset($_POST['digages_crypto_transfer_instructions_transaction']) ) {
+        // Unsplash and sanitize instructions
+        $new_instructions_transaction = sanitize_textarea_field(wp_unslash($_POST['digages_crypto_transfer_instructions_transaction'])); // Unsplash before sanitization
+        update_option('digages_crypto_transfer_instructions_transaction', $new_instructions_transaction);
+    }
+    
 
     // Display success message
           echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
@@ -81,6 +91,16 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   </div>
 </div>
 
+
+<div class="text-start">
+  <div class="rowt">
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_instructions_transaction">Transaction Instructions</label></div>
+    <!-- <div class="colt-2t"></div> -->
+    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_crypto_transfer_instructions_transaction" class="digage_widthmodalbord"><?php echo esc_textarea($instructions_transaction); ?></textarea> 
+      <div>[Amount] is a shortcode to get amount to pay<br/><br/></div>
+    </div>
+  </div>
+</div>
 
 <!-- Convert -->
 

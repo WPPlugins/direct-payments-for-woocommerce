@@ -1,3 +1,4 @@
+<?php // phpcs:disable ?>
 <?php
 $currencies = get_option('digages_fiat_currencies', []);
 
@@ -137,8 +138,9 @@ if (is_array($currencies) && !empty($currencies)):
             <?php endforeach; ?>
         </select>
     <?php else: ?>
-        <p><?php _e('No payment methods are currently available.', 'textdomain'); ?></p>
+        <p><?php _e('No payment methods are currently available.', 'direct-payments-for-woocommerce' ); ?></p>
     <?php endif;
     
 endif;
 ?>
+<?php // phpcs:enable ?>

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
 
     // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.2.3', 'all');
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.2.4', 'all');
 $webimg = plugins_url('../../../assets/img/web.svg', __FILE__);    
       
   
@@ -26,6 +26,9 @@ $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_bank_transfer_title', 'Bank Transfer')); // Sanitize the title
 $instructions = sanitize_textarea_field(get_option('digages_bank_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+
+$instructions_transaction = sanitize_textarea_field(get_option('digages_bank_transfer_instructions_transaction', 'Transfer [Amount] to the bank account details below')); // Sanitize the instructions
+
 include plugin_dir_path(__FILE__) . '../others/conditions.php';
 
 $currencies = get_option( 'digages_fiat_currencies', [] ); 
@@ -52,6 +55,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         update_option('digages_bank_transfer_instructions', $new_instructions);
     }
     
+    if ( isset($_POST['digages_bank_transfer_instructions_transaction']) ) {
+        // Unsplash and sanitize instructions
+        $new_instructions_transaction = sanitize_textarea_field(wp_unslash($_POST['digages_bank_transfer_instructions_transaction'])); // Unsplash before sanitization
+        update_option('digages_bank_transfer_instructions_transaction', $new_instructions_transaction);
+    }
+
     // Display success message
           echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
  
@@ -82,6 +91,17 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   </div>
 </div>
 
+
+
+<div class="text-start">
+  <div class="rowt">
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="bank_transfer_instructions_transaction">Transaction Instructions</label></div>
+    <!-- <div class="colt-2t"></div> -->
+    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_bank_transfer_instructions_transaction" class="digage_widthmodalbord"><?php echo esc_textarea($instructions_transaction); ?></textarea>
+      <div>[Amount] is a shortcode to get amount to pay</div>
+    </div>
+  </div>
+</div>
 
 
 <div class="text-start" style="margin-top:17px">

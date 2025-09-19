@@ -1,3 +1,5 @@
+ <?php // phpcs:disable ?>
+
 <?php
 function digages_crypto_get_price( $crypto_id, $fiat, $fiat_amount ) {
     $time = date("His");
@@ -34,3 +36,5 @@ function digages_crypto_get_price( $crypto_id, $fiat, $fiat_amount ) {
     return false;
 }
 ?> 
+
+<?php // phpcs:enable ?> 

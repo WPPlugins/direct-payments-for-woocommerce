@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
@@ -19,9 +19,9 @@ With Direct Payments for WooCommerce, you can accept payments via:
 ---------------------
 
 * Bank Transfers - International & Local
-* Mobile Money - MTN, M-Pesa, Airtel, Vodafone, and many more
+* Mobile Money - MTN MoMo, M-Pesa, Airtel, Vodafone, and many more
 * Crypto Payments - BTC, ETH, USDT, SOL, BNB, ADA, MATIC, and many more
-* Peer-to-Peer Platforms - Zelle, Venmo, PayPal, GCash, Cash App, Apple Pay, Monzo, Google Pay, Payoneer, Skrill, Paytm, Wise, and many more
+* Peer-to-Peer (P2P) Platforms - Zelle, Venmo, PayPal, GCash, Cash App, Apple Pay, Monzo, Google Pay, Payoneer, Skrill, Paytm, Monzo, Wise, and many more
 
 Unlock all features with [Pro Version](https://digages.com/direct-payments-for-woocommerce/)
 
@@ -35,10 +35,13 @@ Why use Direct Payments for WooCommerce?
 * **Fast Setup**: Go from installation to receiving payments in minutes, with no KYC or API keys required.
 * **Secure & Reliable**: Enjoy safe, encrypted transactions with payments processed directly through the preferred payment gateway.
 * **Unlimited Payment Methods [PRO]**: Upgrade from the single payment method in the free version to unlimited payment methods with Pro, allowing you to offer more flexibility to your customers and boost sales.
-* **Instant Payment Alert Notifications**: Receive instant alerts for every payment, enabling you to manage transactions in real time.
+* **Geo-Currency**: Improve checkout experience by automatically showing payment methods available in the customer’s location.
+* **Multiple Currencies [PRO]**: Sell globally with multi-currency support, with exchange rates set automatically or updated manually for full control.
+* **Instant Payment Alert Notifications**: Receive alerts to your Telegram and email for every payment, enabling you to manage transactions in real time.
 * **Simple Dashboard Management**: Confirm or cancel payments directly from your WordPress dashboard.
 * **Customizable Payment Popups [PRO]**: Customize the payment process to match your brand’s colors and style.
 * **Email Payment Confirmation [PRO]**: Easily confirm or cancel payments via email without logging in.
+* **Translation Ready**: Fully compatible with translation plugins like [Loco Translate](https://wordpress.org/plugins/loco-translate/), making it easy to use in any language.
 * **Premium Support [PRO]**: Create support tickets and get fast, prioritized assistance to resolve any issues quickly.
 
 **📄 Quick Guides**
@@ -55,7 +58,7 @@ Read more on our [documentation](https://digages.com/docs/)
 **Other Plugins by Digages:**
 ---------------------
 
-* [Direct Payment WP](https://wordpress.org/plugins/direct-payments-wp/): Direct Payments WP is the ultimate plugin for WordPress users who want a simple and flexible way to accept payments. Whether you’re a freelancer, a small business owner, or running a membership site, Direct Payments WP empowers you to accept payments directly using customizable forms, invoices and payment pages.
+* [Direct Payments WP](https://wordpress.org/plugins/direct-payments-wp/): Direct Payments WP is the ultimate plugin for WordPress users who want a simple and flexible way to accept payments. Whether you’re a freelancer, a small business owner, or running a membership site, Direct Payments WP empowers you to accept payments directly using customizable forms, invoices and payment pages.
 
 * [SVG Editor](https://wordpress.org/plugins/svg-editor/): SVG Editor adds native support for editing SVG (Scalable Vector Graphics) files directly within your WordPress Media Library. With this plugin, you can easily change the colors of your SVG graphics without needing any external design software.
 
@@ -123,9 +126,135 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
+
+= 2.2.4 =
+* Improved: Compatibility with Loco Translate.
+
 = 2.2.3 =
-* Telegram Notifications 
+* Added: Telegram notifications for payment alerts.
+
+= 2.2.2 =
+* Improved: Made currency switcher optional.
+
+= 2.2.1 =
+* Fixed: Minor bug fix.
+
+= 2.2.0 =
+* Added: Multi-currency support.
+* Added: Geo-based currency detection.
+* Added: Fiat currency auto conversion.
+* Added: Crypto currency auto conversion.
+* Improved: Minor performance improvements.
+
+= 2.1.4 =
+* Improved: Minor performance improvements.
+
+= 2.1.3 =
+* Added: Messages tab to customize success message heading and description.
+* Added: Option to make payment proof upload optional.
+* Improved: Compatibility and performance.
+
+= 2.1.1 =
+* Fixed: Minor bug fix.
+
+= 2.1.0 =
+* Fixed: Minor bug fix.
+
+= 2.0.9 =
+* Fixed: Minor bug fix.
+
+= 2.0.8 =
+* Fixed: Minor bug fix.
+
+= 2.0.7 =
+* Fixed: Minor CSS bug.
+
+= 2.0.6 =
+* Fixed: Minor CSS bug.
+
+= 2.0.5 =
+* Fixed: General bug fixes.
+
+= 2.0.4 =
+* Fixed: General bug fixes.
+
+= 2.0.3 =
+* Added: Routing Number field to Bank Transfer payment option.
+
+= 2.0.2 =
+* Fixed: Payment popup issue.
+
+= 2.0.1 =
+* Fixed: Payment popup issue.
+
+= 2.0.0 =
+* Added: Help Center with popular guides and articles.
+* Added: Setup Wizard for easier onboarding.
+* Added: Widgets to guide admin on next steps after payments.
+* Improved: Compatibility with popular WordPress themes.
+
+= 1.5.6 =
+* Improved: Minor update.
+
+= 1.5.5 =
+* Improved: Compatibility with other plugins.
+
+= 1.5.4 =
+* Fixed: Checkout page theme compatibility issues.
+
+= 1.5.3 =
+* Fixed: Frontend popup issue.
+
+= 1.5.2 =
+* Improved: Minor changes.
+
+= 1.5.1 =
+* Fixed: Theme compatibility issues.
+
+= 1.5.0 =
+* Added: Cryptocurrency payment option.
+* Added: Email screenshot attachment.
+* Fixed: Popup theme compatibility issues.
+
+= 1.0.8 =
+* Fixed: Account number overflow in frontend payment popup.
+* Fixed: Payment details pagination.
+* Fixed: Theme compatibility issues.
+
+= 1.0.7 =
+* Fixed: PHP error on website accent characters.
+
+= 1.0.6 =
+* Fixed: Frontend payment popup not responding on mobile on first try.
+
+= 1.0.5 =
+* Fixed: Nonce verification error in Admin general settings.
+
+= 1.0.4 =
+* Fixed: Payment options not clickable on mobile version of payment popup.
+
+= 1.0.3 =
+* Fixed: Redirect issues in frontend popup after screenshot upload on customized checkout pages.
+
+= 1.0.2 =
+* Improved: Direct Payments page counter and status colors.
+* Improved: Empty state text (“No payments found”).
+* Changed: Payment method selection logic in free version (only one option allowed).
+* Changed: Upgrade box text and moved it under payment methods section in settings.
+* Added: Target="_blank" to all external links.
+
+= 1.0.1 =
+* Fixed: Nonce verification error in General settings when Pro version installed.
+* Fixed: Spelling error in P2P email (Plaftform → Platform).
+* Fixed: Cancel icon in payment popup.
+* Fixed: Order confirm/cancel email issue.
+* Added: Currency & comma in email subject.
+* Added: Countdown (5–0) in payment popup.
+
+= 1.0.0 =
+* Initial release of Direct Payments for WooCommerce.
+
 
 == Upgrade Notice ==
-= 2.2.3 =
+= 2.2.4 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.

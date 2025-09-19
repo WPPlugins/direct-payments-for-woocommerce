@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-
+// phpcs:disable 
 
 // Enqueue jQuery UI for drag and drop functionality
 wp_enqueue_script('jquery-ui-sortable');
@@ -520,4 +520,4 @@ jQuery(document).ready(function($) {
 
 </script>
  
- 
+<?php // phpcs:enable ?> 

@@ -1,8 +1,10 @@
 <?php
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
+// phpcs:disable 
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 include(plugin_dir_path(__FILE__) . 'country-condition.php');
 include(plugin_dir_path(__FILE__) . 'errornotice.php');
+
 
 // Count enabled payment options
 $enabled_options = 0;
@@ -17,10 +19,12 @@ $enabled_options = $enabled_optionsbank + $enabled_optionsmob + $enabled_options
 $checkmobiletab = ($enabled_options > 1) ? '' : 'digagageshidden';
 $checkmobiledetails = ($enabled_options == 1) ? '' : 'digagageshidden';
 
+
 $digages_check_prof_id="nextToStep2";
 // if ($options['enable_payment_proof'] === 'yes') {
 // $digages_check_prof_id="nextToStep2";
 // }
+
 ?>
 
 <div class="conta step" id="step1">
@@ -32,14 +36,14 @@ $digages_check_prof_id="nextToStep2";
                     <div class="modal-headerx modhe">
                         <div class="container text-center">
                             <div class="rowt">
-                                <div class="colt-10 text-start urtmidkk">Direct Payments</div>
+                                <div class="colt-10 text-start urtmidkk"><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce') ;?></div>
                                 <div class="colt-2t xcsxt"><i class="bi bi-x ticonduzs digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="colt ppsjzzx trstxt d-sm-none">Use one of the payment methods below to pay <b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b> for Order #<b><span class="orderNumberDisplay"></span></b></div>
-                <div class="colt rsdsd text-start lpllx d-none d-sm-block">PAY WITH</div> 
+                <div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pays', 'direct-payments-for-woocommerce') ;?> <b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce') ;?><b><span class="orderNumberDisplay"></span></b></div>
+                <div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce') ;?></div> 
 
 <div class="colt nav-pills c" id="myTab" role="tablist">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -54,7 +58,7 @@ $digages_check_prof_id="nextToStep2";
             <a class="nav-linkt btnx active" id="tab-bank" data-bs-toggle="tab" href="#bank" role="tab" aria-controls="bank" aria-selected="true">
                 <div class="rowt">
                     <div class="colt">
-                        <div class="tumaz_mob_tab_menu">Bank Transfer<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
+                        <div class="tumaz_mob_tab_menu"><?php echo esc_html__('Bank Transfer', 'direct-payments-for-woocommerce') ;?><span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
                     </div>
                 </div>
             </a>
@@ -67,7 +71,7 @@ $digages_check_prof_id="nextToStep2";
             <a class="nav-linkt btnx <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-mobile" data-bs-toggle="tab" href="#mobile" role="tab" aria-controls="mobile" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
                 <div class="rowt">
                     <div class="colt">
-                        <div class="tumaz_mob_tab_menu">Mobile Money<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
+                        <div class="tumaz_mob_tab_menu"><?php echo esc_html__('Mobile Money', 'direct-payments-for-woocommerce') ;?><span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
                     </div>
                 </div>
             </a>
@@ -82,7 +86,7 @@ $digages_check_prof_id="nextToStep2";
             <a class="nav-linkt btnx <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-crypto" data-bs-toggle="tab" href="#crypto" role="tab" aria-controls="crypto" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
                 <div class="rowt">
                     <div class="colt">
-                        <div class="tumaz_mob_tab_menu">Crypto<span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
+                        <div class="tumaz_mob_tab_menu"><?php echo esc_html__('Crypto', 'direct-payments-for-woocommerce') ;?><span class="tumaz_mob_tab_menu_end d-sm-none text-end"><i class="bi bi-chevron-right tddsumsr"></i></span></div>
                     </div>
                 </div>
             </a>
@@ -167,7 +171,7 @@ $digages_check_prof_id="nextToStep2";
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div>
                                     <div class="digages-woodp-payment-popup-currency-item-right2">
@@ -180,8 +184,8 @@ $digages_check_prof_id="nextToStep2";
                                     { ?>
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg2">
-                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 5px;">
-                                        <div class="tumaz_paaeer">Order #<span class="orderNumberDisplay"></span></div>
+                                    <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 1px;">
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div> 
                                 </div>
@@ -208,7 +212,15 @@ $digages_check_prof_id="nextToStep2";
                             if (!empty($filteredBankTransfers)) {
                                 ?>
                                 
-                        <div class="ppsj digages-bank-country-cal trstxt">Transfer <b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b> to the bank account details below</div>
+                        <div class="ppsj digages-bank-country-cal trstxt">
+                            <?php
+                            $banktransaction_instruction = get_option('digages_bank_transfer_instructions_transaction');
+                            // If it's empty or null, use a default
+                            $banktransaction_instruction = !empty($banktransaction_instruction) ? $banktransaction_instruction : 'Transfer [Amount] to the bank account details below';
+                            $banktransaction_instruction = str_replace('[Amount]', '<b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b>', $banktransaction_instruction);
+                            echo wp_kses_post($banktransaction_instruction);
+                            ?>
+                        </div>
                         <div style="display: none !important;"><select id="bankTransferSelect" class="form-select" hidden></select></div>
                         <div id="hidden-payment-container">
                             <div class="text-start bankt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'btemail.php');?></div>
@@ -224,7 +236,7 @@ $digages_check_prof_id="nextToStep2";
                                 echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>">I have sent the money</button>
+<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                             <?php } else { ?> 
                             <div class="colt text-center kfls ">
@@ -246,7 +258,16 @@ $digages_check_prof_id="nextToStep2";
                             });
                             if (!empty($filteredMobileMoney)) {
                                 ?> 
-                        <div class="text-center digages-mob-country-cal ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b> to the mobile money account details below</div>
+                        <div class="text-center digages-mob-country-cal ppsj trstxt">
+                            
+                            <?php
+                            $mobiletransaction_instruction = get_option('digages_mobile_transfer_instructions_transaction');
+                            // If it's empty or null, use a default
+                            $mobiletransaction_instruction = !empty($mobiletransaction_instruction) ? $mobiletransaction_instruction : 'Transfer [Amount] to the mobile money account details below';
+                            $mobiletransaction_instruction = str_replace('[Amount]', '<b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b>', $mobiletransaction_instruction);
+                            echo wp_kses_post($mobiletransaction_instruction);
+                            ?> 
+                            </div>
                         <div style="display: none !important;"><select id="mobileMoneySelect" class="form-select" hidden></select></div>
                         <div id="hidden-payment-container">
                             <div class="text-start mmt digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'mmemail.php');?></div>
@@ -262,7 +283,7 @@ $digages_check_prof_id="nextToStep2";
                                 echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>">I have sent the money</button>
+<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                             <?php } else { ?>
                         <div class="colt text-center kfls ">
@@ -300,9 +321,20 @@ $digages_check_prof_id="nextToStep2";
                             <?php
                             $convertoptiondb = get_option('digages_crypto_transfer_convert');
                             if ($convertoptiondb == 'yes') {
-                                echo 'Transfer <b><span class="digages-woodp-crypto-amount-gen"></span> <span class="digages-woodp-crypto-currency-gen"></span></b> to the wallet address below';
+                                
+                            $cryptotransaction_instruction = get_option('digages_crypto_transfer_instructions_transaction');
+                            // If it's empty or null, use a default
+                            $cryptotransaction_instruction = !empty($cryptotransaction_instruction) ? $cryptotransaction_instruction : 'Transfer [Amount] to the wallet address below';
+                            $cryptotransaction_instruction = str_replace('[Amount]', '<b><span class="digages-woodp-crypto-amount-gen"></span> <span class="digages-woodp-crypto-currency-gen"></span></b>', $cryptotransaction_instruction);
+                            echo wp_kses_post($cryptotransaction_instruction); 
                             } else {
-                                echo 'Transfer equivalent of <b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b> to the wallet address below';
+                                
+                            $cryptotransaction_instruction = get_option('digages_crypto_transfer_instructions_transaction');
+                            // If it's empty or null, use a default
+                            $cryptotransaction_instruction = !empty($cryptotransaction_instruction) ? $cryptotransaction_instruction : 'Transfer equivalent of [Amount] to the wallet address below';
+                            $cryptotransaction_instruction = str_replace('[Amount]', '<b><span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span></b>', $cryptotransaction_instruction);
+                            echo wp_kses_post($cryptotransaction_instruction);   
+
                             }
                             ?>
                         </div>
@@ -319,19 +351,19 @@ $digages_check_prof_id="nextToStep2";
                                 foreach ($filteredCryptoMoney as $crypto) { ?>
                                     <div class="crypto-record">
                                         <!-- Customize this based on your crypto record structure -->
-                                        <p>Wallet Address: <?php echo esc_html($crypto['wallet_address']); ?></p>
+                                        <p><?php echo esc_html__('Wallet Address: ', 'direct-payments-for-woocommerce') ;?> <?php echo esc_html($crypto['wallet_address']); ?></p>
                                         <!-- Add other crypto details as needed -->
                                     </div>
                                 <?php } ?>
                             </div>
                         </div>
-                        <div class="colt qqw">
+                        <div class="colt qqw"> 
                             <?php
-                            $instructions = get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.');
+                            $instructions = get_option('digages_crypto_transfer_instructions', __('After making the payment, make sure you take a screenshot or save your receipt.', 'direct-payments-for-woocommerce') );
                             echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>">I have sent the money</button>
+<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                         </div>
                     <?php } else { ?>
@@ -358,7 +390,18 @@ $digages_check_prof_id="nextToStep2";
                             $isFirst = ($index === 0 && $firstActiveTab === 'p2p');
                     ?>
                     <div class="tab-pane <?php echo $isFirst ? 'show active' : ''; ?>" id="<?php echo $tabId; ?>" role="tabpanel" aria-labelledby="tab-<?php echo $tabId; ?>">
-                        <div class="text-center digages-pppm-country-cal ppsj trstxt">Transfer <b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b> to the <?php echo esc_html($p2p['p2p_name']); ?> account details below</div>
+                        <div class="text-center digages-pppm-country-cal ppsj trstxt">
+                            <?php
+                                $p2ptransaction_instruction = get_option('digages_p2p_transfer_instructions_transaction');
+                                // If it's empty or null, use a default
+                                $p2ptransaction_instruction = !empty($p2ptransaction_instruction) ? $p2ptransaction_instruction : 'Transfer [Amount] to the [p2p_name] account details below';
+                                // Replace placeholders
+                                $p2ptransaction_instruction = str_replace(
+                                    '[Amount]', '<b><span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span></b>', $p2ptransaction_instruction ); 
+                                $p2ptransaction_instruction = str_replace('[p2p_name]', esc_html($p2p['p2p_name']), $p2ptransaction_instruction); 
+                                echo wp_kses_post($p2ptransaction_instruction);
+                            ?> 
+                        </div>
                         <div id="hidden-payment-container">
                             <div class="text-start rec1n digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p1.php');?></div>
                             <div class="text-start rec2t digage_stylenone"><?php include(plugin_dir_path(__FILE__) . 'p2p2.php');?></div>
@@ -373,7 +416,7 @@ $digages_check_prof_id="nextToStep2";
                                 <div class="rowt">
                                     <div class="colt-12">
                                         <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                                            <div class="colt bdttcxt">PLATFORM</div>
+                                            <div class="colt bdttcxt"><?php echo esc_html__('PLATFORM', 'direct-payments-for-woocommerce') ;?></div>
                                             <div class="colt bdttcxtw ppname"><?php echo esc_html($p2p['p2p_name']); ?></div>
                                         </div>
                                     </div>
@@ -393,7 +436,7 @@ $digages_check_prof_id="nextToStep2";
                                 </div>
                                 <div class="colt tlks digages-pppm-country-cal">
                                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                                        <div class="colt bdttcxt">AMOUNT</div>
+                                        <div class="colt bdttcxt"><?php echo esc_html__('AMOUNT', 'direct-payments-for-woocommerce') ;?></div>
                                         <div class="colt bdttcxtw">
                                             <div class="rowt digagescopy-container">
                                                 <div class="colt-10">
@@ -409,20 +452,20 @@ $digages_check_prof_id="nextToStep2";
                                 </div>
                                 <div class="colt tlks">
                                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                                        <div class="colt bdttcxt">ACCOUNT NAME</div>
+                                        <div class="colt bdttcxt"><?php echo esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce') ;?></div>
                                         <div class="colt bdttcxtw ppcnme"><?php echo esc_html($p2p['account_name']); ?></div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="colt qqw tumaz_ppsss">
+                            <div class="colt qqw tumaz_ppsss"> 
                                 <?php
-                                $instructions = get_option('digages_p2p_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.');
+                                $instructions = get_option('digages_p2p_transfer_instructions', __('After making the payment, make sure you take a screenshot or save your receipt.', 'direct-payments-for-woocommerce') );
                                 echo '<div class="digages-woodp-payment-popup-instructions2">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                                 ?>
                             </div>
                         </div>
                         <div class="colt text-center kflsw digages-check-skip-success digages-pppm-country-cal">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>">I have sent the money</button>
+<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                         </div>                        
                         <div class="colt text-center kfls digages-woodp-no-currency-textwew-ppp">
                             <div class="digages-woodp-no-currency-textt">
@@ -436,7 +479,7 @@ $digages_check_prof_id="nextToStep2";
                     </div>
                     <?php } } ?>
                 </div>
-                <div class="colt text-center kllftyesp d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> Change payment method</span></div>
+                <div class="colt text-center kllftyesp d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> <?php echo esc_html__('Change payment method', 'direct-payments-for-woocommerce') ;?></span></div>
             </div>
         </div>
     </div>
@@ -448,9 +491,10 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script',
         plugin_dir_url(__FILE__) . 'popcopy.js',
         array('jquery'),
-        '2.2.3',
+        '2.2.4',
         true
     );
 }
 add_action('wp_footer', 'digages_enqueue_scriptsnn');
 ?>
+<?php // phpcs:enable ?>

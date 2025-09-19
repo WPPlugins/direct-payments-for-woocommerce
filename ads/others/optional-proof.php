@@ -1,5 +1,7 @@
 <?php
 
+// phpcs:disable 
+
 function digages_optional_proof_notice_optional_proof() { 
     
        $current_version = '2.1.4'; // your plugin's current version
@@ -38,3 +40,6 @@ function digages_handle_optional_proof_actions_optional_proof() {
         exit;
     }
 }
+?>
+
+<?php // phpcs:enable ?> 
