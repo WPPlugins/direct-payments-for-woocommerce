@@ -1,6 +1,10 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+$qrplaceholderimg = plugins_url('../../../assets/img/qrplaceholder.svg', __FILE__);  
+$uplimg = plugins_url('../../../assets/img/upl.svg', __FILE__);  
+$canlimg = plugins_url('../../../assets/img/cancelx.svg', __FILE__);  
+$delimg = plugins_url('../../../assets/img/deletex.svg', __FILE__);  
                         // Get all bank accounts
                         $all_accounts = get_option('digages_direct_bank_accounts', []);  
 ?>
@@ -18,65 +22,72 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                     <span class="digages-onboard-addacnt-popup-close">&times;</span>
                 </div>
         </div>
-        <div class="digages-onboard-addacnt-popup-content">
+
+        <!-- Add Tab Navigation -->
+        <div class="digages-onboard-addacnt-popup-tab">
+            <div class="digages-onboard-addacnt-popup-tab-click digages-onboard-addacnt-popup-tab-active pop-tab-accntdetails">Account Details <span class="digages-onboard-addacnt-popup-required-red">*</span></div>
+            <div class="digages-onboard-addacnt-popup-tab-click pop-tab-qrcode"><i class="bi bi-qr-code"></i> QR Code</div>
+        </div>
+
+        <!-- Account Details Tab Content -->
+        <div class="digages-onboard-addacnt-popup-content pop-tab-accntdetails-show">
 
             <!-- currency -->
-          <div class="digages-onboard-addacnt-popup-input-contain">
-    <span class="digages-onboard-addacnt-popup-input-containtxt2">Currency <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
-    <select id="edit_bank_currency" name="bank_currency" class="digages_general_form_selects">
-        <?php foreach ($currencies as $currency): ?>
-            <option value="<?php echo esc_attr($currency); ?>">
-                <?php echo esc_html($all_currencies[$currency] . ' (' . $currency . ')'); ?>
-            </option>
-        <?php endforeach; ?>
-    </select>
-</div>
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Currency <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
+                <select id="edit_bank_currency" name="bank_currency" class="digages_general_form_selects">
+                    <?php foreach ($currencies as $currency): ?>
+                        <option value="<?php echo esc_attr($currency); ?>">
+                            <?php echo esc_html($all_currencies[$currency] . ' (' . $currency . ')'); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
- 
-            <!-- currency -->
+            <!-- Bank Name -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Bank Name <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_bank_name" name="bank_name" />
             </div>
 
-            <!-- platform name -->
+            <!-- Account Name -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Account Name <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_account_name" name="account_name" />
             </div>
             
-            <!-- platform name -->
+            <!-- Account Number -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Account Number <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_account_number" name="account_number" />
             </div>
 
-            <!-- address -->
+            <!-- Sort Code -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Sort Code</span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_sort_code" name="sort_code" />
             </div>
 
-            <!-- address -->
+            <!-- IBAN -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">IBAN</span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_iban" name="iban" />
             </div>
 
-            <!-- address -->
+            <!-- BIC/Swift -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">BIC / Swift</span>
                 <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_bic_swift" name="bic_swift" />
             </div>
 
-            <!-- address -->
+            <!-- Routing Number -->
             <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Routing Number</span>
-                <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_routing_number" name="edit_routing_number" />
+                <input type="text" class="digages-onboard-addacnt-popup-input" id="edit_routing_number" name="routing_number" />
             </div>
 
-            <!-- currency -->
-           <div class="digages-onboard-addacnt-popup-input-contain">
+            <!-- Countries -->
+            <div class="digages-onboard-addacnt-popup-input-contain">
                 <span class="digages-onboard-addacnt-popup-input-containtxt2">Countries <span class="digages-onboard-addacnt-popup-required-red">*</span></span>
                 <select id="edit_bank_country" name="bank_country[]" multiple="multiple" class="digages_general_form_selects">
                     <option value="all">All countries</option>
@@ -86,12 +97,49 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 </select>
                 <span class="digages-onboard-addacnt-popup-input-containtxt">Select countries where this account is available</span>
             </div>
-             
-            
 
             <div class="digages-onboard-addacnt-popup-input-containpdm"></div>
-            
         </div>
+
+        <!-- QR Code Tab Content -->
+        <div class="digages-onboard-addacnt-popup-content pop-tab-qrcode-show" style="display: none;">
+            <div class="digages-onboard-addacnt-popup-input-containtxt1"> 
+                Upload a clear QR code (640 × 640px recommended)
+            </div>  
+
+            <div class="digages-onboard-addacnt-popup-input-contain">
+ 
+                    <div class="digages-onboard-addacnt-popup-qr-contain"> 
+                        <div id="edit-file-upload-container"><img src="<?php echo $qrplaceholderimg; ?>" /></div>  
+                
+                        <div class="digages-onboard-qr-form-container" onclick="edittriggerFileInputdigagesqrcode_image()">
+                            <div class="digages-onboard-qr-form-container-item1">
+                                <div><img src="<?php echo $uplimg; ?>" /></div>
+                                <div class="digages-onboard-qr-form-container-item1-txt">Choose file</div>
+                            </div>
+                            
+                            <div class="digages-onboard-qr-form-container-item2">
+                                <div>Min:</div>
+                                <div>240 × 240px</div>
+                            </div> 
+                            
+                            <input type="file" id="edit_qrcode"  name="qrcode" class="digages-onboard-qr-form-container-file" onchange="edithandleFileChangedigagesqrcode_image(event)" accept="image/*" />
+                        </div>
+                    </div> 
+            </div>
+
+ 
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Display Option</span>
+                <select id="edit_display" name="display"  class="digages_general_form_selectqr">
+                    <option value="default">Default (Click to view)</option>
+                    <option value="qrcodefirst">Display QR Code First</option>
+                    <option value="onlyqrcode">Display QR Code Only</option>
+                    <option value="hideqrcode">Hide QR Code</option> 
+                </select>  
+            </div>
+        </div>
+
         <div class="digages-onboard-addacnt-popup-footer">
                 <div> 
         <?php wp_nonce_field('save_bank_transfer_settings', 'bank_transfer_nonce'); ?>
@@ -102,6 +150,4 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                 </div>
         </div>
     </div>
-    
-
 </div>

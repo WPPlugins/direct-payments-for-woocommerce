@@ -3,10 +3,11 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.2.4
+Stable tag: 2.3.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
+
 
 Direct Payments for WooCommerce allows your store to accept instant payments via bank transfers, mobile money, crypto and popular P2P platforms globally.
 
@@ -22,6 +23,7 @@ With Direct Payments for WooCommerce, you can accept payments via:
 * Mobile Money - MTN MoMo, M-Pesa, Airtel, Vodafone, and many more
 * Crypto Payments - BTC, ETH, USDT, SOL, BNB, ADA, MATIC, and many more
 * Peer-to-Peer (P2P) Platforms - Zelle, Venmo, PayPal, GCash, Cash App, Apple Pay, Monzo, Google Pay, Payoneer, Skrill, Paytm, Monzo, Wise, and many more
+* QR Codes
 
 Unlock all features with [Pro Version](https://digages.com/direct-payments-for-woocommerce/)
 
@@ -47,8 +49,9 @@ Why use Direct Payments for WooCommerce?
 **📄 Quick Guides**
 ---------------------
 * [How to Add Zelle Payment Option to WooCommerce](https://digages.com/article/how-to-add-zelle-payment-option-to-woocommerce/)
-* [How to Add Cash App Payment Option to WooCommerce](https://digages.com/article/how-to-add-cash-app-payment-option-to-woocommerce/)
+* [How to Accept QR Code Payments on WooCommerce](https://digages.com/article/how-to-accept-qr-code-payments-on-woocommerce/)
 * [How to Accept Crypto Payments on Woocommerce](https://digages.com/article/how-to-accept-crypto-payments-on-woocommerce/)
+* [How to Accept Peer-to-Peer (P2P) Payments on WooCommerce](https://digages.com/article/how-to-accept-peer-to-peer-p2p-payments-on-woocommerce/)
 * [How to Accept Mobile Money Payments on Woocommerce](https://digages.com/article/how-to-accept-mobile-money-payments-on-woocommerce/)
 * [How to Accept Bank Transfer Payments on WooCommerce](https://digages.com/article/how-to-accept-bank-transfer-payments-on-woocommerce/)
 
@@ -126,6 +129,10 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
+
+
+= 2.3.0 =
+* Added: QR Code feature to the payment methods.
 
 = 2.2.4 =
 * Improved: Compatibility with Loco Translate.
@@ -256,5 +263,5 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 
 == Upgrade Notice ==
-= 2.2.4 =
+= 2.3.0 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.

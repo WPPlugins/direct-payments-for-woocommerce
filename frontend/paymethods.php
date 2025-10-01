@@ -181,32 +181,64 @@ function digages_fetch_payment_methods() {
 $popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 $digagespopcyp = 'no'; 
     
+    
+$qrcodedown = plugins_url('../assets/img/qrdown.svg', __FILE__); 
+$paydshowimg = plugins_url('../assets/img/showpay.svg', __FILE__); 
+$qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__); 
+
 
 // Transform bank transfers data
 // if (empty($filteredBankTransfers)) {
 //     $formattedBankTransfers = [];
 // } else {
     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
- $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $user_country, $filteredBankTransfers) {
+    $formattedBankTransfers = array_map(function ($item) use ($currency, $cart_total_float, $cart_total, $image_url, $user_country, $filteredBankTransfers, $qrcodedown, $paydshowimg, $qrpayshowimg) {
     // Determine which wrapper to use based on availability of sort code, iban, or swift
     $wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'btssr3' : 'btssr4';
     $outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
-    $details = '<div class="' . $outerwrapperClass . '"><div class="' . $wrapperClass . '">
+    
+    $tdisplayrec = $item['display'];
+    $sisplaystyle="";
+    $sisplaystyle2 = '';
+    $styleblc1 = 'style="display:none;"';
+    $styleblc2 = '';
+    if($tdisplayrec =="qrcodefirst")
+    {
+    $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="onlyqrcode")
+    {
+        $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="hideqrcode")
+    {
+    $sisplaystyle = $styleblc2;  
+    $sisplaystyle2 = $styleblc1;      
+    }
+    else
+    {
+    $sisplaystyle = $styleblc2;
+    $sisplaystyle2 = $styleblc1;
+    } 
+
+    $details = '<div class="' . $outerwrapperClass . ' digages-detailspopshow " '. $sisplaystyle .'><div class="' . $wrapperClass . '">
     <div class="rowt">
     <div class="colt-7">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce').'</div>
-    <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div>
+    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce-pro').'</div>
+    <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div> 
     </div>
     </div>';
     // Only add the "Change" button if more than one record exists in filtered bank transfers
     if (count($filteredBankTransfers) > 1) {
-    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce'). '</span></div>';
+    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro'). '</span></div>';
     }
     $details .= '</div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
@@ -217,7 +249,7 @@ $digagespopcyp = 'no';
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-10 ">
@@ -229,7 +261,7 @@ $digagespopcyp = 'no';
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw accntnamv">'. ($item['account_name'] ?? '') . '</div> 
      </div>
      </div>';
@@ -239,7 +271,7 @@ $digagespopcyp = 'no';
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
@@ -254,7 +286,7 @@ $digagespopcyp = 'no';
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
@@ -268,7 +300,7 @@ $digagespopcyp = 'no';
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
@@ -282,7 +314,7 @@ $digagespopcyp = 'no';
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
@@ -292,25 +324,87 @@ $digagespopcyp = 'no';
     </div>
     </div>';
     }
+    
+    
+$qrcode = ' 
+<div class="digages_woodp_qrcimgBox digages-qrcodepopshow " '. $sisplaystyle2 .'>
+<div class="digages_woodp_qrcimgBox3"> 
+
+  <div class="digages_woodp_qrcimgInner">
+    <img src="' . ($item['qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+  </div>
+  <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
+  
+</div>
+</div>';
+
+    // Append conditional details for sort code, iban, swift
+$chaypay = '';
+$displayrec = $item['display'];
+
+if ($displayrec =='default') {
+$chaypay = '
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+}
+elseif ($displayrec =='qrcodefirst') {
+$chaypay = '
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+} 
+else
+{
+$chaypay = '';
+} 
+
     // Combine all details
     return [
     'id' => uniqid(),
     'name' => $item['bank_name'] ?? '',
-    'details' => $details . $conditionalDetails . '</div></div>' // closing wrapper div
+    'details' => $details . $conditionalDetails . '</div></div>' . $qrcode . $chaypay // closing wrapper div
      ];
     }, $filteredBankTransfers); 
 //}
 
 // Transform mobile money data (only filtered records)
-$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredMobileMoney) {
+$formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredMobileMoney, $qrcodedown, $paydshowimg, $qrpayshowimg) {
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
 // Set up the mobile money details
+
+    $tdisplayrec = $item['mobile_display'];
+    $sisplaystyle="";
+    $sisplaystyle2 = '';
+    $styleblc1 = 'style="display:none;"';
+    $styleblc2 = '';
+    if($tdisplayrec =="qrcodefirst")
+    {
+    $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="onlyqrcode")
+    {
+        $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="hideqrcode")
+    {
+    $sisplaystyle = $styleblc2;  
+    $sisplaystyle2 = $styleblc1;      
+    }
+    else
+    {
+    $sisplaystyle = $styleblc2;
+    $sisplaystyle2 = $styleblc1;
+    }
+
 $details = '
-<div class="btssr3">
+<div class="btssr3 digages-detailspopshow " '. $sisplaystyle .'>
 <div class="rowt">
 <div class="colt-7">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">' . ($item['mobile_name'] ?? '') . '</div>
 </div>
 </div>';
@@ -321,7 +415,7 @@ $details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd mobmonchange
 $details .= '</div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-10 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -332,7 +426,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-10">
@@ -344,46 +438,111 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw accntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div>
 </div>';
+
+
+    
+$qrcode = '
+<div class="digages_woodp_qrcimgBox digages-qrcodepopshow" '. $sisplaystyle2 .'>
+<div class="digages_woodp_qrcimgBox3"> 
+
+  <div class="digages_woodp_qrcimgInner">
+    <img src="' . ($item['mobile_qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+  </div>
+  <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
+  
+</div>
+</div>'; 
+
+
+    // Append conditional details for sort code, iban, swift
+$chaypay = '';
+$displayrec = $item['mobile_display'];
+
+if ($displayrec =='default') {
+$chaypay = '
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+}
+elseif ($displayrec =='qrcodefirst') {
+$chaypay = '
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+} 
+else
+{
+$chaypay = '';
+} 
+
 // Combine all details
 return [
 'id' => uniqid(),
 'name' => $item['mobile_name'] ?? '',
-'details' => $details // closing wrapper div
+'details' => $details . $qrcode . $chaypay // closing wrapper div
 ];
 }, $filteredMobileMoney);
 
 // Transform crypto money data (only filtered records)
-$formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredCryptoMoney, $popconvertoptiondb) {
+$formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredCryptoMoney, $popconvertoptiondb, $qrcodedown, $paydshowimg, $qrpayshowimg) {
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
+
+    
+    $tdisplayrec = $item['crypto_display'];
+    $sisplaystyle="";
+    $sisplaystyle2 = '';
+    $styleblc1 = 'style="display:none;"';
+    $styleblc2 = '';
+    if($tdisplayrec =="qrcodefirst")
+    {
+    $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="onlyqrcode")
+    {
+        $sisplaystyle = $styleblc1;
+    $sisplaystyle2 = $styleblc2;
+    }
+    elseif($tdisplayrec =="hideqrcode")
+    {
+    $sisplaystyle = $styleblc2;  
+    $sisplaystyle2 = $styleblc1;      
+    }
+    else
+    {
+    $sisplaystyle = $styleblc2;
+    $sisplaystyle2 = $styleblc1;
+    } 
+
 // Set up the crypto money details
 $details = '
-<div class="btssr3">
+<div class="btssr3 digages-detailspopshow " '. $sisplaystyle .'>
 <div class="rowt">
 <div class="colt-7">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">' . (!empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name']) . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered crypto money options
 if (count($filteredCryptoMoney) > 1) {
-$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce').'</span></div>';
+$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro').'</span></div>';
 }
 $details .= '</div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw cryptoaccntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">
 <div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -394,7 +553,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">';
 if ($popconvertoptiondb =='yes' ) 
@@ -421,13 +580,51 @@ $details .= '
 </div>
 </div>
 </div>';
+
+
+    
+$qrcode = ' 
+<div class="digages_woodp_qrcimgBox digages-qrcodepopshow" '. $sisplaystyle2 .'>
+<div class="digages_woodp_qrcimgBox3"> 
+
+  <div class="digages_woodp_qrcimgInner">
+    <img src="' . ($item['crypto_qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+  </div>
+  <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
+  
+</div>
+</div>';
+
+
+    // Append conditional details for sort code, iban, swift
+$chaypay = '';
+$displayrec = $item['crypto_display'];
+
+if ($displayrec =='default') {
+$chaypay = '
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+}
+elseif ($displayrec =='qrcodefirst') {
+$chaypay = '
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
+<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
+';
+} 
+else
+{
+$chaypay = '';
+} 
+
+
 // phpcs:enable
 // Combine all details
 
 return [
 'id' => uniqid(),
 'name' => !empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name'],
-'details' => $details // closing wrapper div
+'details' => $details . $qrcode . $chaypay // closing wrapper div
 ];
 }, $filteredCryptoMoney);
 
@@ -451,8 +648,7 @@ $data = [
 // Return the data as a successful AJAX response
 wp_send_json_success($data);
 }
- 
-
+  
 
 // Helper: remove duplicate consecutive words or values
 function digages_direct_clean_duplicate($value) {

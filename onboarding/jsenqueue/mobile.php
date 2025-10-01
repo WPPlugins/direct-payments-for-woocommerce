@@ -12,18 +12,21 @@ function digages_enqueue_woodp_onboarding_mobile_scripts() {
      
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.2.4', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.3.0', true);
      
         // Enqueue mobile transfer JavaScript for the modal
-        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), '2.2.4', true);
+        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), '2.3.0', true);
 
         $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
+        $qrplaceholderimg = plugins_url('../../assets/img/qrplaceholder.svg', __FILE__);  
+
         // Localize the script with data for AJAX and translation
         wp_localize_script('mobile-transfer-edit', 'mobile_transfer_object', array(
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('edit_mobile_account_nonce'),
             'success_message' => __('Mobile account updated successfully.', 'direct-payments-for-woocommerce'),
-            'error_message' => __('An error occurred while updating the account.', 'direct-payments-for-woocommerce'),
+            'error_message' => __('An error occurred while updating the account.', 'direct-payments-for-woocommerce'), 
+            'placeholder' => $qrplaceholderimg,
             'savedMobileAccounts' => wp_json_encode($saved_mobile_accounts) // Add saved mobile accounts to the localized object
         ));
  
@@ -32,7 +35,7 @@ function digages_enqueue_woodp_onboarding_mobile_scripts() {
             'mobile-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.2.4',
+            '2.3.0',
             true // Load in the footer
         );
 
@@ -40,7 +43,8 @@ function digages_enqueue_woodp_onboarding_mobile_scripts() {
         wp_localize_script('mobile-transfer-save', 'mobileTransferData', array(
             'savedMobileAccounts' => get_option('digages_direct_mobile_accounts', array()),
             'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('save_mobile_transfer_settings')
+            'nonce' => wp_create_nonce('save_mobile_transfer_settings'),
+            'placeholder' => $qrplaceholderimg 
         ));
     }
 }

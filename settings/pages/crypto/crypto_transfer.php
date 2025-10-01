@@ -20,7 +20,31 @@ $webimg = plugins_url('../../../assets/img/coin.svg', __FILE__);
 
 include plugin_dir_path(__FILE__) . './cypto/disclaimer.php';
 
-$currencies = get_option( 'digages_fiat_currencies', [] ); 
+
+$webimg = plugins_url('../../../assets/img/coin.svg', __FILE__);  
+$qrcodeimg = plugins_url('../../../assets/img/qrcode.svg', __FILE__);  
+$editqrcodeimg = plugins_url('../../../assets/img/editqrcode.svg', __FILE__);    
+$placqrcodeimg = plugins_url('../../../assets/img/noimage.jpg', __FILE__);     
+$ideaimg= plugins_url('../../../assets/img/idea.svg', __FILE__);   
+
+$currencies = '';
+$multi_currency_system = get_option('digages_multi_currency_system', 'default');
+if($multi_currency_system == 'yaycurrency')
+{
+  
+if ( function_exists( 'digages_yay_currency_get_serialized' ) ) {
+    $currencies = digages_yay_currency_get_serialized();
+} 
+else 
+{
+  $currencies = get_option( 'digages_fiat_currencies', [] ); 
+}
+}
+else
+{
+  $currencies = get_option( 'digages_fiat_currencies', [] ); 
+}
+ 
 $countries = WC()->countries->get_countries();  
 $all_currencies = get_woocommerce_currencies();  
 
@@ -83,29 +107,45 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 </div>
 
 
-<div class="text-start">
+
+
+<div class="text-start" style="margin-top:22px;">
   <div class="rowt">
-    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_instructions">Instructions</label></div>
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_instructions_transaction">Top Instructions</label></div>
+    <!-- <div class="colt-2t"></div> -->
+    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_crypto_transfer_instructions_transaction" class="digage_widthmodalbord"><?php echo esc_textarea($instructions_transaction); ?></textarea> 
+      <div>
+              <div class="digages-woodp-messages-bg-item-left-label">
+                  <div>
+                    <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> 
+                    <img src="<?php echo esc_url($ideaimg) ?>" />
+                    <?php
+                    // phpcs:enable
+                    ?>
+                  </div>
+                  <div>[Amount] is a shortcode that displays the total order amount</div>
+              </div> 
+            
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="text-start" style="margin-top:22px;">
+  <div class="rowt">
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_instructions">Bottom Instructions</label></div>
     <!-- <div class="colt-2t"></div> -->
     <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_crypto_transfer_instructions" class="digage_widthmodalbord"><?php echo esc_textarea($instructions); ?></textarea></div>
   </div>
 </div>
 
 
-<div class="text-start">
-  <div class="rowt">
-    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_instructions_transaction">Transaction Instructions</label></div>
-    <!-- <div class="colt-2t"></div> -->
-    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_crypto_transfer_instructions_transaction" class="digage_widthmodalbord"><?php echo esc_textarea($instructions_transaction); ?></textarea> 
-      <div>[Amount] is a shortcode to get amount to pay<br/><br/></div>
-    </div>
-  </div>
-</div>
-
 <!-- Convert -->
 
 
-<div class="text-start">
+<div class="text-start" style="margin-top:22px;">
   <div class="rowt">
     <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="crypto_transfer_convert">Conversion options</label></div>
     <!-- <div class="colt-2t"></div> -->
@@ -139,11 +179,9 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   </div>
 </div>
 
+ 
 
-
-
-
-<div class="text-start">
+<div class="text-start" style="margin-top:22px;">
   <div class="rowt">
     <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -162,7 +200,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
     <!-- <div class="colt-2t"></div> -->
     <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp table-responsive">
         
-    <table class="wp-list-table widefat striped">
+    <table class="wp-list-table widefat striped" style="margin-bottom:160px;">
     <thead>
         <tr>
             <th class="teeb" style="padding:16px 20px !important;">
@@ -176,6 +214,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             </th>
             <th class="teeb" style="padding:16px 20px !important; width:50%;">Payment Details</th> 
             <th class="teeb" style="padding:16px 20px !important;">Countries</th> 
+            <th class="teeb" style="padding:16px 20px !important;"><img src="<?php echo $qrcodeimg; ?>" /></th>
               <?php if($cryptolimits > 0) { ?>
                 <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
               <?php }  else { ?>
@@ -229,6 +268,11 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                         }
                         ?>  
                         </td>  
+                        
+                        <td style="padding:16px 20px !important;">
+                          <img src="<?php echo !empty($account['crypto_qr_code_url']) ? esc_url($account['crypto_qr_code_url']) : esc_url( $placqrcodeimg); ?>" class="digages-woodp-table-qrimg" />
+                        </td>
+
     <td class="text-end" style="padding:16px 20px !important;"> 
       
       <div class="tumaz_mob_tab_menu2">
@@ -240,11 +284,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
            <?php checked($account['enabled'], 1); ?> checked disabled>
             </div>
           <div class="digages-pay-table-actionbg">
-
-
-    <span class="eedtbt edit-account-crypto digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editcrypto">Edit</span> | 
-    <span class="edeletbt delete-account-crypto" data-index="<?php echo esc_attr($index); ?>">Delete</span>
-    
+<?php include plugin_dir_path(__FILE__) . './menu/menu.php'; ?> 
             </div>
                       </div>
 
@@ -257,7 +297,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             
           <tr>
           
-          <td colspan="4" style="padding:16px 20px !important;">
+          <td colspan="5" style="padding:16px 20px !important;">
               <div class="container text-center digages_no_recordstable d-none d-sm-block">
                 
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 

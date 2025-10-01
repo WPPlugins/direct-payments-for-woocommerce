@@ -1,11 +1,15 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+$qrplaceholderimg = plugins_url('../../../assets/img/qrplaceholder.svg', __FILE__);  
+$uplimg = plugins_url('../../../assets/img/upl.svg', __FILE__);  
+$canlimg = plugins_url('../../../assets/img/cancelx.svg', __FILE__);  
+$delimg = plugins_url('../../../assets/img/deletex.svg', __FILE__);  
 ?>
-<div class="digages-onboard-addacnt-popup-container-adjust">
+<div class="digages-onboard-addacnt-popup-container-adjustw">
 
-<div class="digages-onboard-addacnt-popup-overlay" data-target="mobile"></div>
+<div class="digages-onboard-addacnt-popup-overlay" data-target="qmobilea"></div>
     
-    <div class="digages-onboard-addacnt-popup-container" id="mobile">
+    <div class="digages-onboard-addacnt-popup-container" id="qmobilea">
         <div class="digages-onboard-addacnt-popup-header">
                 <div class="digages-onboard-addacnt-popup-headtxt">Add Account</div>
                 <div>
@@ -15,7 +19,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                     <span class="digages-onboard-addacnt-popup-close">&times;</span>
                 </div>
         </div>
-        <div class="digages-onboard-addacnt-popup-content">
+
+        <div class="digages-onboard-addacnt-popup-tab">
+            <div class="digages-onboard-addacnt-popup-tab-click digages-onboard-addacnt-popup-tab-active pop-tab-accntdetails">Account Details <span class="digages-onboard-addacnt-popup-required-red">*</span></div>
+            <div class="digages-onboard-addacnt-popup-tab-click pop-tab-qrcode"><i class="bi bi-qr-code"></i> QR Code</div>
+        </div>
+
+        <div class="digages-onboard-addacnt-popup-content pop-tab-accntdetails-show">
 
             <div class="digages-onboard-addacnt-popup-input-containtxt1"> 
                 Fill in your mobile money details below and click the <span class="digages-onboard-addacntbold">Add</span> button.
@@ -40,7 +50,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
                    endif;
                 ?> 
             </div>
-
 
             <!-- currency -->
             <div class="digages-onboard-addacnt-popup-input-contain">
@@ -77,8 +86,50 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
             </div>
              
 
+            
             <div class="digages-onboard-addacnt-popup-input-containpdm"></div>
+            
         </div>
+
+        
+                <!--  QR code section  -->
+        <div class="digages-onboard-addacnt-popup-content pop-tab-qrcode-show" style="display: none;">
+            <div class="digages-onboard-addacnt-popup-input-containtxt1"> 
+                Upload a clear QR code (640 × 640px recommended)
+            </div> 
+
+            <div class="digages-onboard-addacnt-popup-input-contain">
+
+                    <div class="digages-onboard-addacnt-popup-qr-contain"> 
+                        <div id="mobile-file-upload-container"><img src="<?php echo $qrplaceholderimg; ?>" /></div>  
+                
+                        <div class="digages-onboard-qr-form-container" onclick="triggerFileInputdigagesqrcode_imagemobile()">
+                            <div class="digages-onboard-qr-form-container-item1">
+                                <div><img src="<?php echo $uplimg; ?>" /></div>
+                                <div class="digages-onboard-qr-form-container-item1-txt">Choose file</div>
+                            </div>
+                            
+                            <div class="digages-onboard-qr-form-container-item2">
+                                <div>Min:</div>
+                                <div>240 × 240px</div>
+                            </div> 
+                            
+                            <input type="file" id="mobile_qrcode" name="mobile_qrcode" class="digages-onboard-qr-form-container-file" onchange="handleFileChangedigagesqrcode_imagemobile(event)" accept="image/*" />
+                        </div>
+                    </div> 
+            </div>
+            
+            <div class="digages-onboard-addacnt-popup-input-contain">
+                <span class="digages-onboard-addacnt-popup-input-containtxt2">Display Option</span>
+                <select id="mobile_display" name="mobile_display" class="digages_general_form_selectqr">
+                    <option value="default">Default (Click to view)</option>
+                    <option value="qrcodefirst">Display QR Code First</option>
+                    <option value="onlyqrcode">Display QR Code Only</option>
+                    <option value="hideqrcode">Hide QR Code</option> 
+                </select>  
+            </div>
+        </div>
+
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
                     <button type="button" class="digages-onboard-addacnt-popup-save" id="save_mobile_account_button">Save</button>

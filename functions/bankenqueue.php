@@ -11,18 +11,21 @@ function digages_enqueue_bank_scripts() {
         }
 
         // Enqueue Notice Update
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.2.4', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.3.0', true);
      
         // Enqueue bank transfer JavaScript for the modal
-        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.2.4', true);
+        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.3.0', true);
 
         $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
+        $qrplaceholderimg = plugins_url('../assets/img/qrplaceholder.svg', __FILE__);  
+
         // Localize the script with data for AJAX and translation
         wp_localize_script('bank-transfer-edit', 'bank_transfer_object', array(
             'ajax_url' => admin_url('admin-ajax.php'), 
             'nonce' => wp_create_nonce('edit_bank_account_nonce'),
             'success_message' => __('Bank account updated successfully.', 'direct-payments-for-woocommerce'),
-            'error_message' => __('An error occurred while updating the account.', 'direct-payments-for-woocommerce'),
+            'error_message' => __('An error occurred while updating the account.', 'direct-payments-for-woocommerce'), 
+            'placeholder' => $qrplaceholderimg,
             'savedBankAccounts' => wp_json_encode($saved_bank_accounts) // Add saved bank accounts to the localized object
         ));
         
@@ -30,14 +33,15 @@ function digages_enqueue_bank_scripts() {
             'bank-transfer-save',
             plugin_dir_url(__FILE__) . '../assets/js/bank/bank-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.2.4',
+            '2.3.0',
             true // Load in the footer.
         );
  
         wp_localize_script('bank-transfer-save', 'bankTransferData', array(
             'savedBankAccounts' => get_option('digages_direct_bank_accounts', array()),
             'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('save_bank_transfer_settings')
+            'nonce' => wp_create_nonce('save_bank_transfer_settings'), 
+            'placeholder' => $qrplaceholderimg 
         ));
 
 
@@ -45,7 +49,7 @@ function digages_enqueue_bank_scripts() {
             'digages-bank-transfer-fixaccountselect',
             plugins_url('../assets/js/fixaccountselect.js', __FILE__), 
             array('jquery'), 
-            '2.2.4', 
+            '2.3.0', 
             true
         );
         
@@ -53,7 +57,7 @@ function digages_enqueue_bank_scripts() {
             'digages-bank-transfer-checkbox',
             plugins_url('../assets/js/bank/bank-transfer-checkbox.js', __FILE__), 
             array('jquery'), 
-            '2.2.4', 
+            '2.3.0', 
             true
         );
 
@@ -66,16 +70,26 @@ function digages_enqueue_bank_scripts() {
             )
         );
         
-        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.2.4', 'all'); 
+        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.3.0', 'all'); 
 
-        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.2.4', 'all'); 
+        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.3.0', 'all'); 
         wp_enqueue_script(
             'digages-admin-script-onboaard-popup',
             plugin_dir_url(__FILE__) . '../onboarding/assets/js/popup.js',
             array('jquery'), 
-            '2.2.4', 
+            '2.3.0', 
             true
         );
+
+        
+    wp_enqueue_script(
+        'digages-admin-script-onboaard-qrsele-freeonw',
+        plugin_dir_url(__FILE__) . '../onboarding/assets/js/qrsele.js',
+        array('jquery'), 
+        '2.3.0', 
+        true
+    );
+
 
     }
 }

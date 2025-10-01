@@ -8,6 +8,162 @@ jQuery(document).ready(function($) {
         }
     }
 
+
+    // Tab switching functionality
+    function switchTab(activeTab) {
+        // Remove active class from all tabs and add to clicked tab
+        $('.digages-onboard-addacnt-popup-tab-click').removeClass('digages-onboard-addacnt-popup-tab-active');
+        $(activeTab).addClass('digages-onboard-addacnt-popup-tab-active');
+        
+        // Hide all tab content and show the relevant one
+        if ($(activeTab).hasClass('pop-tab-qrcode')) {
+            $('.pop-tab-accntdetails-show').css('display', 'none');
+            $('.pop-tab-qrcode-show').css('display', 'block');
+        } else if ($(activeTab).hasClass('pop-tab-accntdetails')) {
+            $('.pop-tab-qrcode-show').css('display', 'none');
+            $('.pop-tab-accntdetails-show').css('display', 'block');
+        }
+    }
+
+    // File upload variables
+    let currentUploadXHR = null;
+    let uploadedFileData = null;
+
+    // Reset file upload state
+    function resetFileUpload() {
+        $('#mobile_qrcode').val('');
+        $('#mobile-file-upload-container').html(`<img src="${mobileTransferData.placeholder}" />`);
+        uploadedFileData = null;
+        if (currentUploadXHR) {
+            currentUploadXHR.abort();
+            currentUploadXHR = null;
+        }
+    }
+
+    // Create file upload preview container if it doesn't exist
+    function ensureUploadContainer() {
+        // Uncomment if needed to dynamically create container
+        // if ($('#mobile-file-upload-container').length === 0) {
+        //     $('#mobile_qrcode').after('<div id="mobile-file-upload-container"></div>');
+        // }
+    }
+
+    // Show image preview
+    function showImagePreview(file) {
+        ensureUploadContainer();
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const previewHtml = `
+            <div class="digages-onboard-qr-form-containerbg">
+                <div><img src="${e.target.result}" /></div> 
+                <div class="digages-onboard-qr-form-container-img">
+                    <div class="digages-onboard-qr-form-container-img-item1">
+                        <div class="digages-onboard-qr-form-container-img-item1-1">
+                            <div class="digages-onboard-qr-form-container-img-item1-txt">${file.name}</div> 
+                            <div id="mobile-digages-onboard-qr-file-detailsw"><span class="file-size">${(file.size / 1024).toFixed(2)} KB</span></div> 
+                        </div>
+                    </div>  
+                    <div id="mobile-digages-onboard-qr-file-detailsr"> 
+                        <div class="delete-upload digages-onboard-qr-form-container-img-item2">
+                            <span class="icon-trash delete-upload"></span>
+                        </div> 
+                    </div>
+                </div>  
+            </div>  
+            `;
+            $('#mobile-file-upload-container').html(previewHtml);
+            
+            // Start upload after preview
+            uploadFile(file);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Upload file with progress bar
+    function uploadFile(file) {
+        const formData = new FormData();
+        formData.append('action', 'mobile_upload_qr_code');
+        formData.append('mobile_qrcode', file);
+        formData.append('mobile_transfer_nonce', mobileTransferData.nonce);
+
+        // Show progress bar
+        const progressHtmlw = `<div class="digages-onboard-qrupload-progress upload-progress">
+                                    <div class="digages-onboard-qrprogress-bar-container">
+                                        <div class="digages-onboard-qrprogress-bar"></div>
+                                    </div> 
+                                </div>`;
+        const progressHtmlr = `<div class="cancel-upload digages-onboard-qr-form-container-img-item2"><i class="bi bi-x-lg"></i></div>`;
+        $('#mobile-digages-onboard-qr-file-detailsr').html(progressHtmlr);
+        $('#mobile-digages-onboard-qr-file-detailsw').html(progressHtmlw);
+
+        // Create XMLHttpRequest for progress tracking
+        currentUploadXHR = $.ajaxSettings.xhr();
+        
+        $.ajax({
+            url: mobileTransferData.ajaxUrl,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            xhr: function() {
+                const xhr = currentUploadXHR;
+                if (xhr.upload) {
+                    xhr.upload.addEventListener('progress', function(e) {
+                        if (e.lengthComputable) {
+                            const percentComplete = (e.loaded / e.total) * 100;
+                            $('.digages-onboard-qrprogress-bar').css('width', percentComplete + '%'); 
+                        }
+                    }, false);
+                }
+                return xhr;
+            },
+            success: function(response) {
+                $('.upload-progress').remove();
+                if (response.success) {
+                    uploadedFileData = response.data;
+                    showUploadSuccess(file, response.data);
+                } else {
+                    showUploadError(response.data.message || 'Upload failed');
+                }
+            },
+            error: function(xhr, status, error) {
+                $('.upload-progress').remove();
+                if (status !== 'abort') {
+                    showUploadError('Upload failed: ' + error);
+                }
+            },
+            complete: function() {
+                currentUploadXHR = null;
+            }
+        });
+    }
+
+    // Show upload success with file size and delete option
+    function showUploadSuccess(file, fileData) {
+        let fileSize = (file.size / 1024).toFixed(2) + ' KB';
+        if (file.size >= 1024 * 1024) {
+            fileSize = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        const successHtmlw = `<div>${fileSize}</div>`;
+        const successHtmlr = `<div class="delete-upload digages-onboard-qr-form-container-img-item2">
+                                <span class="icon-trash delete-upload"></span>
+                            </div>`;
+        $('#mobile-digages-onboard-qr-file-detailsr').html(successHtmlr);
+        $('#mobile-digages-onboard-qr-file-detailsw').html(successHtmlw);
+    }
+
+    // Show upload error
+    function showUploadError(message) {
+        const errorHtml = `
+            <div class="upload-error" style="color: #f44336; margin: 10px 0;">
+                Error: ${message} 
+            </div>
+        `;
+        $('#mobile-digages-onboard-qr-file-details').append(errorHtml);
+    }
+
     // Populate form fields with account data for editing (utility function, no delegation)
     function populateForm(account) {
         $('#mobile_name').val(account.mobile_name);
@@ -15,18 +171,66 @@ jQuery(document).ready(function($) {
         $('#phone_numberm').val(account.phone_number); 
         $('#mobile_currency').val(account.mobile_currency);
         $('#mobile_country').val(account.mobile_country);
+
+        
+        // Populate QR code data if exists
+        if (account.mobile_qr_code_url) {
+            uploadedFileData = {
+                url: account.mobile_qr_code_url,
+                filename: account.mobile_qr_code_filename || 'qrcode.png'
+            };
+            $('#mobile_display').val(account.mobile_display || 'default');
+
+            // Show existing QR code preview
+            ensureUploadContainer();
+            const previewHtml = `
+                <div class="digages-onboard-qr-form-containerbg">
+                    <div><img src="${account.mobile_qr_code_url}" /></div>
+                    <div class="digages-onboard-qr-form-container-img">
+                        <div class="digages-onboard-qr-form-container-img-item1">
+                            <div class="digages-onboard-qr-form-container-img-item1-1">
+                                <div class="digages-onboard-qr-form-container-img-item1-txt">${account.mobile_qr_code_filename || 'qrcode.png'}</div>
+                                <div><span class="file-size">${(account.file_size || 135).toFixed(2)} KB</span></div>
+                            </div>
+                        </div>
+                        <div class="delete-upload digages-onboard-qr-form-container-img-item2">
+                            <span class="icon-trash delete-upload"></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('#mobile-file-upload-container').html(previewHtml);
+        }
+
     }
 
     // Client-side form validation (utility function, no delegation)
     function validateForm() {
         const requiredFields = ['#mobile_name', '#account_namem', '#phone_numberm'];
         let isValid = true;
-        requiredFields.forEach(function(field) {
-            if (!$(field).val()) {
-                isValid = false;
-                alert('Please fill in all required fields: Mobile Name, Account Name, and Account Number.');
+        
+        
+
+        // // Check if we're on QR code tab and require file upload
+        // if ($('.pop-tab-qrcode').hasClass('digages-onboard-addacnt-popup-tab-active')) {
+        //     if (!uploadedFileData) {
+        //         alert('Please upload a QR code image.');
+        //         return false;
+        //     }
+        // } else {
+            // Validate required fields for account details tab
+            requiredFields.forEach(function(field) {
+                if (!$(field).val()) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields: mobile Name, Account Name, and Phone Number.');
+                return false;
             }
-        });
+       // }
+
         return isValid;
     }
 
@@ -42,6 +246,15 @@ jQuery(document).ready(function($) {
             index: index,
             mobile_transfer_nonce: mobileTransferData.nonce // Use localized nonce
         };
+
+        
+        // Add QR code data if uploaded
+        if (uploadedFileData) {
+            accountData.mobile_qr_code_url = uploadedFileData.url;
+            accountData.mobile_qr_code_filename = uploadedFileData.filename;
+            accountData.mobile_display = $('#mobile_display').val();
+        }
+
 
         $.post(mobileTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
@@ -70,35 +283,7 @@ jQuery(document).ready(function($) {
             }
         });
     }
-
-    // Event delegation for checkbox changes
-    $(document).on('change', 'input[type="checkbox"][name="status"]', function() {
-        var $checkbox = $(this);
-        var accountIndex = $checkbox.data('account');
-        var isEnabled = $checkbox.is(':checked') ? 1 : 0;
-
-        // AJAX request to toggle the mobile account status
-        $.ajax({
-            url: mobileTransferData.ajaxUrl, // Use localized AJAX URL
-            method: 'POST',
-            data: {
-                action: 'toggle_mobile_account_status',
-                mobile_transfer_nonce: mobileTransferData.nonce, // Use localized nonce
-                index: accountIndex,
-                enabled: isEnabled
-            },
-            success: function(response) {
-                if (response.success) {
-                    alert('Mobile account status updated successfully.');
-                } else {
-                    alert('Failed to update mobile account status: ' + response.data.message);
-                }
-            },
-            error: function() {
-                alert('An error occurred while updating the mobile account status.');
-            }
-        });
-    });
+ 
 
     // Event delegation for all click events
     $(document).on('click', function(e) {
@@ -133,5 +318,64 @@ jQuery(document).ready(function($) {
                 deleteAccount(index); // Delete account
             }
         }
+        
+
+        // Cancel upload button
+        if ($target.hasClass('cancel-upload')) {
+            if (currentUploadXHR) {
+                currentUploadXHR.abort();
+                currentUploadXHR = null;
+            }
+            $('.upload-progress').remove();
+        }
+
+        // Delete uploaded file button
+        if ($target.hasClass('delete-upload')) {
+            if (confirm('Are you sure you want to delete this uploaded file?')) {
+                resetFileUpload();
+            }
+        }
+
+        // Retry upload button
+        if ($target.hasClass('retry-upload')) {
+            $('.upload-error').remove();
+            const fileInput = $('#mobile_qrcode')[0];
+            if (fileInput.files.length > 0) {
+                showImagePreview(fileInput.files[0]);
+            }
+        }
+
     });
+
+    
+
+    // File input change event
+    $(document).on('change', '#mobile_qrcode', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please select a valid image file.');
+                $(this).val('');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB.');
+                $(this).val('');
+                return;
+            }
+            
+            showImagePreview(file);
+        }
+    });
+
+    // Initialize tabs - ensure Account Details tab is active by default
+    $('.pop-tab-qrcode-show').css('display', 'none');
+    $('.pop-tab-accntdetails-show').css('display', 'block');
+
+
 });
+
+

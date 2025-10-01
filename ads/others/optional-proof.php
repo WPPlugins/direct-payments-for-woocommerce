@@ -7,7 +7,7 @@ function digages_optional_proof_notice_optional_proof() {
        $current_version = '2.1.4'; // your plugin's current version
     $saved_version = get_option('digages_woodp_option_plugin_version');
 
-    if (get_option('digages_wdpp_optional_telegramnot') === 'yes') { 
+    if (get_option('digages_wdpp_optional_qrcodenot') === 'yes') { 
         return;
     }
     elseif ($saved_version <= $current_version) {
@@ -32,7 +32,7 @@ function digages_handle_optional_proof_actions_optional_proof() {
         $action = sanitize_text_field($_GET['digages_optional_proof_action']); 
 
         if ($action === 'yes') {
-            $result = update_option('digages_wdpp_optional_telegramnot', 'yes'); 
+            $result = update_option('digages_wdpp_optional_qrcodenot', 'yes'); 
         }
 
         // Always redirect to remove query param

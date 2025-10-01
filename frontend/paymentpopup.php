@@ -29,6 +29,24 @@ include_once(plugin_dir_path(__FILE__) . 'step4.php');
 // Enqueue the jQuery script
 function digages_enqueue_scripts() {
 
+    
+wp_enqueue_script(
+'digages-qrcode-script', // Handle
+plugin_dir_url(__FILE__) . 'qrcode.js', // Path to your script
+array('jquery'), // Dependencies
+'2.3.0', // Version number
+true // Load in footer
+); 
+    
+wp_enqueue_script(
+'digages-qrcode-scripte', // Handle
+plugin_dir_url(__FILE__) . 'qrcode2.js', // Path to your script
+array('jquery'), // Dependencies
+'2.3.0', // Version number
+true // Load in footer
+); 
+
+
 $popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 $digagespopcyp = 'no';
 if ($popconvertoptiondb =='yes' ) 
@@ -44,7 +62,7 @@ wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
 array('jquery'), // Dependencies
-'2.2.4', // Version number
+'2.3.0', // Version number
 true // Load in footer
 ); 
  
@@ -64,7 +82,7 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'country.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.4', // Version number
+        '2.3.0', // Version number
         true // Load in footer
     ); 
     wp_localize_script('digages-country-script', 'ajax_object', array(
@@ -80,7 +98,7 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'countrya.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.2.4', // Version number
+        '2.3.0', // Version number
         true // Load in footer
     ); 
     }    

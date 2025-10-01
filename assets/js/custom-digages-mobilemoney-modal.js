@@ -111,14 +111,23 @@ window.populateSelect = function (id, data) {
     /**
      * Function to display the modal after fetching data
      */
-    function showModal(orderId) {
-        //console.log('Fetching data for Order ID:', orderId);
-        fetchData(function () {
-           // console.log('Data loaded. Displaying modal...');
-            $('#exampleModal').show(); // Show the modal after data is ready
-            $('.orderNumberDisplay').text(orderId); // Update modal with order ID
-        });
-    }
+         function showModal(orderId) {
+                fetchData(function () {
+                    // Save current scroll position
+                    const scrollY = window.scrollY;
+                    
+                    $('#exampleModal').show();
+                    $('.orderNumberDisplay').text(orderId);
+                    
+                    $('body').css({
+                        'position': 'fixed',
+                        'top': `-${scrollY}px`,
+                        'width': '100%',
+                        'overflow': 'hidden'
+                    });
+                });
+            }
+    
 
     /**
      * Logic for handling order creation and displaying the modal

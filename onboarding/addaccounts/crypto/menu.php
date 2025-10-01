@@ -1,28 +1,38 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) { exit; }
+$adminmenuimg = plugins_url('../../../assets/img/adminmenu.svg', __FILE__);  
+$editpenimg = plugins_url('../../../assets/img/editpen.svg', __FILE__);   
+$editpenqrimg = plugins_url('../../../assets/img/editpenqr.svg', __FILE__);   
+$editpendeleteimg = plugins_url('../../../assets/img/editpendelete.svg', __FILE__);   
+$editpendisableimg = plugins_url('../../../assets/img/editpendisable.svg', __FILE__);   
 ?>
-<span class="digages-onboard-addacnt-menudropdown">
-            <div class="digages-onboard-addacnt-menudropdown-button digages-onboard-addacnt-menu">
-                <span class="digages-onboard-addacnt-menu-text">•••</span> 
-            </div> 
 
-            <div class="digages-onboard-addacnt-menudropdown-content">  
+<div style="position: relative;">
+    <img src="<?php echo $adminmenuimg; ?>" class="dropdown-toggle" onclick="toggleDropdown(<?php echo esc_attr($index); ?>)" /> 
 
-                <div class="">
-                    <span class="digages-onboard-addacnt-popup-trigger edit-account-crypto" data-index="<?php echo esc_attr($index); ?>"  data-target="editcrypto"><i class="bi bi-pencil-square"></i>&nbsp;&nbsp;Edit</span>
-                </div> 
-                
-                <div class="">
-                    <span class="delete-account-crypto digages-onboard-addacnt-popup-required-red" data-index="<?php echo esc_attr($index); ?>"><i class="bi bi-trash3"></i>&nbsp;&nbsp;Delete</span>
-                </div> 
-
-            </div> 
-            
-        </span>
-
-
+    <div id="dropdown-<?php echo esc_attr($index); ?>" class="action-dropdown digages-woodp-table-menubg">
         
+        <div class="digages-woodp-table-menubg-item edit-account-crypto digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editcrypto" >
+            <img src="<?php echo $editpenimg; ?>" /> Edit details
+        </div>
         
-
+        <div class="digages-woodp-table-menubg-item edit-account-crypto digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>" data-target="editcrypto" data-tab="qrcode">
+            <img src="<?php echo $editpenqrimg; ?>" />
+            <?php if (!empty($account['crypto_qr_code_url'] ))
+            {
+                echo ' Edit QR code';
+            }
+            else
+            {
+                echo ' Add QR code';
+            }
+            ?>
+        </div>
+         
+        <div class="digages-woodp-table-menubg-item delete-account-crypto digages-qr-red" data-index="<?php echo esc_attr($index); ?>">
+            <img src="<?php echo $editpendeleteimg; ?>" /> Delete
+        </div>
     
+    </div>
+ 
+</div>
 

@@ -14,7 +14,25 @@ $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
 $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
 $saved_p2p_accounts = get_option('digages_direct_p2p_accounts', array());
-$currencies = get_option( 'digages_fiat_currencies', [] ); 
+
+$currencies = '';
+$multi_currency_system = get_option('digages_multi_currency_system', 'default');
+if($multi_currency_system == 'yaycurrency')
+{
+  
+if ( function_exists( 'digages_yay_currency_get_serialized' ) ) {
+    $currencies = digages_yay_currency_get_serialized();
+} 
+else 
+{
+  $currencies = get_option( 'digages_fiat_currencies', [] ); 
+}
+}
+else
+{
+  $currencies = get_option( 'digages_fiat_currencies', [] ); 
+}
+
 $countries = WC()->countries->get_countries();  
 $all_currencies = get_woocommerce_currencies();
 $convertoptiondb = get_option( 'digages_crypto_transfer_convert' );

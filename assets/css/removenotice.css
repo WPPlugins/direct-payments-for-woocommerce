@@ -1,4 +1,15 @@
+
 .notice, div.error, div.updated, div.fs-notice.updated, div.fs-notice.success, div.fs-notice.promotion
+{
+    display: none !important;
+}
+
+.digages-svg-onboard-container-bg2
+{
+    display: none !important;
+}
+
+.notice 
 {
     display: none !important;
 }
@@ -13,11 +24,6 @@
     display: none !important;
 }
 
-
-.digages-svg-onboard-container-bg2
-{
-    display: none !important;
-}
 
 .digages-woodp-messages-bg-title
 {
@@ -114,7 +120,7 @@ height: 64px !important;
 .digages-woodp-messages-bg-item-left-label
 {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 7px;
 }

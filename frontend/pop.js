@@ -48,6 +48,24 @@ jQuery(document).ready(function($) {
             //     $(".allbtn").show();
             //   });
               
+            
+              // Hide .allclass when .goback is clicked, show .allbtn again 
+                $(document).on('click', '.digages-qrcodepop', function() { 
+            $('.digages-qrcodepopshow').show(); 
+            $('.digages-qrcodepop').hide();
+            $('.digages-detailspopshow').hide();
+            $('.digages-actdetailpop').show();
+              });
+                
+                $(document).on('click', '.digages-actdetailpop', function() { 
+            $('.digages-qrcodepopshow').hide(); 
+            $('.digages-qrcodepop').show();
+            $('.digages-detailspopshow').show();
+            $('.digages-actdetailpop').hide();
+              });
+
+
+              
             // });
             // // dsjdbjb
             
