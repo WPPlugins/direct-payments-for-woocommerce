@@ -10,13 +10,13 @@ function digages_enqueue_crypto_scripts() {
         }
      
         // Enqueue Notice Update
-        wp_enqueue_style('digages-admin-woodp-cryptopop-popup', plugin_dir_url(__FILE__) . '../assets/css/cryptopop.css', array(), '2.3.0', 'all'); 
-        wp_enqueue_script('digages-admin-woodp-cryptopop-popup-js', plugin_dir_url(__FILE__) . '../assets/js/cryptopop.js', array('jquery'), '2.3.0', true);
+        wp_enqueue_style('digages-admin-woodp-cryptopop-popup', plugin_dir_url(__FILE__) . '../assets/css/cryptopop.css', array(), '2.3.1', 'all'); 
+        wp_enqueue_script('digages-admin-woodp-cryptopop-popup-js', plugin_dir_url(__FILE__) . '../assets/js/cryptopop.js', array('jquery'), '2.3.1', true);
          
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.3.0', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../assets/js/notice.js', array('jquery'), '2.3.1', true);
      
         // Enqueue crypto transfer JavaScript for the modal
-        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.3.0', true);
+        wp_enqueue_script('crypto-transfer-edit', plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-edit.js', array('jquery'), '2.3.1', true);
 
         $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
         $qrplaceholderimg = plugins_url('../assets/img/qrplaceholder.svg', __FILE__);  
@@ -36,7 +36,7 @@ function digages_enqueue_crypto_scripts() {
             'crypto-transfer-save',
             plugin_dir_url(__FILE__) . '../assets/js/crypto/crypto-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.3.0',
+            '2.3.1',
             true // Load in the footer
         );
 
@@ -54,7 +54,7 @@ function digages_enqueue_crypto_scripts() {
             'digages-bank-transfer-fixaccountselect',
             plugins_url('../assets/js/fixaccountselect.js', __FILE__), 
             array('jquery'), 
-            '2.3.0', 
+            '2.3.1', 
             true
         );
         
@@ -62,7 +62,7 @@ function digages_enqueue_crypto_scripts() {
             'digages-crypto-transfer-checkbox',
             plugins_url('../assets/js/crypto/crypto-transfer-checkbox.js', __FILE__), 
             array('jquery'), 
-            '2.3.0', 
+            '2.3.1', 
             true
         );
 
@@ -76,14 +76,14 @@ function digages_enqueue_crypto_scripts() {
         );
 
         
-        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.3.0', 'all'); 
+        wp_enqueue_style('digages-admin-woodp-onboarding-popup', plugin_dir_url(__FILE__) . '../onboarding/assets/css/popup.css', array(), '2.3.1', 'all'); 
 
-        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.3.0', 'all'); 
+        wp_enqueue_style('digages-admin-woodp_onboarding', plugin_dir_url(__FILE__) . '../onboarding/assets/css/styles.css', array(), '2.3.1', 'all'); 
         wp_enqueue_script(
             'digages-admin-script-onboaard-popup',
             plugin_dir_url(__FILE__) . '../onboarding/assets/js/popup.js',
             array('jquery'), 
-            '2.3.0', 
+            '2.3.1', 
             true
         );
  
@@ -91,7 +91,7 @@ function digages_enqueue_crypto_scripts() {
         'digages-admin-script-onboaard-qrsele-freeonw',
         plugin_dir_url(__FILE__) . '../onboarding/assets/js/qrsele.js',
         array('jquery'), 
-        '2.3.0', 
+        '2.3.1', 
         true
     );
 

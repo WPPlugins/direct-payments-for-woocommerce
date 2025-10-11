@@ -1,31 +1,38 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-// phpcs:disable
-
 add_action('wp_ajax_digages_fetch_payment_methods', 'digages_fetch_payment_methods');
 add_action('wp_ajax_nopriv_digages_fetch_payment_methods', 'digages_fetch_payment_methods'); // For non-logged-in users
 
 
 
 // Add this function after your existing digages_filter_by_country function
-function digages_prioritize_by_currency($items, $user_country, $currency_field, $country_currency_map) {
-    // Get user's currency based on their country
-    $user_currency = isset($country_currency_map[$user_country]) ? $country_currency_map[$user_country] : null;
+function digages_prioritize_by_currency($items, $user_country, $currency_field, $country_currency_map, $default_currency = null) {
+    // Check if geo_currency is enabled
+    $geo_currency_enabled = get_option('digages_geo_currency', 0);
     
-    if (!$user_currency) {
-        // If no currency mapping found, return items as-is
+    // Determine which currency to use for prioritization
+    if ($geo_currency_enabled == 1) {
+        // Use country-based currency
+        $priority_currency = isset($country_currency_map[$user_country]) ? $country_currency_map[$user_country] : null;
+    } else {
+        // Use checkout currency (WooCommerce default currency)
+        $priority_currency = $default_currency;
+    }
+    
+    if (!$priority_currency) {
+        // If no currency to prioritize by, return items as-is
         return $items;
     }
     
-    // Separate items that match user's currency from those that don't
+    // Separate items that match priority currency from those that don't
     $matching_currency = [];
     $other_items = [];
     
     foreach ($items as $item) {
         $item_currency = isset($item[$currency_field]) ? $item[$currency_field] : null;
         
-        if ($item_currency && strtoupper($item_currency) === strtoupper($user_currency)) {
+        if ($item_currency && strtoupper($item_currency) === strtoupper($priority_currency)) {
             $matching_currency[] = $item;
         } else {
             $other_items[] = $item;
@@ -38,9 +45,13 @@ function digages_prioritize_by_currency($items, $user_country, $currency_field, 
 
 // Modified version of your digages_fetch_payment_methods function
 function digages_fetch_payment_methods() {
+    
+    // Get the currency value from JavaScript
+    $currency = ! empty( $_POST['currency'] ) ? sanitize_text_field( wp_unslash( $_POST['currency'] ) ) : 'USD';
+
     // Fetch the WooCommerce cart total and currency
-    $cart_total = WC()->cart->get_total();
-    $currency = get_woocommerce_currency();
+    $cart_total = WC()->cart->get_total(); 
+    
     $image_url = plugins_url('../assets/img/copy.svg', __FILE__);
     $cart_total_float = WC()->cart->get_cart_contents_total();
 
@@ -136,6 +147,7 @@ function digages_fetch_payment_methods() {
     $cryptoMoney = filterEnabledAccounts($allCryptoMoney);
     $p2pPayments = filterEnabledAccounts($allP2pPayments);
  
+ 
     // Helper function to filter records by country
     function digages_filter_by_country($items, $user_country, $country_field) {
         $geo_currency_enabled = get_option('digages_geo_currency', 0);
@@ -167,16 +179,17 @@ function digages_fetch_payment_methods() {
     $filteredP2PPayments = digages_filter_by_country($p2pPayments, $user_country, 'p2p_country'); 
 
     // NEW: Apply currency-based prioritization to filtered results
-    $filteredBankTransfers = digages_prioritize_by_currency($filteredBankTransfers, $user_country, 'bank_currency', $country_currency_map);
-    $filteredMobileMoney = digages_prioritize_by_currency($filteredMobileMoney, $user_country, 'mobile_currency', $country_currency_map);
-    $filteredP2PPayments = digages_prioritize_by_currency($filteredP2PPayments, $user_country, 'p2p_currency', $country_currency_map);
+    // Pass the checkout currency as the default currency parameter
+    $filteredBankTransfers = digages_prioritize_by_currency($filteredBankTransfers, $user_country, 'bank_currency', $country_currency_map, $currency);
+    $filteredMobileMoney = digages_prioritize_by_currency($filteredMobileMoney, $user_country, 'mobile_currency', $country_currency_map, $currency);
+    $filteredP2PPayments = digages_prioritize_by_currency($filteredP2PPayments, $user_country, 'p2p_currency', $country_currency_map, $currency);
 
     // Re-index arrays to fix potential issues with array_map
     $filteredBankTransfers = array_values($filteredBankTransfers);
     $filteredMobileMoney = array_values($filteredMobileMoney);
     $filteredCryptoMoney = array_values($filteredCryptoMoney);
-    $filteredP2PPayments = array_values($filteredP2PPayments);  
-
+    $filteredP2PPayments = array_values($filteredP2PPayments);
+ 
 
 $popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 $digagespopcyp = 'no'; 

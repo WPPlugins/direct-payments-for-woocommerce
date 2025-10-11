@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
 
     // Enqueue popup CSS and JS
-        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.3.0', 'all');
+        wp_enqueue_style('digages-woocommerce-css', plugin_dir_url(__FILE__) . '../../../../woocommerce/assets/css/admin.css', array(), '2.3.1', 'all');
 $webimg = plugins_url('../../../assets/img/web.svg', __FILE__);    
       
   

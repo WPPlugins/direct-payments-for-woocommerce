@@ -563,7 +563,7 @@ function digages_enqueue_scriptsnn() {
         'digages-pop-copy-script',
         plugin_dir_url(__FILE__) . 'popcopy.js',
         array('jquery'),
-        '2.3.0',
+        '2.3.1',
         true
     );
 }

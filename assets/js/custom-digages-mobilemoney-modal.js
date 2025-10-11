@@ -57,6 +57,7 @@ window.populateSelect = function (id, data) {
             method: 'POST',
             data: {
                 action: 'digages_fetch_payment_methods',
+                currency: loadersvg.currency,  // Send currency to PHP
                 nonce: ajax_object.nonce,
             },
             success: function (response) {

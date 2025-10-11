@@ -1,14 +1,16 @@
 jQuery(document).ready(function($) {
-    // Check if the plugin is available 
+
+    
     if (typeof $.fn.digagespqSelect === 'function') {
         
         // Function to initialize digagespqSelect
         function initializeDigagesSelect() {
             // Find select elements that haven't been initialized yet
-            $("select.digages_general_form_selects").each(function() {
+            $("select.digages_general_form_select").each(function() {
                 const $this = $(this);
                 
                 // Check if this element has already been initialized
+                // Most jQuery UI widgets add a data attribute when initialized
                 if (!$this.data('digagespqSelect') && !$this.hasClass('digagespqSelect-processed')) {
                     try {
                         $this.digagespqSelect({ 
@@ -37,6 +39,7 @@ jQuery(document).ready(function($) {
     } else {
         console.error('digagespqSelect plugin is not loaded');
     }
+    
     
     // QR Code functionality variables
     let currentEditUploadXHR = null;
