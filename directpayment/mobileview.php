@@ -12,15 +12,28 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         ?>
             <div class="status-<?php echo esc_attr(str_replace('wc-', '', $order->post_status)); ?>"> 
 
-                <div class="container text-start tumazrebgor">
+                <div class="digagescontainerm text-start tumazrebgor">
                     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
 
                         <div class="colt"> 
                             <div class="rowt">  
 
                                 <div class="colt-1t position-relative">  
-                                    <span class="position-absolute top-50 start-50 translate-middle">
-                                        <?php echo '<i class="bi bi-clock-fill ' . esc_attr($order->status) . '"></i>'; ?> 
+                                    <span class="position-absolute top-50 start-50 translate-middle"> 
+                                        <?php
+                                        if(($order->status) == 'test')
+                                        { ?>
+                                        <?php
+                                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                    ?> <img src="<?php echo esc_url($testimg) ?>" width="14px" />
+                                    <?php
+                                    // phpcs:enable 
+                                        }
+                                        else
+                                        {
+                                        echo '<i class="bi bi-clock-fill '.esc_attr($order->status).'"></i>';
+                                        }
+                                        ?>  
                                     </span>
                                 </div>
 
@@ -46,7 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                     </div>
                 </div>
 
-                <div class="container text-center tebgor">
+                <div class="digagescontainerm text-center tebgor">
                     <div class="rowt">
                         <div class="colt-1t">
                             <input type="checkbox" name="post[]" value="<?php echo esc_attr($order->id); ?>">
@@ -86,9 +99,9 @@ if ($date_created) {
 
         <?php endforeach; ?>
     <?php else : ?>
-        <div class="container text-center tumazrebgor">
+        <div class="digagescontainerm text-center tumazrebgor">
             <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-                <div class="colt">NNo payments found</div>
+                <div class="colt">No payments found</div>
             </div>
         </div>
     <?php endif; ?>

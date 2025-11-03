@@ -77,8 +77,8 @@ else
             <!-- platform name -->
             <div class="digages-onboard-addacnt-popup-paywall-acnt digages-onboard-addacnt-popup-content3">
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bankclass;?>>
+    
+            echo wp_kses_post($bankclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -91,8 +91,8 @@ else
 
                 
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $mobileclass;?>>
+    
+            echo wp_kses_post($mobileclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -108,8 +108,8 @@ else
             <!-- platform name -->
             <div class="digages-onboard-addacnt-popup-paywall-acnt">
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $cryptoclass;?>>
+    
+            echo wp_kses_post($cryptoclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -122,8 +122,8 @@ else
 
                 
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $p2pclass;?>>
+    
+            echo wp_kses_post($p2pclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>

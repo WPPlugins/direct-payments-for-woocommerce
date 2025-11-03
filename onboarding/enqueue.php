@@ -36,9 +36,9 @@ wp_enqueue_style('bootstrap-font', plugin_dir_url(__FILE__) . '../assets/css/boo
 
         wp_enqueue_style('digagesjquery-jquerysctipttop', plugin_dir_url(__FILE__) . '../assets/css/jquerysctipttop.css', array(), '2.3.1', 'all');  
  
-        wp_enqueue_script('digages-woodp-jquery-min', plugin_dir_url(__FILE__) . '../assets/js/jquery.min.js', array('jquery'), '2.3.1', true); 
+        wp_enqueue_script('digages-woodp-jquery-min', plugin_dir_url(__FILE__) . '../assets/js/ajquery.min.js', array('jquery'), '2.3.1', true); 
 
-        wp_enqueue_script('digages-woodp-jquery-ui-min', plugin_dir_url(__FILE__) . '../assets/js/jquery-ui.min.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('digages-woodp-jquery-ui-min', plugin_dir_url(__FILE__) . '../assets/js/ajquery-ui.min.js', array('jquery'), '2.3.1', true);
 
         wp_enqueue_script('digages-woodp-digagespqselect-dev', plugin_dir_url(__FILE__) . '../assets/js/digagespqselect.dev.js', array('jquery'), '2.3.1', true); 
 
@@ -227,6 +227,24 @@ wp_enqueue_script(
         true
     );
 
+    
+
+wp_enqueue_script(
+    'digages-admin-script-onboaard',
+    plugin_dir_url(__FILE__) . 'assets/js/allpages.js',
+    array('jquery'), 
+    '2.3.1', 
+    true
+);
+
+wp_localize_script('digages-admin-script-onboaard', 'digages_admin_ajax', array(
+    'ajax_url' => admin_url('admin-ajax.php'),
+    'nonce' => wp_create_nonce('digages_nonce')
+));
+
+
+
+
 wp_enqueue_script(
         'digages-interest-settings-onboard',
         plugins_url('assets/js/digages-interest-settings.js', __FILE__), 
@@ -237,7 +255,7 @@ wp_enqueue_script(
 
     wp_localize_script(
         'digages-interest-settings-onboards',
-        'digages_ajax',
+        'digages_ajax_onboard_int_sett',
         array(
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('digages_interest_nonce')
@@ -255,7 +273,7 @@ wp_enqueue_script(
 
     wp_localize_script(
         'digages-data-usage-woodp-onboard',
-        'digages_ajax',
+        'digages_ajax_onboard_data',
         array(
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('digages_data_usage_nonce')
@@ -281,6 +299,7 @@ wp_enqueue_script(
             'nonce'    => wp_create_nonce('digages_update_settings_nonce')
         )
     );
+
 
 
 
@@ -339,14 +358,16 @@ wp_localize_script('digages-admin-script-onboaard', 'digages_admin_ajax', array(
 ));
 
 
-$site_url = site_url();
+$site_url = site_url(); 
     // Pass the SVG path to JavaScript
     wp_localize_script('custom-digages-mobilemoney-modal', 'loadersvg', array(
         'svgPath' => plugins_url('../assets/img/poploader.svg', __FILE__),
-        'siteUrl' => $site_url
+        'siteUrl' => $site_url,
+        'currency' => get_woocommerce_currency(),
+        'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
     ));
 
-    
+
 // Function to enqueue custom JavaScript for the admin
 function digages_enqueue_woodp_onboarding_scripts() {
     // Get the current screen

@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
@@ -130,9 +130,12 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 == Changelog ==
 
+= 2.3.2 =
+* Added: live with Analytics.
+* Added: Test Payments.
 
 = 2.3.1 =
-* Fixed: Minor bug fix.
+* Improved: Minor update.
 
 = 2.3.0 =
 * Added: QR Code feature to the payment methods.
@@ -266,5 +269,5 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 
 == Upgrade Notice ==
-= 2.3.1 =
+= 2.3.2 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.

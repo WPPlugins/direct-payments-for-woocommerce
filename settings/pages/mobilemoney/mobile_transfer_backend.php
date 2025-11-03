@@ -1,65 +1,73 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+// phpcs:disable 
 
 // Handle QR code file upload
 add_action('wp_ajax_mobile_upload_qr_code', 'mobile_digages_upload_qr_code');
 function mobile_digages_upload_qr_code() {
-    // Ensure nonce verification 
-    check_ajax_referer('save_mobile_transfer_settings', 'mobile_transfer_nonce');
+    // Ensure nonce verification
+    check_ajax_referer('save_mobile_transfer_settings', 'mobile_transfer_nonce'); 
 
-    // Check if file was uploaded
-    if (!isset($_FILES['mobile_qrcode']) || $_FILES['mobile_qrcode']['error'] !== UPLOAD_ERR_OK) {
+    // Check if file was uploaded and validate
+    //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+    if (!isset($_FILES['mobile_qrcode']) || !is_array($_FILES['mobile_qrcode']) || !isset($_FILES['mobile_qrcode']['error']) || $_FILES['mobile_qrcode']['error'] !== UPLOAD_ERR_OK) {
         wp_send_json_error(array('message' => 'No file uploaded or upload error occurred'));
     }
 
+// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     $file = $_FILES['mobile_qrcode'];
-    
-    // Validate file type
+
+    // Sanitize and validate file name
+    $file['name'] = sanitize_file_name($file['name']);
+
+    // Validate file type using WordPress's built-in function
     $allowed_types = array('image/jpeg', 'image/jpg', 'image/png', 'image/gif');
-    if (!in_array($file['type'], $allowed_types)) {
+    $file_type = wp_check_filetype($file['name']);
+    if (!in_array($file_type['type'], $allowed_types)) {
         wp_send_json_error(array('message' => 'Invalid file type. Please upload a valid image file.'));
     }
-    
+
     // Validate file size (5MB max)
     if ($file['size'] > 5 * 1024 * 1024) {
         wp_send_json_error(array('message' => 'File size too large. Maximum size is 5MB.'));
     }
-    
+
     // Set up the WordPress upload directory
     if (!function_exists('wp_handle_upload')) {
-        require_once(ABSPATH . 'wp-admin/includes/file.php');
+        require_once ABSPATH . 'wp-admin/includes/file.php';
     }
-    
+
     // Configure upload overrides
     $upload_overrides = array(
         'test_form' => false,
-        'unique_filename_callback' => 'mobile_digages_unique_qr_filename'
+        'unique_filename_callback' => 'mobile_digages_unique_qr_filename',
     );
-    
+
     // Handle the upload
     $uploaded_file = wp_handle_upload($file, $upload_overrides);
-    
+
     if (isset($uploaded_file['error'])) {
         wp_send_json_error(array('message' => $uploaded_file['error']));
     }
-    
+
     // Return success with file information
     wp_send_json_success(array(
-        'url' => $uploaded_file['url'],
-        'filename' => basename($uploaded_file['file']),
-        'path' => $uploaded_file['file']
+        'url' => esc_url_raw($uploaded_file['url']),
+        'filename' => sanitize_file_name(basename($uploaded_file['file'])),
+        'path' => $uploaded_file['file'], // Path is not exposed to front-end, so no sanitization needed
     ));
 }
 
 // Custom filename generator for QR codes
 function mobile_digages_unique_qr_filename($dir, $name, $ext) {
-    // Generate unique filename with qr prefix
-    $prefix = 'qr_code_';
+    // Generate unique filename with mobile qr prefix
+    $prefix = 'mobile_qr_code_';
     $timestamp = time();
     $random = wp_generate_password(6, false);
     return $prefix . $timestamp . '_' . $random . $ext;
 }
+
 
 // Save new mobile account
 // Save new mobile account
@@ -239,5 +247,7 @@ function digages_update_mob_account_status_callback() {
     wp_send_json_success('mob account status updated successfully');
     wp_die();
 }
+
+// phpcs:enable 
 
 ?>

@@ -6,23 +6,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Function to load a page
-    function loadPage(page) {
-        
-        debugLog("Loading page:", page);
-        fetch(digages_admin_ajax.ajax_url + "?action=digages_load_page&digages_page=" + page)
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("digages-content").innerHTML = data;  
-                digagesInitSelects(); // <--- re-run here
-                // Only save the page if it's not already loading from saved state
-                if (!window.digages_initial_load) {
-                    savePage(page);
-                }
-            })
-            .catch(error => {
-                console.error("Error loading page:", error); 
-            });
-    }
+ function loadPage(page) {
+    debugLog("Loading page:", page);
+    
+    const url = digages_admin_ajax.ajax_url + 
+                "?action=digages_load_page" +
+                "&digages_page=" + page +
+                "&_wpnonce=" + digages_admin_ajax.nonce;  
+    
+    fetch(url)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("digages-content").innerHTML = data;  
+            digagesInitSelects();
+            if (!window.digages_initial_load) {
+                savePage(page);
+            }
+        })
+        .catch(error => {
+            console.error("Error loading page:", error); 
+        });
+}
 
     // Function to save the current page to wp_options
     function savePage(page) {

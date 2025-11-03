@@ -22,7 +22,12 @@ $install_time = get_option( 'digages_woodp_install_time');
 $install_timestamp = strtotime( $install_time );
 
 // Define statuses and payment method
-$statuses = array( 'wc-pending', 'wc-processing', 'wc-completed', 'wc-on-hold', 'wc-cancelled' );
+//$statuses = array( 'wc-pending', 'wc-processing', 'wc-completed', 'wc-on-hold', 'wc-cancelled' );
+// Get all WooCommerce order statuses dynamically
+$all_statuses = wc_get_order_statuses();
+// Extract only the keys as they already have the 'wc-' prefix
+$statuses = array_keys( $all_statuses );
+
 $payment_method = 'digages_direct_payments';
 
 // Set up arguments for order query

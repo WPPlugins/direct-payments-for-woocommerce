@@ -1,18 +1,15 @@
 <?php
-// Add this function to your main plugin file or functions.php
-
-// phpcs:disable
-
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 // Simple AJAX handler to check currency availability
 function digages_check_currency_availability() {
-    // Verify nonce for security
-    if (!wp_verify_nonce($_POST['nonce'], 'digages_send_p2p_confirmation')) {
-        wp_die('Security check failed');
-    }
-    
-    // Get the selected currency from the AJAX request
-    $selected_currency = sanitize_text_field($_POST['currency']);
-    
+ 
+    check_ajax_referer( 'digages_send_p2p_confirmation', 'nonce' );
+
+$selected_currency = '';
+if ( isset( $_POST['currency'] ) ) {
+    $selected_currency = sanitize_text_field( wp_unslash( $_POST['currency'] ) );
+} 
+
     // Get data from WordPress options
     $bankTransfers = get_option('digages_direct_bank_accounts', []);
     $mobileMoney = get_option('digages_direct_mobile_accounts', []);
@@ -89,6 +86,3 @@ function digages_check_currency_in_method($currency, $paymentMethods, $currencyF
 add_action('wp_ajax_digages_check_currency_availability', 'digages_check_currency_availability');
 add_action('wp_ajax_nopriv_digages_check_currency_availability', 'digages_check_currency_availability');
 ?>
-
-
-<?php // phpcs:enable ?> 

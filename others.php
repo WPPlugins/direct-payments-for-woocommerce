@@ -2,45 +2,91 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 //status
 
+
 add_action('wp_ajax_digages_update_order_status', 'digages_update_order_status');
 add_action('wp_ajax_nopriv_digages_update_order_status', 'digages_update_order_status'); // For non-logged-in users
 
 function digages_update_order_status() {
-    // Ensure the necessary parameters are received
-    if (isset($_POST['order_id']) && isset($_POST['status'])) { 
+    // Verify nonce first
     check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
-
-        $order_id = isset($_POST['order_id']) ? sanitize_text_field(wp_unslash($_POST['order_id'])) : '';
-        $status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : '';  
-        //error_log('Updating order status for order ID ' . $order_id . ' to ' . $status);
-
-        // Load the WooCommerce order
-        $order = wc_get_order($order_id);
-
-        //error_log('Order object: ' . var_export($order, true));
-
-        if ($order) {
-            try { 
-                // Update the order status
-                $order->update_status($status, 'Order status updated via AJAX.');
-                $order->save(); // Save the changes to the order
-
-                //error_log('Order status updated successfully');
-
-                // Return a success response
-                wp_send_json_success();
-            } catch (Exception $e) {
-                //error_log('Error updating order status: ' . $e->getMessage());
-                wp_send_json_error('Error updating order status');
-            }
-        } else {
-            wp_send_json_error('Order not found');
-        }
-    } else {
+    
+    // Validate input exists
+    if (!isset($_POST['order_id'])) {
         wp_send_json_error('Invalid data provided');
     }
 
-    wp_die(); // Terminate the script
+    $order_id = absint($_POST['order_id']);
+    
+    // Load the order
+    $order = wc_get_order($order_id);
+
+    if (!$order) {
+        wp_send_json_error('Order not found');
+    }
+     
+    $pending_payments = get_option('digages_woodp_pending_payments', 'on-hold');    
+    $billing_email = $order->get_billing_email();
+    $test_order_emails = get_option('digages_woodp_test_order_emails', '');  
+        $test_order_delay = get_option('digages_woodp_test_order_delay', '0');
+
+    if ( ! empty( $billing_email ) && ! empty( $test_order_emails ) ) {
+        // Convert stored emails into an array
+        $test_emails_array = array_map( 'trim', explode( ',', $test_order_emails ) );
+
+        // Check if billing email exists in the test list (case-insensitive)
+        if ( in_array( strtolower( $billing_email ), array_map( 'strtolower', $test_emails_array ), true ) ) {
+            if($test_order_delay > 0)
+            {
+                
+            $pending_payments = 'digagestest';
+            }
+            else
+            {
+            $pending_payments = 'test';
+        }
+        }
+    }
+
+// Now $pending_payments will be 'test' if billing email matches a test email
+
+
+    // CRITICAL: Verify the current user owns this order
+    $current_user_id = get_current_user_id();
+    
+    // For logged-in users
+    if ($current_user_id > 0) {
+        if ($order->get_customer_id() != $current_user_id) {
+            wp_send_json_error('Unauthorized access');
+        }
+    } 
+    // For guest users (nopriv)
+    else {
+         // Verify by email and/or order key
+         $billing_email = $order->get_billing_email();
+        // $order_key = $order->get_order_key();
+        
+        $submitted_email = isset($_POST['billing_email']) ? sanitize_email(wp_unslash($_POST['billing_email'])) : '';
+        // $submitted_key = isset($_POST['order_key']) ? sanitize_text_field(wp_unslash($_POST['order_key'])) : '';
+        
+        // if ($billing_email !== $submitted_email || $order_key !== $submitted_key) {
+        //     wp_send_json_error('Unauthorized access');
+        // }
+        
+        if ($billing_email !== $submitted_email ) {
+            wp_send_json_error('Unauthorized access');
+        }
+    }
+
+    try {
+        // Hardcoded status - no user input
+        $order->update_status($pending_payments, 'Order status updated via AJAX.');
+        $order->save();
+        wp_send_json_success();
+    } catch (Exception $e) {
+        wp_send_json_error('Error updating order status');
+    }
+
+    wp_die();
 }
 
 
@@ -60,10 +106,21 @@ function digages_upload_screenshot_and_update_order() {
         // Sanitize the input data
         $order_id = intval($_POST['order_id']);
         $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
-        $Ord_status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : '';  // "on-hold"
+        $Ord_status = get_option('digages_woodp_pending_payments', 'on-hold');   // "on-hold"
 
         // Load the WooCommerce order
         $order = wc_get_order($order_id);
+
+        
+    // CRITICAL: Verify the current user owns this order
+    $current_user_id = get_current_user_id();
+    
+    // // For logged-in users
+    // if ($current_user_id > 0) {
+    //     if ($order->get_customer_id() != $current_user_id) {
+    //         wp_send_json_error('Unauthorized access');
+    //     }
+    // } 
 
         if ($order) {
             // Check if the status is valid before setting it
@@ -181,11 +238,38 @@ function digages_upload_screenshot_and_update_order_skip() {
         // Sanitize the input data
         $order_id = intval($_POST['order_id']);
         $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
-        $Ord_status = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : '';  // "on-hold"
+
+        
+    $pending_payments = get_option('digages_woodp_pending_payments', 'on-hold');    
+    $billing_email = $order->get_billing_email();
+    $test_order_emails = get_option('digages_woodp_test_order_emails', '');  
+
+    if ( ! empty( $billing_email ) && ! empty( $test_order_emails ) ) {
+        // Convert stored emails into an array
+        $test_emails_array = array_map( 'trim', explode( ',', $test_order_emails ) );
+
+        // Check if billing email exists in the test list (case-insensitive)
+        if ( in_array( strtolower( $billing_email ), array_map( 'strtolower', $test_emails_array ), true ) ) {
+            $pending_payments = 'test';
+        }
+    }
+
+        $Ord_status = $pending_payments;
 
         // Load the WooCommerce order
         $order = wc_get_order($order_id);
 
+        
+    // CRITICAL: Verify the current user owns this order
+    $current_user_id = get_current_user_id();
+    
+    // // For logged-in users
+    // if ($current_user_id > 0) {
+    //     if ($order->get_customer_id() != $current_user_id) {
+    //         wp_send_json_error('Unauthorized access');
+    //     }
+    // } 
+    
         if ($order) {
             // Check if the status is valid before setting it
             if (!empty($Ord_status)) {

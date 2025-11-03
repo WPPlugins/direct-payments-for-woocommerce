@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 // Get user country
 $user_country = 'Unknown';
 $customer = WC()->customer;

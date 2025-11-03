@@ -121,27 +121,27 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         <div class="digages-onboard-addacnt-infofill" >
             <div class="digages-onboard-addacnt-infofillitemfr"></div> 
             <div class="digages-onboard-addacnt-infofillitem digages-onboard-addacnt-infofillitembg<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bg1;?> digages-onboard-addacnt-infofillitemfr"></div> 
+    
+            echo wp_kses_post($bg1);?> digages-onboard-addacnt-infofillitemfr"></div> 
             <div class="digages-onboard-addacnt-infofillitem digages-onboard-addacnt-infofillitembg<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bg2;?>"></div> 
+    
+            echo wp_kses_post($bg2);?>"></div> 
             <div class="digages-onboard-addacnt-infofillitem digages-onboard-addacnt-infofillitembg<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bg3;?>"></div> 
+    
+            echo wp_kses_post($bg3);?>"></div> 
             <div class="digages-onboard-addacnt-infofillitem2 digages-onboard-addacnt-infofillitembg<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bg4;?>"></div>
+    
+            echo wp_kses_post($bg4);?>"></div>
         </div></span>
             <span>Limits: <strong><?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $limits;?>/4 accounts</strong></span>
+    
+            echo esc_html($limits);?>/4 accounts</strong></span>
         </div>
         
         <details class="digages-onboard-addacnt-checked" open>
             <summary> 
                 <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Bank Accounts</div></div> 
-                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo count($saved_bank_accounts);?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_bank_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
                 </summary> 
             <?php include(plugin_dir_path(__FILE__) . 'bank/addeddetails.php'); ?>
             <?php include(plugin_dir_path(__FILE__) . 'bank/add.php'); ?>
@@ -152,7 +152,8 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         <details>
             <summary> 
                 <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Mobile Money Accounts</div></div> 
-                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo count($saved_mobile_accounts);?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count">
+                    <?php echo esc_html(count($saved_mobile_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
             <?php include(plugin_dir_path(__FILE__) . 'mobile/addeddetails.php'); ?>
             <?php include(plugin_dir_path(__FILE__) . 'mobile/add.php'); ?>
@@ -162,7 +163,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         <details>
             <summary> 
                 <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Crypto Wallet Addresses</div></div> 
-                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo count($saved_crypto_accounts);?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_crypto_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
             
             <?php include(plugin_dir_path(__FILE__) . 'crypto/addeddetails.php'); ?>
@@ -173,7 +174,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         <details>
             <summary> 
                 <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Peer-to-Peer (P2P) Accounts</div></div> 
-                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo count($saved_p2p_accounts);?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_p2p_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
             
             <?php include(plugin_dir_path(__FILE__) . 'p2p/addeddetails.php'); ?>

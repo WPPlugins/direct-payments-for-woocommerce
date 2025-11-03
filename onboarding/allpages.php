@@ -1,15 +1,19 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
-// phpcs:disable
+ 
 
 // Handle AJAX Requests
 add_action('wp_ajax_digages_load_page', 'digages_load_page_callback');
 
-function digages_load_page_callback() {
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    $page = isset($_GET['digages_page']) ? sanitize_text_field($_GET['digages_page']) : 'home';
+function digages_load_page_callback() { 
+    
+    
+    // Verify nonce for security
+    check_ajax_referer('digages_nonce', 'security'); 
+    
+    $page = isset($_GET['digages_page']) ? sanitize_text_field(wp_unslash($_GET['digages_page'])) : 'home';
+
+    
 
     switch ($page) {
         case 'home':
@@ -52,5 +56,4 @@ function digages_load_page_callback() {
     wp_die();
 }
 
-// phpcs:enable
 ?>

@@ -1,12 +1,11 @@
 <?php
-
-// phpcs:disable 
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function digages_data_usage_notice_help_improve() {
     $data_usage = get_option('digages_wdpp_data_usage');
     $data_usage_second = get_option('digages_wdpp_data_usage_second');
-    $optional_proof = get_option('digages_wdpp_optional_qrcodenot'); 
-    $current_version = '2.3.1'; // your plugin's current version
+    $optional_proof = get_option('digages_wdpp_optional_analytics'); 
+    $current_version = '2.3.2'; // your plugin's current version
     $saved_version = get_option('digages_woodp_option_plugin_version');
 
     // Never include if data_usage is 'yes'
@@ -36,25 +35,36 @@ function digages_data_usage_notice_help_improve() {
     // All other cases — do not include
 }
 
-
 function digages_handle_data_usage_actions_help_improve() {
-    if (!is_admin() || !current_user_can('manage_options')) return;
+    // Run only in admin and for authorized users
+    if ( ! is_admin() || ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
 
-    if (isset($_GET['digages_data_usage_action'])) {
-        $action = sanitize_text_field($_GET['digages_data_usage_action']);
+    // Process only if the action is set
+    if ( isset( $_GET['digages_data_usage_action'] ) ) {
 
-        if ($action === 'yes') {
-            update_option('digages_wdpp_data_usage', 'yes');
-            update_option('digages_wdpp_data_usage_second', 'yes');
-        } elseif ($action === 'no') {
-            update_option('digages_wdpp_data_usage', 'no');
-            update_option('digages_wdpp_data_usage_second', 'wont');
+        // Verify nonce
+        if ( ! isset( $_GET['_wpnonce'] ) || 
+             ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'digages_data_usage_action_nonce' ) ) {
+            wp_die( esc_html__( 'Security check failed. Please refresh and try again.', 'direct-payments-for-woocommerce' ) );
         }
 
-        // Redirect to remove query param
-        wp_redirect(remove_query_arg('digages_data_usage_action'));
+        // Sanitize the action
+        $action = sanitize_text_field( wp_unslash( $_GET['digages_data_usage_action'] ) );
+
+        // Handle user action
+        if ( $action === 'yes' ) {
+            update_option( 'digages_wdpp_data_usage', 'yes' );
+            update_option( 'digages_wdpp_data_usage_second', 'yes' );
+        } elseif ( $action === 'no' ) {
+            update_option( 'digages_wdpp_data_usage', 'no' );
+            update_option( 'digages_wdpp_data_usage_second', 'wont' );
+        }
+
+        // Redirect safely to remove query params
+        $redirect_url = remove_query_arg( array( 'digages_data_usage_action', '_wpnonce' ) );
+        wp_safe_redirect( $redirect_url );
         exit;
     }
 }
-?>
-<?php // phpcs:enable ?> 

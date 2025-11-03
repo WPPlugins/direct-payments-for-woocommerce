@@ -44,8 +44,11 @@ function digages_prioritize_by_currency($items, $user_country, $currency_field, 
 }
 
 // Modified version of your digages_fetch_payment_methods function
-function digages_fetch_payment_methods() {
+function digages_fetch_payment_methods() { 
     
+    // Verify nonce
+    check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
+
     // Get the currency value from JavaScript
     $currency = ! empty( $_POST['currency'] ) ? sanitize_text_field( wp_unslash( $_POST['currency'] ) ) : 'USD';
 
@@ -194,7 +197,6 @@ function digages_fetch_payment_methods() {
 $popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 $digagespopcyp = 'no'; 
     
-    
 $qrcodedown = plugins_url('../assets/img/qrdown.svg', __FILE__); 
 $paydshowimg = plugins_url('../assets/img/showpay.svg', __FILE__); 
 $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__); 
@@ -240,18 +242,18 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     <div class="rowt">
     <div class="colt-7">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce-pro').'</div>
+    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce').'</div>
     <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div> 
     </div>
     </div>';
     // Only add the "Change" button if more than one record exists in filtered bank transfers
     if (count($filteredBankTransfers) > 1) {
-    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro'). '</span></div>';
+    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce'). '</span></div>';
     }
     $details .= '</div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
@@ -262,7 +264,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-10 ">
@@ -274,7 +276,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw accntnamv">'. ($item['account_name'] ?? '') . '</div> 
      </div>
      </div>';
@@ -284,7 +286,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
@@ -299,7 +301,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
@@ -313,7 +315,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
@@ -327,7 +329,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
@@ -417,7 +419,7 @@ $details = '
 <div class="rowt">
 <div class="colt-7">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">' . ($item['mobile_name'] ?? '') . '</div>
 </div>
 </div>';
@@ -428,7 +430,7 @@ $details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd mobmonchange
 $details .= '</div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-10 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -439,7 +441,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-10">
@@ -451,7 +453,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw accntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div>
@@ -538,24 +540,24 @@ $details = '
 <div class="rowt">
 <div class="colt-7">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">' . (!empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name']) . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered crypto money options
 if (count($filteredCryptoMoney) > 1) {
-$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro').'</span></div>';
+$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce').'</span></div>';
 }
 $details .= '</div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw cryptoaccntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">
 <div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -566,7 +568,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">';
 if ($popconvertoptiondb =='yes' ) 
@@ -661,8 +663,7 @@ $data = [
 // Return the data as a successful AJAX response
 wp_send_json_success($data);
 }
-  
-
+ 
 // Helper: remove duplicate consecutive words or values
 function digages_direct_clean_duplicate($value) {
     // Trim first
@@ -679,6 +680,7 @@ function digages_direct_clean_duplicate($value) {
 
     return $value;
 }
+
 
 add_action('wp_ajax_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');
 add_action('wp_ajax_nopriv_digages_send_p2p_confirmation', 'digages_send_p2p_confirmation');// For non-logged-in users
@@ -705,6 +707,7 @@ $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_P
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
 
+ 
 
 // Clean duplicates inside HTML
 $p2p_details = preg_replace_callback(
@@ -724,6 +727,8 @@ $p2p_teldetails = preg_replace_callback(
     },
     $p2p_teldetails
 );
+ 
+ 
 
 // 
 
@@ -783,9 +788,15 @@ if ($firstHalf === $secondHalf) {
 $final_string = implode(' | ', $results);
 
 // Continue with processing $uploaded_url
- 
+
+// error_log('details:'.$paymentdetailsmain);
+// error_log('upload:'.$uploaded_url);
 add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update the post meta with the payment details
+
+// 
  
+
+// 
  
 // Clean the currency - extract only the first symbol
 $clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
@@ -796,6 +807,7 @@ $clean_amount = $matches[0];
 
 // Create the clean decoded amount
 $decoded_amount = $clean_currency . $clean_amount;
+ 
 
 
 $scrimg = $uploaded_url;
@@ -808,10 +820,13 @@ $image_extension = pathinfo($scrimg, PATHINFO_EXTENSION);
 // Send the email to the admin
 $admin_email = get_option('admin_email');// Get the WordPress admin email
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
-$admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
-$admin_message = '<p>'. html_entity_decode($p2p_details) . '</p>'; // nl2br for new lines
+$admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email; 
 
-$telegram_message = '<p>'. html_entity_decode($p2p_teldetails) . '</p>'; // nl2br for new lines
+$admin_message = '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+
+$telegram_message =  '<p>' . html_entity_decode( $p2p_teldetails, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+
+
 
 // Set the email headers to send HTML
 $headers = array('Content-Type: text/html; charset=UTF-8');
@@ -846,6 +861,7 @@ $admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $header
 // Clean up the temporary file
 wp_delete_file($temp_file);
 
+
 //error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
 
 // Send Telegram message via API 
@@ -867,43 +883,51 @@ $teleimg = 'https://digages.com/img.png';
 if (!empty($scrimglink) ) {
 $teleimg = $scrimglink;
 }
-
  
                 $telegram_data = [ 
                     'chat_id' => $telegram_chatid,
                     'message' => $telegram_message,
                     'image_url' => $teleimg
                 ];
-// phpcs:enable
-// phpcs:disable  
 
-                    $time = date("His"); 
-                $ch = curl_init('https://digages.com/app/api/telegram/telegram.php?v='.$time); // Append time to URL to prevent caching 
-                curl_setopt($ch, CURLOPT_POST, true);
-                curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($telegram_data));
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-                $telegram_response = curl_exec($ch);
-                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                $curlError = curl_error($ch);
-                curl_close($ch);
-                
-                if ($telegram_response === false) {
-                   // error_log('Telegram API cURL Error: ' . $curlError . ' (HTTP ' . $httpCode . ')');
+                    $time = gmdate("His"); 
+
+                                // Prepare the Telegram API URL with a timestamp to prevent caching
+                $telegram_url = 'https://digages.com/app/api/telegram/telegram.php?v=' . time();
+
+                // Make the POST request using WordPress HTTP API
+                $response = wp_remote_post($telegram_url, array(
+                    'method'      => 'POST',
+                    'body'        => $telegram_data, // Assuming $telegram_data is already defined
+                    'timeout'     => 10,
+                    'sslverify'   => false, // Equivalent to CURLOPT_SSL_VERIFYPEER, false
+                    'redirection' => 5,    // Default redirection limit
+                ));
+
+                // Check for WP_Error
+                if (is_wp_error($response)) {
+                    $error_message = $response->get_error_message();
+                    //error_log('Telegram API WP_Error: ' . $error_message);
                 } else {
+                    // Get the HTTP status code
+                    $http_code = wp_remote_retrieve_response_code($response);
+                    
+                    // Get the response body
+                    $telegram_response = wp_remote_retrieve_body($response);
+                    
+                    // Decode the JSON response
                     $telegram_result = json_decode($telegram_response, true);
-                    if ($telegram_result['success']) {
+                    
+                    if ($telegram_result && isset($telegram_result['success']) && $telegram_result['success']) {
                         //error_log('Telegram message and photo sent successfully: ' . $telegram_result['message']);
                     } else {
-                        //error_log('Telegram API Error: ' . $telegram_result['message']);
+                        $error_message = isset($telegram_result['message']) ? $telegram_result['message'] : 'Unknown error';
+                        //error_log('Telegram API Error: ' . $error_message . ' (HTTP ' . $http_code . ')');
                     }
                 }
+
             }
-               
-      // phpcs:enable
-// phpcs:disable  
- 
+
 if ($admin_mail_sent) {
 // Email was sent successfully
 // error_log('Email sent');
@@ -931,7 +955,7 @@ $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 
 $customer_email->trigger($order_id);
 }
 
-wp_send_json_success('Emails and Telegram message sent successfully.'); 
+wp_send_json_success('Emails sent successfully.');
 } else {
 wp_send_json_error('Admin email failed to send.');
 }
@@ -942,6 +966,246 @@ wp_send_json_error('Invalid data provided.');
 wp_die();// Terminate the script
 }
 
+
+// do action for skipped screenshot
+
+
+add_action('wp_ajax_digages_send_p2p_confirmation_skip', 'digages_send_p2p_confirmation_skip');
+add_action('wp_ajax_nopriv_digages_send_p2p_confirmation_skip', 'digages_send_p2p_confirmation_skip');// For non-logged-in users
+
+function digages_send_p2p_confirmation_skip() {
+// Ensure the necessary parameters are received
+if (isset($_POST['order_id']) && isset($_POST['user_email']) && isset($_POST['p2p_details'])) {
+
+// Verify nonce
+check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
+ 
+
+// Check if the required POST variables are set before processing
+// Sanitize and unslash input in the same line, checking for existence
+$order_id = isset($_POST['order_id']) ? sanitize_text_field(wp_unslash($_POST['order_id'])) : '';
+$user_email = isset($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['user_email'])) : '';
+$bankName = isset($_POST['bankName']) ? wp_kses_post(wp_unslash($_POST['bankName'])) : '';
+$phoneNumber = isset($_POST['phoneNumber']) ? wp_kses_post(wp_unslash($_POST['phoneNumber'])) : '';
+$accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['accountName'])) : '';
+$p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
+$p2p_teldetails = isset($_POST['p2p_teldetails']) ? wp_kses_post(wp_unslash($_POST['p2p_teldetails'])) : '';
+$p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
+$dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
+$woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
+$woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
+
+
+
+// Clean duplicates inside HTML
+$p2p_details = preg_replace_callback(
+    '/<span class="(tumazp2pname|tumazp2ptype|tumazp2pid|tumazp2paccount)">(.*?)<\/span>/is',
+    function ($matches) {
+        $clean = digages_direct_clean_duplicate($matches[2]);
+        return '<span class="' . esc_attr($matches[1]) . '">' . esc_html($clean) . '</span>';
+    },
+    $p2p_details
+);
+
+$p2p_teldetails = preg_replace_callback(
+    '/<span class="(tumazp2pname|tumazp2ptype|tumazp2pid|tumazp2paccount)">(.*?)<\/span>/is',
+    function ($matches) {
+        $clean = digages_direct_clean_duplicate($matches[2]);
+        return '<span class="' . esc_attr($matches[1]) . '">' . esc_html($clean) . '</span>';
+    },
+    $p2p_teldetails
+);
+ 
+
+// 
+
+$paymentdetailsmain = $bankName . ' | ' . $phoneNumber . ' | ' . $accountName; 
+ 
+
+$paydata = $paymentdetailsmain; // Ensure the URL is valid
+
+// Input text
+$input = $paydata;
+
+// Split the string by the delimiter '|'
+$parts = array_map('trim', explode('|', $input));
+
+$results = [];
+
+foreach ($parts as $part) {
+// Find the length of the possible duplicate
+$length = strlen($part) / 2;
+
+// Get the first half of the string
+$firstHalf = substr($part, 0, $length);
+
+// Get the second half of the string
+$secondHalf = substr($part, $length);
+
+// Check if the two halves are identical
+if ($firstHalf === $secondHalf) {
+    $results[] = $firstHalf;
+} else {
+    // Try different lengths for the pattern
+    $foundPattern = false;
+    $textLength = strlen($part);
+    
+    for ($i = 1; $i <= $textLength / 2; $i++) {
+        $pattern = substr($part, 0, $i);
+        $remaining = str_replace($pattern, '', $part);
+        
+        // If the text consists entirely of repetitions of the pattern
+        if (empty($remaining)) {
+            $results[] = $pattern;
+            $foundPattern = true;
+            break;
+        }
+    }
+    
+    // If no pattern found, add the original part
+    if (!$foundPattern) {
+        $results[] = $part;
+    }
+}
+}
+
+
+// Convert array back to string for readable storage
+$final_string = implode(' | ', $results);
+
+// Continue with processing $uploaded_url
+ 
+add_post_meta($order_id, '_digages_paymentdetails', $final_string); // $final_string Update the post meta with the payment details
+ 
+ 
+// Clean the currency - extract only the first symbol
+$clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
+
+// Clean the amount - extract only the first occurrence
+preg_match('/(\d{1,3}(?:,\d{3})*)/', $woodpcurrencyamount, $matches);
+$clean_amount = $matches[0];
+
+// Create the clean decoded amount
+$decoded_amount = $clean_currency . $clean_amount;
+
+// Send the email to the admin
+$admin_email = get_option('admin_email');// Get the WordPress admin email
+//$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
+$admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
+
+$admin_message = '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+
+$telegram_message =  '<p>' . html_entity_decode( $p2p_teldetails, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+
+
+// Set the email headers to send HTML
+$headers = array('Content-Type: text/html; charset=UTF-8');
+
+// Attempt to send the email to admin
+$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers);
+
+
+
+
+//error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
+
+// Send Telegram message via API 
+// Get the option from the database
+$settings = get_option('woocommerce_digages_direct_payments_settings');
+
+
+// Make sure it's an array
+if (is_array($settings)) {
+    $enable_telegram       = isset($settings['enable_telegram']) ? sanitize_text_field($settings['enable_telegram']) : '';
+    $enable_telegram_proof = isset($settings['enable_telegram_proof']) ? sanitize_text_field($settings['enable_telegram_proof']) : '';
+    $telegram_chatid       = isset($settings['telegram_chatid']) ? sanitize_text_field($settings['telegram_chatid']) : ''; 
+}
+
+if ($enable_telegram === 'yes') {
+      
+$teleimg = 'https://digages.com/img.png';
+ 
+ 
+                $telegram_data = [ 
+                    'chat_id' => $telegram_chatid,
+                    'message' => $telegram_message,
+                    'image_url' => $teleimg
+                ];
+
+                    $time = gmdate("His");  
+
+                                // Prepare the Telegram API URL with a timestamp to prevent caching
+                $telegram_url = 'https://digages.com/app/api/telegram/telegram.php?v=' . time();
+
+                // Make the POST request using WordPress HTTP API
+                $response = wp_remote_post($telegram_url, array(
+                    'method'      => 'POST',
+                    'body'        => $telegram_data, // Assuming $telegram_data is already defined
+                    'timeout'     => 10,
+                    'sslverify'   => false, // Equivalent to CURLOPT_SSL_VERIFYPEER, false
+                    'redirection' => 5,    // Default redirection limit
+                ));
+
+                // Check for WP_Error
+                if (is_wp_error($response)) {
+                    $error_message = $response->get_error_message();
+                    //error_log('Telegram API WP_Error: ' . $error_message);
+                } else {
+                    // Get the HTTP status code
+                    $http_code = wp_remote_retrieve_response_code($response);
+                    
+                    // Get the response body
+                    $telegram_response = wp_remote_retrieve_body($response);
+                    
+                    // Decode the JSON response
+                    $telegram_result = json_decode($telegram_response, true);
+                    
+                    if ($telegram_result && isset($telegram_result['success']) && $telegram_result['success']) {
+                        //error_log('Telegram message and photo sent successfully: ' . $telegram_result['message']);
+                    } else {
+                        $error_message = isset($telegram_result['message']) ? $telegram_result['message'] : 'Unknown error';
+                        //error_log('Telegram API Error: ' . $error_message . ' (HTTP ' . $http_code . ')');
+                    }
+                } 
+
+            }
+
+
+if ($admin_mail_sent) {
+// Email was sent successfully
+// error_log('Email sent');
+} else {
+// Email failed to send
+// error_log('Email not sent');
+}
+}
+
+// Now send the order confirmation email to the customer using WooCommerce's built-in email system
+if ($admin_mail_sent) {
+// Add the P2P customer details as custom order meta
+$order = wc_get_order($order_id);
+if ($order) {
+$order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
+$order->save();
+
+// Load WooCommerce mailer and email classes
+$mailer = WC()->mailer();
+
+// Get the specific email object for "On Hold" order email
+$customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 'WC_Email_Customer_Invoice'
+
+// Trigger the email to be sent
+$customer_email->trigger($order_id);
+}
+
+wp_send_json_success('Emails sent successfully.');
+} else {
+wp_send_json_error('Admin email failed to send.');
+}
+
+
+wp_die();// Terminate the script
+}
 
 
 // Add P2P Customer Details to the Customer Email
@@ -967,5 +1231,3 @@ echo wp_kses('<p>' . nl2br($p2p_cusdetails) . '</p>', $allowed_tags);
 }
 }
 ?> 
-
-<?php // phpcs:enable ?> 

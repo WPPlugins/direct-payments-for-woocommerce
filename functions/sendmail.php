@@ -5,16 +5,16 @@ class Digages_Email_Order_Status_Update_URL {
     
     public function __construct() {
         add_action( 'init', [ $this, 'add_custom_rewrite_rules' ] );
-        add_action( 'template_redirect', [ $this, 'process_order_status_update' ] );
-        add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
+         add_action( 'template_redirect', [ $this, 'process_order_status_update' ] );
+         add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
     }
 
-    // Add custom rewrite rules
+    // Only register rewrite rules — no flush here!
     public function add_custom_rewrite_rules() {
         add_rewrite_rule( '^digages-email-confirm-order/([0-9]+)/?$', 'index.php?order_id=$matches[1]&order_action=confirm', 'top' );
         add_rewrite_rule( '^digages-email-cancel-order/([0-9]+)/?$', 'index.php?order_id=$matches[1]&order_action=cancel', 'top' );
-        flush_rewrite_rules(); // Flush rewrite rules to apply the new ones
     }
+
 
     // Register custom query vars
     public function add_query_vars( $vars ) {
@@ -41,11 +41,11 @@ public function process_order_status_update() {
         if ( $order ) {
             if ( $order_action === 'confirm' ) {
                 $order->update_status( 'processing', 'Order completed via URL.' );
-                wp_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
+                wp_safe_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
                 exit;
             } elseif ( $order_action === 'cancel' ) {
                 $order->update_status( 'cancelled', 'Order cancelled via URL.' );
-                wp_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
+                wp_safe_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
                 exit;
             }
         } else {
@@ -58,4 +58,21 @@ public function process_order_status_update() {
 }
 
 new Digages_Email_Order_Status_Update_URL();
+
+
+// Flush rewrite rules only once on plugin activation
+function digages_email_order_status_activate() {
+    $handler = new Digages_Email_Order_Status_Update_URL();
+    $handler->add_custom_rewrite_rules();
+    flush_rewrite_rules();
+}
+//register_activation_hook( __FILE__, 'digages_email_order_status_activate' );
+
+// Clean up on deactivation
+function digages_email_order_status_deactivate() {
+    flush_rewrite_rules();
+}
+//register_deactivation_hook( __FILE__, 'digages_email_order_status_deactivate' );
+
+
 ?>

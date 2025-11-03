@@ -2,12 +2,14 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.3.1
+Version: 2.3.2
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
-License: GPL2
+License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+WC requires at least: 7.0
+WC tested up to: 10.2
 Requires Plugins: woocommerce
 Domain Path: /languages
 */
@@ -16,6 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 ob_start(); // Start output buffering
+add_action( 'before_woocommerce_init', function() {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'custom_order_tables', // HPOS feature name
+            __FILE__,
+            true // true means compatible
+        );
+    }
+});
+
 
 include_once(plugin_dir_path(__FILE__) . 'functions/allcrypto.php'); //this line adds the wordpress enqueue 
 include_once(plugin_dir_path(__FILE__) . 'functions/cryptofiat.php'); //this line adds the wordpress enqueue 
@@ -45,6 +57,8 @@ include_once(plugin_dir_path(__FILE__) . 'settings/pages/mobilemoney/mobile_tran
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/crypto/crypto_transfer_backend.php'); // Calls Mobile Money Backend Processing
 include_once(plugin_dir_path(__FILE__) . 'settings/pages/p2p/p2p_transfer_backend.php'); // Calls P2P Backend Processing
 
+
+
 include_once(plugin_dir_path(__FILE__) . 'functions/bankenqueue.php'); //this line adds the Bank transfer enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/mobilequeue.php'); //this line adds the Mobile Money enqueue function
 include_once(plugin_dir_path(__FILE__) . 'functions/cryptoqueue.php'); //this line adds the Mobile Money enqueue function
@@ -59,12 +73,19 @@ include_once(plugin_dir_path(__FILE__) . 'frontend/paymethods.php'); // Gets the
 include_once(plugin_dir_path(__FILE__) . 'others.php'); // Calls functions of frontend pop after step 3
 include_once(plugin_dir_path(__FILE__) . 'functions/initialorder.php'); // Calls the first order trigger
 include_once(plugin_dir_path(__FILE__) . 'functions/sendmail.php'); // Calls order emails, confirm and cancel function 
+// Flush rewrite rules only once on plugin activation
+register_activation_hook( __FILE__, 'digages_email_order_status_activate' );
+// Clean up on deactivation
+register_deactivation_hook( __FILE__, 'digages_email_order_status_deactivate' );
+
 
 include_once(plugin_dir_path(__FILE__) . 'functions/titles.php'); // sets custom page titles for all the admin pages
 
 include_once(plugin_dir_path(__FILE__) . 'functions/canceledpage.php'); // sets custom page titles for all the admin pages
 
-
+// Register endpoint
+register_activation_hook(__FILE__, 'digages_activate_plugin');
+register_deactivation_hook(__FILE__, 'digages_deactivate_plugin');
 
 
 
@@ -96,22 +117,31 @@ function digages_dpwcm_settings_custom_links($links) {
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_settings_custom_links');
 
 
-// Add this code to your theme's functions.php file or a custom plugin.
-add_filter('woocommerce_email_subject_customer_completed_order', 'digages_custom_completed_order_email_subject', 10, 2);
-add_filter('woocommerce_email_subject_customer_processing_order', 'digages_custom_completed_order_email_subject', 10, 2);
+// // Add this code to your theme's functions.php file or a custom plugin.
+// add_filter('woocommerce_email_subject_customer_completed_order', 'digages_custom_completed_order_email_subject', 10, 2);
+// add_filter('woocommerce_email_subject_customer_processing_order', 'digages_custom_completed_order_email_subject', 10, 2);
 
-function digages_custom_completed_order_email_subject($subject, $order) {
-    if (!is_object($order)) {
-        return $subject;
-    }
-    return sprintf('Thank You! Your order #%s has been confirmed', $order->get_order_number());
-}
+// function digages_custom_completed_order_email_subject($subject, $order) {
+//     if (!is_object($order)) {
+//         return $subject;
+//     }
+//     return sprintf('Thank You! Your order #%s has been confirmed', $order->get_order_number());
+// }
 
 
 // Hook for plugin activation
 function digages_plugin_on_activation() {
     
-    $current_version = '2.3.1'; // your plugin's current version
+    $current_version = '2.3.2'; // your plugin's current version
+    
+    $confirmed_payments = array(
+    'wc-processing',
+    'wc-completed'
+    );
+
+    update_option('digages_woodp_confirmed_payments', $confirmed_payments);    
+    update_option('digages_woodp_pending_payments', 'wc-on-hold'); 
+
     update_option('digages_woodp_option_plugin_version', $current_version);
 
     update_option('digages_wdpp_data_usage', 'yes'); 
@@ -119,20 +149,14 @@ function digages_plugin_on_activation() {
     add_option('digages_plugin_onboarding_redirect', true);
 
     add_option('digages_wdpp_data_usage_second', 'no');
-    add_option('digages_wdpp_optional_qrcodenot', 'no');
+    add_option('digages_wdpp_optional_analytics', 'no');
 }
 register_activation_hook(__FILE__, 'digages_plugin_on_activation');
 
-add_action('admin_init', 'digages_plugin_redirect_on_activation');
-
-
+//add_action('admin_init', 'digages_plugin_redirect_on_activation');
 
 include_once(plugin_dir_path(__FILE__) . 'onboarding/main.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/allpages.php'); //this line adds the wordpress enqueue function
-// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/bank.php'); //this line adds the wordpress enqueue function
-// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/crypto.php'); //this line adds the wordpress enqueue function
-// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/mobile.php'); //this line adds the wordpress enqueue function
-// include_once(plugin_dir_path(__FILE__) . 'onboarding/jsenqueue/p2p.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/save-methods.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/data-usage.php'); //this line adds the wordpress enqueue function
 include_once(plugin_dir_path(__FILE__) . 'onboarding/save-interests.php'); //this line adds the wordpress enqueue function
@@ -177,7 +201,7 @@ add_action('init', 'add_upload_capability_to_subscribers');
 
 //USA Ads
 add_action('admin_notices', 'digages_july_notice_display');
-add_action('admin_init', 'digages_july_notice_handle_action');
+//add_action('admin_init', 'digages_july_notice_handle_action');
 include_once(plugin_dir_path(__FILE__) . 'ads/usa/main.php');
 
 //Help improve Ads
@@ -290,7 +314,7 @@ add_action('upgrader_process_complete', function($upgrader_object, $options) {
 
 // Alternative method for updates using version checking
 add_action('plugins_loaded', function() {
-    $plugin_version = '2.3.1'; // Set your current plugin version
+    $plugin_version = '2.3.2'; // Set your current plugin version
     $stored_version = get_option('digages_plugin_version', '0.0.0');
     
     if (version_compare($stored_version, $plugin_version, '<')) {
@@ -307,6 +331,14 @@ function digages_force_create_fiat_option() {
     delete_option('digages_fiat_currencies'); // Remove existing option
     digages_create_fiat_currencies_option(); // Recreate it
 }
+
+//
+
+include_once(plugin_dir_path(__FILE__) . 'payment-records.php'); // sets custom page titles for all the admin pages
+include_once(plugin_dir_path(__FILE__) . 'functions/dashboard-setup.php'); // sets custom page titles for all the admin pages
+include_once(plugin_dir_path(__FILE__) . 'custom-orders/create-test-status.php'); // sets custom page titles for all the admin pages
+
+include_once(plugin_dir_path(__FILE__) . 'custom-orders/create-digagestest-status.php'); // sets custom page titles for all the admin pages
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

@@ -1,6 +1,5 @@
 <?php
-// phpcs:disable
-
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 /**
  * Auto-update exchange rates function
  * Runs once daily when digages_exchange_rate_mode is set to 'auto-update'
@@ -125,9 +124,9 @@ function digages_rate_update_admin_notice() {
     $exchange_rate_mode = get_option('digages_exchange_rate_mode', 'manual');
     
     if ($exchange_rate_mode === 'auto-update' && $last_run > 0) {
-        $last_run_formatted = date('Y-m-d H:i:s', $last_run);
+        $last_run_formatted = gmdate('Y-m-d H:i:s', $last_run);
         echo '<div class="notice notice-info is-dismissible">
-                <p><strong>Digages:</strong> Exchange rates last updated automatically on ' . $last_run_formatted . '</p>
+                <p><strong>Digages:</strong> Exchange rates last updated automatically on ' . wp_kses_post($last_run_formatted) . '</p>
               </div>';
     }
 }
@@ -135,5 +134,3 @@ function digages_rate_update_admin_notice() {
 // Uncomment to show admin notice
 // add_action('admin_notices', 'digages_rate_update_admin_notice');
 ?>
-
-<?php // phpcs:enable ?> 

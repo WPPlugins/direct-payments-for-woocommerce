@@ -24,8 +24,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <?php endif; ?>
 
         
+            
         <?php 
-        if($cryptolimits > 0)
+        $aakey = get_option('digages_wdpp_activation_key');
+        if($cryptolimits > 0 && !$aakey)
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
         }
@@ -33,9 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="crypto">+ Add account</button>';
         }
-?>  
+?>   
 
-        
+      
             
-
 

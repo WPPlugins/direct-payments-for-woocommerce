@@ -1,7 +1,5 @@
-
- <?php // phpcs:disable ?>
-<?php
-    
+    <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly     
 $oopsimage_urlz = plugins_url('../assets/img/oops.svg', __FILE__); 
       $nocurrenyinstructions = get_option('digages_popup_messages_method', 'Oops! This payment method doesn’t support the selected currency. Please change payment method or currency');
     
@@ -10,11 +8,14 @@ $oopsimage_urlz = plugins_url('../assets/img/oops.svg', __FILE__);
 
     $nocurrenyinstructionshtml = '
     <div class="digages-woodp-no-currency-textw">
-    <div><span class=""><img src="'. ($oopsimage_urlz) .'" /></span></div>
-    <div>' . ($nocurrenyinstructions) . '</div>
+    <div><span class="">'.
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    '
+                    <img src="'. wp_kses_post($oopsimage_urlz) .'" />'. 
+                    // phpcs:enable
+                    '</span></div>
+    <div>' . wp_kses_post($nocurrenyinstructions) . '</div>
     </div>'    
     ;
      
     ?>
-    
-<?php // phpcs:enable ?> 

@@ -15,18 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 </div>
 
- 
-
     
             <?php endforeach; ?>
         <?php else: ?>
             <div class="digages-onboard-addacnt-accnttxt">Start by adding a peer-to-peer (p2p) account below</div>
             
         <?php endif; ?>
-
         
         <?php 
-        if($p2plimits > 0)
+        $aakey = get_option('digages_wdpp_activation_key');
+        if($p2plimits > 0 && !$aakey)
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
         }
@@ -34,7 +32,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="peer">+ Add account</button>';
         }
-?>  
-
+?>   
+        
 
         
+            

@@ -27,6 +27,9 @@ if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'
                         case 'mark_cancelled':
                             $order->update_status( 'cancelled' );
                             break;
+                        case 'mark_test':
+                            $order->update_status( 'test' );
+                            break;
                         case 'trash':
                             $order->delete( false ); // Move to Trash
                             break;

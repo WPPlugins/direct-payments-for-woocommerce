@@ -1,8 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
-}
-// phpcs:disable 
+} 
 
 // Enqueue jQuery UI for drag and drop functionality
 wp_enqueue_script('jquery-ui-sortable');
@@ -42,8 +41,9 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &&
     isset($_POST['currency_settings_nonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['currency_settings_nonce'])), 'save_currency_settings')) {
     
     if (isset($_POST['action'])) {
-        $action = sanitize_text_field($_POST['action']);
-        
+       
+        $action = sanitize_text_field( wp_unslash( $_POST['action'] ) );
+
         if ($action === 'save_options' || $action === 'save_and_update') {
             // Save fiat currencies
             if (isset($_POST['digages_fiat_currencies'])) {
@@ -180,7 +180,7 @@ $selected_currencies = $ordered_currencies;
             <div class="digages-woodp-messages-bg-item">
                 <div class="digages-woodp-messages-bg-item-left"><b>Geo-currency</b></div>
                 <div class="digages-woodp-messages-bg-item-right">
-                    <div class="digages-onboard-agree">
+                    <div class="digages-onboard-agreeq">
                         <label class="digages-onboard-checkbox-container digages-onboard-checkbox-containerdataus">
                             <input type="checkbox" name="digages_geo_currency" value="1" <?php checked($geo_currency, true); ?>  /> 
                             <span class="digages-onboard-checkmark"></span>
@@ -200,7 +200,7 @@ $selected_currencies = $ordered_currencies;
             <div class="digages-woodp-messages-bg-item">
                 <div class="digages-woodp-messages-bg-item-left"><b>Currency Switcher</b></div>
                 <div class="digages-woodp-messages-bg-item-right">
-                    <div class="digages-onboard-agree">
+                    <div class="digages-onboard-agreeq">
                         <label class="digages-onboard-checkbox-container digages-onboard-checkbox-containerdataus">
                             <input type="checkbox" name="digages_currency_conversion" value="1" <?php checked($digages_currency_conversion, true); ?>  /> 
                             <span class="digages-onboard-checkmark"></span>
@@ -221,7 +221,13 @@ $selected_currencies = $ordered_currencies;
                     <div><b>Currency details</b></div>
                     <div> To add a currency to this list, select it from the <a href="#" style="text-decoration: underline !important;">Fiat Currencies</a> section above </div>
                         <div>
-                            <button type="button" id="fetch-all-rates" class="trddbtnot22 digages_currency_all_fetch"><div><img src="<?php echo esc_url($fetch2) ?>" /></div><div>Fetch Rate</div></button> 
+                            <button type="button" id="fetch-all-rates" class="trddbtnot22 digages_currency_all_fetch"><div>
+                                <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> <img src="<?php echo esc_url($fetch2) ?>" /><?php
+                    // phpcs:enable
+                    ?>
+                    </div><div>Fetch Rate</div></button> 
                         </div>
 
                 </div>
@@ -243,7 +249,12 @@ $selected_currencies = $ordered_currencies;
                 <tbody id="sortable-currencies">
                     <?php foreach ($selected_currencies as $currency): ?>
                         <tr data-currency="<?php echo esc_attr($currency); ?>">
-                            <td class="drag-handle" style="cursor: move;"><img src="<?php echo esc_url($dragicon) ?>" /></td>
+                            <td class="drag-handle" style="cursor: move;">
+                                <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> <img src="<?php echo esc_url($dragicon) ?>" /><?php
+                    // phpcs:enable
+                    ?> </td>
                             <td>
                                 <?php 
                                 echo wp_kses_post($all_currencies[$currency] . ' | <b>' . $currency . '</b> | ' . digages_woodp_get_currency_symbol($currency)); 
@@ -271,14 +282,25 @@ $selected_currencies = $ordered_currencies;
                                 <?php if ($currency === $default_currency): ?> 
                                     <div class="digages_currency_single_bg">
                                     <div><button type="button" class="fetch-rate-btn digages_currency_single_fetch2" data-currency="<?php echo esc_attr($currency); ?>"> 
-                                    <div><img src="<?php echo esc_url($fetch) ?>" /></div><div>Fetch Rate</div></button></div>
+                                    <div>
+                                        <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?> <img src="<?php echo esc_url($fetch) ?>" /><?php
+                                        // phpcs:enable
+                                        ?> </div><div>Fetch Rate</div></button></div>
                                     <div>|</div>
                                     <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div>Save</div></button></div>
                                     </div> 
                                 <?php else: ?>
                                     <div class="digages_currency_single_bg">
                                     <div><button type="button" class="fetch-rate-btn digages_currency_single_fetch" data-currency="<?php echo esc_attr($currency); ?>"> 
-                                    <div><img src="<?php echo esc_url($fetch) ?>" /></div><div>Fetch Rate</div></button></div>
+                                    <div>
+                                        <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?> <img src="<?php echo esc_url($fetch2) ?>" /><?php
+                                        // phpcs:enable
+                                        ?>
+                                        </div><div>Fetch Rate</div></button></div>
                                     <div>|</div>
                                     <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div>Save</div></button></div>
                                     </div>
@@ -303,221 +325,3 @@ $selected_currencies = $ordered_currencies;
 </div>
 
 
-<script>
-jQuery(document).ready(function($) {
-    // Debug: Log jQuery version to ensure we're using WordPress's core jQuery
-    //console.log('jQuery version:', $.fn.jquery);
-
-    // HTML5 Drag and Drop for sorting table rows
-    const tableBody = document.getElementById('sortable-currencies');
-    const rows = tableBody.querySelectorAll('tr[data-currency]');
-
-    rows.forEach(row => {
-        // Make each row draggable
-        row.setAttribute('draggable', true);
-
-        // Add dragstart event listener
-        row.addEventListener('dragstart', function(e) {
-            e.target.classList.add('dragging');
-            e.dataTransfer.setData('text/plain', e.target.dataset.currency);
-        });
-
-        // Add dragend event listener
-        row.addEventListener('dragend', function(e) {
-            e.target.classList.remove('dragging');
-        });
-
-        // Add dragover event listener to allow dropping
-        row.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            const draggingRow = tableBody.querySelector('.dragging');
-            const rect = e.target.closest('tr').getBoundingClientRect();
-            const midpoint = rect.top + rect.height / 2;
-
-            // Insert placeholder before or after based on cursor position
-            if (e.clientY < midpoint) {
-                e.target.closest('tr').before(createPlaceholder());
-            } else {
-                e.target.closest('tr').after(createPlaceholder());
-            }
-        });
-
-        // Add dragleave event listener to remove placeholder
-        row.addEventListener('dragleave', function(e) {
-            removePlaceholder();
-        });
-
-        // Add drop event listener
-        row.addEventListener('drop', function(e) {
-            e.preventDefault();
-            const currency = e.dataTransfer.getData('text/plain');
-            const draggingRow = tableBody.querySelector(`tr[data-currency="${currency}"]`);
-            const placeholder = tableBody.querySelector('.drag-placeholder');
-
-            if (placeholder) {
-                placeholder.replaceWith(draggingRow);
-            }
-
-            // Collect new order and send AJAX request
-            const order = Array.from(tableBody.querySelectorAll('tr[data-currency]'))
-                .map(row => row.dataset.currency)
-                .filter(currency => currency && currency.length > 0);
-
-            //console.log('New order:', order);
-
-            // Send AJAX request to update order
-            $.ajax({
-                url: ajaxurl,
-                type: 'POST',
-                data: {
-                    action: 'update_currency_order',
-                    order: order,
-                    nonce: '<?php echo wp_create_nonce('currency_nonce'); ?>'
-                },
-                success: function(response) {
-                    if (response.success) {
-                        $('<div class="notice notice-success is-dismissible"><p>Currency order saved!</p></div>')
-                            .insertAfter('.digages-woodp-messages-bg-title')
-                            .delay(3000)
-                            .fadeOut();
-                    } else {
-                        console.error('Failed to save order:', response.data);
-                        alert('Failed to save order: ' + response.data);
-                    }
-                },
-                error: function(xhr, status, error) {
-                    console.error('AJAX error saving order:', error);
-                    alert('Error saving order');
-                }
-            });
-        });
-    });
-
-    // Helper function to create a placeholder row
-    function createPlaceholder() {
-        removePlaceholder(); // Remove existing placeholder
-        const placeholder = document.createElement('tr');
-        placeholder.className = 'drag-placeholder';
-        placeholder.innerHTML = '<td colspan="5"></td>'; // Adjust colspan based on your table
-        return placeholder;
-    }
-
-    // Helper function to remove placeholder
-    function removePlaceholder() {
-        const placeholder = tableBody.querySelector('.drag-placeholder');
-        if (placeholder) {
-            placeholder.remove();
-        }
-    }
-
-    // Fetch individual rate
-    $(document).on('click', '.fetch-rate-btn', function() {
-        var currency = $(this).data('currency');
-        var button = $(this);
-
-        button.prop('disabled', true).text('Fetching...');
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'fetch_exchange_rate',
-                from: '<?php echo esc_js($default_currency); ?>',
-                to: currency,
-                nonce: '<?php echo wp_create_nonce('currency_nonce'); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    $('#rate-' + currency).val(response.data.rate.toFixed(6));
-                } else {
-                    alert('Failed to fetch exchange rate: ' + response.data);
-                }
-            },
-            error: function() {
-                alert('AJAX error occurred');
-            },
-            complete: function() {
-                button.prop('disabled', false).text('Fetch Rate');
-            }
-        });
-    });
-
-    // Save individual rate
-    $(document).on('click', '.save-rate-btn', function() {
-        var currency = $(this).data('currency');
-        var rate = $('#rate-' + currency).val();
-        var decimals = $('#decimals-' + currency).val();
-        var button = $(this);
-
-        if (!rate || isNaN(rate)) {
-            alert('Please enter a valid exchange rate');
-            return;
-        }
-
-        button.prop('disabled', true).text('Saving...');
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'save_currency_rate',
-                currency: currency,
-                rate: parseFloat(rate),
-                decimals: parseInt(decimals),
-                nonce: '<?php echo wp_create_nonce('currency_nonce'); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    alert('Rate saved successfully');
-                } else {
-                    alert('Failed to save rate: ' + response.data);
-                }
-            },
-            error: function() {
-                alert('AJAX error occurred');
-            },
-            complete: function() {
-                button.prop('disabled', false).text('Save');
-            }
-        });
-    });
-
-    // Fetch all rates
-    $('#fetch-all-rates').click(function() {
-        var button = $(this);
-        button.prop('disabled', true).text('Fetching All Rates...');
-        //console.log('Fetching all rates...');
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'fetch_all_rates',
-                nonce: '<?php echo wp_create_nonce('currency_nonce'); ?>'
-            },
-            success: function(response) {
-                if (response.success) {
-                    var count = 0;
-                    $.each(response.data, function(currency, rate) {
-                        $('#rate-' + currency).val(rate.toFixed(6));
-                        count++;
-                    });
-                    alert('Successfully fetched ' + count + ' exchange rates');
-                } else {
-                    alert('Failed to fetch rates: ' + response.data);
-                }
-            },
-            error: function() {
-                alert('AJAX error occurred');
-            },
-            complete: function() {
-                button.prop('disabled', false).text('Fetch All Rates');
-            }
-        });
-    });
-});
-// Debug AJAX calls
-
-</script>
- 
-<?php // phpcs:enable ?> 

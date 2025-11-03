@@ -31,7 +31,22 @@ Select the features that interest you most. This helps us understand what matter
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-woodp-onboarding"><button type="button" class="btn1">Continue Setup</button></a>
+    <?php
+// Create a secure nonce for the onboarding page
+$nonce = wp_create_nonce('digages_onboarding_nonce');
+
+// Build redirect URL with nonce appended
+$redirect_url = add_query_arg(
+    array(
+        'page'     => 'digages-woodp-onboarding',
+        '_wpnonce' => $nonce,
+    ),
+    admin_url('admin.php')
+);
+?>
+
+<a href="<?php echo esc_url($redirect_url); ?>"><button type="button" class="btn1">Continue Setup</button></a>
+
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-interests">

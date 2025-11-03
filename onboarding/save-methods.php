@@ -1,8 +1,8 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
-// phpcs:disable
+
+
+
 add_action('wp_ajax_digages_admin_script_onboaard_methods_update', 'digages_admin_script_onboaard_methods_update');
 function digages_admin_script_onboaard_methods_update() {
     check_ajax_referer('digages_update_settings_nonce');
@@ -11,7 +11,7 @@ function digages_admin_script_onboaard_methods_update() {
         wp_send_json_error('Unauthorized access');
     }
 
-    $settings = isset($_POST['settings']) ? $_POST['settings'] : [];
+    $settings = isset($_POST['settings']) ? sanitize_text_field( wp_unslash( $_POST['settings'] ) ) : [];
 
     $updated_settings = get_option('woocommerce_digages_direct_payments_settings', []);
 
@@ -29,5 +29,5 @@ function digages_admin_script_onboaard_methods_update() {
     wp_send_json_success();
 }
 
-// phpcs:enable
+
 ?>

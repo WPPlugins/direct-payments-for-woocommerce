@@ -2,12 +2,26 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 //creates redirect
 
-// Register custom endpoint
+// Register endpoint
 function digages_register_cancel_order_endpoint() {
     add_rewrite_endpoint('digages-order-canceledl', EP_ROOT);
-    flush_rewrite_rules();
 }
 add_action('init', 'digages_register_cancel_order_endpoint');
+
+// Flush rewrite rules only on activation
+function digages_activate_plugin() {
+    digages_register_cancel_order_endpoint();
+    flush_rewrite_rules();
+}
+//register_activation_hook(__FILE__, 'digages_activate_plugin');
+
+// Flush rewrite rules on deactivation too
+function digages_deactivate_plugin() {
+    flush_rewrite_rules();
+}
+//register_deactivation_hook(__FILE__, 'digages_deactivate_plugin');
+
+
 
 // Handle the custom endpoint
 function digages_handle_cancel_order_page() {
@@ -47,7 +61,7 @@ function digages_handle_cancel_order_page() {
     }
 
     // Redirect back to the original page
-    wp_redirect($return_url);
+    wp_safe_redirect($return_url);
     exit;
 }
 add_action('template_redirect', 'digages_handle_cancel_order_page');

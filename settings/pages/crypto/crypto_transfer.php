@@ -8,11 +8,11 @@ $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 
 // Fetch saved title and instructions
 $title = sanitize_text_field(get_option('digages_crypto_transfer_title', 'Crypto')); // Sanitize the title
-$instructions = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+$instructions = wp_kses_post(get_option('digages_crypto_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
 
-$instructions_transaction = sanitize_textarea_field(get_option('digages_crypto_transfer_instructions_transaction', 'Transfer [Amount] to the wallet address below')); // Sanitize the instructions
+$instructions_transaction = wp_kses_post(get_option('digages_crypto_transfer_instructions_transaction', 'Transfer [Amount] to the wallet address below')); // Sanitize the instructions
 
-$convert = sanitize_textarea_field(get_option('digages_crypto_transfer_convert', 'no')); // Sanitize the convert
+$convert = wp_kses_post(get_option('digages_crypto_transfer_convert', 'no')); // Sanitize the convert
 $convertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 
 include plugin_dir_path(__FILE__) . '../others/conditions.php';
@@ -65,7 +65,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     if ( isset($_POST['digages_crypto_transfer_instructions']) ) {
         // Unsplash and sanitize instructions
-        $new_instructions = sanitize_textarea_field(wp_unslash($_POST['digages_crypto_transfer_instructions'])); // Unsplash before sanitization
+        $new_instructions = wp_kses_post(wp_unslash($_POST['digages_crypto_transfer_instructions'])); // Unsplash before sanitization
         update_option('digages_crypto_transfer_instructions', $new_instructions);
     }
     
@@ -73,14 +73,14 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
     if ( isset($_POST['digages_crypto_transfer_convert']) ) {
         // Unsplash and sanitize convert
-        $new_convert = sanitize_textarea_field(wp_unslash($_POST['digages_crypto_transfer_convert'])); // Unsplash before sanitization
+        $new_convert = wp_kses_post(wp_unslash($_POST['digages_crypto_transfer_convert'])); // Unsplash before sanitization
         update_option('digages_crypto_transfer_convert', $new_convert);
     }
     
     
     if ( isset($_POST['digages_crypto_transfer_instructions_transaction']) ) {
         // Unsplash and sanitize instructions
-        $new_instructions_transaction = sanitize_textarea_field(wp_unslash($_POST['digages_crypto_transfer_instructions_transaction'])); // Unsplash before sanitization
+        $new_instructions_transaction = wp_kses_post(wp_unslash($_POST['digages_crypto_transfer_instructions_transaction'])); // Unsplash before sanitization
         update_option('digages_crypto_transfer_instructions_transaction', $new_instructions_transaction);
     }
     
@@ -214,7 +214,15 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
             </th>
             <th class="teeb" style="padding:16px 20px !important; width:50%;">Payment Details</th> 
             <th class="teeb" style="padding:16px 20px !important;">Countries</th> 
-            <th class="teeb" style="padding:16px 20px !important;"><img src="<?php echo $qrcodeimg; ?>" /></th>
+            <th class="teeb" style="padding:16px 20px !important;"> 
+              <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?>
+              <img src="<?php echo wp_kses_post($qrcodeimg); ?>" />
+            <?php
+                    // phpcs:enable
+                    ?>
+                    </th>
               <?php if($cryptolimits > 0) { ?>
                 <th class="teeb text-end digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall" style="padding:16px 20px !important;"><span class="btact"><i class="bi bi-plus"></i></span></th>
               <?php }  else { ?>
@@ -261,17 +269,21 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                             if (in_array('all', $account['crypto_country'])) {
                                 echo 'All';
                             } else {
-                                echo count($account['crypto_country']) ;
+                                echo esc_html(count($account['crypto_country'])) ;
                             }
                         } else {
                             echo 'N/A';
                         }
                         ?>  
-                        </td>  
+                        </td>   
                         
-                        <td style="padding:16px 20px !important;">
-                          <img src="<?php echo !empty($account['crypto_qr_code_url']) ? esc_url($account['crypto_qr_code_url']) : esc_url( $placqrcodeimg); ?>" class="digages-woodp-table-qrimg" />
-                        </td>
+                        <td style="padding:16px 20px !important;"><?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> 
+                          <img src="<?php echo !empty($account['crypto_qr_code_url']) ? esc_url($account['crypto_qr_code_url']) : esc_url( $placqrcodeimg); ?>" class="digages-woodp-table-qrimg" /><?php
+                    // phpcs:enable
+                    ?> 
+                        </td> 
 
     <td class="text-end" style="padding:16px 20px !important;"> 
       

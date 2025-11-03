@@ -10,14 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 				<div class="alignleft bulkactions">
 			<label for="bulk-action-selector-top" class="screen-reader-text">Select bulk action</label>
 
-            <select name="bulk_action">
-<option value="">Bulk Actions</option>
-<option value="mark_processing">Change status to processing</option>
-<option value="mark_on-hold">Change status to on-hold</option>
-<option value="mark_completed">Change status to completed</option>
-<option value="mark_cancelled">Change status to cancelled</option>
-<option value="trash">Move to Trash</option>
-</select>
+            <select name="bulk_action"> 
+            <option value="">Bulk Actions</option>
+            <option value="mark_processing">Mark as Confirmed</option>
+            <option value="mark_on-hold">Mark as Pending</option>
+            <option value="mark_cancelled">Mark as Cancelled</option>
+            <option value="mark_test">Mark as Test</option> 
+            </select> 
+ 
 <input type="submit" class="button action" name="digages_desktop_form_submitted" value="Apply"> 
 
 

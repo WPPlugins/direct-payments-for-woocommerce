@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 /**
  * Get list of all cryptocurrencies from CoinGecko.
  *
@@ -17,7 +18,7 @@ function digages_get_all_cryptocurrencies() {
 
 
     // Fetch from CoinGecko API
-    $time = date("His");
+    $time = gmdate("His");
     $response = wp_remote_get( $digages_crypdetails.'?v='.$time, array(
         'timeout' => 200,
     ) );
@@ -30,7 +31,7 @@ function digages_get_all_cryptocurrencies() {
     $data = json_decode( $body );
 
     if ( ! is_array( $data ) || empty( $data ) ) {
-        return new WP_Error( 'no_data', __( 'No cryptocurrency data found.', 'text-domain' ) );
+        return new WP_Error( 'no_data', __( 'No cryptocurrency data found.', 'direct-payments-for-woocommerce' ) );
     }
 
     // Cache for 24 hours
@@ -38,3 +39,4 @@ function digages_get_all_cryptocurrencies() {
 
     return $data;
 }
+?>

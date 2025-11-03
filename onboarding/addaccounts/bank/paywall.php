@@ -1,7 +1,5 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
 $logo = plugins_url('../../assets/img/logo1.svg', __FILE__); 
 $bank= plugins_url('../../assets/img/bank.svg', __FILE__); 
 $crypto = plugins_url('../../assets/img/crypto.svg', __FILE__); 
@@ -79,8 +77,8 @@ else
             <!-- platform name -->
             <div class="digages-onboard-addacnt-popup-paywall-acnt digages-onboard-addacnt-popup-content3">
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bankclass;?>>
+    
+            echo wp_kses_post($bankclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -93,8 +91,8 @@ else
 
                 
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $mobileclass;?>>
+    
+            echo wp_kses_post($mobileclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -110,8 +108,8 @@ else
             <!-- platform name -->
             <div class="digages-onboard-addacnt-popup-paywall-acnt">
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $cryptoclass;?>>
+    
+            echo wp_kses_post($cryptoclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -124,8 +122,8 @@ else
 
                 
                 <div <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $p2pclass;?>>
+    
+            echo wp_kses_post($p2pclass);?>>
                 <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?>
@@ -144,7 +142,7 @@ else
 <div class="digages-onboard-addacnt-popup-content3">
             <!-- currency -->
             <div class="digages-onboard-paywallbold">
-            Upgrade to PRO:
+            Upgrade to PRO 
             </div>
 
             <!-- platform name -->
@@ -185,7 +183,7 @@ else
         </div>
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
-                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: none;"> <button type="button" class="digages-onboard-addacnt-popup-save">Upgrade to PRO</button></a>
+                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration:none;"> <button type="button" class="digages-onboard-addacnt-popup-save">Upgrade to PRO</button></a>
                 </div>
                 <div class="">
                     <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Close</button>

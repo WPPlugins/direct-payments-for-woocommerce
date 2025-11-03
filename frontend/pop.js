@@ -5,7 +5,7 @@ jQuery(document).ready(function($) {
        
         jQuery(document).ready(function ($) {
     
-
+        //console.log('dddddddddd');
             
     //   document.addEventListener('DOMContentLoaded', function () {
     //     const container = document.querySelector('.tumaz-direct-container');
@@ -143,10 +143,10 @@ jQuery(document).ready(function($) {
          
         
             // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#nextToStep2', function() {
+            $(document).on('click', '#nextToStep2a', function() {
                 
     $('.digagagesuploadimg').hide();
-               // console.log('#nextToStep2 clicked'); // Debugging log
+               //console.log('#nextToStep2 clicked'); // Debugging log
  
             let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
     let selectedValue = '';
@@ -325,10 +325,10 @@ jQuery(document).ready(function($) {
 
         
             // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#nextToStep21', function() {
+            $(document).on('click', '#nextToStep21a', function() {
                 
     $('.digagagesuploadimg').hide();
-               // console.log('#nextToStep2 clicked'); // Debugging log
+                // console.log('#nextToStep2 clicked'); // Debugging log
  
             let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
     let selectedValue = '';

@@ -1,8 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
-// phpcs:disable
+
+
 // Save the current page to wp_options
 function digages_save_page_callback() {
     // Verify nonce for security
@@ -13,7 +12,9 @@ function digages_save_page_callback() {
     }
     
     // Get and sanitize the page parameter
-    $page = isset($_POST['page']) ? sanitize_text_field($_POST['page']) : 'home';
+    $page = isset($_POST['page']) ? sanitize_text_field( wp_unslash( $_POST['page'] ) ) : 'home';
+     
+
     //error_log('Saving page: ' . $page);
     
     // Store page preference globally with autoload set to 'yes'
@@ -65,5 +66,5 @@ function digages_ensure_nonce() {
 }
 add_action('admin_footer', 'digages_ensure_nonce', 99);
 
-// phpcs:enable
+
 ?>

@@ -1,55 +1,47 @@
 <?php
-
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// AJAX handler for installing plugin
-add_action('wp_ajax_digages_woodp_install_plugin', 'digages_woodp_install_plugin');
-function digages_woodp_install_plugin() {
-    check_ajax_referer('woodp_nonce', 'nonce');
-    
-    if (!current_user_can('install_plugins')) {
-        wp_send_json_error('Insufficient permissions');
-    }
-    
-    $plugin_url = isset($_POST['url']) ? esc_url_raw(wp_unslash($_POST['url'])) : '';
-    $plugin_slug = isset($_POST['slug']) ? sanitize_text_field(wp_unslash($_POST['slug'])) : '';
-    $plugin_path = isset($_POST['path']) ? sanitize_text_field(wp_unslash($_POST['path'])) : '';
+add_action( 'wp_ajax_digages_woodp_open_plugin_url', 'digages_woodp_open_plugin_url' );
 
-    if (empty($plugin_url) || empty($plugin_slug) || empty($plugin_path)) {
-        wp_send_json_error('Invalid plugin data');
+function digages_woodp_open_plugin_url() {
+    // Verify nonce for security
+    check_ajax_referer( 'woodp_nonce', 'nonce' );
+
+    // Ensure user has permission
+    if ( ! current_user_can( 'install_plugins' ) ) {
+        wp_send_json_error( __( 'Insufficient permissions', 'direct-payments-for-woocommerce' ) );
     }
-    
-    // Include required WordPress files for plugin installation
-    include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-    include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader-skin.php';
-    include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-    
-    // Define the Quiet_Skin class
-    if (!class_exists('Quiet_Skin')) {
-        class Quiet_Skin extends WP_Upgrader_Skin {
-            public function feedback($string, ...$args) {}
-            public function header() {}
-            public function footer() {}
-        }
+
+    // Get and sanitize URL
+    $plugin_url = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+
+    // Basic validation
+    if ( empty( $plugin_url ) ) {
+        wp_send_json_error( __( 'Invalid plugin URL', 'direct-payments-for-woocommerce' ) );
     }
-    
-    $upgrader = new Plugin_Upgrader(new Quiet_Skin());
-    $installed = $upgrader->install($plugin_url);
-    
-    if (is_wp_error($installed)) {
-        wp_send_json_error($installed->get_error_message());
+
+    // Parse and validate structure
+    $parsed = wp_parse_url( $plugin_url );
+    if ( empty( $parsed['host'] ) || empty( $parsed['path'] ) ) {
+        wp_send_json_error( __( 'Invalid URL format', 'direct-payments-for-woocommerce' ) );
     }
-    
-    // Clear the plugin cache to ensure the new plugin is recognized
-    wp_cache_delete('plugins', 'plugins');
-    
-    // Verify the plugin is installed and get the correct path
-    if (digages_woodp_is_plugin_installed($plugin_path)) {
-        wp_send_json_success(array('plugin_path' => $plugin_path));
-    } else {
-        wp_send_json_error('Plugin installed but path not found');
+
+    // Restrict to allowed host(s)
+    $allowed_hosts = array( 'downloads.wordpress.org' );
+    if ( ! in_array( strtolower( $parsed['host'] ), $allowed_hosts, true ) ) {
+        wp_send_json_error( __( 'Only WordPress.org downloads are allowed.', 'direct-payments-for-woocommerce' ) );
     }
+
+    // Ensure it's a .zip file (optional)
+    if ( ! preg_match( '#\.zip$#i', $parsed['path'] ) ) {
+        wp_send_json_error( __( 'The URL must point to a .zip file.', 'direct-payments-for-woocommerce' ) );
+    }
+
+    // If all checks pass, return success with sanitized URL
+    wp_send_json_success( array(
+        'url' => esc_url( $plugin_url ),
+        'message' => __( 'Validated. You can safely open the URL.', 'direct-payments-for-woocommerce' ),
+    ) );
 }
-?>

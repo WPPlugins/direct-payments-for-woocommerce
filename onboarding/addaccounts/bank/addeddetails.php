@@ -28,8 +28,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     
             <?php endif; ?>
 
+            
         <?php 
-        if($banklimits > 0)
+        $aakey = get_option('digages_wdpp_activation_key');
+        if($banklimits > 0 && !$aakey)
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
         }
@@ -37,9 +39,8 @@ if ( ! defined( 'ABSPATH' ) ) {
         {
             echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer">+ Add account</button>';
         }
-?>            
-           
-        
+?>     
+
             
  
 

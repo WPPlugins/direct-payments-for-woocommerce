@@ -10,12 +10,12 @@ jQuery(document).ready(function($) {
 
         // Send AJAX request
         $.ajax({
-            url: digages_ajax.ajax_url,
+            url: digages_ajax_onboard_int_sett.ajax_url,
             type: 'POST',
             data: {
                 action: 'digages_update_interest_woodp',
                 interests: selected_interests,
-                _ajax_nonce: digages_ajax.nonce
+                _ajax_nonce: digages_ajax_onboard_int_sett.nonce
             },
             success: function(response) {
                 if (response.success) {

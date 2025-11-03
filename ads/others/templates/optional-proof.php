@@ -9,7 +9,8 @@ $dismiss = plugins_url('../../../notice/img/dismiss.svg', __FILE__);
 $crown = plugins_url('../../../notice/img/crown.svg', __FILE__);
 
 // Common action URL
-$action_param = ['digages_optional_proof_action' => 'yes'];
+$action_param = ['digages_optional_proof_action' => 'yes']; 
+
 ?>
 
 <div class="digages-plugin-notice notice is-dismissible" style="border-left-color: #533582 !important; padding: 0 !important;">
@@ -18,34 +19,59 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              🔥 Direct Payments v2.3 is live with QR Code Payments!
+              📊 Direct Payments v2.3.2 is live with Analytics + Test Payments!
             </div> 
             
             <div>
-                Customers can now scan and pay instantly at checkout. See our <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c3wv839" target="_blank">step-by-step guide</a> to add QR codes to your payment accounts, and read the full <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c3wv8v7" target="_blank">blog announcement</a>.  
+                Admins can now see total earnings and incoming payments, plus mark test payments to keep analytics accurate. Read the <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c5p4u39" target="_blank">blog announcement</a>. 
             </div>
 
             <div class="digages-notice-container-item1-btn">
 
                 <div class="">
+                    
                     <a href="<?php echo esc_url(
                         add_query_arg(
                             $action_param,
                             add_query_arg([
-                                'page' => 'direct-payments-bank-transfer',
+                                'page' => 'digages-direct-payments',
                                 '_wpnonce' => $nonce,
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn1">Settings</button>
+                        <button type="button" class="btn1">Dashboard</button>
                     </a>
                 </div> 
+
+                
+                <div class="">
+                    <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
+                    <button class="btn2">
+                    <div>
+                    <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> 
+                    <img src="<?php echo esc_url($crown) ?>" />
+                    <?php
+                    // phpcs:enable
+                    ?>
+                    </div>
+                    <div>
+                    Buy PRO
+                    </div>
+                    </button></a>
+                    </div>
+
 
                 <div class="digages-notice-container-item1-btn-dismiss">
                     <a href="<?php echo esc_url(
                         add_query_arg('digages_optional_proof_action', 'yes', admin_url())
                     ); ?>">
-                        <div><img src="<?php echo esc_url($dismiss); ?>" /></div>
+                        <div><?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?><img src="<?php echo esc_url($dismiss); ?>" /><?php
+                    // phpcs:enable
+                    ?></div>
                         <div>Dismiss</div>
                     </a>
                 </div>
@@ -54,7 +80,11 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         </div>
 
         <div class="digages-notice-container-item2">
-            <img src="<?php echo esc_url($logo); ?>" />
+            <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?><img src="<?php echo esc_url($logo); ?>" /><?php
+                    // phpcs:enable
+                    ?>
         </div>
 
     </div>

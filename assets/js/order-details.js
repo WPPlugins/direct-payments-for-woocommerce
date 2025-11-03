@@ -54,6 +54,7 @@ jQuery(document).ready(function($) {
     // Function to get status class
 // Function to get status class and icon
 function getStatusClassAndIcon(status) {
+    let testimg = '<img src="' + orderDetailsAjax.testimg + '" width="14px" />';
     const statusIcons = {
         'pending': '<i class="bi bi-clock-fill pendingicn"></i>',
         'processing': '<i class="bi bi-clock-fill complticn"></i>',
@@ -61,6 +62,7 @@ function getStatusClassAndIcon(status) {
         'completed': '<i class="bi bi-check-circle-fill complticn"></i>',
         'cancelled': '<i class="bi bi-x-circle-fill cnclicn"></i>',
         'on-hold': '<i class="bi bi-clock-fill pendingicn"></i>',
+        'test': testimg,
         'auto-draft': '<i class="bi bi-clock-fill pendingicn"></i>'
     };
 
@@ -70,6 +72,7 @@ function getStatusClassAndIcon(status) {
         'confirmed': 'status-confirmed',
         'completed': 'status-completed',
         'cancelled': 'status-cancelled',
+        'test': 'status-test',
         'on-hold': 'status-on-hold',
         'auto-draft': 'status-auto-draft'
     };

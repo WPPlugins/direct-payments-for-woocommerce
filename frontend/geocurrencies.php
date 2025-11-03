@@ -1,5 +1,5 @@
-<?php // phpcs:disable ?>
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 $currencies = get_option('digages_fiat_currencies', []);
 
 if (is_array($currencies) && !empty($currencies)):
@@ -128,6 +128,7 @@ if (is_array($currencies) && !empty($currencies)):
         array_unshift($ordered_currencies, $user_currency);
     }
     
+    
     // Only show select if there are available currencies
     if (!empty($ordered_currencies)): ?>
         <select id="bank_currency" name="bank_currency" class="digages-woodp-payment-popup-currency-item-right">
@@ -138,9 +139,8 @@ if (is_array($currencies) && !empty($currencies)):
             <?php endforeach; ?>
         </select>
     <?php else: ?>
-        <p><?php _e('No payment methods are currently available.', 'direct-payments-for-woocommerce' ); ?></p>
+        <p><?php esc_html_e('No payment methods are currently available.', 'direct-payments-for-woocommerce'); ?></p>
     <?php endif;
     
 endif;
 ?>
-<?php // phpcs:enable ?>

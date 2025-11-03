@@ -1,4 +1,6 @@
-<?php // phpcs:disable ?>
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+?>
 <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
         <?php 
@@ -76,7 +78,7 @@
                 $tabId = 'p2p-' . esc_attr(str_replace(' ', '-', $p2p['p2p_name']));
         ?>
             <div class="colt">
-                <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-<?php echo $tabId; ?>" data-bs-toggle="tab" href="#<?php echo $tabId; ?>" role="tab" aria-controls="<?php echo $tabId; ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
+                <a class="nav-linkt <?php echo !$activeSet ? 'active' : ''; ?>" id="tab-<?php echo wp_kses_post($tabId); ?>" data-bs-toggle="tab" href="#<?php echo wp_kses_post($tabId); ?>" role="tab" aria-controls="<?php echo wp_kses_post($tabId); ?>" aria-selected="<?php echo !$activeSet ? 'true' : 'false'; ?>">
                     <div class="rowt">
                         <div class="colt">
                             <div class="tumaz_mob_tab_menu">
@@ -95,4 +97,3 @@
         } ?>
     </div>
 </div>
-<?php // phpcs:enable ?>

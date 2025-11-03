@@ -127,11 +127,19 @@ $delimg = plugins_url('../../../assets/img/deletex.svg', __FILE__);
             <div class="digages-onboard-addacnt-popup-input-contain">
 
                     <div class="digages-onboard-addacnt-popup-qr-contain"> 
-                        <div id="file-upload-container"><img src="<?php echo $qrplaceholderimg; ?>" /></div>  
+                        <div id="file-upload-container">                    <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> <img src="<?php echo wp_kses_post($qrplaceholderimg); ?>" />                    <?php
+                    // phpcs:enable
+                    ?> </div>  
                 
                         <div class="digages-onboard-qr-form-container" onclick="triggerFileInputdigagesqrcode_image()">
                             <div class="digages-onboard-qr-form-container-item1">
-                                <div><img src="<?php echo $uplimg; ?>" /></div>
+                                <div>                    <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> <img src="<?php echo wp_kses_post($uplimg); ?>" />                    <?php
+                    // phpcs:enable
+                    ?> </div>
                                 <div class="digages-onboard-qr-form-container-item1-txt">Choose file</div>
                             </div>
                             

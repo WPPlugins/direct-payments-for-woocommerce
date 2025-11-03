@@ -53,14 +53,14 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
 
         <div class="digages-intrest-check-option2">
             <?php 
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bankform;?>
+    
+            echo wp_kses_post($bankform);?>
             <label class="<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bankmclass;?>" for="enable_bank_transfers">
+    
+            echo wp_kses_post($bankmclass);?>" for="enable_bank_transfers">
             <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $bankminp;?>
+    
+            echo wp_kses_post($bankminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
                     Bank Transfers
@@ -83,14 +83,14 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
         
         <div class="digages-intrest-check-option2">
         <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $mobileform;?>
+    
+            echo wp_kses_post($mobileform);?>
             <label class="<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $mobilemclass;?>" for="enable_mobile_money">
+    
+            echo wp_kses_post($mobilemclass);?>" for="enable_mobile_money">
             <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $mobileminp;?>
+    
+            echo wp_kses_post($mobileminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
                     Mobile Money
@@ -114,14 +114,14 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
         
         <div class="digages-intrest-check-option2">
         <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $cryptoform;?>
+    
+            echo wp_kses_post($cryptoform);?>
             <label class="<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $cryptomclass;?>" for="enable_crypto_money">
+    
+            echo wp_kses_post($cryptomclass);?>" for="enable_crypto_money">
             <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $cryptominp;?>
+    
+            echo wp_kses_post($cryptominp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
                     Crypto
@@ -145,14 +145,14 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
         
         <div class="digages-intrest-check-option2">
         <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $p2pform;?>
+    
+            echo wp_kses_post($p2pform);?>
             <label class="<?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $p2pmclass;?>" for="enable_p2p_payments">
+    
+            echo wp_kses_post($p2pmclass);?>" for="enable_p2p_payments">
             <?php  
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $p2pminp;?>
+    
+            echo wp_kses_post($p2pminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
                 Peer-to-Peer Platform

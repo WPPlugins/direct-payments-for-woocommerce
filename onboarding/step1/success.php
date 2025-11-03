@@ -53,9 +53,13 @@ Congratulations! You can now start receiving direct payments. You can order to t
 <!-- choose interest -->
 
     <div class="digages-intrest-check-container3">
-    <a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>" target="_blank" class="digages-success-btn-checkouta">
-        <button class="digages-success-btn-checkout">Test Checkout</button>
-    </a>
+        <?php
+        $shop_page_id = wc_get_page_id('shop');
+        $shop_url = $shop_page_id > 0 ? esc_url(get_permalink($shop_page_id)) : esc_url(home_url('/shop/'));
+        ?>
+        <a href="<?php echo esc_url($shop_url); ?>" target="_blank" class="digages-success-btn-checkouta">
+            <button class="digages-success-btn-checkout">Test Checkout</button>
+        </a> 
     <a href="admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments" target="_blank" class="digages-success-btn-checkouta">
         <button class="digages-success-btn-other">
         <?php

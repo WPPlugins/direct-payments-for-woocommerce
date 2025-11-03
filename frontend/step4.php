@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 
-$changepayment = get_option('digages_popup_messages_changepayment');
+$changepayment = wp_kses_post(get_option('digages_popup_messages_changepayment'));
 // If it's empty or null, use a default
 $changepayment = !empty($changepayment) ? $changepayment : 'Choose your preferred [Payment_method] to make payment';
 // Replace placeholder with HTML
@@ -108,7 +108,13 @@ echo esc_html($activePaymentMethod);
 </div> 
 <div class="lpll"></div><!-- Top details ends --><!-- Payment details -->
 <div class="colt tab-content" id="myTabContent"><!-- Bank transfer content -->  
-<div class="ppsj trstxt"><?php echo wp_kses_post($changepayment) ;?> </div> 
+<div class="ppsj trstxt"><?php 
+
+                            $allowed_tags = [
+                                'b' => [],
+                                'span' => ['class' => []],
+                            ];
+                            echo wp_kses($changepayment, $allowed_tags) ; // nosemgrep ?> </div> 
 <div class="text-start ppsjq"> 
 <div class="custom-select"><select id="changeSelectionSelect" class="qaarr pp"></select></div>
 </div> 

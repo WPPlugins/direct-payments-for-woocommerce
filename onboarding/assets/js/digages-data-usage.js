@@ -5,12 +5,12 @@ jQuery(document).ready(function($) {
         let data_usage = $(this).is(':checked') ? 'yes' : 'no';
         
         $.ajax({
-            url: digages_ajax.ajax_url,
+            url: digages_ajax_onboard_data.ajax_url,
             type: 'POST',
             data: {
                 action: 'digages_update_data_usage_woodp',
                 data_usage: data_usage,
-                _ajax_nonce: digages_ajax.nonce
+                _ajax_nonce: digages_ajax_onboard_data.nonce
             },
             success: function(response) {
                 if (!response.success) {

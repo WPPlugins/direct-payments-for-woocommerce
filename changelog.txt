@@ -1,0 +1,140 @@
+== Direct Payments for Woocommerce Changelog ==
+
+2025-10-31 - version 2.3.2
+* Added: live with Analytics.
+* Added: Test Payments.
+
+2025-10-11 - version 2.3.1
+* Improved: Minor update.
+
+2025-10-01 - version 2.3.0
+* Added: QR Code feature to the payment methods.
+
+2025-09-19 - version 2.2.4
+* Improved: Compatibility with Loco Translate.
+
+2025-09-12 - version 2.2.3
+* Added: Telegram notifications for payment alerts.
+
+2025-09-05 - version 2.2.2
+* Improved: Made currency switcher optional.
+
+2025-09-03 - version 2.2.1
+* Fixed: Minor bug fix.
+
+2025-08-25 - version 2.2.0
+* Added: Multi-currency support.
+* Added: Geo-based currency detection.
+* Added: Fiat currency auto conversion.
+* Added: Crypto currency auto conversion.
+* Improved: Minor performance improvements.
+
+2025-08-01 - version 2.1.4
+* Improved: Minor performance improvements.
+
+2025-07-25 - version 2.1.3
+* Added: Messages tab to customize success message heading and description.
+* Added: Option to make payment proof upload optional.
+* Improved: Compatibility and performance.
+
+2025-07-20 - version 2.1.1
+* Fixed: Minor bug fix.
+
+2025-07-18 - version 2.1.0
+* Fixed: Minor bug fix.
+
+2025-07-18 - version 2.0.9
+* Fixed: Minor bug fix.
+
+2025-07-10 - version 2.0.8
+* Fixed: Minor bug fix.
+
+2025-07-03 - version 2.0.7
+* Fixed: Minor CSS bug.
+
+2025-06-25 - version 2.0.6
+* Fixed: Minor CSS bug.
+
+2025-06-25 - version 2.0.5
+* Fixed: General bug fixes.
+
+2025-06-25 - version 2.0.4
+* Fixed: General bug fixes.
+
+2025-06-20 - version 2.0.3
+* Added: Routing Number field to Bank Transfer payment option.
+
+2025-04-25 - version 2.0.2
+* Fixed: Payment popup issue.
+
+2025-04-21 - version 2.0.1
+* Fixed: Payment popup issue.
+
+2025-04-18 - version 2.0.0
+* Added: Help Center with popular guides and articles.
+* Added: Setup Wizard for easier onboarding.
+* Added: Widgets to guide admin on next steps after payments.
+* Improved: Compatibility with popular WordPress themes.
+
+2025-04-15 - version 1.5.6
+* Improved: Minor update.
+
+2025-03-26 - version 1.5.5
+* Improved: Compatibility with other plugins.
+
+2025-03-19 - version 1.5.4
+* Fixed: Checkout page theme compatibility issues.
+
+2025-03-13 - version 1.5.3
+* Fixed: Frontend popup issue.
+
+2025-03-04 - version 1.5.2
+* Improved: Minor changes.
+
+2025-02-24 - version 1.5.1
+* Fixed: Theme compatibility issues.
+
+2025-01-28 - version 1.5.0
+* Added: Cryptocurrency payment option.
+* Added: Email screenshot attachment.
+* Fixed: Popup theme compatibility issues.
+
+2025-01-07 - version 1.0.8
+* Fixed: Account number overflow in frontend payment popup.
+* Fixed: Payment details pagination.
+* Fixed: Theme compatibility issues.
+
+2024-12-10 - version 1.0.7
+* Fixed: PHP error on website accent characters.
+
+2024-11-20 - version 1.0.6
+* Fixed: Frontend payment popup not responding on mobile on first try.
+
+2024-11-19 - version 1.0.5
+* Fixed: Nonce verification error in Admin general settings.
+
+2024-11-18 - version 1.0.4
+* Fixed: Payment options not clickable on mobile version of payment popup.
+
+2024-11-13 - version 1.0.3
+* Fixed: Redirect issues in frontend popup after screenshot upload on customized checkout pages.
+
+2024-11-13 - version 1.0.2
+* Improved: Direct Payments page counter and status colors.
+* Improved: Empty state text (“No payments found”).
+* Changed: Payment method selection logic in free version (only one option allowed).
+* Changed: Upgrade box text and moved it under payment methods section in settings.
+* Added: Target="_blank" to all external links.
+
+2024-11-06 - version 1.0.1
+* Fixed: Nonce verification error in General settings when Pro version installed.
+* Fixed: Spelling error in P2P email (Plaftform → Platform).
+* Fixed: Cancel icon in payment popup.
+* Fixed: Order confirm/cancel email issue.
+* Added: Currency & comma in email subject.
+* Added: Countdown (5–0) in payment popup.
+
+2024-10-25 - version 1.0.0
+* Initial release
+
+ 

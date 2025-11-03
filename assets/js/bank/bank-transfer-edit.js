@@ -1,5 +1,6 @@
 jQuery(document).ready(function($) {
-
+    // Check if the plugin is available 
+ 
     
     if (typeof $.fn.digagespqSelect === 'function') {
         
@@ -39,7 +40,6 @@ jQuery(document).ready(function($) {
     } else {
         console.error('digagespqSelect plugin is not loaded');
     }
-    
     
     // QR Code functionality variables
     let currentEditUploadXHR = null;

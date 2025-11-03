@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 // Get the plugin settings
     $settings = get_option('woocommerce_digages_direct_payments_settings');

@@ -1,14 +1,12 @@
-
-
 <?php
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
-// phpcs:disable
+
 
 // Function to log errors
 function digages_log_error($message) {
-   // error_log("[Digages Plugin] " . $message);
+    //error_log("[Digages Plugin] " . $message);
 }
 
 // Create a custom table upon plugin activation
@@ -51,7 +49,19 @@ function digages_send_existing_orders() {
     }
     global $wpdb;
     $table_name = $wpdb->prefix . 'digages_site_order_info';
-    $valid_statuses = ["on-hold", "processing", "completed", "cancelled"];
+    //$valid_statuses = ["on-hold", "processing", "completed", "cancelled"];
+
+    $all_statuses = wc_get_order_statuses();
+
+    // Extract only the status keys and remove the 'wc-' prefix
+    $valid_statuses = array_map(
+        function($status) {
+            return str_replace('wc-', '', $status);
+        },
+        array_keys($all_statuses)
+    );
+ 
+    // Example output: ["pending", "processing", "on-hold", "completed", "cancelled", ...] 
 
     $site_info = [
         'site_name' => get_bloginfo('name'),
@@ -76,23 +86,29 @@ function digages_send_existing_orders() {
             'currency' => !empty($order->get_currency()) ? $order->get_currency() : get_woocommerce_currency(),
             'order_date' => $order->get_date_created()->format('Y-m-d H:i:s'),
             'payment_method' => $order->get_payment_method(),
-            'plugintype' => 'Free',
+            'plugintype' => 'Pro',
             'sent' => 0
         ];
 
         $full_data = array_merge($site_info, $order_data);
-        digages_log_error("Saving order ID: " . $order->get_id()); 
-        $wpdb->insert($table_name, $full_data);
+        digages_log_error("Saving order ID: " . $order->get_id());
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+        $wpdb->insert($table_name, $full_data); 
     }
     digages_send_data_to_api();
 }
 
+//phpcs:disable
+//$table is a trusted internal variable
 // Send data to remote API
 function digages_send_data_to_api() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'digages_site_order_info';
     $api_url = 'https://digages.com/dp-api-activate/data.php'; 
-    $data = $wpdb->get_results("SELECT * FROM $table_name WHERE sent = 0", ARRAY_A);
+    
+    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is a trusted internal variable
+    $data = $wpdb->get_results("SELECT * FROM $table_name WHERE sent = 0", ARRAY_A); 
+    
     if (empty($data)) {
         digages_log_error("No new data to send to API.");
         return;
@@ -108,7 +124,8 @@ function digages_send_data_to_api() {
 
     if (is_wp_error($response)) {
         digages_log_error("API request failed: " . $response->get_error_message());
-    } elseif (wp_remote_retrieve_response_code($response) === 200) { 
+    } elseif (wp_remote_retrieve_response_code($response) === 200) {
+    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is a trusted internal variable
         $wpdb->query("UPDATE $table_name SET sent = 1 WHERE sent = 0");
         digages_log_error("Data successfully sent to API and marked as sent.");
     } else {
@@ -134,10 +151,23 @@ function digages_capture_order_on_status_change($order_id, $old_status, $new_sta
     }
 
     // Define valid statuses
-    $valid_statuses = ["on-hold", "processing", "completed", "cancelled"];
-    if (!in_array($new_status, $valid_statuses)) {
-        return; // Ignore irrelevant statuses
-    }
+    // $valid_statuses = ["on-hold", "processing", "completed", "cancelled"];
+    // if (!in_array($new_status, $valid_statuses)) {
+    //     return; // Ignore irrelevant statuses
+    // }
+
+    
+    $all_statuses = wc_get_order_statuses();
+
+    // Extract only the status keys and remove the 'wc-' prefix
+    $valid_statuses = array_map(
+        function($status) {
+            return str_replace('wc-', '', $status);
+        },
+        array_keys($all_statuses)
+    ); 
+    // Example output: ["pending", "processing", "on-hold", "completed", "cancelled", ...] 
+
 
     // Get site details
     $site_info = [
@@ -156,19 +186,21 @@ function digages_capture_order_on_status_change($order_id, $old_status, $new_sta
         'currency' => !empty($order->get_currency()) ? $order->get_currency() : get_woocommerce_currency(),
         'order_date' => $order->get_date_created()->format('Y-m-d H:i:s'),
         'payment_method' => $order->get_payment_method(),
-        'plugintype' => 'Free',
+        'plugintype' => 'Pro',
         'sent' => 0 // Mark as not sent
     ];
- 
+
+    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is a trusted internal variable
     $existing_order = $wpdb->get_var($wpdb->prepare("SELECT id FROM $table_name WHERE order_id = %d", $order_id));
 
-    if ($existing_order) { 
+    if ($existing_order) {
+        // If order exists, update the status and mark as not sent
         $wpdb->update($table_name, $order_data, ['order_id' => $order_id]);
         digages_log_error("Order ID $order_id updated to status: $new_status");
     } else {
         // Insert new order if not found
         $order_data['order_id'] = $order_id;
-        $full_data = array_merge($site_info, $order_data); 
+        $full_data = array_merge($site_info, $order_data);
         $wpdb->insert($table_name, $full_data);
         digages_log_error("New order ID $order_id added with status: $new_status");
     }
@@ -176,9 +208,6 @@ function digages_capture_order_on_status_change($order_id, $old_status, $new_sta
     // Send updated order data to the API
     digages_send_data_to_api();
 }
+//phpcs:enable
 
-
-// 
-// phpcs:enable
 ?>
-

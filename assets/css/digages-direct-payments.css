@@ -109,6 +109,24 @@ border-radius: 5px;
             }
         }
 
+    .status-test .status-text { 
+        background: #F0F0F1; 
+        color: #999999;
+        padding: 6px 12px;
+        border-radius: 5px; 
+        align-items: center;
+        display: inline-flex;
+        width: fit-content;
+        gap: 3px;
+        justify-content: center;
+        }
+    
+        @media (max-width: 767px) {
+            .status-test .status-text {
+                font-size: 12px !important;
+            }
+        }
+
 .pendingicn
 {
     color: #F0C33C !important; 
@@ -116,6 +134,12 @@ border-radius: 5px;
 .complticn
 {
     color: #008A20 !important;
+}
+.testicn
+{
+    color: #999999 !important;
+    margin: 0px -5px;
+    font-size: 25px;
 }
 .cnclicn
 {
@@ -146,7 +170,10 @@ border-radius: 5px;
 {
     color: #B32D2E !important;
 }
-
+.test
+{
+    color: #999999 !important;
+}
 /* 
 body
 {
@@ -3450,3 +3477,232 @@ color: #2C3338;
 {
     color: #D63638;
 }
+
+
+/*  */
+
+  
+.digages-aplwoo-purple
+{
+    color: #7A00DF;
+}
+
+
+.digages-aplwoo-shipping-records-btn1 a{
+text-decoration: none !important;
+}
+
+.digages-aplwoo-shipping-records-btn2 a{
+    text-decoration: none !important;
+}
+
+.digages-aplwoo-settings-headbg
+{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;  
+
+box-sizing: border-box; 
+align-items: flex-start;
+padding: 20px 24px;  
+width: calc(100% + 20px);  
+background: #FFFFFF;
+border-bottom: 1px solid #EBEBEB; 
+    position: sticky !important; 
+    margin-left: -20px !important;
+    top: 30px !important; 
+    z-index: 9999 !important;
+
+
+}
+
+.digages-aplwoo-settings-headbg-item
+{
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.digages-aplwoo-settings-headbg-item-txt1
+{
+font-weight: 700;
+font-size: 20px;
+line-height: 24px;
+color: #1F1B39;
+}
+
+.digages-aplwoo-settings-headbg-item-txt2
+{
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 16px;
+color: #3858E9;
+}
+.digages-aplwoo-settings-headbg-item-txt2 a
+{
+font-style: normal !important;
+font-weight: 600 !important;
+font-size: 14px !important;
+line-height: 16px !important;
+color: #3858E9 !important;
+text-decoration: none !important;
+}
+
+.digages-aplwoo-settings-headbg-item2
+{
+display: flex;
+align-items: center;
+justify-content: center;
+color: #D9D9D9;
+gap: 20px;
+}
+
+.digages-aplwoo-settings-headbg-item2 a
+{
+font-style: normal !important;
+font-weight: 510 !important;
+font-size: 16px !important;
+line-height: 20px !important;
+text-decoration-line: none !important;
+color: #1E1E1E !important;
+}
+
+.digages-aplwoo-settings-headbg-item2 i
+{
+font-style: normal !important;
+font-weight: 510 !important;
+font-size: 16px !important;
+line-height: 20px !important;
+color: #1E1E1E !important;
+}
+
+.digages-aplwoo-setting-mbm
+{
+    margin-bottom: 8px;
+}
+
+
+
+.digage_reportbg
+{
+background: #FFFFFF;
+border: 1px solid #DCDCDE;
+border-radius: 8px;
+padding-bottom: 32px;
+margin-top: 24px;
+}
+.digage_head_reportbg
+{ 
+padding-top: 20px;
+padding-bottom: 20px;
+padding-left: 32px !important;
+padding-right: 32px !important;
+border-bottom: 1px solid #F0F0F1;
+}
+.digage_head2_reportbg
+{ 
+padding-top:16px;
+gap: 16px;
+}
+
+.digages_record_date_select
+{
+background-color: transparent !important;
+border-color: transparent !important; 
+}
+.digages_record_date_selectbg
+{
+    background: #F6F7F7 !important; 
+    padding-top: 8px;
+    padding-bottom: 16px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-color: transparent !important;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 13px;   
+    color: #1E1E1E;
+    margin-left: 10px !important;
+}
+
+.digages_record_date_select2
+{
+align-items: center;
+padding: 0px !important;
+margin: 0 auto;
+width: 58px;
+height: 20px;
+background: #FFFFFF;
+border-radius: 2px;
+border-color: transparent !important;
+font-weight: 600;
+font-size: 13px;
+line-height: 20px;  
+}
+
+.digages-settings-overviewtext
+{
+font-weight: 700;
+font-size: 24px;
+line-height: 29px;
+color: #1D2327;
+}
+.digage_headcr_reportbg
+{
+    padding-top: 16px;
+}
+.digages-report_fetch
+{
+font-weight: 700;
+font-size: 32px;
+line-height: 48px;
+color: #1D2327;
+padding-top: 16px;
+}
+
+.digages-report_fetchharsh
+{
+    color: #7A00DF;
+}
+
+
+.digages-report_fetchtxt
+{
+font-weight: 500;
+font-size: 16px;
+line-height: 20px;
+color: #2C3338;
+}
+
+
+
+/*  */
+
+
+.digages-dashboard-setup-cont
+{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 24px;
+}
+
+
+.digages-dashboard-setup-cont-setuptxt
+{
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+font-style: normal;
+font-weight: 600;
+font-size: 13px;
+line-height: 16px;
+color: #3858E9;
+cursor: pointer;
+background-color: transparent !important;
+border: 1px solid transparent !important;
+}
+
