@@ -1,5 +1,8 @@
 == Direct Payments for Woocommerce Changelog ==
 
+2025-10-11 - version 2.3.3
+* Improved: Minor update.
+
 2025-10-31 - version 2.3.2
 * Added: live with Analytics.
 * Added: Test Payments.

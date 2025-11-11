@@ -19,7 +19,7 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              📊 Direct Payments v2.3.2 is live with Analytics + Test Payments!
+              📊 Direct Payments v2.3.3 is live with Analytics + Test Payments!
             </div> 
             
             <div>
@@ -64,9 +64,17 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
 
 
                 <div class="digages-notice-container-item1-btn-dismiss">
-                    <a href="<?php echo esc_url(
-                        add_query_arg('digages_optional_proof_action', 'yes', admin_url())
-                    ); ?>">
+                        <a href="<?php echo esc_url(
+                            add_query_arg(
+                                $action_param,
+                                add_query_arg(
+                                    [
+                                        '_wpnonce' => $nonce,
+                                    ],
+                                    remove_query_arg( 'page' ) // ensures it stays on the same page
+                                )
+                            )
+                        ); ?>">
                         <div><?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                     ?><img src="<?php echo esc_url($dismiss); ?>" /><?php

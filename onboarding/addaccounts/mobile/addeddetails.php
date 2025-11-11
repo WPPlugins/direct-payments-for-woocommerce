@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         }
         else
         {
-            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="mobile">+ Add account</button>';
+            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="qmobilea">+ Add account</button>';
         }
 ?>   
         
