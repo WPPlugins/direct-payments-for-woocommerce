@@ -19,14 +19,36 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              📊 Direct Payments v2.3.3 is live with Analytics + Test Payments!
+              🧪 v2.3.5 is live with improved Test Orders + <span style="color:#1BA27A;">Biggest Deal of the Year</span>
             </div> 
             
             <div>
-                Admins can now see total earnings and incoming payments, plus mark test payments to keep analytics accurate. Read the <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c5p4u39" target="_blank">blog announcement</a>. 
+                Direct Payments for WooCommerce v2.3.5 brings improved test orders for a cleaner workflow. <br/>
+                🔥 Black Friday: Get <span style="color:#1BA27A;"><b>60% OFF</b></span> Lifetime Access today. Pay once and <b>unlock PRO forever.</b>  
             </div>
-
+            
             <div class="digages-notice-container-item1-btn">
+                
+                <div class="">
+                    <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c71ivr3" target="_blank">
+                    <button class="btn1">
+                    <!-- <div> -->
+                    <?php
+                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                    ?> 
+                    <!-- <img src=" -->
+                    <?php //echo esc_url($crown) ?>
+                    <!-- " /> -->
+                    <?php
+                    // phpcs:enable
+                    ?>
+                    <!-- </div> -->
+                    <div>
+                    Claim Discount Now
+                    </div>
+                    </button></a>
+                    </div>
+
 
                 <div class="">
                     
@@ -39,28 +61,9 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn1">Dashboard</button>
+                        <button type="button" class="btn2">Dashboard</button>
                     </a>
                 </div> 
-
-                
-                <div class="">
-                    <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-                    <button class="btn2">
-                    <div>
-                    <?php
-                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-                    ?> 
-                    <img src="<?php echo esc_url($crown) ?>" />
-                    <?php
-                    // phpcs:enable
-                    ?>
-                    </div>
-                    <div>
-                    Buy PRO
-                    </div>
-                    </button></a>
-                    </div>
 
 
                 <div class="digages-notice-container-item1-btn-dismiss">
@@ -80,7 +83,7 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                     ?><img src="<?php echo esc_url($dismiss); ?>" /><?php
                     // phpcs:enable
                     ?></div>
-                        <div>Dismiss</div>
+                        <div>Not Now</div>
                     </a>
                 </div>
 

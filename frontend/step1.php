@@ -574,7 +574,7 @@ $digages_check_prof_id="nextToStep2a";
                             {
                             $p2pchaypay = '';
                             } 
-                            echo wp_kses_post($p2pchaypay); 
+                            echo ($p2pchaypay); 
                             ?>
 
                             <div class="colt qqw tumaz_ppsss"> 

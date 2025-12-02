@@ -995,7 +995,7 @@ function nextToStep3skipped() {
         const dtumamount = digagesData.dtumamount;
 
         const emailFormData = {
-            action: 'digages_send_p2p_confirmation',
+            action: 'digages_send_p2p_confirmation_skip',
             order_id: orderId,
             user_email: userEmail,
             bankName: p2pName || '',

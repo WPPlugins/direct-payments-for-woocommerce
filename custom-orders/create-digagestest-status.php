@@ -24,15 +24,15 @@ function digages_custom_digagestest_add_order_statuses( $order_statuses ) {
 }
 add_filter( 'wc_order_statuses', 'digages_custom_digagestest_add_order_statuses' );
 
-// Add digagestest to the order list filters for bulk actions
-function digages_custom_digagestest_add_bulk_order_status($bulk_actions) {
-    $bulk_actions['mark_digagestest'] = __('Change to digagestest', 'direct-payments-for-woocommerce');
-    return $bulk_actions;
-}
-// This is the hook that WooCommerce currently uses for bulk actions
-add_filter('bulk_actions-woocommerce_page_wc-orders', 'digages_custom_digagestest_add_bulk_order_status');
-// Keep the legacy hook for backward compatibility
-add_filter('bulk_actions-edit-shop_order', 'digages_custom_digagestest_add_bulk_order_status');
+// // Add digagestest to the order list filters for bulk actions
+// function digages_custom_digagestest_add_bulk_order_status($bulk_actions) {
+//     $bulk_actions['mark_digagestest'] = __('Change to digagestest', 'direct-payments-for-woocommerce');
+//     return $bulk_actions;
+// }
+// // This is the hook that WooCommerce currently uses for bulk actions
+// add_filter('bulk_actions-woocommerce_page_wc-orders', 'digages_custom_digagestest_add_bulk_order_status');
+// // Keep the legacy hook for backward compatibility
+// add_filter('bulk_actions-edit-shop_order', 'digages_custom_digagestest_add_bulk_order_status');
 
 
 // Process the bulk action

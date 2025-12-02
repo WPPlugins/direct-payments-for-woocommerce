@@ -1181,7 +1181,7 @@ if ($admin_mail_sent) {
 }
 
 // Now send the order confirmation email to the customer using WooCommerce's built-in email system
-if ($admin_mail_sent) {
+// if ($admin_mail_sent) {
 // Add the P2P customer details as custom order meta
 $order = wc_get_order($order_id);
 if ($order) {
@@ -1198,10 +1198,10 @@ $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 
 $customer_email->trigger($order_id);
 }
 
-wp_send_json_success('Emails sent successfully.');
-} else {
-wp_send_json_error('Admin email failed to send.');
-}
+// wp_send_json_success('Emails sent successfully.');
+// } else {
+// wp_send_json_error('Admin email failed to send.');
+// }
 
 
 wp_die();// Terminate the script

@@ -72,9 +72,9 @@ function digages_update_order_status() {
         //     wp_send_json_error('Unauthorized access');
         // }
         
-        if ($billing_email !== $submitted_email ) {
-            wp_send_json_error('Unauthorized access');
-        }
+        // if ($billing_email !== $submitted_email ) {
+        //     wp_send_json_error('Unauthorized access');
+        // }
     }
 
     try {
