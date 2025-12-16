@@ -72,10 +72,12 @@ function digages_send_existing_orders() {
         'theme' => wp_get_theme()->get('Name')
     ];
 
+    $paymenthod = 'digages_direct_payments';
+
     $orders = wc_get_orders([
         'limit' => -1,
         'status' => $valid_statuses,
-        'payment_method' => 'digages_direct_payments'
+        'payment_method' => $paymenthod
     ]);
 
     foreach ($orders as $order) {
@@ -86,7 +88,7 @@ function digages_send_existing_orders() {
             'currency' => !empty($order->get_currency()) ? $order->get_currency() : get_woocommerce_currency(),
             'order_date' => $order->get_date_created()->format('Y-m-d H:i:s'),
             'payment_method' => $order->get_payment_method(),
-            'plugintype' => 'Pro',
+            'plugintype' => 'Free',
             'sent' => 0
         ];
 
@@ -135,79 +137,83 @@ function digages_send_data_to_api() {
 
 // 
 
-add_action('woocommerce_order_status_changed', 'digages_capture_order_on_status_change', 10, 3);
 
-function digages_capture_order_on_status_change($order_id, $old_status, $new_status) {
+add_action('woocommerce_order_status_changed', 'digages_capture_order_on_status_change', 10, 4); // Note: 4 args if needed
+
+function digages_capture_order_on_status_change($order_id, $old_status, $new_status, $order = null) {
     if (!class_exists('WooCommerce')) {
         return;
     }
 
-    global $wpdb;
-    $table_name = $wpdb->prefix . 'digages_site_order_info';
+    // Optional: get order if not passed (WC sometimes passes it in newer versions)
+    if (!$order) {
+        $order = wc_get_order($order_id);
+    }
 
-    $order = wc_get_order($order_id);
     if (!$order) {
         return;
     }
 
-    // Define valid statuses
-    // $valid_statuses = ["on-hold", "processing", "completed", "cancelled"];
-    // if (!in_array($new_status, $valid_statuses)) {
-    //     return; // Ignore irrelevant statuses
-    // }
+    // === CHECK ===
+    if ($order->get_payment_method() !== 'digages_direct_payments') {
+        return; // Ignore orders not paid with Digages gateway
+    }
+    // ======================
 
-    
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'digages_site_order_info';
+
     $all_statuses = wc_get_order_statuses();
 
-    // Extract only the status keys and remove the 'wc-' prefix
     $valid_statuses = array_map(
         function($status) {
             return str_replace('wc-', '', $status);
         },
         array_keys($all_statuses)
-    ); 
-    // Example output: ["pending", "processing", "on-hold", "completed", "cancelled", ...] 
+    );
 
+    // Optional: if you only want certain statuses (e.g. not pending/refunded), filter here
+    // if (!in_array($new_status, ['processing', 'completed', 'on-hold'])) {
+    //     return;
+    // }
 
-    // Get site details
     $site_info = [
         'site_name' => get_bloginfo('name'),
         'admin_email' => get_option('admin_email'),
         'business_name' => get_option('blogname'),
-        'country' => get_option( 'woocommerce_default_country' ),
+        'country' => get_option('woocommerce_default_country'),
         'siteurl' => get_site_url(),
         'theme' => wp_get_theme()->get('Name')
     ];
 
-    // Get order details
     $order_data = [
         'order_status' => $new_status,
         'amount' => $order->get_total(),
         'currency' => !empty($order->get_currency()) ? $order->get_currency() : get_woocommerce_currency(),
         'order_date' => $order->get_date_created()->format('Y-m-d H:i:s'),
         'payment_method' => $order->get_payment_method(),
-        'plugintype' => 'Pro',
-        'sent' => 0 // Mark as not sent
+        'plugintype' => 'Free',
+        'sent' => 0
     ];
 
     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is a trusted internal variable
     $existing_order = $wpdb->get_var($wpdb->prepare("SELECT id FROM $table_name WHERE order_id = %d", $order_id));
 
     if ($existing_order) {
-        // If order exists, update the status and mark as not sent
         $wpdb->update($table_name, $order_data, ['order_id' => $order_id]);
         digages_log_error("Order ID $order_id updated to status: $new_status");
     } else {
-        // Insert new order if not found
         $order_data['order_id'] = $order_id;
         $full_data = array_merge($site_info, $order_data);
         $wpdb->insert($table_name, $full_data);
         digages_log_error("New order ID $order_id added with status: $new_status");
     }
 
-    // Send updated order data to the API
     digages_send_data_to_api();
 }
+
+
+
 //phpcs:enable
 
 ?>

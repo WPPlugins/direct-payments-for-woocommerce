@@ -19,11 +19,11 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              🧪 v2.3.5 is live with improved Test Orders + <span style="color:#1BA27A;">Biggest Deal of the Year</span>
+              🧪 v2.3.6 is live with improved Test Orders + <span style="color:#1BA27A;">Biggest Deal of the Year</span>
             </div> 
             
             <div>
-                Direct Payments for WooCommerce v2.3.5 brings improved test orders for a cleaner workflow. <br/>
+                Direct Payments for WooCommerce v2.3.6 brings improved test orders for a cleaner workflow. <br/>
                 🔥 Black Friday: Get <span style="color:#1BA27A;"><b>60% OFF</b></span> Lifetime Access today. Pay once and <b>unlock PRO forever.</b>  
             </div>
             

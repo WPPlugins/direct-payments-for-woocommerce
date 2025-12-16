@@ -15,7 +15,7 @@ function digages_optional_proof_notice_optional_proof() {
     else
           {
     // Include the template to display the notice
-    include(plugin_dir_path(__FILE__) . 'templates/optional-proof.php');
+    //include(plugin_dir_path(__FILE__) . 'templates/optional-proof.php');
 
         }
 
