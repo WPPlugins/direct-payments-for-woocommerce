@@ -41,6 +41,10 @@ function digages_direct_payments_page_content() {
             echo '<h2>' . esc_html__('Help Center', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for About
             break; 
+        case 'workflow':
+            echo '<h2>' . esc_html__('Workflow', 'direct-payments-for-woocommerce') . '</h2>';
+            // Include specific content or settings for About
+            break;
         default: 
             // Include default content or settings for General 
             break;
@@ -82,6 +86,12 @@ function digages_messages_page_callback() {
     digages_direct_payments_page_content();
     include_once(plugin_dir_path(__FILE__) . '../settings/pages/currencies/currencies.php');
 }
+
+function digages_workflow_page_callback() {
+    digages_direct_payments_page_content();
+    include_once(plugin_dir_path(__FILE__) . '../settings/pages/workflow.php');
+}
+
 
 
 ?>

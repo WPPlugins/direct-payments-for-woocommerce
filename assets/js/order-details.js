@@ -54,15 +54,18 @@ jQuery(document).ready(function($) {
     // Function to get status class
 // Function to get status class and icon
 function getStatusClassAndIcon(status) {
-    let testimg = '<img src="' + orderDetailsAjax.testimg + '" width="14px" />';
+    let testimg = '<img src="' + orderDetailsAjax.testimg + '" width="14px" height="14px" />';
+    let abandonedimg = '<img src="' + orderDetailsAjax.abandonedimg + '" width="14px" height="14px" />';
     const statusIcons = {
         'pending': '<i class="bi bi-clock-fill pendingicn"></i>',
         'processing': '<i class="bi bi-clock-fill complticn"></i>',
         'confirmed': '<i class="bi bi-clock-fill complticn"></i>',
         'completed': '<i class="bi bi-check-circle-fill complticn"></i>',
         'cancelled': '<i class="bi bi-x-circle-fill cnclicn"></i>',
+        'failed': '<i class="bi bi-x-circle-fill cnclicn"></i>',
         'on-hold': '<i class="bi bi-clock-fill pendingicn"></i>',
         'test': testimg,
+        'abandoned': abandonedimg,
         'auto-draft': '<i class="bi bi-clock-fill pendingicn"></i>'
     };
 
@@ -72,8 +75,10 @@ function getStatusClassAndIcon(status) {
         'confirmed': 'status-confirmed',
         'completed': 'status-completed',
         'cancelled': 'status-cancelled',
+        'failed': 'status-failed',
         'test': 'status-test',
         'on-hold': 'status-on-hold',
+        'abandoned': 'status-abandoned',
         'auto-draft': 'status-auto-draft'
     };
 

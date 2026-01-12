@@ -1,5 +1,7 @@
 <?php 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+$testimg = plugins_url('../assets/img/test.svg', __FILE__);  
+$abandonedimg = plugins_url('../assets/img/abandoned.svg', __FILE__);  
 ?>
 <div class="tumaz-direct-container">
 <div class="d-sm-none">
@@ -21,19 +23,50 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                 <div class="colt-1t position-relative">  
                                     <span class="position-absolute top-50 start-50 translate-middle"> 
                                         <?php
-                                        if(($order->status) == 'test')
-                                        { ?>
+                                            if(($order->status) == 'test')
+                                            { ?>
+                                            <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?><img src="<?php echo esc_url($testimg) ?>" width="14px" height="14px" />
                                         <?php
-                                    // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-                                    ?> <img src="<?php echo esc_url($testimg) ?>" width="14px" />
-                                    <?php
-                                    // phpcs:enable 
-                                        }
-                                        else
-                                        {
-                                        echo '<i class="bi bi-clock-fill '.esc_attr($order->status).'"></i>';
-                                        }
-                                        ?>  
+                                        // phpcs:enable 
+                                            }
+                                            elseif(($order->status) == 'abandoned')
+                                            { ?>
+                                            <?php
+                                        // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+                                        ?> <img src="<?php echo esc_url($abandonedimg) ?>" width="14px" height="14px" /> 
+                                        <?php
+                                        // phpcs:enable 
+                                            }
+                                            elseif(($order->status) == 'cancelled')
+                                            { 
+                                            echo ' <i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i> ';
+                                            }
+                                            elseif(($order->status) == 'failed')
+                                            { 
+                                            echo ' <i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i> ';
+                                            }
+
+                                            elseif(($order->status) == digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ))
+                                            { 
+                                            echo ' <i class="bi bi-clock-fill '.esc_html($order->status).'"></i> ';
+                                            }
+
+                                            elseif(($order->status) == 'processing')
+                                            { 
+                                            echo ' <i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i> ';
+                                            }
+                                            elseif(($order->status) == 'completed')
+                                            { 
+                                            echo ' <i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i> ';
+                                            } 
+                                            
+                                            else
+                                            {
+                                            echo ' <i class="bi bi-clock-fill pending"></i> ';
+                                            }
+                                            ?> 
                                     </span>
                                 </div>
 

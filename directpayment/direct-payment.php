@@ -16,7 +16,7 @@ include_once(plugin_dir_path(__FILE__) . 'orderpopup.php'); //this line displays
 echo '</form>';
 
 
-include_once(plugin_dir_path(__FILE__) . 'autocancel.php'); //this line displays the order popup modal view
+//include_once(plugin_dir_path(__FILE__) . 'autocancel.php'); //this line displays the order popup modal view
 
 include_once(plugin_dir_path(__FILE__) . 'autotest.php'); //this line displays the order popup modal view
 

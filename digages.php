@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.3.6
+Version: 2.4.0
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -27,6 +27,10 @@ add_action( 'before_woocommerce_init', function() {
         );
     }
 });
+
+
+define( 'DIGAGES_WOODP_PREFIX', 'digages_woodp_' );
+
 
 
 include_once(plugin_dir_path(__FILE__) . 'functions/allcrypto.php'); //this line adds the wordpress enqueue 
@@ -132,7 +136,7 @@ add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_se
 // Hook for plugin activation
 function digages_plugin_on_activation() {
     
-    $current_version = '2.3.6'; // your plugin's current version
+    $current_version = '2.4.0'; // your plugin's current version
     
     $confirmed_payments = array(
     'wc-processing',
@@ -149,7 +153,7 @@ function digages_plugin_on_activation() {
     add_option('digages_plugin_onboarding_redirect', true);
 
     add_option('digages_wdpp_data_usage_second', 'no');
-    add_option('digages_wdpp_optional_lifetime', 'no');
+    add_option('digages_wdpp_optional_ai_auto', 'no'); 
 }
 register_activation_hook(__FILE__, 'digages_plugin_on_activation');
 
@@ -178,16 +182,17 @@ include_once(plugin_dir_path(__FILE__) . 'settings/pages/activate_plugin.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/enqueue.php');
 
 include_once(plugin_dir_path(__FILE__) . 'notice/firstpay.php');
-//include_once(plugin_dir_path(__FILE__) . 'notice/tenpay.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/tenpay.php');
+include_once(plugin_dir_path(__FILE__) . 'notice/hundredpay.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/home.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/interests.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/available.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/addaccountsmain.php');
 
 function digages_woodp_check_install_time_option() {
-    if ( get_option( 'digages_woodp_install_time' ) === false ) {
+    if ( get_option( 'digages_woodp_install_time_new' ) === false ) {
         $current_time = current_time('mysql'); // Get current time in site timezone
-        add_option( 'digages_woodp_install_time', $current_time );
+        add_option( 'digages_woodp_install_time_new', $current_time );
     }
 }
 add_action('admin_init', 'digages_woodp_check_install_time_option');
@@ -216,6 +221,8 @@ include_once(plugin_dir_path(__FILE__) . 'ads/others/help-improve.php');
 add_action('admin_notices', 'digages_optional_proof_notice_optional_proof');
 add_action('admin_init', 'digages_handle_optional_proof_actions_optional_proof');
 include_once(plugin_dir_path(__FILE__) . 'ads/others/optional-proof.php');
+ 
+ 
 
 
 //Currency management AJAX handlers
@@ -317,7 +324,7 @@ add_action('upgrader_process_complete', function($upgrader_object, $options) {
 
 // Alternative method for updates using version checking
 add_action('plugins_loaded', function() {
-    $plugin_version = '2.3.6'; // Set your current plugin version
+    $plugin_version = '2.4.0'; // Set your current plugin version
     $stored_version = get_option('digages_plugin_version', '0.0.0');
     
     if (version_compare($stored_version, $plugin_version, '<')) {
@@ -342,6 +349,74 @@ include_once(plugin_dir_path(__FILE__) . 'functions/dashboard-setup.php'); // se
 include_once(plugin_dir_path(__FILE__) . 'custom-orders/create-test-status.php'); // sets custom page titles for all the admin pages
 
 include_once(plugin_dir_path(__FILE__) . 'custom-orders/create-digagestest-status.php'); // sets custom page titles for all the admin pages
+
+include_once(plugin_dir_path(__FILE__) . 'custom-orders/create-abandoned-status.php'); // sets custom page titles for all the admin pages
+
+
+
+include_once(plugin_dir_path(__FILE__) . 'functions/workflow.php'); // sets custom page titles for all the admin pages
+add_action( 'admin_init', 'digages_woodp_handle_form_submission' );
+include_once(plugin_dir_path(__FILE__) . 'functions/workflowhelper.php'); // sets custom page titles for all the admin pages
+
+
+/**
+ * Add a monthly cron interval
+ */
+add_filter( 'cron_schedules', function ( $schedules ) {
+    if ( ! isset( $schedules['monthly'] ) ) {
+        $schedules['monthly'] = array(
+            'interval' => 30 * DAY_IN_SECONDS,
+            'display'  => __( 'Once Monthly' ),
+        );
+    }
+    return $schedules;
+});
+
+/**
+ * Schedule event on plugin activation
+ */
+register_activation_hook( __FILE__, function () {
+
+    if ( ! wp_next_scheduled( 'digages_reset_ai_auto_option' ) ) {
+
+        // Get timestamp for the next 28th at 00:00
+        $now = current_time( 'timestamp' );
+        $year  = date( 'Y', $now );
+        $month = date( 'm', $now );
+
+        $scheduled_time = strtotime( "$year-$month-28 00:00:00" );
+
+        // If the 28th has already passed this month, schedule for next month
+        if ( $scheduled_time <= $now ) {
+            $scheduled_time = strtotime( '+1 month', $scheduled_time );
+        }
+
+        wp_schedule_event(
+            $scheduled_time,
+            'monthly',
+            'digages_reset_ai_auto_option'
+        );
+    }
+});
+
+/**
+ * Clear scheduled event on deactivation
+ */
+register_deactivation_hook( __FILE__, function () {
+    wp_clear_scheduled_hook( 'digages_reset_ai_auto_option' );
+});
+
+/**
+ * Hook the function to the scheduled event
+ */
+add_action( 'digages_reset_ai_auto_option', 'digages_reset_ai_auto_option_function' );
+
+/**
+ * Function to reset the option
+ */
+function digages_reset_ai_auto_option_function() {
+    update_option( 'digages_wdpp_optional_ai_auto', 'no' );
+}
 
 
 ob_end_clean(); // Clean (erase) the output buffer and turn off output buffering

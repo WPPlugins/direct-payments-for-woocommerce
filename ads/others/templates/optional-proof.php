@@ -19,18 +19,17 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
         <div class="digages-notice-container-item1">
 
             <div class="digages-notice-container-item1-txt">
-              🧪 v2.3.6 is live with improved Test Orders + <span style="color:#1BA27A;">Biggest Deal of the Year</span>
+              💡 v2.4 Update: AI Auto-confirmation + Custom Payment Workflow
             </div> 
             
             <div>
-                Direct Payments for WooCommerce v2.3.6 brings improved test orders for a cleaner workflow. <br/>
-                🔥 Black Friday: Get <span style="color:#1BA27A;"><b>60% OFF</b></span> Lifetime Access today. Pay once and <b>unlock PRO forever.</b>  
+                Automatic payment confirmation with <b>WadSow AI</b> is now available to help reduce manual checks, along with a new Workflow page to configure order statuses and abandoned payments. Read the <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c9iep07" target="_blank">full blog announcement.</a> 
             </div>
             
             <div class="digages-notice-container-item1-btn">
                 
                 <div class="">
-                    <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=c71ivr3" target="_blank">
+                    <a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments" target="_blank">
                     <button class="btn1">
                     <!-- <div> -->
                     <?php
@@ -44,7 +43,7 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                     ?>
                     <!-- </div> -->
                     <div>
-                    Claim Discount Now
+                    Enable AI Confirmation
                     </div>
                     </button></a>
                     </div>
@@ -56,12 +55,12 @@ $action_param = ['digages_optional_proof_action' => 'yes'];
                         add_query_arg(
                             $action_param,
                             add_query_arg([
-                                'page' => 'digages-direct-payments',
+                                'page' => 'direct-payments-workflow',
                                 '_wpnonce' => $nonce,
                             ], admin_url('admin.php'))
                         )
                     ); ?>">
-                        <button type="button" class="btn2">Dashboard</button>
+                        <button type="button" class="btn2">Configure Workflow</button>
                     </a>
                 </div> 
 

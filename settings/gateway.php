@@ -120,6 +120,14 @@ function digages_direct_payments_gateway_init() {
                     </div>',
                         'class' => 'tumaz-payment-method-field payment-method-checkbox'
                     ), 
+                'enable_ai_auto_confirmation' => array(
+                    'title' => '<div class="digages-woodp-general-ai"><div>AI Auto-confirmation</div><div class="digages-woodp-general-ai-text">New</div></div>',
+                    'type' => 'checkbox',
+                    'label' => 'Enable AI-Powered Payment Confirmation',
+                    'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to automatically verify incoming payments and confirm orders using WadSow AI, reducing manual checks and speeding up fulfillment.',
+                        'default' => 'no', 
+                        'disabled' => true,
+                ), 
                 'enable_email_notifications' => array(
                     'title' => 'Email Notifications',
                     'type' => 'checkbox',
@@ -145,7 +153,7 @@ function digages_direct_payments_gateway_init() {
                         'type' => 'checkbox',
                         'label' => 'Enable payment confirmations via Telegram',
                         'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to enable email payment confirmation via Telegram.',
-                        'default' => 'yes', 
+                        'default' => 'no', 
                         'disabled' => true, 
                     ),
                 'telegram_chatid' => array( 
@@ -170,14 +178,6 @@ function digages_direct_payments_gateway_init() {
                         'default' => '#222222',
                         'class' => 'accent-color-readonly', // Custom class
                     ),
-
-                'auto_cancel_pending' => array(
-                    'title' => 'Auto-cancel pending payments',
-                    'type' => 'text',
-                    'placeholder' => 'N/A',
-                    'description' => 'Enter the number of days after which pending payments should be auto-canceled.',
-                    'default' => '0',
-                ),
                 
             ); 
             

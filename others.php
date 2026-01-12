@@ -24,7 +24,7 @@ function digages_update_order_status() {
         wp_send_json_error('Order not found');
     }
      
-    $pending_payments = get_option('digages_woodp_pending_payments', 'on-hold');    
+    $pending_payments = digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ); //get_option('digages_woodp_pending_payments', 'on-hold');    
     $billing_email = $order->get_billing_email();
     $test_order_emails = get_option('digages_woodp_test_order_emails', '');  
         $test_order_delay = get_option('digages_woodp_test_order_delay', '0');
@@ -106,7 +106,7 @@ function digages_upload_screenshot_and_update_order() {
         // Sanitize the input data
         $order_id = intval($_POST['order_id']);
         $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
-        $Ord_status = get_option('digages_woodp_pending_payments', 'on-hold');   // "on-hold"
+        $Ord_status = digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ); //get_option('digages_woodp_pending_payments', 'on-hold');   // "on-hold"
 
         // Load the WooCommerce order
         $order = wc_get_order($order_id);
@@ -240,7 +240,7 @@ function digages_upload_screenshot_and_update_order_skip() {
         $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
 
         
-    $pending_payments = get_option('digages_woodp_pending_payments', 'on-hold');    
+    $pending_payments = digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ); //get_option('digages_woodp_pending_payments', 'on-hold');    
     $billing_email = $order->get_billing_email();
     $test_order_emails = get_option('digages_woodp_test_order_emails', '');  
 

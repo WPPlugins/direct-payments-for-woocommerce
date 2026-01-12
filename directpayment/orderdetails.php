@@ -12,8 +12,10 @@ function digages_confirm_order_function() {
     }
 
     $order = wc_get_order($order_id);
+    $confstatus = digages_woodp_get_option( 'payment_confirmed', 'wc-processing' );  
+    
     if ($order instanceof WC_Order) {
-        $order->update_status('processing', 'Order confirmed via admin.');
+        $order->update_status($confstatus, 'Order confirmed via admin.');
         wp_send_json_success('Order confirmed.');
     } else {
         wp_send_json_error('Invalid order.');
@@ -33,8 +35,10 @@ function digages_cancel_order_function() {
     }
 
     $order = wc_get_order($order_id);
+    $canlstatus = digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' );  
+    
     if ($order instanceof WC_Order) {
-        $order->update_status('cancelled', 'Order canceled via admin.');
+        $order->update_status($canlstatus, 'Order canceled via admin.');
         wp_send_json_success('Order canceled.');
     } else {
         wp_send_json_error('Invalid order.');
@@ -122,9 +126,10 @@ foreach ($parts as $part) {
 
     // Get the original status
     $original_status = $order->get_status();
+    $confstatus = digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ); 
     
     // Check if the order status is 'processing'
-    if ($original_status === 'processing') {
+    if ($original_status === $confstatus) {
         $status_text = 'confirmed';
     } else {
         $status_text = $original_status; // Keep the original status for other cases

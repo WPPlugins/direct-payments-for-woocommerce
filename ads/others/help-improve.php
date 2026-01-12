@@ -4,8 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 function digages_data_usage_notice_help_improve() {
     $data_usage = get_option('digages_wdpp_data_usage');
     $data_usage_second = get_option('digages_wdpp_data_usage_second');
-    $optional_proof = get_option('digages_wdpp_optional_lifetime'); 
-    $current_version = '2.3.6'; // your plugin's current version
+    $optional_proof = get_option('digages_wdpp_optional_ai_auto'); 
+    $current_version = '2.4.0'; // plugin's current version
     $saved_version = get_option('digages_woodp_option_plugin_version');
 
     // Never include if data_usage is 'yes'

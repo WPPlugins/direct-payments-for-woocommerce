@@ -6,7 +6,7 @@ function digages_optional_proof_notice_optional_proof() {
        $current_version = '2.1.4'; // your plugin's current version
     $saved_version = get_option('digages_woodp_option_plugin_version');
 
-    if (get_option('digages_wdpp_optional_lifetime') === 'yes') { 
+    if (get_option('digages_wdpp_optional_ai_auto') === 'yes') { 
         return;
     }
     elseif ($saved_version <= $current_version) {
@@ -15,7 +15,7 @@ function digages_optional_proof_notice_optional_proof() {
     else
           {
     // Include the template to display the notice
-    //include(plugin_dir_path(__FILE__) . 'templates/optional-proof.php');
+    include(plugin_dir_path(__FILE__) . 'templates/optional-proof.php');
 
         }
 
@@ -41,7 +41,7 @@ function digages_handle_optional_proof_actions_optional_proof() {
 
         // Perform your logic
         if ($action === 'yes') {
-            update_option('digages_wdpp_optional_lifetime', 'yes');
+            update_option('digages_wdpp_optional_ai_auto', 'yes');
         }
 
         // Redirect to clean up URL

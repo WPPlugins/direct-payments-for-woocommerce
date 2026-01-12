@@ -16,7 +16,7 @@ if ( ! function_exists( 'wc_get_orders' ) ) {
 }
 
 // Get the installation time from options
-$install_time = get_option( 'digages_woodp_install_time');
+$install_time = get_option( 'digages_woodp_install_time_new');
 
 // Convert to timestamp for comparison
 $install_timestamp = strtotime( $install_time );
@@ -57,39 +57,25 @@ if ($count == 1) {
 <div class="digages-notice-container-item1">
 
 <div class="digages-notice-container-item1-txt">
-🎉🎉 Congrats on your 1st Payment! Here’s What to Do Next
+🎉 Congrats! New payment received
 </div>
 <div class="">
-You can now confirm or cancel the payment directly from your dashboard. Need help? Check out our 
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzu49" target="_blank">step-by-step guide</a> 
-for detailed instructions.
+You just received your first payment with the new update. Enable AI powered payment confirmation to automatically verify payments and save time on manual checks.
 </div>
 
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="admin.php?page=digages-direct-payments"><button type="button" class="btn1">Manage Payments</button></a>
+<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments" target="_blank"><button type="button" class="btn1">Enable AI Confirmation</button></a>
 </div>
 <div class="">
-<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-<button type="button" class="btn2">
+<a href="./admin.php?page=digages-direct-payments" target="_blank">
+<button type="button" class="btn2"> 
 <div>
-<?php
-// phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-?> 
-<img src="<?php echo esc_url($crown) ?>" />
-<?php
-// phpcs:enable
-?>
-</div>
-<div>
-Buy PRO
+Manage Payments
 </div>
 </button></a>
-</div>
-<div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button type="button" class="btn2">Leave a Review</button></a>
-</div>
+</div> 
 <div class="digages-notice-container-item1-btn-dismiss">
 <a href="#" class="digages-dismiss-notice-firstpay">
 <div>

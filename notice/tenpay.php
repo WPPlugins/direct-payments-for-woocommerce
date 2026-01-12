@@ -18,7 +18,7 @@ if ( ! function_exists( 'wc_get_orders' ) ) {
 }
 
 // Get the installation time from options
-$install_time = get_option( 'digages_woodp_install_time' );
+$install_time = get_option( 'digages_woodp_install_time_new' );
 
 // Convert to timestamp for comparison
 $install_timestamp = strtotime( $install_time );
@@ -60,28 +60,28 @@ $count = count( $orders );
 <div class="digages-notice-container-item1">
 
 <div class="digages-notice-container-item1-txt">
-🎉🎉 Congrats on your 10th Payment! Leave a Review & Claim $10 Off
+🎉 Congrats! New payment received
 </div>
 <div class="">
-Cheers to your 10th payment! 🎉 Leave a review to earn $10 off any of our PRO plan. 
-Need help? See 
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chcfc87" target="_blank">the guide</a>
- or 
- <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb1" target="_blank">contact support</a> 
- for assistance.
-
+You just received your 10th payment with the new update. Enable AI powered payment confirmation to automatically verify payments and save time on manual checks.
 </div>
+
 
 <div class="digages-notice-container-item1-btn">
 
 <div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chcfc87" target="_blank"><button type="button" class="btn1">Get $10 Coupon</button></a>
+<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments" target="_blank"><button type="button" class="btn1">Enable AI Confirmation</button></a>
 </div>
 <div class="">
-<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><button type="button" class="btn2">Leave a Review</button></a>
+<a href="./admin.php?page=digages-direct-payments" target="_blank">
+<button type="button" class="btn2"> 
+<div>
+Manage Payments
 </div>
+</button></a>
+</div> 
 <div class="digages-notice-container-item1-btn-dismiss">
-<a href="#" class="digages-dismiss-notice-tenpay">
+<a href="#" class="digages-dismiss-notice-firstpay">
 <div>
 <?php
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
@@ -99,6 +99,7 @@ Dismiss
 
 </div>
 </div>
+
 
 
 <div class="digages-notice-container-item2">

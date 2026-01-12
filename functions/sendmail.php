@@ -37,14 +37,16 @@ public function process_order_status_update() {
         }
 
         $order = wc_get_order( $order_id );
+        $confstatus = digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ); 
+        $canlstatus = digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' );  
 
         if ( $order ) {
             if ( $order_action === 'confirm' ) {
-                $order->update_status( 'processing', 'Order completed via URL.' );
+                $order->update_status( $confstatus, 'Order completed via URL.' );
                 wp_safe_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
                 exit;
             } elseif ( $order_action === 'cancel' ) {
-                $order->update_status( 'cancelled', 'Order cancelled via URL.' );
+                $order->update_status( $canlstatus, 'Order cancelled via URL.' );
                 wp_safe_redirect( home_url( '/wp-admin/admin.php?page=digages-direct-payments' ) );
                 exit;
             }

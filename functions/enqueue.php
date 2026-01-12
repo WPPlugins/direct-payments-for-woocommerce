@@ -10,12 +10,14 @@ function digages_enqueue_admin_scripts() {
     // Enqueue order-details script
     
     $testimg = plugins_url('../assets/img/test.svg', __FILE__);  
+    $abandonedimg = plugins_url('../assets/img/abandoned.svg', __FILE__);  
 
     wp_enqueue_script('order-details-js', plugin_dir_url(__FILE__) . '../assets/js/order-details.js', array('jquery'), '2.3.1', true);
     wp_localize_script('order-details-js', 'orderDetailsAjax', array(
         'ajax_url' => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('get_order_details_nonce'),
         'testimg' => $testimg,
+        'abandonedimg' => $abandonedimg,
     ));
 
      

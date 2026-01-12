@@ -1,5 +1,9 @@
 == Direct Payments for Woocommerce Changelog ==
 
+2026-01-08 - version 2.4.0
+* Added: Workflow settings tab.
+* Added: WadSow AI option to general settings.
+
 2025-12-16 - version 2.3.6
 * Improved: Minor update.
 

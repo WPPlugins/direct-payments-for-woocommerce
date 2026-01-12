@@ -1,6 +1,7 @@
 <?php 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 $testimg = plugins_url('../assets/img/test.svg', __FILE__);  
+$abandonedimg = plugins_url('../assets/img/abandoned.svg', __FILE__);  
 $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);  
 ?>
 <div class="tumaz-direct-container">
@@ -12,9 +13,9 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
 	<tr>
 		<td style="padding: 16px 18px !important;"  >
 		<input type="checkbox" id="select-all" /></td> 
-          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Payment Method</th>
-          <td style="padding: 16px 18px !important;"  scope="colt"></th>
+          <td style="padding: 16px 18px !important; width: 10px !important"  scope="colt"></th>
+          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Amount</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Order</th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
@@ -29,6 +30,10 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
         ?>
                  <tr>
               <th style="padding: 16px 18px !important;"><input type="checkbox" name="post[]" value="<?php echo esc_attr( $order->get_id() ); ?>"></th> 
+
+              <td style="padding: 16px 18px !important;" ><?php echo esc_html(ucwords(str_replace('wc-', '', $order->payment_method_title))); ?></td>
+              <td style="padding: 16px 18px !important;" data-bs-toggle="digages_popup" data-bs-target="#orderDetailsModal" data-customer="<?php echo esc_attr($customer_name); ?>" class="view-order tumaz_hand_pointer" data-order-id="<?php echo esc_attr($order->get_id()); ?>" ><span>
+              <span class="dashicons dashicons-visibility mtwovicn"></span></span></td>
               
               <td style="padding: 16px 18px !important;">   
                 <?php
@@ -36,19 +41,56 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
                 { ?>
                 <?php
               // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-            ?> <img src="<?php echo esc_url($testimg) ?>" width="14px" />
+            ?> 
+            <div class="<?php echo esc_html($order->status); ?>bg"> 
+              <div style="margin-top: 2px;"><img src="<?php echo esc_url($testimg) ?>" width="12px" height="12px" /></div>
+              <div><?php echo esc_html($order->status); ?></div>
+            </div>  
             <?php
              // phpcs:enable 
                 }
+                elseif(($order->status) == 'abandoned')
+                { ?>
+                <?php
+              // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+            ?> 
+            <div class="<?php echo esc_html($order->status); ?>bg"> 
+              <div style="margin-top: 2px;"><img src="<?php echo esc_url($abandonedimg) ?>" width="12px" height="12px" /></div>
+              <div><?php echo esc_html($order->status); ?></div>
+            </div> 
+            <?php
+             // phpcs:enable 
+                }
+                elseif(($order->status) == 'cancelled')
+                { 
+                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                }
+                elseif(($order->status) == 'failed')
+                { 
+                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                }
+
+                elseif(($order->status) == digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ))
+                { 
+                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-clock-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                }
+
+                elseif(($order->status) == 'processing')
+                { 
+                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                }
+                elseif(($order->status) == 'completed')
+                { 
+                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                } 
+                
                 else
                 {
-                echo '<i class="bi bi-clock-fill '.esc_html($order->status).'"></i>';
+                echo '<div class="pendingbg"><div><i class="bi bi-clock-fill pending"></i></div><div>Pending</div></div>';
                 }
                 ?> 
                 </td> 
-              <td style="padding: 16px 18px !important;" ><?php echo esc_html(ucwords(str_replace('wc-', '', $order->payment_method_title))); ?></td>
-              <td style="padding: 16px 18px !important;" data-bs-toggle="digages_popup" data-bs-target="#orderDetailsModal" data-customer="<?php echo esc_attr($customer_name); ?>" class="view-order tumaz_hand_pointer" data-order-id="<?php echo esc_attr($order->get_id()); ?>" ><span>
-              <span class="dashicons dashicons-visibility mtwovicn"></span></span></td>
+
               <td style="padding: 16px 18px !important;" >
                 <?php echo wp_kses_post( wc_price( $order->get_total() ) ); ?>
                 
@@ -96,9 +138,9 @@ if ($date_created) {
 	<tr>
 		<td style="padding: 16px 18px !important;" >
 		<input type="checkbox" id="select-all" /></td>  
-          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Payment Method</th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
+          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Amount</th>
           <td style="padding: 16px 18px !important;"  scope="colt">Order</th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
