@@ -65,10 +65,12 @@ function digages_get_order_details_callback() {
     // Fetch order data
 // Fetch order data
 $order = wc_get_order($order_id);
-if ($order instanceof WC_Order) {
+if ($order instanceof WC_Order) { 
+    
     // Get screenshot file URL from the order meta
-    $screenshot_file = get_post_meta($order_id, '_screenshot_file', true);
-    $screenshot_url = $screenshot_file ? esc_url($screenshot_file) : ''; // Ensure the URL is valid
+    $screenshot_file1 = $order->get_meta('_screenshot_file'); 
+    $screenshot_file2 = get_post_meta($order_id, '_screenshot_file', true);
+    $screenshot_url = $screenshot_file1 ? esc_url($screenshot_file1) : ($screenshot_file2 ? esc_url($screenshot_file2) : ''); // Ensure the URL is valid
 
     
     $paydata = get_post_meta($order_id, '_digages_paymentdetails', true);

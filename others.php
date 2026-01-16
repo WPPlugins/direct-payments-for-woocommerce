@@ -96,132 +96,130 @@ add_action('wp_ajax_nopriv_digages_upload_screenshot', 'digages_upload_screensho
 
 function digages_upload_screenshot_and_update_order() {
     // Check if the required POST parameters are set
-    if (isset($_POST['order_id']) && isset($_POST['payment_method_title'])) {    
-            
-        check_ajax_referer('digages_send_p2p_confirmation', 'nonce');     
-        // The uploaded file
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $uploaded_file = $_FILES['screenshot'] ?? null;
-        
-        // Sanitize the input data
-        $order_id = intval($_POST['order_id']);
-        $payment_method_title = isset($_POST['payment_method_title']) ? sanitize_text_field(wp_unslash($_POST['payment_method_title'])) : ''; 
-        $Ord_status = digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ); //get_option('digages_woodp_pending_payments', 'on-hold');   // "on-hold"
-
-        // Load the WooCommerce order
-        $order = wc_get_order($order_id);
-
-        
-    // CRITICAL: Verify the current user owns this order
-    $current_user_id = get_current_user_id();
+    if (!isset($_POST['order_id']) || !isset($_POST['payment_method_title'])) {
+        wp_send_json_error('Missing order ID or payment method title');
+        return;
+    }
     
-    // // For logged-in users
-    // if ($current_user_id > 0) {
-    //     if ($order->get_customer_id() != $current_user_id) {
-    //         wp_send_json_error('Unauthorized access');
-    //     }
-    // } 
-
-        if ($order) {
-            // Check if the status is valid before setting it
-            if (!empty($Ord_status)) {
-                if (in_array('wc-' . $Ord_status, array_keys(wc_get_order_statuses()))) {
-                    if ($order->get_status() !== $Ord_status) {
-                        $order->set_status($Ord_status);
-                    }
-                }
+    check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
+    
+    // Sanitize the input data
+    $order_id = intval($_POST['order_id']);
+    $payment_method_title = sanitize_text_field(wp_unslash($_POST['payment_method_title']));
+    $Ord_status = digages_woodp_get_option('payment_sent', 'wc-on-hold');
+    
+    // Load the WooCommerce order
+    $order = wc_get_order($order_id);
+    
+    if (!$order) {
+        wp_send_json_error('Order not found');
+        return;
+    }
+    
+    // Check if the status is valid before setting it
+    if (!empty($Ord_status)) {
+        $valid_statuses = array_keys(wc_get_order_statuses());
+        $status_with_prefix = 'wc-' . $Ord_status;
+        
+        if (in_array($status_with_prefix, $valid_statuses)) {
+            if ($order->get_status() !== $Ord_status) {
+                $order->set_status($Ord_status);
             }
-
-            // Update the payment method title
-            $order->set_payment_method_title($payment_method_title);
-
-            // Handle the file upload
-if ($uploaded_file) {
+        }
+    }
+    
+    // Update the payment method title
+    $order->set_payment_method_title($payment_method_title);
+    
+    // Handle the file upload
+    $uploaded_file = isset($_FILES['screenshot']) ? $_FILES['screenshot'] : null;
+    
+    if (!$uploaded_file || !isset($uploaded_file['name']) || empty($uploaded_file['name'])) {
+        wp_send_json_error('No file uploaded or an error occurred.');
+        return;
+    }
+    
     // Sanitize the file name
     $file_name = sanitize_file_name($uploaded_file['name']);
     $uploaded_file['name'] = $file_name;
-
+    
     // Allowed file types
     $allowed_file_types = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
-
+    
     // Validate the file type
-    $file_type = wp_check_filetype($file_name); 
-
-    if (in_array($file_type['ext'], $allowed_file_types)) {
-        // Upload the file to the WordPress uploads directory
-        require_once(ABSPATH . 'wp-admin/includes/file.php');
-        require_once(ABSPATH . 'wp-admin/includes/image.php');
-        require_once(ABSPATH . 'wp-admin/includes/media.php');
-        
-        $uploaded = wp_handle_upload($uploaded_file, ['test_form' => false]);
-
-        if (!isset($uploaded['error']) && isset($uploaded['url'])) {
-            // File was uploaded successfully, now add it to the Media Library
-            $file_path = $uploaded['file'];
-            $file_url = $uploaded['url'];
-            
-            // Prepare attachment data
-            $wp_filetype = wp_check_filetype(basename($file_path), null);
-            $attachment = array(
-                'guid' => $file_url,
-                'post_mime_type' => $wp_filetype['type'],
-                'post_title' => sanitize_file_name(basename($file_path)),
-                'post_content' => '',
-                'post_status' => 'inherit',
-            );
-            
-            // Insert the attachment into the database
-            $attachment_id = wp_insert_attachment($attachment, $file_path, $order_id);
-            
-            // Generate and update attachment metadata
-            if (!is_wp_error($attachment_id)) {
-                $attachment_metadata = wp_generate_attachment_metadata($attachment_id, $file_path);
-                wp_update_attachment_metadata($attachment_id, $attachment_metadata);
-                
-                // Check if metadata exists for '_screenshot_file'
-                if (metadata_exists('post', $order_id, '_screenshot_file')) {
-                    // Update existing metadata
-                    update_post_meta($order_id, '_screenshot_file', $file_url);
-                } else {
-                    // Add new metadata
-                    add_post_meta($order_id, '_screenshot_file', $file_url, true); // 'true' ensures it's unique
-                }
-            }
-        } else {
-            // File upload failed
-            wp_send_json_error('File upload failed: ' . $uploaded['error']);
-        }
-    } else {
-        // Invalid file type
-        wp_send_json_error('Invalid file type. Please upload a valid file (jpg, jpeg, png, gif, pdf).');
+    $file_type = wp_check_filetype($file_name);
+    
+    if (!in_array($file_type['ext'], $allowed_file_types)) {
+        wp_send_json_error('Invalid file type. Please upload a valid file (jpg, jpeg, png, webp, pdf).');
+        return;
     }
-} else {
-    wp_send_json_error('No file uploaded or an error occurred.');
-}
-
-            // Save the updated order
-            $order->save();
-
-            // Prepare the response with a redirect URL
-            $order_key = $order->get_order_key();
-            $checkout_url = wc_get_page_permalink('checkout');
-            $redirect_url = $checkout_url . '/order-received/' . $order_id . '/?key=' . $order_key;
-
-            // Send a success response with the redirect URL
-            wp_send_json_success(array(
-                'redirect' => $redirect_url
-            ));
-        } else {
-            // Order not found
-            wp_send_json_error('Order not found');
-        }
-    } else {
-        // Missing required parameters
-        wp_send_json_error('Missing order ID or payment method title');
+    
+    // Upload the file to the WordPress uploads directory
+    require_once(ABSPATH . 'wp-admin/includes/file.php');
+    require_once(ABSPATH . 'wp-admin/includes/image.php');
+    require_once(ABSPATH . 'wp-admin/includes/media.php');
+    
+    $uploaded = wp_handle_upload($uploaded_file, ['test_form' => false]);
+    
+    if (isset($uploaded['error'])) {
+        wp_send_json_error('File upload failed: ' . $uploaded['error']);
+        return;
     }
+    
+    if (!isset($uploaded['url']) || !isset($uploaded['file'])) {
+        wp_send_json_error('File upload failed: Missing file data');
+        return;
+    }
+    
+    // File was uploaded successfully
+    $file_path = $uploaded['file'];
+    $file_url = $uploaded['url'];
+    
+    // Prepare attachment data
+    $wp_filetype = wp_check_filetype(basename($file_path), null);
+    $attachment = array(
+        'guid'           => $file_url,
+        'post_mime_type' => $wp_filetype['type'],
+        'post_title'     => sanitize_file_name(basename($file_path)),
+        'post_content'   => '',
+        'post_status'    => 'inherit',
+    );
+    
+    // Insert the attachment into the database
+    $attachment_id = wp_insert_attachment($attachment, $file_path, $order_id);
+    
+    if (is_wp_error($attachment_id)) {
+        wp_send_json_error('Failed to create attachment: ' . $attachment_id->get_error_message());
+        return;
+    }
+    
+    // Generate and update attachment metadata
+    $attachment_metadata = wp_generate_attachment_metadata($attachment_id, $file_path);
+    wp_update_attachment_metadata($attachment_id, $attachment_metadata);
+    
+    // CRITICAL: Save meta data using BOTH methods for maximum compatibility
+    // Method 1: WooCommerce CRUD (preferred)
+    $order->update_meta_data('_screenshot_file', $file_url);
+    $order->update_meta_data('_screenshot_attachment_id', $attachment_id);
+    $order->save();
+    
+    // Method 2: Direct database write (fallback for servers with caching issues)
+    update_post_meta($order_id, '_screenshot_file', $file_url);
+    update_post_meta($order_id, '_screenshot_attachment_id', $attachment_id);
+    
+    // Prepare the response with a redirect URL
+    $order_key = $order->get_order_key();
+    $checkout_url = wc_get_page_permalink('checkout');
+    $redirect_url = $checkout_url . '/order-received/' . $order_id . '/?key=' . $order_key;
+    
+    // Send a success response with the redirect URL
+    wp_send_json_success(array(
+        'redirect' => $redirect_url
+    ));
 }
-
 //Do action when screenshot is skipped
+
+
 
 
 // Hook to handle the AJAX requests for both logged-in and non-logged-in users

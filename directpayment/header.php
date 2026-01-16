@@ -22,7 +22,7 @@ $arrowupimg = plugins_url('../assets/img/arrowup.svg', __FILE__);
         <div>
             <?php
 
-            echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  '.wp_kses_post($current_pagef).' >Help Center</a>'; 
+            echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '"  >Help Center</a>'; 
             ?> 
         </div>
         <div>|</div>
