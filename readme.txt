@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
@@ -130,10 +130,13 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 == Changelog ==
 
-= 2.4.1 =
+= 2.4.2 =
 * Improved: Minor update.
 
 = 2.4.1 =
+* Improved: Minor update.
+
+= 2.4.0 =
 * Added: Workflow settings tab.
 * Added: WadSow AI option to general settings.
 
@@ -285,7 +288,7 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 
 == Upgrade Notice ==
-= 2.4.1 =
+= 2.4.2 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.
 
 

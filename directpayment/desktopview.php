@@ -43,7 +43,7 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
               // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
             ?> 
             <div class="<?php echo esc_html($order->status); ?>bg"> 
-              <div style="margin-top: 2px;"><img src="<?php echo esc_url($testimg) ?>" width="12px" height="12px" /></div>
+              <div style="margin-top: 2px;"><img src="<?php echo esc_url($testimg) ?>" width="11px" height="11px" /></div>
               <div><?php echo esc_html($order->status); ?></div>
             </div>  
             <?php
@@ -63,30 +63,30 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
                 }
                 elseif(($order->status) == 'cancelled')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
                 }
                 elseif(($order->status) == 'failed')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
                 }
 
                 elseif(($order->status) == digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ))
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-clock-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
                 }
 
                 elseif(($order->status) == 'processing')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
                 }
                 elseif(($order->status) == 'completed')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div><i class="bi bi-x-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
                 } 
                 
                 else
                 {
-                echo '<div class="pendingbg"><div><i class="bi bi-clock-fill pending"></i></div><div>Pending</div></div>';
+                echo '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>Pending</div></div>';
                 }
                 ?> 
                 </td> 
