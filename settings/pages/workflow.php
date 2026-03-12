@@ -167,7 +167,7 @@ settings_errors( 'digages_woodp_messages' );
                         <div class="digages-woodp-messages-multiform">
                             <input type="number" min="1" name="cleanup_time_value"
                                 value="<?php
-                                if ($auto_cancel_days > 0 && digages_woodp_get_option( 'cleanup_time_value') == '' ) {
+                                if (!empty($auto_cancel_days) && $auto_cancel_days > 0 && digages_woodp_get_option('cleanup_time_value', '') === '') {
                                     echo esc_attr( $auto_cancel_days );
                                 } else { 
                                 echo esc_attr( digages_woodp_get_option( 'cleanup_time_value', '' ) ); 

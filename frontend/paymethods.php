@@ -706,8 +706,11 @@ $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_PO
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
-
  
+// Get the option from the database
+$settings = get_option('woocommerce_digages_direct_payments_settings');
+
+
 
 // Clean duplicates inside HTML
 $p2p_details = preg_replace_callback(
@@ -816,10 +819,14 @@ $scrimglink = $scrimg;
 // Determine the image extension
 $image_extension = pathinfo($scrimg, PATHINFO_EXTENSION);
 
-
 // Send the email to the admin
-$admin_email = get_option('admin_email');// Get the WordPress admin email
+$admin_email_default = get_option('admin_email');// Get the WordPress admin email 
+ 
+$admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default; 
+
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
+
+
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email; 
 
 $admin_message = '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
@@ -856,7 +863,24 @@ $wp_filesystem->put_contents($temp_file, wp_remote_retrieve_body($image_data));
 $attachments = array($temp_file);
 
 // Attempt to send the email to admin
-$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
+//$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
+ 
+// Convert comma-separated emails to array and send to each
+$email_list = array_map('trim', explode(',', $admin_email));
+$admin_mail_sent = false;
+
+$enable_email_notifications = isset($settings['enable_email_notifications']) ? sanitize_text_field($settings['enable_email_notifications']) : ''; 
+
+if ($enable_email_notifications === 'yes') {
+    
+foreach ($email_list as $email) {
+    if (wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments)) {
+        $admin_mail_sent = true;
+    }
+}
+
+}
+
 
 // Clean up the temporary file
 wp_delete_file($temp_file);
@@ -865,8 +889,6 @@ wp_delete_file($temp_file);
 //error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
 
 // Send Telegram message via API 
-// Get the option from the database
-$settings = get_option('woocommerce_digages_direct_payments_settings');
 
 
 // Make sure it's an array
@@ -996,6 +1018,8 @@ $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
 
 
+// Get the option from the database
+$settings = get_option('woocommerce_digages_direct_payments_settings');
 
 // Clean duplicates inside HTML
 $p2p_details = preg_replace_callback(
@@ -1088,8 +1112,13 @@ $clean_amount = $matches[0];
 // Create the clean decoded amount
 $decoded_amount = $clean_currency . $clean_amount;
 
+
 // Send the email to the admin
-$admin_email = get_option('admin_email');// Get the WordPress admin email
+$admin_email_default = get_option('admin_email');// Get the WordPress admin email 
+ 
+$admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default;
+
+  
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
 
@@ -1102,16 +1131,30 @@ $telegram_message =  '<p>' . html_entity_decode( $p2p_teldetails, ENT_QUOTES | E
 $headers = array('Content-Type: text/html; charset=UTF-8');
 
 // Attempt to send the email to admin
-$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers);
+//$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers);
 
+// Convert comma-separated emails to array and send to each
+$email_list = array_map('trim', explode(',', $admin_email));
+$admin_mail_sent = false;
+
+
+    $enable_email_notifications       = isset($settings['enable_email_notifications']) ? sanitize_text_field($settings['enable_email_notifications']) : ''; 
+
+if ($enable_email_notifications === 'yes') {
+    
+foreach ($email_list as $email) {
+    if (wp_mail($email, $admin_subject, $admin_message, $headers)) {
+        $admin_mail_sent = true;
+    }
+}
+
+}
 
 
 
 //error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
 
 // Send Telegram message via API 
-// Get the option from the database
-$settings = get_option('woocommerce_digages_direct_payments_settings');
 
 
 // Make sure it's an array

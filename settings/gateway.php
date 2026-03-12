@@ -132,7 +132,7 @@ function digages_direct_payments_gateway_init() {
                     'title' => 'Email Notifications',
                     'type' => 'checkbox',
                     'label' => 'Enable email notifications',
-                    'description' => esc_html('Get alerts to ' . sanitize_email(get_option('admin_email')) . ' for every payment received.'),
+                    'description' => 'Receive email alerts for new orders.',
                     'default' => 'yes',
                 ),
                 'enable_payment_confirmations' => array(
@@ -141,7 +141,24 @@ function digages_direct_payments_gateway_init() {
                         'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to enable email payment confirmation.',
                         'default' => 'no', 
                         'disabled' => true,
-                    ),
+                    ), 
+                
+                'enable_email_notifications_id' => $activation_status ? array( 
+                        'title' => 'Email Address',
+                        'type' => 'text',
+                        'label' => 'Collect payment proof from customers',
+                        'description' => 'Email addresses to receive payment notifications, separated by commas.',
+                        'default' => esc_html(sanitize_email(get_option('admin_email'))), 
+                    ) : array(
+                        'title' => 'Email Address', 
+                        'type' => 'text',
+                        'label' => 'Collect payment proof from customers',
+                        'description' => '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> to change email and add multiple emails',
+                        'default' => esc_html(sanitize_email(get_option('admin_email'))), 
+                        'disabled' => true,
+                        'class' => ''
+                    ),   
+
                 'enable_telegram' => array(
                     'title' => 'Telegram Notifications',
                         'type' => 'checkbox',
