@@ -822,7 +822,9 @@ $image_extension = pathinfo($scrimg, PATHINFO_EXTENSION);
 // Send the email to the admin
 $admin_email_default = get_option('admin_email');// Get the WordPress admin email 
  
-$admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default; 
+// $admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default; 
+
+$admin_email = $admin_email_default; 
 
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
 
@@ -866,20 +868,14 @@ $attachments = array($temp_file);
 //$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments);
  
 // Convert comma-separated emails to array and send to each
-$email_list = array_map('trim', explode(',', $admin_email));
 $admin_mail_sent = false;
-
 $enable_email_notifications = isset($settings['enable_email_notifications']) ? sanitize_text_field($settings['enable_email_notifications']) : ''; 
 
 if ($enable_email_notifications === 'yes') {
-    
-foreach ($email_list as $email) {
-    if (wp_mail($admin_email, $admin_subject, $admin_message, $headers, $attachments)) {
-        $admin_mail_sent = true;
-    }
+    $email_list = array_map('trim', explode(',', $admin_email));
+    $admin_mail_sent = wp_mail($email_list, $admin_subject, $admin_message, $headers, $attachments);
 }
 
-}
 
 
 // Clean up the temporary file
@@ -960,27 +956,21 @@ if ($admin_mail_sent) {
 }
 
 // Now send the order confirmation email to the customer using WooCommerce's built-in email system
-if ($admin_mail_sent) {
-// Add the P2P customer details as custom order meta
 $order = wc_get_order($order_id);
 if ($order) {
-$order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
-$order->save();
+    $order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
+    $order->save();
 
-// Load WooCommerce mailer and email classes
-$mailer = WC()->mailer();
+    $mailer = WC()->mailer();
+    $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order'];
+    $customer_email->trigger($order_id);
 
-// Get the specific email object for "On Hold" order email
-$customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 'WC_Email_Customer_Invoice'
-
-// Trigger the email to be sent
-$customer_email->trigger($order_id);
-}
-
-wp_send_json_success('Emails sent successfully.');
+    wp_send_json_success('Order processed successfully.');
 } else {
-wp_send_json_error('Admin email failed to send.');
+    wp_send_json_error('Order not found.');
 }
+
+
 } else {
 wp_send_json_error('Invalid data provided.');
 }
@@ -1116,7 +1106,10 @@ $decoded_amount = $clean_currency . $clean_amount;
 // Send the email to the admin
 $admin_email_default = get_option('admin_email');// Get the WordPress admin email 
  
-$admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default;
+// $admin_email = isset($settings['enable_email_notifications_id']) ? sanitize_text_field($settings['enable_email_notifications_id']) : $admin_email_default; 
+
+$admin_email = $admin_email_default; 
+
 
   
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
@@ -1134,22 +1127,13 @@ $headers = array('Content-Type: text/html; charset=UTF-8');
 //$admin_mail_sent = wp_mail($admin_email, $admin_subject, $admin_message, $headers);
 
 // Convert comma-separated emails to array and send to each
-$email_list = array_map('trim', explode(',', $admin_email));
 $admin_mail_sent = false;
-
-
-    $enable_email_notifications       = isset($settings['enable_email_notifications']) ? sanitize_text_field($settings['enable_email_notifications']) : ''; 
+$enable_email_notifications = isset($settings['enable_email_notifications']) ? sanitize_text_field($settings['enable_email_notifications']) : ''; 
 
 if ($enable_email_notifications === 'yes') {
-    
-foreach ($email_list as $email) {
-    if (wp_mail($email, $admin_subject, $admin_message, $headers)) {
-        $admin_mail_sent = true;
-    }
+    $email_list = array_map('trim', explode(',', $admin_email));
+    $admin_mail_sent = wp_mail($email_list, $admin_subject, $admin_message, $headers);
 }
-
-}
-
 
 
 //error_log('Admin Email Message: ' . $telegram_message ); // Log the message content for debugging
@@ -1228,17 +1212,16 @@ if ($admin_mail_sent) {
 // Add the P2P customer details as custom order meta
 $order = wc_get_order($order_id);
 if ($order) {
-$order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
-$order->save();
+    $order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
+    $order->save();
 
-// Load WooCommerce mailer and email classes
-$mailer = WC()->mailer();
+    $mailer = WC()->mailer();
+    $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order'];
+    $customer_email->trigger($order_id);
 
-// Get the specific email object for "On Hold" order email
-$customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order']; // or use 'WC_Email_Customer_Invoice'
-
-// Trigger the email to be sent
-$customer_email->trigger($order_id);
+    wp_send_json_success('Order processed successfully.');
+} else {
+    wp_send_json_error('Order not found.');
 }
 
 // wp_send_json_success('Emails sent successfully.');

@@ -3,7 +3,7 @@ Contributors: Digages, timleyi
 Tags: payment gateway, woocommerce, crypto, mobile money, bank transfer
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html/
@@ -129,6 +129,9 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 5. Direct Payments confirmation page
 
 == Changelog ==
+
+= 2.4.4 =
+* Added: Multiple admin email notification receivers.
 
 = 2.4.3 =
 * Improved: Minor update.
@@ -291,7 +294,7 @@ You can purchase the PRO license from [our plugin website](https://digages.com/d
 
 
 == Upgrade Notice ==
-= 2.4.3 =
+= 2.4.4 =
 Upgrade to the latest version for unlimited payment methods, instant payment alerts, and email confirmations.
 
 
