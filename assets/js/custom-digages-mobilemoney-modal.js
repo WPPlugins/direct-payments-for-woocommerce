@@ -1,5 +1,6 @@
 jQuery(function ($) {
     let orderCreated = false;
+    let isSubmittingOrder = false;
     let createdOrderId = null; // Store the order ID
 
     /**
@@ -134,10 +135,11 @@ window.populateSelect = function (id, data) {
      * Logic for handling order creation and displaying the modal
      */
     $(document.body).on('click', '#place_order', function (e) {
-        if ($('input[name="payment_method"]:checked').val() === 'digages_direct_payments' && !orderCreated) {
+        if ($('input[name="payment_method"]:checked').val() === 'digages_direct_payments' && !orderCreated && !isSubmittingOrder) {
             e.preventDefault();
             e.stopImmediatePropagation();
 
+            isSubmittingOrder = true;
             showLoading();
 
             digagesaddzindex();
@@ -164,13 +166,10 @@ window.populateSelect = function (id, data) {
                         
 
                         orderCreated = true;
-
-                        // Wait 3 seconds before showing the modal
-                        setTimeout(function () {
-                            hideLoading();
-                            showModal(createdOrderId); // Call showModal with the order ID
-                        }, 3000);
+                        hideLoading();
+                        showModal(createdOrderId); // Call showModal with the order ID
                     } else {
+                        isSubmittingOrder = false;
                         hideLoading();
                         if (result.messages) {
                             $(".woocommerce-error, .woocommerce-message").remove();
@@ -185,6 +184,7 @@ window.populateSelect = function (id, data) {
                     }
                 },
                 error: function (xhr, status, error) {
+                    isSubmittingOrder = false;
                     hideLoading();
                     $('form.checkout').removeClass('processing').unblock();
                     $(document.body).trigger('checkout_error');

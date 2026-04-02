@@ -19,6 +19,19 @@ function digages_direct_payments_gateway_init() {
             $this->id = 'digages_direct_payments';
             $this->method_title = 'Direct Payments for Woocommerce';
             $this->method_description = 'Pay instantly with bank transfers, mobile money, crypto and peer-to-peer apps—zero transaction fees, just easy payments.';
+            $this->has_fields = false;
+            $this->supports   = array(
+                'products',
+                'subscriptions',
+                'subscription_cancellation',
+                'subscription_suspension',
+                'subscription_reactivation',
+                'subscription_amount_changes',
+                'subscription_date_changes',
+                'subscription_payment_method_change',
+                'subscription_payment_method_change_admin',
+                'multiple_subscriptions'
+            );
 
             // Initialize form fields and settings
             $this->init_form_fields();

@@ -142,8 +142,29 @@ jQuery(document).ready(function($) {
         
          
         
-            // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#nextToStep2a', function() {
+            function isDuplicateMobileTap($button) {
+                const now = Date.now();
+                const lastTap = $button.data('digagesLastTap') || 0;
+
+                if (now - lastTap < 400) {
+                    return true;
+                }
+
+                $button.data('digagesLastTap', now);
+                return false;
+            }
+
+            // Use event delegation for the payment confirmation button
+            $(document).on('click touchend', '.digages-next-step', function(event) {
+                const $button = $(this);
+
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
+
+                if (isDuplicateMobileTap($button)) {
+                    return;
+                }
                 
     $('.digagagesuploadimg').hide();
                //console.log('#nextToStep2 clicked'); // Debugging log
@@ -1304,5 +1325,6 @@ $(document).on('click', '#nextToStepm3', function (e) {
 setTimeout(triggerClickAndRun, 3000); 
 
 });
+
 
 

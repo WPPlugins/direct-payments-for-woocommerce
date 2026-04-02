@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.4.4
+Version: 2.4.5
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -24,6 +24,11 @@ add_action( 'before_woocommerce_init', function() {
             'custom_order_tables', // HPOS feature name
             __FILE__,
             true // true means compatible
+        );
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'cart_checkout_blocks',
+            __FILE__,
+            true
         );
     }
 });
@@ -73,6 +78,7 @@ include_once(plugin_dir_path(__FILE__) . 'functions/popupenqueue.php'); //this l
 include_once(plugin_dir_path(__FILE__) . 'frontend/main.php'); // popup entry file
 include_once(plugin_dir_path(__FILE__) . 'frontend/paymentpopup.php'); // frontend popup interface entry file
 include_once(plugin_dir_path(__FILE__) . 'frontend/paymethods.php'); // Gets the Bank transfer and Mobile Money details
+include_once(plugin_dir_path(__FILE__) . 'functions/blocks-checkout.php'); // WooCommerce Blocks checkout support
 
 include_once(plugin_dir_path(__FILE__) . 'others.php'); // Calls functions of frontend pop after step 3
 include_once(plugin_dir_path(__FILE__) . 'functions/initialorder.php'); // Calls the first order trigger
@@ -136,7 +142,7 @@ add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_se
 // Hook for plugin activation
 function digages_plugin_on_activation() {
     
-    $current_version = '2.4.4'; // your plugin's current version
+    $current_version = '2.4.5'; // your plugin's current version
     
     $confirmed_payments = array(
     'wc-processing',
@@ -324,7 +330,7 @@ add_action('upgrader_process_complete', function($upgrader_object, $options) {
 
 // Alternative method for updates using version checking
 add_action('plugins_loaded', function() {
-    $plugin_version = '2.4.4'; // Set your current plugin version
+    $plugin_version = '2.4.5'; // Set your current plugin version
     $stored_version = get_option('digages_plugin_version', '0.0.0');
     
     if (version_compare($stored_version, $plugin_version, '<')) {

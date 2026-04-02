@@ -23,7 +23,7 @@ $enabled_options = $enabled_optionsbank + $enabled_optionsmob + $enabled_options
 $checkmobiletab = ($enabled_options > 1) ? '' : 'digagageshidden';
 $checkmobiledetails = ($enabled_options == 1) ? '' : 'digagageshidden';
  
-$digages_check_prof_id="nextToStep2a";
+$digages_check_prof_class = 'digages-next-step';
 // if ($options['enable_payment_proof'] === 'yes') {
 // $digages_check_prof_id="nextToStep2";
 // }
@@ -244,7 +244,7 @@ $digages_check_prof_id="nextToStep2a";
                                 echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
+<button type="button" class="ppopbtn <?php echo esc_attr($digages_check_prof_class); ?>" data-step-target="step2"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                             <?php } else { ?> 
                             <div class="colt text-center kfls ">
@@ -295,7 +295,7 @@ $digages_check_prof_id="nextToStep2a";
                                 echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
+<button type="button" class="ppopbtn <?php echo esc_attr($digages_check_prof_class); ?>" data-step-target="step2"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                             <?php } else { ?>
                         <div class="colt text-center kfls ">
@@ -383,7 +383,7 @@ $digages_check_prof_id="nextToStep2a";
                             echo '<div class="digages-woodp-payment-popup-instructions">' . esc_html(wp_strip_all_tags($instructions)) . '</div>';
                             ?>
                             <div class="colt text-center kfls digages-check-skip-success">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
+<button type="button" class="ppopbtn <?php echo esc_attr($digages_check_prof_class); ?>" data-step-target="step2"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                             </div>
                         </div>
                     <?php } else { ?>
@@ -585,7 +585,7 @@ $digages_check_prof_id="nextToStep2a";
                             </div>
                         </div>
                         <div class="colt text-center kflsw digages-check-skip-success digages-pppm-country-cal" style="margin-bottom:16px;">
-<button type="button" class="ppopbtn" id="<?php echo esc_html($digages_check_prof_id); ?>"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
+<button type="button" class="ppopbtn <?php echo esc_attr($digages_check_prof_class); ?>" data-step-target="step2"><?php echo esc_html__('I have sent the money', 'direct-payments-for-woocommerce') ;?></button>
                         </div>                        
                         <div class="colt text-center kfls digages-woodp-no-currency-textwew-ppp">
                             <div class="digages-woodp-no-currency-textt">
@@ -617,3 +617,4 @@ function digages_enqueue_scriptsnn() {
 }
 add_action('wp_footer', 'digages_enqueue_scriptsnn');
 ?>
+

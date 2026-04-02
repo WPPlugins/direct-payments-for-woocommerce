@@ -32,16 +32,19 @@ function digages_add_checkout_draft_to_order_statuses($order_statuses) {
 }
 add_filter('wc_order_statuses', 'digages_add_checkout_draft_to_order_statuses');
 
-// Set custom order status only for front-end orders
+// Set custom order status only for classic checkout-created front-end orders.
 function digages_set_custom_order_status($order_id) {
-    // Check if this is an admin action (skip if in admin)
     if (is_admin()) {
-        return; // Allow admins to set any status without interference
+        return;
+    }
+
+    // Let WooCommerce Blocks / Store API manage its own draft-order lifecycle.
+    if ( defined('REST_REQUEST') && REST_REQUEST ) {
+        return;
     }
 
     $order = wc_get_order($order_id);
 
-    // Apply custom status only for front-end orders with the specific payment method
     if ($order && $order->get_payment_method() === 'digages_direct_payments' && $order->get_status() !== 'on-hold') {
         $order->update_status('wc-checkout-draft', 'Order set to draft for payment processing.');
         $order->save();
@@ -49,13 +52,11 @@ function digages_set_custom_order_status($order_id) {
 }
 add_action('woocommerce_new_order', 'digages_set_custom_order_status', 10, 1);
 
-// Optional: Ensure admins can freely transition from wc-checkout-draft
 function digages_allow_admin_status_changes($order_statuses) {
     if (is_admin()) {
-        // No restrictions for admins; return all statuses
         return $order_statuses;
     }
-    return $order_statuses; // Front-end can have additional logic if needed
+    return $order_statuses;
 }
 add_filter('wc_order_statuses', 'digages_allow_admin_status_changes', 20);
 

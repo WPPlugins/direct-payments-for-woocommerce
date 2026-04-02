@@ -26,7 +26,7 @@ function digages_direct_pop_payments_enqueue_scripts(){
     ));
 
     
-    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/payment-methods.js', array('jquery'), '2.3.1', true);
+    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), '2.3.1', true);
     wp_localize_script('payment-methods', 'ajax_object', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'nonce'   => wp_create_nonce('digages_fetch_payment_methods_nonce')

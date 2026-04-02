@@ -83,7 +83,10 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
                 { 
                 echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
                 } 
-                
+                elseif(($order->status) == 'on-hold')
+                { 
+                echo '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>On Hold</div></div>';
+                } 
                 else
                 {
                 echo '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>Pending</div></div>';
