@@ -1,11 +1,16 @@
 jQuery(document).ready(function($) { 
 
     function digagespoppay() {
+        if (window.digagesPopupHandlersInitialized) {
+            return;
+        }
+
+        window.digagesPopupHandlersInitialized = true;
         
        
         jQuery(document).ready(function ($) {
     
-        //console.log('dddddddddd');
+
             
     //   document.addEventListener('DOMContentLoaded', function () {
     //     const container = document.querySelector('.tumaz-direct-container');
@@ -28,6 +33,120 @@ jQuery(document).ready(function($) {
             let createdOrderId = null; // Declare it here to be accessible globally 
             // Define a global variable
             let redirectUrl = '';
+
+            function getActiveTabLink() {
+                let $active = $('.nav-linkt.active').first();
+
+                if (!$active.length) {
+                    const $activePane = $('.tab-pane.show.active, .tab-pane.active').first();
+                    if ($activePane.length) {
+                        const paneId = $activePane.attr('id');
+                        if (paneId) {
+                            $active = $('.nav-linkt[href="#' + paneId + '"]').first();
+                        }
+                    }
+                }
+
+                return $active;
+            }
+
+            function getActiveMethodId() {
+                return getActiveTabLink().attr('id') || '';
+            }
+
+            function syncOrderContext() {
+                if (typeof window.digagesApplyOrderContext === 'function') {
+                    window.digagesApplyOrderContext();
+                }
+            }
+
+            function shouldSwitchToMobileDetails() {
+                return window.matchMedia('(max-width: 767px)').matches;
+            }
+
+            function showMobileDetailsPanel() {
+                $('.allbtn').css({
+                    display: 'none',
+                    visibility: 'hidden'
+                }).attr('aria-hidden', 'true');
+
+                $('.allclass').removeClass('hidden digagageshidden').addClass('show').css({
+                    display: 'block',
+                    visibility: 'visible'
+                }).attr('aria-hidden', 'false');
+            }
+
+            function getSelectorFromHref(href) {
+                if (!href || href.charAt(0) !== '#') {
+                    return '';
+                }
+
+                if (window.CSS && typeof window.CSS.escape === 'function') {
+                    return '#' + window.CSS.escape(href.slice(1));
+                }
+
+                return href.replace(/([ !"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+            }
+
+            function setActivePaymentPane(href) {
+                const targetSelector = getSelectorFromHref(href);
+                if (!targetSelector) {
+                    return false;
+                }
+
+                const $targetPane = $(targetSelector).first();
+                if (!$targetPane.length) {
+                    return false;
+                }
+
+                $('.nav-linkt').removeClass('active').attr('aria-selected', 'false');
+                $('.nav-linkt[href="' + href + '"]').addClass('active').attr('aria-selected', 'true');
+
+                $('.tab-pane').removeClass('show active').attr('aria-hidden', 'true');
+                $targetPane.addClass('show active').attr('aria-hidden', 'false');
+
+                const activeLabel = $('.nav-linkt[href="' + href + '"]').first().text().trim();
+                if (activeLabel) {
+                    $('.mobhedtumaz').text(activeLabel);
+                }
+
+                syncOrderContext();
+                return true;
+            }
+
+            function showStep1DetailsPanel() {
+                $('#step2, #step3, #step4').hide();
+                $('#step1').show();
+
+                if (shouldSwitchToMobileDetails()) {
+                    showMobileDetailsPanel();
+                    return;
+                }
+
+                $('.allbtn').css({
+                    display: 'block',
+                    visibility: 'visible'
+                }).attr('aria-hidden', 'false');
+
+                $('.allclass').removeClass('hidden').css({
+                    display: 'block',
+                    visibility: 'visible'
+                }).attr('aria-hidden', 'false');
+            }
+
+            function isDuplicateNavTap($link) {
+                const now = Date.now();
+                const lastTap = $link.data('digagesLastNavTap') || 0;
+
+                if (now - lastTap < 400) {
+                    return true;
+                }
+
+                $link.data('digagesLastNavTap', now);
+                return false;
+            }
+
+            setTimeout(syncOrderContext, 100);
             // dfdsd
             // $(document).ready(function() {
             
@@ -48,27 +167,123 @@ jQuery(document).ready(function($) {
             //     $(".allbtn").show();
             //   });
               
-            
-              // Hide .allclass when .goback is clicked, show .allbtn again 
-                $(document).on('click', '.digages-qrcodepop', function() { 
-            $('.digages-qrcodepopshow').show(); 
-            $('.digages-qrcodepop').hide();
-            $('.digages-detailspopshow').hide();
-            $('.digages-actdetailpop').show();
-              });
-                
-                $(document).on('click', '.digages-actdetailpop', function() { 
-            $('.digages-qrcodepopshow').hide(); 
-            $('.digages-qrcodepop').show();
-            $('.digages-detailspopshow').show();
-            $('.digages-actdetailpop').hide();
-              });
-
-
-              
             // });
             // // dsjdbjb
             
+            
+        
+            
+        
+              // Hide .allclass when .goback is clicked, show .allbtn again 
+                $(document).on('click touchend', '.digages-qrcodepop', function(event) {
+            if (event.type === 'touchend') {
+                event.preventDefault();
+            }
+
+            const $scope = $(this).closest('.record-container, .tab-pane');
+            const $target = $scope.length ? $scope : $(document);
+            $target.find('.digages-qrcodepopshow').first().show();
+            $target.find('.digages-qrcodepop').first().hide();
+            $target.find('.digages-detailspopshow').first().hide();
+            $target.find('.digages-actdetailpop').first().show();
+              });
+                
+                $(document).on('click touchend', '.digages-actdetailpop', function(event) {
+            if (event.type === 'touchend') {
+                event.preventDefault();
+            }
+
+            const $scope = $(this).closest('.record-container, .tab-pane');
+            const $target = $scope.length ? $scope : $(document);
+            $target.find('.digages-qrcodepopshow').first().hide();
+            $target.find('.digages-qrcodepop').first().show();
+            $target.find('.digages-detailspopshow').first().show();
+            $target.find('.digages-actdetailpop').first().hide();
+              });
+
+                $(document).on('click touchend', '.goback', function(event) {
+            if (event.type === 'touchend') {
+                event.preventDefault();
+            }
+
+            $('#step4').hide();
+            $('#step1').show();
+
+            $('.allclass').removeClass('show').addClass('hidden').css({
+                display: 'none',
+                visibility: 'hidden'
+            }).attr('aria-hidden', 'true');
+
+                $('.allbtn').css({
+                    display: 'block',
+                    visibility: 'visible'
+                }).attr('aria-hidden', 'false');
+              });
+
+              
+              $(document).on('click touchend', '.nav-linkt', function(event) {
+    const $link = $(this);
+    const href = $link.attr('href') || '';
+
+    if (event.type === 'touchend') {
+        event.preventDefault();
+
+        if (isDuplicateNavTap($link)) {
+            event.stopImmediatePropagation();
+            return false;
+        }
+    }
+
+    if (!setActivePaymentPane(href)) {
+        return;
+    }
+
+    const currentStepId = $link.closest('.step').attr('id') || '';
+    const shouldJumpToDetails = currentStepId && currentStepId !== 'step1';
+
+    if (shouldJumpToDetails || shouldSwitchToMobileDetails()) {
+        showStep1DetailsPanel();
+    }
+
+    event.stopImmediatePropagation();
+    return false;
+});
+
+              $(document).on('click touchend', '.nav-linkt', function(event) {
+    if (event.type === 'touchend') {
+        event.preventDefault();
+    } 
+
+    console.log('.nav-linkt clicked');
+
+    if (isDuplicateNavTap($(this))) {
+        return;
+    }
+
+    if (window.innerWidth >= 787) {
+        console.log('.nav-linkt skipped — not mobile, width:', window.innerWidth);
+        return;
+    }
+
+    console.log('.nav-linkt running mobile panel switch, width:', window.innerWidth);
+
+    $('.allclass').removeClass('show').addClass('hidden').css({
+        display: 'contents',
+        visibility: 'visible'
+    }).attr('aria-hidden', 'false');
+
+    $('.allbtn').css({
+        display: 'none',
+        visibility: 'hidden'
+    }).attr('aria-hidden', 'true');
+});
+
+
+
+
+            //   qrcode scroll     
+
+
             jQuery(document).ready(function ($) {
                 // Remove any previously attached handler before adding a new one
                 $(document).off('click', '.digages_add-order-to-cart-button').on('click', '.digages_add-order-to-cart-button', function (e) {
@@ -77,8 +292,13 @@ jQuery(document).ready(function($) {
             
                     if (confirm("Do you want to cancel this payment?")) {
                         var nonce = $(this).data('nonce');
-                        var orderId = $('.orderNumberDisplay').first().text().trim();
+                        var orderId = $('.orderNumberDisplay').first().text().trim().replace(/[^\d]/g, '');
                         var currentUrl = window.location.href;
+
+                        if (!orderId) {
+                            $('#order-cart-message').text('Order ID was not found.');
+                            return;
+                        }
             
                         $.ajax({
                             url: ajax_object.ajaxurl,
@@ -91,10 +311,11 @@ jQuery(document).ready(function($) {
                             },
                             success: function (response) {
                                 if (response.success) {
-                                    // Redirect to our virtual page
-                                    window.location.href = ajax_object.site_url + '/digages-order-canceledl';
+                                    var redirectUrl = response.data && response.data.redirect_url ? response.data.redirect_url : (ajax_object.site_url + '/checkout/');
+                                    window.location.href = redirectUrl;
                                 } else {
-                                    $('#order-cart-message').text(response.data || 'Error adding products to cart.');
+                                    var message = response.data && response.data.message ? response.data.message : response.data;
+                                    $('#order-cart-message').text(message || 'Error adding products to cart.');
                                 }
                             },
                             error: function () {
@@ -107,36 +328,6 @@ jQuery(document).ready(function($) {
                 });
             });
 
-            
-            // Use event delegation for the nextToStep2 button
-            $(document).on('click', '.nav-linkt', function() {
-                //console.log('.nav-linkt clicked'); // Debugging log
-
-                let tabId = $(this).attr('href');
-                let isP2pTab = $(this).attr('id').startsWith('tab-p2p');
-                
-                if (isP2pTab) {
-                    // Get the data for this specific P2P tab
-                    let p2pName = $(tabId + ' .ppname').text();
-                    let p2pType = $(tabId + ' .ppityp').text();
-                    let p2pId = $(tabId + ' .ppid').text();
-                    let p2pAccount = $(tabId + ' .ppcnme').text();
-            
-                    // Update the hidden fields if they exist
-                    if ($(tabId).find('.rec1n').length) {
-                        $('.rec1n').text(p2pName);
-                        $('.rec2t').text(p2pType);
-                        $('.rec3i').text(p2pId);
-                        $('.rec4a').text(p2pAccount);
-                    }
-                }
-
-                selectedMethod = $(this).text().trim();
-                //console.log(selectedMethod);
-            // Update the HTML element with id "output" to display the selected method
-            $('.mobhedtumaz').text(selectedMethod); 
-            
-            });
 
             
         
@@ -154,8 +345,8 @@ jQuery(document).ready(function($) {
                 return false;
             }
 
-            // Use event delegation for the payment confirmation button
-            $(document).on('click touchend', '.digages-next-step', function(event) {
+            // Use event delegation for the nextToStep2 button
+            $(document).on('click touchend', '.digages-next-step-proof', function(event) {
                 const $button = $(this);
 
                 if (event.type === 'touchend') {
@@ -167,11 +358,16 @@ jQuery(document).ready(function($) {
                 }
                 
     $('.digagagesuploadimg').hide();
-               //console.log('#nextToStep2 clicked'); // Debugging log
+               // console.log('#nextToStep2 clicked'); // Debugging log
  
-            let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
+            let selectedMethod = getActiveMethodId();  // Get the active tab's ID
     let selectedValue = '';
     let isValid = false;  // Add a validation flag
+
+            if (!selectedMethod) {
+                alert('Please select a payment option.');
+                return;
+            }
 
         
             // Handle the selected payment method
@@ -346,14 +542,28 @@ jQuery(document).ready(function($) {
 
         
             // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#nextToStep21a', function() {
+            $(document).on('click touchend', '.digages-next-step-skip', function(event) {
+                const $button = $(this);
+
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
+
+                if (isDuplicateMobileTap($button)) {
+                    return;
+                }
                 
     $('.digagagesuploadimg').hide();
-                // console.log('#nextToStep2 clicked'); // Debugging log
+               // console.log('#nextToStep2 clicked'); // Debugging log
  
-            let selectedMethod = $('.nav-linkt.active').attr('id');  // Get the active tab's ID
+            let selectedMethod = getActiveMethodId();  // Get the active tab's ID
     let selectedValue = '';
     let isValid = false;  // Add a validation flag
+
+            if (!selectedMethod) {
+                alert('Please select a payment option.');
+                return;
+            }
 
         
             // Handle the selected payment method
@@ -504,65 +714,214 @@ jQuery(document).ready(function($) {
     
         });
         
+            function getChangeSelectionData(paymentMethod) {
+                const windowDataMap = {
+                    bank: window.bankTransfersData,
+                    mobile: window.mobileMoneyData,
+                    crypto: window.cryptoMoneyData,
+                    p2p: window.p2pPaymentsData
+                };
+                const selectMap = {
+                    bank: '#bankTransferSelect',
+                    mobile: '#mobileMoneySelect',
+                    crypto: '#cryptoMoneySelect'
+                };
+
+                const data = Array.isArray(windowDataMap[paymentMethod]) ? windowDataMap[paymentMethod] : [];
+                if (data.length) {
+                    return data;
+                }
+
+                const fallbackSelect = selectMap[paymentMethod];
+                if (fallbackSelect && $(fallbackSelect).length) {
+                    return $(fallbackSelect).find('option').map(function() {
+                        const value = $(this).attr('value');
+                        const name = $(this).text().trim();
+
+                        if (!value || !name) {
+                            return null;
+                        }
+
+                        return {
+                            id: value,
+                            name: name
+                        };
+                    }).get();
+                }
+
+                if (paymentMethod === 'p2p') {
+                    return $('.nav-linkt[id^="tab-p2p"]').map(function() {
+                        const label = $(this).text().trim();
+
+                        if (!label) {
+                            return null;
+                        }
+
+                        return {
+                            id: $(this).attr('id'),
+                            name: label
+                        };
+                    }).get();
+                }
+
+                return [];
+            }
+
+            function getCurrentChangeFallbackOption(paymentMethod) {
+                const selectMap = {
+                    bank: '#bankTransferSelect',
+                    mobile: '#mobileMoneySelect',
+                    crypto: '#cryptoMoneySelect'
+                };
+                const fallbackSelect = selectMap[paymentMethod];
+
+                if (fallbackSelect && $(fallbackSelect).length) {
+                    const selectedValue = $(fallbackSelect).val();
+                    const selectedText = $(fallbackSelect).find('option:selected').text().trim();
+
+                    if (selectedValue && selectedText) {
+                        return [{ id: selectedValue, name: selectedText }];
+                    }
+                }
+
+                const activeTabText = getActiveTabLink().text().trim();
+                if (activeTabText) {
+                    return [{ id: activeTabText, name: activeTabText }];
+                }
+
+                return [];
+            }
+
+            function refreshChangeSelectionData(callback) {
+                const modalAjaxObject = window.ajax_object || {};
+                const requestNonce = (window.loadersvg && loadersvg.nonce) || modalAjaxObject.nonce || '';
+
+                if (!modalAjaxObject.ajaxurl) {
+                    callback([]);
+                    return;
+                }
+
+                $.ajax({
+                    url: modalAjaxObject.ajaxurl,
+                    method: 'POST',
+                    data: {
+                        action: 'digages_fetch_payment_methods',
+                        currency: (window.loadersvg && loadersvg.currency) || '',
+                        nonce: requestNonce
+                    }
+                }).done(function(response) {
+                    const records = response && response.success ? (response.data || {}) : {};
+                    window.bankTransfersData = Array.isArray(records.bankTransfers) ? records.bankTransfers : [];
+                    window.mobileMoneyData = Array.isArray(records.mobileMoney) ? records.mobileMoney : [];
+                    window.cryptoMoneyData = Array.isArray(records.cryptoMoney) ? records.cryptoMoney : [];
+                    window.p2pPaymentsData = Array.isArray(records.p2pPayments) ? records.p2pPayments : [];
+                    callback(records);
+                }).fail(function() {
+                    callback([]);
+                });
+            }
+
+            function updateChangeSelectionLabels(paymentMethod) {
+                let paymentLabel = 'payment method';
+                let buttonLabel = 'Choose option';
+
+                switch (paymentMethod) {
+                    case 'bank':
+                        paymentLabel = 'bank account';
+                        buttonLabel = 'Choose bank';
+                        break;
+                    case 'mobile':
+                        paymentLabel = 'mobile money';
+                        buttonLabel = 'Choose provider';
+                        break;
+                    case 'crypto':
+                        paymentLabel = 'cryptocurrency';
+                        buttonLabel = 'Choose currency';
+                        break;
+                    case 'p2p':
+                        paymentLabel = 'payment account';
+                        buttonLabel = 'Choose account';
+                        break;
+                }
+
+                $('.digagechangepay').text(paymentLabel);
+                $('.digagechangepaybtn, .digages-step4-button-label').text(buttonLabel);
+                $('.digages-step4-message').html('Choose your preferred <span class="digagechangepay">' + paymentLabel + '</span> to make payment');
+            }
+
             // Function to handle "Change" button click for all payment methods
             function handleChangeButtonClick(paymentMethod) {
                 $('#step1').hide();  // Hide Step 1
                 $('#step4').show();  // Show Step 4 for changing selection
-                
-                // Update the select dropdown in Step 4 based on the payment method
-                switch(paymentMethod) {
-                    case 'bank':
-                        populateSelect('#changeSelectionSelect', window.bankTransfersData);
-                        $('.digagechangepay').text('bank account');
-                        $('.digagechangepaybtn').text('Choose bank');
-                        break;
-                    case 'mobile':
-                        populateSelect('#changeSelectionSelect', window.mobileMoneyData);
-                        $('.digagechangepay').text('mobile money');
-                        $('.digagechangepaybtn').text('Choose provider');
-                        break;
-                        case 'crypto':
-                            populateSelect('#changeSelectionSelect', window.cryptoMoneyData);
-                            $('.digagechangepay').text('cryptocurrency');
-                            $('.digagechangepaybtn').text('Choose currency');
-                            break;
-                    case 'p2p':
-                        populateSelect('#changeSelectionSelect', window.p2pPaymentsData);
-                        break;
+
+                updateChangeSelectionLabels(paymentMethod);
+
+                const renderChangeSelection = function(changeSelectionData) {
+                    const finalData = Array.isArray(changeSelectionData) && changeSelectionData.length
+                        ? changeSelectionData
+                        : getCurrentChangeFallbackOption(paymentMethod);
+
+                    populateSelect('#changeSelectionSelect', finalData);
+                };
+
+                const changeSelectionData = getChangeSelectionData(paymentMethod);
+                if (changeSelectionData.length) {
+                    renderChangeSelection(changeSelectionData);
+                    return;
                 }
+
+                refreshChangeSelectionData(function() {
+                    renderChangeSelection(getChangeSelectionData(paymentMethod));
+                });
             }
         
             // Handle the "Change" button click for Bank Transfer
-            $(document).on('click', '.changeSelection', function() {
+            $(document).on('click touchend', '.changeSelection', function(event) {
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
                 handleChangeButtonClick('bank');
             });    
         
             // Handle the "Change" button click for Mobile Money
-            $(document).on('click', '.mobmonchangeSelection', function() {
+            $(document).on('click touchend', '.mobmonchangeSelection', function(event) {
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
                 handleChangeButtonClick('mobile');
             });
         
             // Handle the "Change" button click for crypto Money
-            $(document).on('click', '.crymonchangeSelection', function() {
+            $(document).on('click touchend', '.crymonchangeSelection', function(event) {
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
                 handleChangeButtonClick('crypto');
             });
         
             // Handle the "Change" button click for P2P
-            $(document).on('click', '.p2pchangeSelection', function() {
+            $(document).on('click touchend', '.p2pchangeSelection', function(event) {
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
                 handleChangeButtonClick('p2p');
             });
         
             // Handle the "Proceed" button click (go back to Step 1 with updated selection)
             
             // Use event delegation for the nextToStep2 button
-            $(document).on('click', '#proceedToStep1', function() {
+            $(document).on('click touchend', '#proceedToStep1', function(event) {
+                if (event.type === 'touchend') {
+                    event.preventDefault();
+                }
+
                 //console.log('#proceedToStep1 clicked'); // Debugging log 
 
                 const selectedValue = $('#changeSelectionSelect').val();
                 const selectedText = $('#changeSelectionSelect option:selected').text();
         
                 // Determine which payment method is active
-                let activeMethod = $('.nav-linkt.active').attr('id');
+                let activeMethod = getActiveMethodId();
                 
                 // Update the appropriate select dropdown in Step 1
                 switch(activeMethod) {
@@ -572,16 +931,25 @@ jQuery(document).ready(function($) {
                     case 'tab-mobile':
                         $('#mobileMoneySelect').val(selectedValue).trigger('change');
                         break;
-                        case 'tab-crypto':
-                            $('#cryptoMoneySelect').val(selectedValue).trigger('change');
-                            break;
-                    case 'tab-p2p':
-                        $('#p2pSelect').val(selectedValue).trigger('change');
+                    case 'tab-crypto':
+                        $('#cryptoMoneySelect').val(selectedValue).trigger('change');
+                        break;
+                    default:
+                        if (activeMethod && activeMethod.startsWith('tab-p2p')) {
+                            const $p2pTab = $('.nav-linkt[id^="tab-p2p"]').filter(function() {
+                                return $(this).text().trim() === selectedText.trim();
+                            }).first();
+
+                            if ($p2pTab.length) {
+                                $p2pTab.trigger('click');
+                            }
+                        }
                         break;
                 }
         
                 $('#step4').hide();  // Hide Step 4
                 $('#step1').show();  // Show Step 1 again
+                syncOrderContext();
             });
          
             // Use event delegation for the nextToStep2 button
@@ -591,6 +959,7 @@ jQuery(document).ready(function($) {
 
                 $('#step2').hide();
                 $('#step1').show();
+                syncOrderContext();
             });
         
             
@@ -781,7 +1150,7 @@ $(document).on('click', '#nextToStep3', function () {
     });
 
     // Handle P2P payment details if applicable
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {
+    if (getActiveMethodId().startsWith('tab-p2p')) {
         const p2pDetails = $('.tab-pane.active .rec').html();
         const p2ptelDetails = $('.tab-pane.active .rectel').html();
         const p2pName = $('.tab-pane.active .rec1n').html();
@@ -816,7 +1185,7 @@ $(document).on('click', '#nextToStep3', function () {
     }
 
     // Handle Bank Transfer payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {
+    if (getActiveMethodId().startsWith('tab-bank')) {
         const btDetails = $('.tab-pane.active .bankt').html();
         const bttelDetails = $('.tab-pane.active .bankttel').html();
         const custbtDetails = $('.tab-pane.active .custbankt').html();
@@ -850,7 +1219,7 @@ $(document).on('click', '#nextToStep3', function () {
     }
 
     // Handle Mobile Money payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {
+    if (getActiveMethodId().startsWith('tab-mobile')) {
         const mmDetails = $('.tab-pane.active .mmt').html();
         const mmtelDetails = $('.tab-pane.active .mmttel').html();
         const custmmDetails = $('.tab-pane.active .custmmt').html();
@@ -885,7 +1254,7 @@ $(document).on('click', '#nextToStep3', function () {
     }
 
     // Handle Crypto payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {
+    if (getActiveMethodId().startsWith('tab-crypto')) {
         const crDetails = $('.tab-pane.active .cet').html();
         const crtelDetails = $('.tab-pane.active .cettel').html();
         const custcrDetails = $('.tab-pane.active .custcrt').html();
@@ -1002,7 +1371,7 @@ function nextToStep3skipped() {
     });
 
     // Handle P2P payment details if applicable
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-p2p')) {
+    if (getActiveMethodId().startsWith('tab-p2p')) {
         const p2pDetails = $('.tab-pane.active .rec').html();
         const p2ptelDetails = $('.tab-pane.active .rectel').html();
         const p2pName = $('.tab-pane.active .rec1n').html();
@@ -1034,10 +1403,11 @@ function nextToStep3skipped() {
         if (p2pDetails) {
             sendEmailAndRedirect(emailFormData, redirectUrl);
         }
+        
     }
 
     // Handle Bank Transfer payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-bank')) {
+    if (getActiveMethodId().startsWith('tab-bank')) {
         const btDetails = $('.tab-pane.active .bankt').html();
         const bttelDetails = $('.tab-pane.active .bankttel').html();
         const custbtDetails = $('.tab-pane.active .custbankt').html();
@@ -1071,7 +1441,7 @@ function nextToStep3skipped() {
     }
 
     // Handle Mobile Money payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-mobile')) {
+    if (getActiveMethodId().startsWith('tab-mobile')) {
         const mmDetails = $('.tab-pane.active .mmt').html();
         const mmtelDetails = $('.tab-pane.active .mmttel').html();
         const custmmDetails = $('.tab-pane.active .custmmt').html();
@@ -1106,7 +1476,7 @@ function nextToStep3skipped() {
     }
 
     // Handle Crypto payment details
-    if ($('.nav-linkt.active').attr('id').startsWith('tab-crypto')) {
+    if (getActiveMethodId().startsWith('tab-crypto')) {
         const crDetails = $('.tab-pane.active .cet').html();
         const crtelDetails = $('.tab-pane.active .cettel').html();
         const custcrDetails = $('.tab-pane.active .custcrt').html();
@@ -1233,23 +1603,29 @@ $(document).on('click', '#nextToStepm3', function (e) {
 
 
  // Add the copy functionality using jQuery
- $(document).on('click', '.copybank', function(e) {
+ $(document).on('click touchend', '.copybank, .digagescopy-button, .digagescopybank-button, .digagesmobcopy-button, .digagescrypcopy-button', function(e) {
     e.preventDefault();
+
+    if (e.type === 'touchend') {
+        e.stopPropagation();
+    }
     
-    // Store reference to the clicked button
-    let $copyButton = $(this);
+    let $copyButton = $(this).hasClass('copybank') ? $(this) : $(this).find('.copybank').first();
+    if (!$copyButton.length) {
+        $copyButton = $(this);
+    }
     
     // Store original text
     let originalText = $copyButton.html();
     
-    // Find the related accounnumber div
-    let $accountNumberDiv = $(this).closest('.account-container').find('.accounnumber');
+    let $container = $(this).closest('.account-container, .digagescopy-container, .digagescopybank-container, .digagesmobcopy-container, .digagescrypcopy-container');
+    let $accountNumberDiv = $container.find('.accounnumber, .digagestext-to-copy, .digagestext-to-copybank, .digagesmobtext-to-copy, .digagescryptext-to-copy').first();
     
     if ($accountNumberDiv.length) {
         let textToCopy = $accountNumberDiv.text().trim();
         
         // Try using Clipboard API
-        if (navigator.clipboard) {
+        if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(textToCopy)
                 .then(() => {
                     // Show check icon
@@ -1310,7 +1686,10 @@ $(document).on('click', '#nextToStepm3', function (e) {
     }
 
         // Call a function that does something
-        //digagespoppay();
+        digagespoppay();
+        if (typeof window.digagesApplyOrderContext === 'function') {
+            window.digagesApplyOrderContext();
+        }
 
 
    // Function to trigger click and run main function
@@ -1325,6 +1704,5 @@ $(document).on('click', '#nextToStepm3', function (e) {
 setTimeout(triggerClickAndRun, 3000); 
 
 });
-
 
 

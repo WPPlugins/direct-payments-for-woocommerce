@@ -350,34 +350,181 @@ function digages_resend_order_email() {
 
 
 
-// Main function to add products from a specific order back to the cart
-function digages_add_order_products_to_cart_ajax() {
-// Check if nonce is set and sanitize it
-if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'digages_add_order_to_cart_nonce')) {
-    wp_send_json_error('Invalid request.');
-    return;
+function digages_get_cancel_order_session_key() {
+    return 'digages_cancelled_order_restore';
 }
 
+function digages_get_cancelled_order_status_slug() {
+    $status = function_exists( 'digages_woodp_get_option' )
+        ? digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' )
+        : 'wc-cancelled';
 
-    // Get the order ID from AJAX data
-    $order_id = isset($_POST['order_id']) ? intval($_POST['order_id']) : 0;
-// Sanitize the return URL
-$return_url = isset($_POST['return_url']) ? esc_url_raw(wp_unslash($_POST['return_url'])) : '';
+    if ( ! is_string( $status ) || '' === $status ) {
+        return 'cancelled';
+    }
+
+    $status = sanitize_key( str_replace( 'wc-', '', $status ) );
+
+    return '' !== $status ? $status : 'cancelled';
+}
+
+function digages_prepare_cart_for_restore() {
+    if ( ! function_exists( 'WC' ) ) {
+        return false;
+    }
+
+    if ( ( ! WC()->session || ! WC()->cart ) && function_exists( 'wc_load_cart' ) ) {
+        wc_load_cart();
+    }
+
+    if ( ! WC()->session || ! WC()->cart ) {
+        return false;
+    }
+
+    if ( method_exists( WC()->session, 'set_customer_session_cookie' ) ) {
+        WC()->session->set_customer_session_cookie( true );
+    }
+
+    return true;
+}
+
+function digages_normalize_order_id( $raw_order_id ) {
+    if ( is_numeric( $raw_order_id ) ) {
+        return absint( $raw_order_id );
+    }
+
+    if ( ! is_string( $raw_order_id ) ) {
+        return 0;
+    }
+
+    $raw_order_id = trim( $raw_order_id );
+
+    if ( preg_match( '/\d+/', $raw_order_id, $matches ) ) {
+        return absint( $matches[0] );
+    }
+
+    return 0;
+}
+
+function digages_restore_order_to_cart( $order ) {
+    if ( ! $order || ! digages_prepare_cart_for_restore() ) {
+        return false;
+    }
+
+    WC()->cart->empty_cart();
+
+    $restored = false;
+
+    foreach ( $order->get_items() as $item ) {
+        $product_id   = $item->get_product_id();
+        $quantity     = $item->get_quantity();
+        $variation_id = $item->get_variation_id();
+        $product      = $variation_id ? wc_get_product( $variation_id ) : wc_get_product( $product_id );
+
+        if ( ! $product || ! $product->exists() || ! $product->is_purchasable() ) {
+            continue;
+        }
+
+        if ( ! $product->is_in_stock() && ! $product->backorders_allowed() ) {
+            continue;
+        }
+
+        $variation = array();
+        if ( $variation_id && $product->is_type( 'variation' ) ) {
+            $variation = $product->get_variation_attributes();
+        }
+
+        $cart_item_data = apply_filters( 'woocommerce_order_again_cart_item_data', array(), $item, $order );
+
+        $added_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation, $cart_item_data );
+
+        if ( $added_key ) {
+            $restored = true;
+        }
+    }
+
+    foreach ( $order->get_coupon_codes() as $coupon_code ) {
+        if ( ! WC()->cart->has_discount( $coupon_code ) ) {
+            WC()->cart->apply_coupon( $coupon_code );
+        }
+    }
+
+    WC()->cart->calculate_totals();
+
+    if ( method_exists( WC()->cart, 'set_session' ) ) {
+        WC()->cart->set_session();
+    }
+
+    if ( method_exists( WC()->cart, 'maybe_set_cart_cookies' ) ) {
+        WC()->cart->maybe_set_cart_cookies();
+    }
+
+    if ( WC()->session && method_exists( WC()->session, 'save_data' ) ) {
+        WC()->session->save_data();
+    }
+
+    return $restored;
+}
+
+// Main function to add products from a specific order back to the cart
+function digages_add_order_products_to_cart_ajax() {
+    if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'digages_add_order_to_cart_nonce')) {
+        wp_send_json_error('Invalid request.');
+        return;
+    }
+
+    if ( ! digages_prepare_cart_for_restore() ) {
+        wp_send_json_error( 'WooCommerce cart session is not available.' );
+        return;
+    }
+
+    $raw_order_id = isset($_POST['order_id']) ? sanitize_text_field(wp_unslash($_POST['order_id'])) : '';
+    $order_id     = digages_normalize_order_id( $raw_order_id );
+    $return_url   = isset($_POST['return_url']) ? esc_url_raw(wp_unslash($_POST['return_url'])) : '';
 
     if (!$order_id) {
         wp_send_json_error('Order ID is invalid.');
         return;
     }
 
-    // Store the order ID in a transient
-    set_transient('digages_cancelled_order_id', $order_id, 5 * MINUTE_IN_SECONDS);
-    
-    // Store the return URL in the session
-    if ($return_url) {
-        WC()->session->set('digages_return_url', $return_url);
+    $order = wc_get_order( $order_id );
+
+    if ( ! $order ) {
+        wp_send_json_error( 'Order not found.' );
+        return;
     }
 
-    wp_send_json_success('Order ID stored successfully.');
+    $restored = digages_restore_order_to_cart( $order );
+
+    if ( $order->get_payment_method() === 'digages_direct_payments' ) {
+        $cancelled_status = digages_get_cancelled_order_status_slug();
+
+        if ( ! $order->has_status( $cancelled_status ) ) {
+            $order->update_status( $cancelled_status, 'Order cancelled after customer closed the payment popup and returned items to cart.' );
+            $order->save();
+        }
+    }
+
+    WC()->session->set(
+        digages_get_cancel_order_session_key(),
+        array(
+            'order_id'   => $order_id,
+            'return_url' => wc_get_checkout_url(),
+            'created_at' => time(),
+        )
+    );
+
+    if ( method_exists( WC()->session, 'save_data' ) ) {
+        WC()->session->save_data();
+    }
+
+    wp_send_json_success(
+        array(
+            'message'      => $restored ? 'Order cancelled and cart restored.' : 'Order cancelled, but one or more items could not be restored to the cart.',
+            'redirect_url' => wc_get_checkout_url(),
+            'restored'     => $restored,
+        )
+    );
 }
 add_action('wp_ajax_digages_add_order_to_cart', 'digages_add_order_products_to_cart_ajax');
 add_action('wp_ajax_nopriv_digages_add_order_to_cart', 'digages_add_order_products_to_cart_ajax');
@@ -386,22 +533,20 @@ add_action('wp_ajax_nopriv_digages_add_order_to_cart', 'digages_add_order_produc
 // Function to check for stored order ID and populate cart
 function digages_check_and_populate_cart() {
     if (is_checkout()) {
-        $order_id = get_transient('digages_cancelled_order_id');
-        if ($order_id) {
-            $order = wc_get_order($order_id);
-            if ($order) {
-                foreach ($order->get_items() as $item) {
-                    $product_id = $item->get_product_id();
-                    $quantity = $item->get_quantity();
-                    $variation_id = $item->get_variation_id();
-                    $product = wc_get_product($product_id);
+        $restore_data = WC()->session ? WC()->session->get( digages_get_cancel_order_session_key() ) : null;
+        $order_id     = isset( $restore_data['order_id'] ) ? absint( $restore_data['order_id'] ) : absint( get_transient( 'digages_cancelled_order_id' ) );
 
-                    if ($product && $product->is_in_stock()) {
-                        WC()->cart->add_to_cart($product_id, $quantity, $variation_id);
-                    }
-                }
-                delete_transient('digages_cancelled_order_id');
+        if ( $order_id ) {
+            $order = wc_get_order( $order_id );
+            if ( $order ) {
+                digages_restore_order_to_cart( $order );
             }
+
+            if ( WC()->session ) {
+                WC()->session->__unset( digages_get_cancel_order_session_key() );
+            }
+
+            delete_transient( 'digages_cancelled_order_id' );
         }
     }
 }

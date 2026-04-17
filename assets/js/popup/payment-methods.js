@@ -1,10 +1,17 @@
 
 jQuery(document).ready(function ($) {
+    function syncOrderContext() {
+        if (typeof window.digagesApplyOrderContext === "function") {
+            window.digagesApplyOrderContext();
+        }
+    }
+
     // Function to populate the select dropdown
     function populateSelect(id, data) {
         const $select = $(id);
+        const records = Array.isArray(data) ? data : [];
         $select.empty(); // Clear previous options
-        data.forEach((record) => {
+        records.forEach((record) => {
             $select.append(new Option(record.name, record.id)); // Add new options
         });
     }
@@ -12,19 +19,24 @@ jQuery(document).ready(function ($) {
     // Function to populate the record container
     function populateRecords(id, data) {
         const $container = $(id);
+        const records = Array.isArray(data) ? data : [];
         $container.empty(); // Clear previous records
-        if (data.length > 0) {
-            const firstRecord = data[0]; // Display the first record's details by default
-            $container.append(`<p>${firstRecord.details}</p>`);
+        if (records.length > 0) {
+            const firstRecord = records[0]; // Display the first record's details by default
+            $container.html(firstRecord.details || '');
+            syncOrderContext();
         }
     }
 
     // Function to update record details when the select changes
     function showRecordDetails(selectId, containerId, data) {
-        $(selectId).on('change', function () {
+        const records = Array.isArray(data) ? data : [];
+
+        $(selectId).off('change.digages').on('change.digages', function () {
             const selectedId = $(this).val();
-            const record = data.find(r => r.id == selectedId); // Find the selected record by ID
-            $(containerId).html(`<p>${record ? record.details : 'No details available'}</p>`);
+            const record = records.find(r => r.id == selectedId); // Find the selected record by ID
+            $(containerId).html(record ? (record.details || '') : 'No details available');
+            syncOrderContext();
         });
     }
 
@@ -39,7 +51,7 @@ jQuery(document).ready(function ($) {
             },
             success: function (response) {
                 if (response.success) {
-                    const records = response.data;
+                    const records = response.data || {};
 
                     // Populate and bind events for Bank Transfers
                     populateSelect('#bankTransferSelect', records.bankTransfers);
@@ -50,6 +62,11 @@ jQuery(document).ready(function ($) {
                     populateSelect('#mobileMoneySelect', records.mobileMoney);
                     populateRecords('#mobileMoneyRecords', records.mobileMoney);
                     showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', records.mobileMoney);
+
+                    // Populate and bind events for Crypto
+                    populateSelect('#cryptoMoneySelect', records.cryptoMoney);
+                    populateRecords('#cryptoMoneyRecords', records.cryptoMoney);
+                    showRecordDetails('#cryptoMoneySelect', '#cryptoMoneyRecords', records.cryptoMoney);
 
                     // Populate and bind events for P2P Payments
                     populateSelect('#p2pSelect', records.p2pPayments);

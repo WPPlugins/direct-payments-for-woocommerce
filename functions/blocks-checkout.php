@@ -42,7 +42,7 @@ function digages_woodp_enqueue_order_received_modal_assets( $order ) {
         'digages-direct-payments-order-received',
         plugin_dir_url( __FILE__ ) . '../assets/js/digages-blocks-order-received.js',
         array( 'jquery' ),
-        '2.4.5',
+        '2.4.8',
         true
     );
 

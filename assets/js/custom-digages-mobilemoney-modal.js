@@ -3,21 +3,28 @@ jQuery(function ($) {
     let isSubmittingOrder = false;
     let createdOrderId = null; // Store the order ID
 
+    function syncOrderContext() {
+        if (typeof window.digagesApplyOrderContext === 'function') {
+            window.digagesApplyOrderContext();
+        }
+    }
+
     /**
      * Function to populate a select dropdown with data
      */
 // Declare in the global scope
 window.populateSelect = function (id, data) {
     const $select = jQuery(id);
+    const records = Array.isArray(data) ? data : [];
     $select.empty(); // Clear previous options to prevent duplication
 
     // Append options from the data records
-    data.forEach((record) => {
+    records.forEach((record) => {
         $select.append(new Option(record.name, record.id));
     });
 
     // Auto-select the first valid option
-    if (data.length > 0) {
+    if (records.length > 0) {
         $select.prop('selectedIndex', 0);
         $select.trigger('change');
     } else {
@@ -31,10 +38,12 @@ window.populateSelect = function (id, data) {
      */
     function populateRecords(id, data) {
         const $container = $(id);
+        const records = Array.isArray(data) ? data : [];
         $container.empty();
-        if (data.length > 0) {
-            const firstRecord = data[0];
-            $container.append(`<p>${firstRecord.details}</p>`);
+        if (records.length > 0) {
+            const firstRecord = records[0];
+            $container.html(firstRecord.details || '');
+            syncOrderContext();
         }
     }
 
@@ -42,10 +51,13 @@ window.populateSelect = function (id, data) {
      * Function to update record details dynamically on dropdown change
      */
     function showRecordDetails(selectId, containerId, data) {
-        $(selectId).on('change', function () {
+        const records = Array.isArray(data) ? data : [];
+
+        $(selectId).off('change.digages').on('change.digages', function () {
             const selectedId = $(this).val();
-            const selectedOption = data.find((r) => r.id == selectedId);
-            $(containerId).html(`<p>${selectedOption ? selectedOption.details : 'No details available'}</p>`);
+            const selectedOption = records.find((r) => r.id == selectedId);
+            $(containerId).html(selectedOption ? (selectedOption.details || '') : 'No details available');
+            syncOrderContext();
         });
     }
 
@@ -53,48 +65,55 @@ window.populateSelect = function (id, data) {
      * Function to fetch payment methods via AJAX
      */
     function fetchData(callback) {
+        const modalAjaxObject = window.ajax_object || {};
+        const requestNonce = (window.loadersvg && loadersvg.nonce) || modalAjaxObject.nonce || '';
+
         $.ajax({
-            url: ajax_object.ajaxurl,
+            url: modalAjaxObject.ajaxurl,
             method: 'POST',
             data: {
                 action: 'digages_fetch_payment_methods',
-                currency: loadersvg.currency,  // Send currency to PHP
-                nonce: loadersvg.nonce,
+                currency: (window.loadersvg && loadersvg.currency) || '',  // Send currency to PHP
+                nonce: requestNonce,
             },
             success: function (response) {
                 //console.log('Fetch data loaded now');
                 if (response.success) {
-                    const records = response.data; 
+                    const records = response.data || {};
+                    const bankTransfers = Array.isArray(records.bankTransfers) ? records.bankTransfers : [];
+                    const mobileMoney = Array.isArray(records.mobileMoney) ? records.mobileMoney : [];
+                    const cryptoMoney = Array.isArray(records.cryptoMoney) ? records.cryptoMoney : [];
+                    const p2pPayments = Array.isArray(records.p2pPayments) ? records.p2pPayments : [];
                      
                     // Populate bank transfer details 
                      // Store data globally
                     
                 // Save data globally for Step 4
-                window.bankTransfersData = records.bankTransfers;
-                window.mobileMoneyData = records.mobileMoney;
-                window.cryptoMoneyData = records.cryptoMoney;
-                window.p2pPaymentsData = records.p2pPayments;
+                window.bankTransfersData = bankTransfers;
+                window.mobileMoneyData = mobileMoney;
+                window.cryptoMoneyData = cryptoMoney;
+                window.p2pPaymentsData = p2pPayments;
 
 
                     // Populate bank transfer details
-                    populateSelect('#bankTransferSelect', records.bankTransfers);
-                    populateRecords('#bankTransferRecords', records.bankTransfers);
-                    showRecordDetails('#bankTransferSelect', '#bankTransferRecords', records.bankTransfers);
+                    populateSelect('#bankTransferSelect', bankTransfers);
+                    populateRecords('#bankTransferRecords', bankTransfers);
+                    showRecordDetails('#bankTransferSelect', '#bankTransferRecords', bankTransfers);
 
                     // Populate mobile money details
-                    populateSelect('#mobileMoneySelect', records.mobileMoney);
-                    populateRecords('#mobileMoneyRecords', records.mobileMoney);
-                    showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', records.mobileMoney);
+                    populateSelect('#mobileMoneySelect', mobileMoney);
+                    populateRecords('#mobileMoneyRecords', mobileMoney);
+                    showRecordDetails('#mobileMoneySelect', '#mobileMoneyRecords', mobileMoney);
 
                     // Populate crypto money details
-                    populateSelect('#cryptoMoneySelect', records.cryptoMoney);
-                    populateRecords('#cryptoMoneyRecords', records.cryptoMoney);
-                    showRecordDetails('#cryptoMoneySelect', '#cryptoMoneyRecords', records.cryptoMoney);
+                    populateSelect('#cryptoMoneySelect', cryptoMoney);
+                    populateRecords('#cryptoMoneyRecords', cryptoMoney);
+                    showRecordDetails('#cryptoMoneySelect', '#cryptoMoneyRecords', cryptoMoney);
 
                     // Populate P2P payment details
-                    populateSelect('#p2pSelect', records.p2pPayments);
-                    populateRecords('#p2pRecords', records.p2pPayments);
-                    showRecordDetails('#p2pSelect', '#p2pRecords', records.p2pPayments);
+                    populateSelect('#p2pSelect', p2pPayments);
+                    populateRecords('#p2pRecords', p2pPayments);
+                    showRecordDetails('#p2pSelect', '#p2pRecords', p2pPayments);
 
                     // Call the callback function after data is fully loaded
                     if (typeof callback === 'function') {

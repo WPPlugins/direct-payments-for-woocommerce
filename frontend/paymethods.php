@@ -45,9 +45,12 @@ function digages_prioritize_by_currency($items, $user_country, $currency_field, 
 
 // Modified version of your digages_fetch_payment_methods function
 function digages_fetch_payment_methods() { 
-    
-    // Verify nonce
-    check_ajax_referer('digages_send_p2p_confirmation', 'nonce');
+    $nonce = isset($_POST['nonce']) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+    $valid_nonce = wp_verify_nonce($nonce, 'digages_send_p2p_confirmation') || wp_verify_nonce($nonce, 'digages_fetch_payment_methods_nonce');
+
+    if (!$valid_nonce) {
+        wp_send_json_error(array('message' => 'Invalid nonce.'), 403);
+    }
 
     // Get the currency value from JavaScript
     $currency = ! empty( $_POST['currency'] ) ? sanitize_text_field( wp_unslash( $_POST['currency'] ) ) : 'USD';
@@ -238,45 +241,46 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $sisplaystyle2 = $styleblc1;
     } 
 
+    
     $details = '<div class="' . $outerwrapperClass . ' digages-detailspopshow " '. $sisplaystyle .'><div class="' . $wrapperClass . '">
     <div class="rowt">
-    <div class="colt-7">
+    <div class="colt-6">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce').'</div>
+    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce-pro').'</div>
     <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div> 
     </div>
     </div>';
     // Only add the "Change" button if more than one record exists in filtered bank transfers
     if (count($filteredBankTransfers) > 1) {
-    $details .= '<div class="text-end colt-5 kjfk"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce'). '</span></div>';
+    $details .= '<div class="colt-4 kjfk" style="margin-left: auto;"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro'). '</span></div>';
     }
     $details .= '</div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
-     <div class="colt-10 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
-     <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
+     <div class="colt-8 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
+     <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_url) . '"></span></div>
      </div>
      </div>
      </div>
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
-     <div class="colt-10 ">
+     <div class="colt-8">
      <span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span><span class="digagestext-to-copybank accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
-     <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+     <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
      </div>
      </div>
      </div>
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
      <div class="colt bdttcxtw accntnamv">'. ($item['account_name'] ?? '') . '</div> 
      </div>
      </div>';
@@ -286,11 +290,11 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container">
-    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
-    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
+    <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class=""><img src="' . esc_url($image_url) . '" /></span></div>
     </div>
     </div>
     </div>
@@ -301,11 +305,11 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
-    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
-    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
     </div>
     </div>
     </div>
@@ -315,11 +319,11 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
-    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
-    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
     </div>
     </div>
     </div>
@@ -329,11 +333,11 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce-pro'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
-    <div class="colt-10 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
-    <div class="colt-2t digagescopybank-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
+    <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
+    <div class="colt-2t digagescopybank-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_url) . '" /></span></div>
     </div>
     </div>
     </div>
@@ -417,43 +421,43 @@ $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__);
 $details = '
 <div class="btssr3 digages-detailspopshow " '. $sisplaystyle .'>
 <div class="rowt">
-<div class="colt-7">
+<div class="colt-6">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">' . ($item['mobile_name'] ?? '') . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered mobile money options
 if (count($filteredMobileMoney) > 1) {
-$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd mobmonchangeSelection tumaz_hand_pointer">Change</span></div>';
+$details .= '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd mobmonchangeSelection tumaz_hand_pointer">Change</span></div>';
 }
 $details .= '</div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
-<div class="colt-10 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
-<div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
+<div class="colt-8 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+<div class="colt-2t digagesmobcopy-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
 </div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
-<div class="colt-10">
+<div class="colt-8">
 <span class="digages-woodp-order-currency"></span> <span class="digages-woodp-order-amount"></span><span class="digagesmobtext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div> 
-<div class="colt-2t digagesmobcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
+<div class="colt-2t digagesmobcopy-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
 </div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw accntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div>
@@ -536,44 +540,44 @@ $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__);
 
 // Set up the crypto money details
 $details = '
-<div class="btssr3 digages-detailspopshow " '. $sisplaystyle .'>
+<div class="btssr3 digages-woodp-crypto-width digages-detailspopshow " '. $sisplaystyle .'>
 <div class="rowt">
-<div class="colt-7">
+<div class="colt-6">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">' . (!empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name']) . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered crypto money options
 if (count($filteredCryptoMoney) > 1) {
-$details .= '<div class="text-end colt-5 kjf"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce').'</span></div>';
+$details .= '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro').'</span></div>';
 }
 $details .= '</div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw cryptoaccntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">
-<div class="colt-10 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
-<div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
+<div class="colt-8 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
+<div class="colt-2t digagescrypcopy-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
 </div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">';
 if ($popconvertoptiondb =='yes' ) 
     {
-$details .= '<div class="colt-10">
+$details .= '<div class="colt-8">
 <span class="digagescryptext-to-copy accounnumber">
 <span class="digages-woodp-crypto-amount">0.0 </span></span>
 <span class="digages-woodp-crypto-currencyr">' . ($item['crypto_symbol'] ?? '') . '</span>
@@ -582,14 +586,14 @@ $details .= '<div class="colt-10">
 <span class="digages-woodp-order-amount-simplifiedqq">'. ($cart_total_float).'</span>
 <span class="digages-woodp-order-currency"></span>
 <span class="digages-woodp-order-amount-simplified"></span></span></div>';
-    } 
+    }  
     else 
         {
-$details .= '<div class="colt-10">
+$details .= '<div class="colt-8">
 <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span><span class="digagescryptext-to-copy accounnumber" style="display: none;"><span class="digages-woodp-order-amount-simplified"></span></span></div>';
         }        
 $details .= '
-<div class="colt-2t digagescrypcopy-button tumaz_hand_pointer"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
+<div class="colt-2t digagescrypcopy-button tumaz_hand_pointer" style="margin-left: auto;"><span class="copybank"><img src="' . esc_url($image_urlw) . '" /></span></div>
 </div>
 </div>
 </div>
@@ -663,6 +667,7 @@ $data = [
 // Return the data as a successful AJAX response
 wp_send_json_success($data);
 }
+    
  
 // Helper: remove duplicate consecutive words or values
 function digages_direct_clean_duplicate($value) {

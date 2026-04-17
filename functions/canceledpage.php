@@ -31,33 +31,22 @@ function digages_handle_cancel_order_page() {
         return;
     }
 
-    // Get the referring page URL from the session or default to checkout
-    $return_url = WC()->session->get('digages_return_url') ?: wc_get_checkout_url();
-    
-    // Process the canceled order
-    $order_id = get_transient('digages_cancelled_order_id');
-    if ($order_id) {
-        $order = wc_get_order($order_id);
-        if ($order) {
-            // Clear the current cart
-            WC()->cart->empty_cart();
-            
-            // Add items back to cart
-            foreach ($order->get_items() as $item) {
-                $product_id = $item->get_product_id();
-                $quantity = $item->get_quantity();
-                $variation_id = $item->get_variation_id();
-                $product = wc_get_product($product_id);
+    $restore_data = WC()->session ? WC()->session->get( digages_get_cancel_order_session_key() ) : null;
+    $return_url   = ! empty( $restore_data['return_url'] ) ? $restore_data['return_url'] : wc_get_checkout_url();
+    $order_id     = ! empty( $restore_data['order_id'] ) ? absint( $restore_data['order_id'] ) : absint( get_transient( 'digages_cancelled_order_id' ) );
 
-                if ($product && $product->is_in_stock()) {
-                    WC()->cart->add_to_cart($product_id, $quantity, $variation_id);
-                }
-            }
-            
-            // Clean up
-            delete_transient('digages_cancelled_order_id');
-            WC()->session->set('digages_return_url', null);
+    if ( $order_id ) {
+        $order = wc_get_order( $order_id );
+        if ( $order ) {
+            digages_restore_order_to_cart( $order );
         }
+
+        delete_transient( 'digages_cancelled_order_id' );
+    }
+
+    if ( WC()->session ) {
+        WC()->session->__unset( digages_get_cancel_order_session_key() );
+        WC()->session->__unset( 'digages_return_url' );
     }
 
     // Redirect back to the original page

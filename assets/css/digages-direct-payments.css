@@ -1,4 +1,8 @@
-    
+.digages-woodp-pop-main-rowt
+{
+    display: contents;
+}
+
     .status-completed .status-text {
         background: #C6E1C6; 
         color: #5B841B;
@@ -361,6 +365,7 @@ height: 24px;
 
 }
 
+
 /* 
 body
 {
@@ -583,8 +588,9 @@ padding-bottom: 20px;
 { 
 box-sizing: border-box; 
 border-left: 1px solid #DCDCDE; 
-padding-top: 4px;
-padding-bottom: 4px;
+    padding-left: 20px;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
 color: #D63638;
 } 
  
@@ -597,8 +603,7 @@ color: #D63638;
 font-weight: 600;
 font-size: 16px;
 line-height: 24px;
-color: #1E1E1E;
-padding-top: 12px !important;
+color: #1E1E1E; 
 }
 .mtttp
 {
@@ -1071,7 +1076,7 @@ color: #fff;
 }
 .llks
 {
-    width: 384px !important;
+    width: 404px !important;
     background-color: #fff !important;
     padding: 0;
 }
@@ -1160,10 +1165,6 @@ padding: 0;
         padding-left: 40px !important;
     } */
  
-    .lpll
-    {
-    margin-left: -2px !important;
-    }
 
   }
 /* For screens smaller than lg */
@@ -1272,11 +1273,13 @@ color: #D63638 !important;
     background-color: #F6F7F7 !important;
     position: relative;
     z-index: 9999999999999999999999;
+        width: 100% !important;
 }
 .nav-pills .nav-linkt.active {
     background-color: #F6F7F7 !important;
     position: relative;
     z-index: 9999999999999999999999;
+        width: 100% !important;
 }
     .conta {
         
@@ -1382,7 +1385,7 @@ padding-left: 20px; */
 }
 .conta
 {
-    /* width: 480px !important; */
+    /* width: 480px !important; */ 
     margin-left: auto !important;
     margin-right: auto !important;
 }
@@ -1458,6 +1461,7 @@ text-align: center;
     padding-left: 20px;
     padding-top: 12px;
     padding-bottom: 12px;
+        width: 153px !important; 
 }
 .nav-pills .nav-linkt:focus {
   border-color: transparent !important;
@@ -1467,7 +1471,8 @@ text-align: center;
 }
 .nav-pills .nav-linkt.active {
     background-color: #fff !important;
-    border-color: #EDEDED !important;
+    border-color: #EDEDED !important; 
+    border-bottom: 1px solid #fff !important; 
     color: #1D2327 !important;
     border-right: 1px solid transparent !important; 
     font-weight: 600; 
@@ -1478,6 +1483,7 @@ text-align: center;
     padding-bottom: 12px;
     position: relative;
     z-index: 9999999999999999999999;
+        width: 153px !important; 
 }
 .nav-pills:hover
 {
@@ -1623,7 +1629,7 @@ color: #1D2327;
 .lpll
 {
     border-bottom: 1px solid #F0F0F1 !important; 
-    width: 396px !important;
+    width: stretch !important;
     margin-right: auto;
 }
 .lpllx
@@ -1791,6 +1797,13 @@ padding-top: 0px !important;
 {
     margin-top: -20px !important;
 }
+
+
+.ksllos2
+{
+    margin-top: -10px !important;
+}
+
 .pitei
 {
 margin-top: -16px !important;
@@ -1862,10 +1875,10 @@ height: 560px;
 
 @media (min-width: 768px) {
 
-.digages_popmodal3k
+/* .digages_popmodal3k
 {
     width: 536px !important;
-}
+} */
 }
 @media (max-width: 767px) {
     .digages_hidden
@@ -2154,6 +2167,7 @@ border-radius: 5px;
 padding:12px 16px;
 margin-left:24px;
 margin-right:24px;
+   
 }
 .btssr4
 {   
@@ -2161,7 +2175,7 @@ border: 1px dashed #C3C4C7;
 border-radius: 5px; 
 padding:12px 16px;
 margin-left:24px;
-margin-right:5px;
+margin-right:25px; 
 }
 
 .csdstumaz
@@ -2173,6 +2187,19 @@ padding-top: 20px !important;
     .csdstumaz { 
         padding-top: 24px !important;  
     }
+
+    
+.btssr3
+{   
+width: 90% !important;
+}
+.btssr4
+{   
+width: 90% !important;
+margin-right: 5px;
+}
+
+
 }
 
 
@@ -2200,8 +2227,7 @@ line-height: 20px !important;
 .tumaz-sccrrit
 {
     overflow-y: auto;
-    height: 260px !important;
-    width: calc(100% - 5px);
+    height: 260px !important; 
 }
 
 /* Scrollbar styles */
@@ -2944,6 +2970,7 @@ gap: 16px;
     align-items: center;
     justify-content: center; 
     margin-bottom: 16px; 
+    padding-top: 20px;
 }
 
 .digages-woodp-payment-popup-instructions2
@@ -3892,4 +3919,88 @@ cursor: pointer;
 background-color: transparent !important;
 border: 1px solid transparent !important;
 }
+
+
+@media (min-width: 768px) {  
+.digages-woodp-nav-linktbg
+{ 
+    width: 152px !important;
+} 
+ 
+.tab-pane
+{
+    width: 384px;
+}
+
+}
+
+@media (max-width: 767px) {
+    
+.nav-pills .nav-linkt {  
+        width: 100% !important;
+}
+.nav-pills .nav-linkt.active { 
+        width: 100% !important;
+}
+.digages-woodp-crypto-width
+{
+width: 85% !important;
+}
+
+}
+
+.digages-woodp-popmob-head
+{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.digages-woodp-pop-main-container
+{
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: max-content;
+}
+
+
+.digages-woodp-pop-loader-container
+{
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: stretch !important;
+}
+
+.digages-woodp-pop-loader-container-item1
+{
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: stretch !important;
+}
+
+.digages-woodp-pop-loader-container-item2
+{
+width: 20% !important;
+}
+
+.digages-woodp-pop-loader-container-item3
+{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: stretch !important;
+}
+
+
+
 
