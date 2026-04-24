@@ -23,7 +23,7 @@ final class Digages_Direct_Payments_Blocks_Support extends AbstractPaymentMethod
             'digages-direct-payments-blocks',
             plugin_dir_url( __FILE__ ) . '../assets/js/digages-blocks.js',
             array( 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-html-entities', 'wp-i18n' ),
-            '2.4.8',
+            '2.4.9',
             true
         );
 
