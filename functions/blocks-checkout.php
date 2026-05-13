@@ -12,7 +12,21 @@ function digages_woodp_should_render_order_received_modal( $order ) {
         return false;
     }
 
-    return in_array( $order->get_status(), array( 'pending', 'checkout-draft' ), true );
+    $before_payment = digages_woodp_get_option( 'before_payment', 'checkout-draft' );
+
+    // Remove wc- prefix if it exists
+    $before_payment = preg_replace( '/^wc-/', '', $before_payment );
+
+    return in_array(
+        $order->get_status(),
+        array(
+            'pending',
+            'checkout-draft',
+            $before_payment,
+        ),
+        true
+    );
+
 }
 
 function digages_woodp_get_order_received_context( $order ) {
@@ -42,7 +56,7 @@ function digages_woodp_enqueue_order_received_modal_assets( $order ) {
         'digages-direct-payments-order-received',
         plugin_dir_url( __FILE__ ) . '../assets/js/digages-blocks-order-received.js',
         array( 'jquery' ),
-        '2.4.9',
+        '2.4.9.1',
         true
     );
 
