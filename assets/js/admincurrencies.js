@@ -81,7 +81,7 @@ jQuery(document).ready(function($) {
                 },
                 error: function(xhr, status, error) {
                     console.error('AJAX error saving order:', error);
-                    alert('Error saving order');
+                    alert(wp.i18n.__("Error saving order", "direct-payments-for-woocommerce"));
                 }
             });
         });
@@ -109,7 +109,7 @@ jQuery(document).ready(function($) {
         var currency = $(this).data('currency');
         var button = $(this);
 
-        button.prop('disabled', true).text('Fetching...');
+        button.prop('disabled', true).text(wp.i18n.__("Fetching...", "direct-payments-for-woocommerce"));
 
         $.ajax({
             url: woodpadmincurrenciesAjax.ajaxurl,
@@ -128,10 +128,10 @@ jQuery(document).ready(function($) {
                 }
             },
             error: function() {
-                alert('AJAX error occurred');
+                alert(wp.i18n.__("AJAX error occurred", "direct-payments-for-woocommerce"));
             },
             complete: function() {
-                button.prop('disabled', false).text('Fetch Rate');
+                button.prop('disabled', false).text(wp.i18n.__("Fetch Rate", "direct-payments-for-woocommerce"));
             }
         });
     });
@@ -144,11 +144,11 @@ jQuery(document).ready(function($) {
         var button = $(this);
 
         if (!rate || isNaN(rate)) {
-            alert('Please enter a valid exchange rate');
+            alert(wp.i18n.__("Please enter a valid exchange rate", "direct-payments-for-woocommerce"));
             return;
         }
 
-        button.prop('disabled', true).text('Saving...');
+        button.prop('disabled', true).text(wp.i18n.__("Saving...", "direct-payments-for-woocommerce"));
 
         $.ajax({
             url: woodpadmincurrenciesAjax.ajaxurl,
@@ -162,16 +162,16 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    alert('Rate saved successfully');
+                    alert(wp.i18n.__("Rate saved successfully", "direct-payments-for-woocommerce"));
                 } else {
                     alert('Failed to save rate: ' + response.data);
                 }
             },
             error: function() {
-                alert('AJAX error occurred');
+                alert(wp.i18n.__("AJAX error occurred", "direct-payments-for-woocommerce"));
             },
             complete: function() {
-                button.prop('disabled', false).text('Save');
+                button.prop('disabled', false).text(wp.i18n.__("Save", "direct-payments-for-woocommerce"));
             }
         });
     });
@@ -179,7 +179,7 @@ jQuery(document).ready(function($) {
     // Fetch all rates
     $('#fetch-all-rates').click(function() {
         var button = $(this);
-        button.prop('disabled', true).text('Fetching All Rates...');
+        button.prop('disabled', true).text(wp.i18n.__("Fetching All Rates...", "direct-payments-for-woocommerce"));
         //console.log('Fetching all rates...');
 
         $.ajax({
@@ -202,10 +202,10 @@ jQuery(document).ready(function($) {
                 }
             },
             error: function() {
-                alert('AJAX error occurred');
+                alert(wp.i18n.__("AJAX error occurred", "direct-payments-for-woocommerce"));
             },
             complete: function() {
-                button.prop('disabled', false).text('Fetch All Rates');
+                button.prop('disabled', false).text(wp.i18n.__("Fetch All Rates", "direct-payments-for-woocommerce"));
             }
         });
     });

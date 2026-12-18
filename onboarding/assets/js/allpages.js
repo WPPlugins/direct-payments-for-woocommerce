@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(response => response.text())
         .then(data => {
             document.getElementById("digages-content").innerHTML = data;  
-            digagesInitSelects();
+            // The shared account editor initializes its own selects.
+            if (typeof window.digagesInitSelects === 'function') window.digagesInitSelects();
             if (!window.digages_initial_load) {
                 savePage(page);
             }
@@ -27,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Error loading page:", error); 
         });
 }
+    window.digagesLoadOnboardingPage = loadPage;
 
     // Function to save the current page to wp_options
     function savePage(page) {
@@ -78,8 +80,9 @@ document.addEventListener("DOMContentLoaded", function () {
         // FIXED: WordPress wraps the response in a data property
         if (data && data.success === true && data.data && data.data.page) {
             debugLog("SUCCESS condition met. Loading saved page:", data.data.page);
-            const savedPage = data.data.page;
-            loadPage(savedPage === 'success' ? 'home' : savedPage);
+            const requestedPage = new URLSearchParams(location.search).get('digages_step');
+            const savedPage = ['methods','tools','success'].includes(requestedPage) ? requestedPage : data.data.page;
+            loadPage(requestedPage ? savedPage : (savedPage === 'success' ? 'home' : savedPage));
         } else {
             debugLog("FAILURE condition. Details:", {
                 "data exists": !!data,
@@ -103,6 +106,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Check if the clicked element is a button with data-page
         if (target.tagName === "BUTTON" && target.hasAttribute("data-page")) {
+            if (target.classList.contains("digages-onboard-continuebtnsave")) {
+                return;
+            }
             event.preventDefault();
             loadPage(target.getAttribute("data-page"));
         }

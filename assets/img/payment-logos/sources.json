@@ -1,0 +1,107 @@
+﻿{
+    "mtn":  {
+                "source":  "https://onlinecms.mtn.co.za/sites/default/files/mtn_logo_4.svg",
+                "file":  "mtn.svg",
+                "bytes":  2001
+            },
+    "airtel":  {
+                   "source":  "https://upload.wikimedia.org/wikipedia/commons/9/91/Bharti_Airtel_logo.svg",
+                   "file":  "airtel.svg",
+                   "bytes":  5781
+               },
+    "venmo":  {
+                  "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/venmo.svg",
+                  "file":  "venmo.svg",
+                  "bytes":  1504
+              },
+    "paypal":  {
+                   "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/paypal.svg",
+                   "file":  "paypal.svg",
+                   "bytes":  467
+               },
+    "zelle":  {
+                  "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/zelle.svg",
+                  "file":  "zelle.svg",
+                  "bytes":  547
+              },
+    "cashapp":  {
+                    "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/cashapp.svg",
+                    "file":  "cashapp.svg",
+                    "bytes":  970
+                },
+    "wise":  {
+                 "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/wise.svg",
+                 "file":  "wise.svg",
+                 "bytes":  252
+             },
+    "revolut":  {
+                    "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/revolut.svg",
+                    "file":  "revolut.svg",
+                    "bytes":  467
+                },
+    "stripe":  {
+                   "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/stripe.svg",
+                   "file":  "stripe.svg",
+                   "bytes":  603
+               },
+    "bitcoin":  {
+                    "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/bitcoin.svg",
+                    "file":  "bitcoin.svg",
+                    "bytes":  923
+                },
+    "ethereum":  {
+                     "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ethereum.svg",
+                     "file":  "ethereum.svg",
+                     "bytes":  243
+                 },
+    "tether":  {
+                   "source":  "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/tether.svg",
+                   "file":  "tether.svg",
+                   "bytes":  881
+               },
+    "vodafone":  {
+                     "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/vodafone.svg",
+                     "bytes":  454,
+                     "file":  "vodafone.svg"
+                 },
+    "solana":  {
+                   "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/solana.svg",
+                   "bytes":  1231,
+                   "file":  "solana.svg"
+               },
+    "bnbchain":  {
+                     "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/bnbchain.svg",
+                     "bytes":  812,
+                     "file":  "bnbchain.svg"
+                 },
+    "cardano":  {
+                    "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/cardano.svg",
+                    "bytes":  5157,
+                    "file":  "cardano.svg"
+                },
+    "polygon":  {
+                    "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/polygon.svg",
+                    "bytes":  597,
+                    "file":  "polygon.svg"
+                },
+    "monzo":  {
+                  "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/monzo.svg",
+                  "bytes":  541,
+                  "file":  "monzo.svg"
+              },
+    "payoneer":  {
+                     "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/payoneer.svg",
+                     "bytes":  558,
+                     "file":  "payoneer.svg"
+                 },
+    "paytm":  {
+                  "source":  "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/paytm.svg",
+                  "bytes":  2110,
+                  "file":  "paytm.svg"
+              },
+    "skrill":  {
+                   "source":  "https://www.skrill.com/typo3conf/ext/sitepackage/Resources/Public/images/Skrill-Logo.svg",
+                   "bytes":  1449,
+                   "file":  "skrill.svg"
+               }
+}

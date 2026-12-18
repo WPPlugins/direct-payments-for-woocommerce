@@ -1,0 +1,75 @@
+/* Preference-page-only rhythm. Shared settings classes are intentionally untouched. */
+.digages-workflow-preferences {
+    gap: 32px !important;
+}
+
+.digages-workflow-preferences > .digages-woodp-messages-bg-item {
+    margin: 0 !important;
+}
+
+.digages-workflow-preferences > .digages-woodp-messages-bg-item > .digages-woodp-messages-bg-item-left {
+    padding-top: 12px;
+}
+
+.digages-workflow-preferences > .submit {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.digages-direct-invoices-popup-link {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #2271b1;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.digages-direct-invoices-popup-link:disabled {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+}
+
+.digages-payment-timeline-preferences__options {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.digages-payment-timeline-retention > label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1d2327;
+    font-size: 14px;
+}
+
+.digages-payment-timeline-retention .digages-woodp-messages-multiform {
+    gap: 8px;
+}
+
+.digages-payment-timeline-retention__unit {
+    color: #50575e;
+    font-size: 13px;
+}
+
+.digages-payment-timeline-retention > small {
+    display: block;
+    max-width: 620px;
+    margin-top: 8px;
+    color: #646970;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 782px) {
+    .digages-workflow-preferences > .digages-woodp-messages-bg-item {
+        gap: 12px !important;
+    }
+
+    .digages-workflow-preferences > .digages-woodp-messages-bg-item > .digages-woodp-messages-bg-item-left {
+        padding-top: 0;
+    }
+}

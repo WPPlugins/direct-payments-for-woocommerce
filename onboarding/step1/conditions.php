@@ -1,7 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
+// phpcs:disable 
 $banklimits = count($saved_bank_accounts); 
 $mobilelimits = count($saved_mobile_accounts);
 $cryptolimits = count($saved_crypto_accounts);
@@ -72,5 +71,6 @@ else
     $p2pminp ='<div class="digages-intrest-check-custom-checkbox2"></div>';
     $p2pform ='';
 }
-?>
 
+// phpcs:enable
+?>

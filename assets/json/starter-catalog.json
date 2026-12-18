@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "forms": [],
+  "methods": [
+    {
+      "id": "bank-account",
+      "type": "bank",
+      "name": "Bank Account",
+      "region": "Local to your business country",
+      "currency": "",
+      "logo_url": ""
+    },
+    {
+      "id": "international-wire",
+      "type": "bank",
+      "name": "International Wire",
+      "region": "Worldwide",
+      "currency": "",
+      "logo_url": ""
+    },
+    {
+      "id": "mtn-momo",
+      "type": "mobile",
+      "name": "MTN MoMo",
+      "region": "Ghana, Uganda, Rwanda, Cameroon",
+      "currency": "GHS",
+      "logo_url": ""
+    },
+    {
+      "id": "m-pesa",
+      "type": "mobile",
+      "name": "M-Pesa",
+      "region": "Kenya, Tanzania, Ghana, Mozambique",
+      "currency": "KES",
+      "logo_url": ""
+    },
+    {
+      "id": "airtel-money",
+      "type": "mobile",
+      "name": "Airtel Money",
+      "region": "Kenya, Uganda, Zambia, Malawi",
+      "currency": "KES",
+      "logo_url": ""
+    },
+    {
+      "id": "vodafone-cash",
+      "type": "mobile",
+      "name": "Vodafone Cash",
+      "region": "Ghana, Egypt, South Africa",
+      "currency": "GHS",
+      "logo_url": ""
+    },
+    {
+      "id": "bitcoin",
+      "type": "crypto",
+      "name": "Bitcoin",
+      "region": "Worldwide",
+      "currency": "BTC",
+      "logo_url": ""
+    },
+    {
+      "id": "ethereum",
+      "type": "crypto",
+      "name": "Ethereum",
+      "region": "Worldwide",
+      "currency": "ETH",
+      "logo_url": ""
+    },
+    {
+      "id": "usdt",
+      "type": "crypto",
+      "name": "USDT",
+      "region": "Worldwide",
+      "currency": "USDT",
+      "logo_url": ""
+    },
+    {
+      "id": "solana",
+      "type": "crypto",
+      "name": "Solana",
+      "region": "Worldwide",
+      "currency": "SOL",
+      "logo_url": ""
+    },
+    {
+      "id": "bnb",
+      "type": "crypto",
+      "name": "BNB",
+      "region": "Worldwide",
+      "currency": "BNB",
+      "logo_url": ""
+    },
+    {
+      "id": "cardano",
+      "type": "crypto",
+      "name": "Cardano",
+      "region": "Worldwide",
+      "currency": "ADA",
+      "logo_url": ""
+    },
+    {
+      "id": "polygon",
+      "type": "crypto",
+      "name": "Polygon",
+      "region": "Worldwide",
+      "currency": "MATIC",
+      "logo_url": ""
+    },
+    {
+      "id": "zelle",
+      "type": "p2p",
+      "name": "Zelle",
+      "region": "United States",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "venmo",
+      "type": "p2p",
+      "name": "Venmo",
+      "region": "United States",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "paypal",
+      "type": "p2p",
+      "name": "PayPal",
+      "region": "200+ countries",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "gcash",
+      "type": "p2p",
+      "name": "GCash",
+      "region": "Philippines",
+      "currency": "PHP",
+      "logo_url": ""
+    },
+    {
+      "id": "cash-app",
+      "type": "p2p",
+      "name": "Cash App",
+      "region": "United States, United Kingdom",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "apple-pay",
+      "type": "p2p",
+      "name": "Apple Pay",
+      "region": "80+ countries",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "monzo",
+      "type": "p2p",
+      "name": "Monzo",
+      "region": "United Kingdom",
+      "currency": "GBP",
+      "logo_url": ""
+    },
+    {
+      "id": "google-pay",
+      "type": "p2p",
+      "name": "Google Pay",
+      "region": "Worldwide",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "payoneer",
+      "type": "p2p",
+      "name": "Payoneer",
+      "region": "190+ countries",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "skrill",
+      "type": "p2p",
+      "name": "Skrill",
+      "region": "120+ countries",
+      "currency": "USD",
+      "logo_url": ""
+    },
+    {
+      "id": "paytm",
+      "type": "p2p",
+      "name": "Paytm",
+      "region": "India",
+      "currency": "INR",
+      "logo_url": ""
+    },
+    {
+      "id": "wise",
+      "type": "p2p",
+      "name": "Wise",
+      "region": "160+ countries",
+      "currency": "USD",
+      "logo_url": ""
+    }
+  ]
+}

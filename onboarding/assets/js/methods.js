@@ -13,7 +13,7 @@ jQuery(document).ready(function($) {
             $('.digages-onboard-continuebtn2')
                 .removeClass('digages-onboard-continuebtn2')
                 .addClass('digages-onboard-continuebtn woocommerce-save-button digages-onboard-continuebtnsave')
-                .attr('data-page', 'success');
+                .attr('data-page', 'tools');
         } else {
             $('.digages-onboard-continuebtnsave')
                 .removeClass('digages-onboard-continuebtn woocommerce-save-button digages-onboard-continuebtnsave')
@@ -33,12 +33,22 @@ jQuery(document).ready(function($) {
     // Handle continue button click
     $(document).on('click', '.digages-onboard-continuebtnsave', function(e) {
         e.preventDefault();
+        e.stopPropagation();
+
+        let $button = $(this);
+        if ($button.data('saving')) {
+            return;
+        }
+
         let settings = {
             enable_bank_transfers: $('#enable_bank_transfers').is(':checked') ? 'yes' : 'no',
             enable_mobile_money: $('#enable_mobile_money').is(':checked') ? 'yes' : 'no',
             enable_crypto_money: $('#enable_crypto_money').is(':checked') ? 'yes' : 'no',
             enable_p2p_payments: $('#enable_p2p_payments').is(':checked') ? 'yes' : 'no'
         };
+
+        $button.data('saving', true).prop('disabled', true);
+
         $.ajax({
             url: digages_ajax.ajax_url,
             type: 'POST',
@@ -50,11 +60,18 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    //window.location.href = 'https://digages.com';
-                    //alert('save settings.');
+                    if (typeof window.digagesLoadOnboardingPage === 'function') {
+                        window.digagesLoadOnboardingPage('tools');
+                    }
                 } else {
-                    alert('Failed to save settings. Please try again.');
+                    alert(wp.i18n.__("Failed to save settings. Please try again.", "direct-payments-for-woocommerce"));
                 }
+            },
+            error: function() {
+                alert(wp.i18n.__("Failed to save settings. Please try again.", "direct-payments-for-woocommerce"));
+            },
+            complete: function() {
+                $button.data('saving', false).prop('disabled', false);
             }
         });
     });

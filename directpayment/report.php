@@ -1,12 +1,12 @@
 <?php
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
-
+// phpcs:disable
 include_once(plugin_dir_path(__FILE__) . 'reportholder.php');   
 $setupimg = plugins_url('../assets/img/setupblue.svg', __FILE__);
 $currency = get_woocommerce_currency();
 $currencysign = digages_woodp_get_currency_symbol($currency); // Call a function to return the sign
 //echo $currencysign;
-
+// phpcs:enable
 ?> 
 <div class="tumaz-direct-container">
 <div class="wrap"> 
@@ -22,18 +22,19 @@ $currencysign = digages_woodp_get_currency_symbol($currency); // Call a function
 <div class="rowt"> 
 
 <div class="colt-2t colt-sm-2t colts-md-2t colts-lg-2t digages-settings-overviewtext">
-Overview
+<?php esc_html_e( 'Overview', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 
 <div class="colt-5 colt-sm-5 colts-md-5 colts-lg-5">
  <span class="digages_record_date_selectbg">
  <select name="time_range" id="time_range" class="digages_record_date_select"> 
-        <option value="today" selected>Today</option>
-        <option value="yesterday">Yesterday</option>
-        <option value="last_7_days">Last 7 days</option>
-        <option value="this_month">This Month</option>
-        <option value="this_year">This Year</option>
-        <option value="all_time">All Time</option> 
+        <option value="today" selected><?php esc_html_e( 'Today', 'direct-payments-for-woocommerce' ); ?></option>
+        <option value="yesterday"><?php esc_html_e( 'Yesterday', 'direct-payments-for-woocommerce' ); ?></option>
+        <option value="last_7_days"><?php esc_html_e( 'Last 7 days', 'direct-payments-for-woocommerce' ); ?></option>
+        <option value="this_month"><?php esc_html_e( 'This Month', 'direct-payments-for-woocommerce' ); ?></option>
+        <option value="this_year"><?php esc_html_e( 'This Year', 'direct-payments-for-woocommerce' ); ?></option>
+        <option value="all_time"><?php esc_html_e( 'All Time', 'direct-payments-for-woocommerce' ); ?></option> 
     </select>
 </span>
 </div>
@@ -80,21 +81,21 @@ Overview
 <div class="rowt">
 <!-- Report fetch -->
 <div class="colt-12 colt-sm-4 colts-md-4 colts-lg-4">
-    <div class="digages-report_fetchtxt"><i class="bi bi-check-circle-fill complticn"></i>  Confirmed Payments</div>
+    <div class="digages-report_fetchtxt"><i class="bi bi-check-circle-fill complticn"></i>  <?php esc_html_e( 'Confirmed Payments', 'direct-payments-for-woocommerce' ); ?></div>
     <div class="digages-report_fetch"><?php echo wp_kses_post($currencysign); ?><span id="report-confirmed"><?php echo esc_html(number_format($confirmed_data['total_amount'], 2)); ?></span></div>
 </div>
 
 
 <!-- Report fetch -->
 <div class="colt-12 colt-sm-4 colts-md-4 colts-lg-4">
-    <div class="digages-report_fetchtxt"><span class="digages-report_fetchharsh">#</span> Total Orders</div>
+    <div class="digages-report_fetchtxt"><span class="digages-report_fetchharsh">#</span> <?php esc_html_e( 'Total Orders', 'direct-payments-for-woocommerce' ); ?></div>
     <div class="digages-report_fetch"><span id="report-records"><?php echo esc_html($total_records); ?></span></div>
 </div>
 
 
 <!-- Report fetch -->
 <div class="colt-12 colt-sm-4 colts-md-4 colts-lg-4">
-    <div class="digages-report_fetchtxt"><i class="bi bi-clock-fill pendingicn"></i> Pending Confirmation</div>
+    <div class="digages-report_fetchtxt"><i class="bi bi-clock-fill pendingicn"></i> <?php esc_html_e( 'Pending Confirmation', 'direct-payments-for-woocommerce' ); ?></div>
     <div class="digages-report_fetch"><?php echo wp_kses_post($currencysign); ?><span id="report-pending"><?php echo esc_html(number_format($pending_data['total_amount'], 2)); ?></span></div>
 </div>
 

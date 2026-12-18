@@ -12,10 +12,10 @@ function digages_enqueue_woodp_onboarding_mobile_scripts() {
      
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), digages_woodp_asset_version(), true);
      
         // Enqueue mobile transfer JavaScript for the modal
-        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('mobile-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-edit.js', array('jquery'), digages_woodp_asset_version(), true);
 
         $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
         $qrplaceholderimg = plugins_url('../../assets/img/qrplaceholder.svg', __FILE__);  
@@ -35,7 +35,7 @@ function digages_enqueue_woodp_onboarding_mobile_scripts() {
             'mobile-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/mobilemon/mobile-transfer-save.js', // Path to your JavaScript file
             array('jquery'), // Dependencies
-            '2.3.1',
+            digages_woodp_asset_version(),
             true // Load in the footer
         );
 

@@ -43,7 +43,7 @@ function digages_plugin_redirect_on_activation() {
 function digages_woodp_add_onboarding_page() {
     add_menu_page(
         'Woodp',
-        'Woodp',
+        __( 'Woodp', 'direct-payments-for-woocommerce' ),
         'manage_options',
         'digages-woodp-onboarding',
         'digages_woodp_onboarding_content',
@@ -60,7 +60,10 @@ function digages_woodp_onboarding_content() {
    
     include_once(plugin_dir_path(__FILE__) . 'allpages.php'); //this line adds the wordpress enqueue function
 
-    //include_once(plugin_dir_path(__FILE__) . 'step1/setup.php'); //this line adds the wordpress enqueue function
+    //include_once(plugin_dir_path(__FILE__) . 'step1/setup.php');
+    echo '<div id="woodp-wizard-method-manager">';
+    digages_woodp_render_payment_methods_page(true);
+    echo '</div>'; //this line adds the wordpress enqueue function
 
     //include_once(plugin_dir_path(__FILE__) . 'addaccounts/main.php'); //this line adds the wordpress enqueue function 
     include_once(plugin_dir_path(__FILE__) . 'step1/setup.php'); //this line adds the wordpress enqueue function 

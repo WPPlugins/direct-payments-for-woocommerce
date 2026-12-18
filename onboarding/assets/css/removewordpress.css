@@ -74,3 +74,8 @@ body
       opacity: 1;
     }
   }
+
+.ddi-onboarding-widget
+{
+    display: none !important;
+}

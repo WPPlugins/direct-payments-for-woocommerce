@@ -1,7 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
+// phpcs:disable 
 $logo = plugins_url('../../../../onboarding/assets/img/logo1.svg', __FILE__); 
 $bank= plugins_url('../../../../onboarding/assets/img/bank.svg', __FILE__); 
 $crypto = plugins_url('../../../../onboarding/assets/img/crypto.svg', __FILE__); 
@@ -50,7 +49,7 @@ else
     $p2pclass = 'class="digages-onboard-addacnt-popup-paywall-acnt-optact digages-onboard-addacnt-popup-trigger" data-target="peer"';
 }
 
-
+// phpcs:enable
 ?>
 <div class="digages-onboard-addacnt-popup-container-adjust">
 
@@ -58,10 +57,11 @@ else
     
     <div class="digages-onboard-addacnt-popup-container" id="paywall">
         <div class="digages-onboard-addacnt-popup-header">
-                <div class="digages-onboard-addacnt-popup-headtxt">Add Account</div>
+                <div class="digages-onboard-addacnt-popup-headtxt"><?php esc_html_e( 'Add Account', 'direct-payments-for-woocommerce' ); ?></div>
                 <div>
                     <span class="digages-onboard-addacnt-popup-required">
-                        <span class="digages-onboard-addacnt-popup-required-red">*</span> are required
+                        <span class="digages-onboard-addacnt-popup-required-red">*</span> <?php esc_html_e( 'are required', 'direct-payments-for-woocommerce' ); ?>
+
                     </span>
                     <span class="digages-onboard-addacnt-popup-close">&times;</span>
                 </div>
@@ -69,7 +69,8 @@ else
         <div class="digages-onboard-addacnt-popup-content2 ">
 
             <div class="digages-onboard-addacnt-popup-input-containtxt1 digages-onboard-addacnt-popup-content3"> 
-            Free users can add <b>one (1) peer-to-peer account.</b> <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">Upgrade to PRO</a> for unlimited accounts. Add other payment methods below.
+            <?php esc_html_e( 'Free users can add', 'direct-payments-for-woocommerce' ); ?> <b><?php esc_html_e( 'one (1) peer-to-peer account.', 'direct-payments-for-woocommerce' ); ?></b> <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"><?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></a> <?php esc_html_e( 'for unlimited accounts. Add other payment methods below.', 'direct-payments-for-woocommerce' ); ?>
+
             </div>
             
             <div class="digages-onboard-addacnt-popup-content4">
@@ -86,7 +87,7 @@ else
                     <?php
                     // phpcs:enable
                     ?>
-                    <div> Bank Transfers </div>
+                    <div> <?php esc_html_e( 'Bank Transfers', 'direct-payments-for-woocommerce' ); ?> </div>
                 </div> 
 
                 
@@ -100,7 +101,7 @@ else
                     <?php
                     // phpcs:enable
                     ?>
-                    <div> Mobile Money </div>
+                    <div> <?php esc_html_e( 'Mobile Money', 'direct-payments-for-woocommerce' ); ?> </div>
                 </div>
 
             </div>
@@ -117,7 +118,7 @@ else
                     <?php
                     // phpcs:enable
                     ?>
-                    <div> Crypto </div>
+                    <div> <?php esc_html_e( 'Crypto', 'direct-payments-for-woocommerce' ); ?> </div>
                 </div>
 
                 
@@ -131,7 +132,7 @@ else
                     <?php
                     // phpcs:enable
                     ?>
-                    <div> P2P Platform </div>
+                    <div> <?php esc_html_e( 'P2P Platform', 'direct-payments-for-woocommerce' ); ?> </div>
                 </div>
                 
             </div>
@@ -142,38 +143,41 @@ else
 <div class="digages-onboard-addacnt-popup-content3">
             <!-- currency -->
             <div class="digages-onboard-paywallbold">
-            Upgrade to PRO:
+            <?php esc_html_e( 'Upgrade to PRO:', 'direct-payments-for-woocommerce' ); ?>
+
             </div>
 
             <!-- platform name -->
             <div class="digages-onboard-paywallboltxt">
-            Add unlimited accounts and unlock more features like:
+            <?php esc_html_e( 'Add unlimited accounts and unlock more features like:', 'direct-payments-for-woocommerce' ); ?>
+
             </div>
             
 
             <!-- address -->
             <div class="digages-onboard-addacnt-popup-footer2">
             <span><i class="bi bi-check-circle-fill digages-onboard-addacntgreen"></i> </span>  
-            <span class="digages-onboard-addacnt-popup-input-containtxt2">Unlimited Payment Methods</span>
+            <span class="digages-onboard-addacnt-popup-input-containtxt2"><?php esc_html_e( 'Unlimited Payment Methods', 'direct-payments-for-woocommerce' ); ?></span>
             </div>
 
             
             <div class="digages-onboard-addacnt-popup-footer2">
             <span><i class="bi bi-check-circle-fill digages-onboard-addacntgreen"></i> </span>   
-            <span class="digages-onboard-addacnt-popup-input-containtxt2">Email Payment Confirmation</span>
+            <span class="digages-onboard-addacnt-popup-input-containtxt2"><?php esc_html_e( 'Email Payment Confirmation', 'direct-payments-for-woocommerce' ); ?></span>
             </div>
 
             
             <div class="digages-onboard-addacnt-popup-footer2">
             <span><i class="bi bi-check-circle-fill digages-onboard-addacntgreen"></i> </span>    
-            <span class="digages-onboard-addacnt-popup-input-containtxt2">Customize Payment Popup Colors</span>
+            <span class="digages-onboard-addacnt-popup-input-containtxt2"><?php esc_html_e( 'Customize Payment Popup Colors', 'direct-payments-for-woocommerce' ); ?></span>
             </div>
 
             
             <div class="digages-onboard-addacnt-popup-footer2">
             <span><i class="bi bi-check-circle-fill digages-onboard-addacntgreen"></i> </span>  
-            <span class="digages-onboard-addacnt-popup-input-containtxt2">Premium Support - 
-                Fix all compatibility issues, request features e.t.c
+            <span class="digages-onboard-addacnt-popup-input-containtxt2"><?php esc_html_e( 'Premium Support - 
+                Fix all compatibility issues, request features e.t.c', 'direct-payments-for-woocommerce' ); ?>
+
                 </span>
             </div>
       
@@ -183,10 +187,10 @@ else
         </div>
         <div class="digages-onboard-addacnt-popup-footer">
                 <div>
-                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: none;"> <button type="button" class="digages-onboard-addacnt-popup-save">Upgrade to PRO</button></a>
+                <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: none;"> <button type="button" class="digages-onboard-addacnt-popup-save"><?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></button></a>
                 </div>
                 <div class="">
-                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close">Close</button>
+                    <button type="button" class="digages-onboard-addacnt-popup-cancel digages-onboard-addacnt-popup-close"><?php esc_html_e( 'Close', 'direct-payments-for-woocommerce' ); ?></button>
                 </div>
         </div>
     </div>

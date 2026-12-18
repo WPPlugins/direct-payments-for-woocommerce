@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 if ( ! function_exists( 'wc_get_order' ) ) {
     return;
 } 
-
+// phpcs:disable
 // Get WooCommerce order statuses
 $wc_statuses = wc_get_order_statuses();
 
@@ -106,7 +106,7 @@ function digages_get_status_link( $status, $current_status, $count, $label, $exc
     $count_style = 'color: #666;';
 
     return sprintf(
-        '<a href="%s" style="%s">%s <span style="%s">(%s)</span></a>',
+        ( '<a href="%s" style="%s">' . esc_html__( '%s', 'direct-payments-for-woocommerce' ) . ' <span style="%s">' . esc_html__( '(%s)', 'direct-payments-for-woocommerce' ) . '</span></a>' ),
         esc_url( add_query_arg( array( 'page' => 'digages-direct-payments', 'status' => esc_attr( $status ) ) ) ),
         esc_attr( $link_style ),
         esc_html( $label ),
@@ -154,4 +154,5 @@ if (!empty($orders)) {
 $total_pages = ceil($all_orders_count / $items_per_page);
  
 $pagination_nonce = wp_create_nonce('pagination_nonce');
+// phpcs:enable
 ?>

@@ -125,8 +125,8 @@ function digages_rate_update_admin_notice() {
     
     if ($exchange_rate_mode === 'auto-update' && $last_run > 0) {
         $last_run_formatted = gmdate('Y-m-d H:i:s', $last_run);
-        echo '<div class="notice notice-info is-dismissible">
-                <p><strong>Digages:</strong> Exchange rates last updated automatically on ' . wp_kses_post($last_run_formatted) . '</p>
+        echo ( '<div class="notice notice-info is-dismissible">
+                <p><strong>' . esc_html__( 'Digages:', 'direct-payments-for-woocommerce' ) . '</strong> ' . esc_html__( 'Exchange rates last updated automatically on', 'direct-payments-for-woocommerce' ) . ' ' ) . wp_kses_post($last_run_formatted) . '</p>
               </div>';
     }
 }

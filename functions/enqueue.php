@@ -12,7 +12,7 @@ function digages_enqueue_admin_scripts() {
     $testimg = plugins_url('../assets/img/test.svg', __FILE__);  
     $abandonedimg = plugins_url('../assets/img/abandoned.svg', __FILE__);  
 
-    wp_enqueue_script('order-details-js', plugin_dir_url(__FILE__) . '../assets/js/order-details.js', array('jquery'), '2.3.1', true);
+    wp_enqueue_script('order-details-js', plugin_dir_url(__FILE__) . '../assets/js/order-details.js', array('jquery'), digages_woodp_asset_version(), true);
     wp_localize_script('order-details-js', 'orderDetailsAjax', array(
         'ajax_url' => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('get_order_details_nonce'),
@@ -23,8 +23,9 @@ function digages_enqueue_admin_scripts() {
      
  
     
-    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), '2.3.1', true);
-    wp_localize_script('payment-methods', 'ajax_object', array(
+    $payment_methods_file = dirname( __DIR__ ) . '/assets/js/popup/payment-methods.js';
+    wp_enqueue_script('woodp-payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), digages_woodp_asset_version( $payment_methods_file ), true);
+    wp_localize_script('woodp-payment-methods', 'woodpPaymentMethodsAjax', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'nonce'   => wp_create_nonce('digages_fetch_payment_methods_nonce')
     ));

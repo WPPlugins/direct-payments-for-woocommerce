@@ -1,0 +1,49 @@
+/* Reference: Direct Invoices Pro upgrade modal, using Direct Payments purple. */
+body.dpwp-pro-open{overflow:hidden!important;}
+.dpwp-pro-modal[hidden]{display:none!important;}
+.dpwp-pro-modal{
+ position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+ padding:12px;z-index:999999999;background:rgb(17 24 39 / 52%);box-sizing:border-box;
+}
+.dpwp-pro-modal *{box-sizing:border-box;}
+.dpwp-pro-modal-dialog{
+ width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+ background:white;border:1px solid #d9dce3;border-radius:4px;box-shadow:0 18px 50px rgba(15,23,42,.22);
+}
+.dpwp-pro-modal-header{
+ height:56px;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #e3e5ea;
+}
+.dpwp-pro-modal-header h2{margin:0!important;padding:0 28px!important;font-size:18px!important;font-weight:700!important;line-height:24px!important;color:#1e1e1e!important;}
+.dpwp-pro-close{
+ width:56px!important;height:56px!important;min-height:56px!important;flex:0 0 56px;border:0!important;
+ border-left:1px solid #e3e5ea!important;background:#fff!important;color:#050505!important;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;
+}
+.dpwp-pro-modal-body{padding:40px 30px;text-align:center;color:#242424;}
+.dpwp-pro-modal-icon{display:flex;align-items:center;justify-content:center;margin:0 0 20px;font-size:55px;color:#262626;}
+.dpwp-pro-modal-icon i{font-size:55px!important;}
+.dpwp-pro-modal-body h3{margin:0 0 10px!important;font-size:18px!important;font-weight:600!important;line-height:24px!important;color:#1d2327!important;}
+.dpwp-pro-modal-body p{margin:0 auto 24px!important;font-size:16px!important;line-height:24px!important;color:#1f1f1f!important;}
+.dpwp-pro-modal-body p a{font-weight:700!important;color:#6D61DF!important;text-decoration:underline!important;}
+.dpwp-pro-upgrade{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ background:#6D61DF!important;border:1px solid #6D61DF!important;color:#fff!important;
+ padding:0 26px!important;height:42px!important;min-width:156px!important;
+ border-radius:3px!important;text-decoration:none!important;font-size:14px!important;
+}
+.dpwp-pro-upgrade:hover{filter:brightness(.94);color:#fff!important;}
+.dpwp-pro-label,.dpwp-pro-badge{
+ display:inline-flex;align-items:center;justify-content:center;border-radius:3px;
+ color:#fff!important;background:#6D61DF!important;padding:2px 7px;
+ font-size:10px;line-height:16px;letter-spacing:.02em;font-weight:650;
+}
+.dpwp-pro-locked{cursor:pointer!important;}
+.dpwp-pro-locked:hover{background:#f7f5ff!important;}
+.dpwp-pro-locked input{pointer-events:none!important;}
+.dpwp-pro-locked:focus-visible{outline:2px solid #6D61DF;}
+body.dpwp-admin #dpwp-builder-panel .dpwp-field-library button[data-dpwp-pro-feature] .dpwp-pro-badge{
+ margin-left:auto;flex-shrink:0;
+}
+
+.dpwp-payment-method-hint{font-size:13px!important;color:#353535!important;line-height:1.5;margin:8px 0 16px}.dpwp-payment-method-hint button{border:0;background:none;padding:0;font:inherit;cursor:pointer}.dpwp-admin #dpwp-builder-panel .dpwp-payment-method-hint button{font-weight:700!important;color:#6d61df!important}

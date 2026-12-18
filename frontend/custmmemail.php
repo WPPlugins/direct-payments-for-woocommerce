@@ -1,10 +1,27 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-echo '<h2>'. esc_html__('Mobile Money Details', 'direct-payments-for-woocommerce'). '</h2>';
-echo '<ul>';
-echo '<li><strong>'. esc_html__('Mobile Money Provider:', 'direct-payments-for-woocommerce'). '</strong> <div class="tumazmobname"></div</li>';
-echo '<li><strong>'. esc_html__('Phone Number:', 'direct-payments-for-woocommerce'). '</strong> <div class="tumazmobnumber"></div></li>';
-echo '<li><strong>'. esc_html__('Account Name:', 'direct-payments-for-woocommerce'). '</strong> <div class="tumazmobaccount"></div></li>';
-echo '</ul>';
-?>
+$default_customer_email = "Mobile Money Details\nMobile Money Provider: [provider]\nPhone Number: [phone_number]\nAccount Name: [account_name]";
+$customer_email         = get_option( 'digages_mobile_transfer_customer_email', $default_customer_email );
+$customer_email         = strtr(
+    $customer_email,
+    array(
+        '[provider]'     => '<span class="tumazmobname"></span>',
+        '[phone_number]' => '<span class="tumazmobnumber"></span>',
+        '[account_name]' => '<span class="tumazmobaccount"></span>',
+    )
+);
+
+$customer_email_lines = preg_split( '/\r\n|\r|\n/', trim( $customer_email ) );
+if ( '' !== trim( $customer_email ) && ! empty( $customer_email_lines ) ) {
+    echo '<h2>' . wp_kses_post( array_shift( $customer_email_lines ) ) . '</h2>';
+    if ( ! empty( $customer_email_lines ) ) {
+        echo '<ul>';
+        foreach ( $customer_email_lines as $customer_email_line ) {
+            echo '<li>' . wp_kses_post( $customer_email_line ) . '</li>';
+        }
+        echo '</ul>';
+    }
+}

@@ -10,7 +10,7 @@ add_action('init', 'digages_direct_payment_register_ajax_woodp');
 function digages_direct_payment_ajax_report_woodp() {
     // Verify the nonce
     if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'payment_records')) {
-        wp_send_json_error(array('message' => 'Nonce verification failed.'));
+        wp_send_json_error(array('message' => __( 'Nonce verification failed.', 'direct-payments-for-woocommerce' )));
         return;
     }
     
@@ -57,7 +57,7 @@ function digages_direct_payment_ajax_report_woodp() {
             // No date filter
             break;
         default:
-            wp_send_json_error(array('message' => 'Invalid time range.'));
+            wp_send_json_error(array('message' => __( 'Invalid time range.', 'direct-payments-for-woocommerce' )));
             return;
     }
     

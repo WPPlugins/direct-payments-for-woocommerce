@@ -39,7 +39,7 @@ if ($popconvertoptiondb =='yes' )
 
 // Enqueue the jQuery script
 
-function digages_enqueue_scripts() {
+function digages_enqueue_scripts_woodppaypop() {
 
 $popconvertoptiondb = get_option( 'digages_crypto_transfer_convert' );
 $digagespopcyp = 'no';
@@ -58,7 +58,7 @@ wp_enqueue_script(
 'digages-qrcode-script', // Handle
 plugin_dir_url(__FILE__) . 'qrcode.js', // Path to your script
 array('jquery'), // Dependencies
-'2.4.9.1', // Version number
+digages_woodp_asset_version(), // Version number
 true // Load in footer
 ); 
     
@@ -66,24 +66,25 @@ wp_enqueue_script(
 'digages-qrcode-scripte', // Handle
 plugin_dir_url(__FILE__) . 'qrcode2.js', // Path to your script
 array('jquery'), // Dependencies
-'2.4.9.1', // Version number
+digages_woodp_asset_version(), // Version number
 true // Load in footer
 ); 
  
 wp_enqueue_script(
 'digages-pop-script', // Handle
 plugin_dir_url(__FILE__) . 'pop.js', // Path to your script
-array('jquery'), // Dependencies
-'2.4.9.1', // Version number
+array('jquery', 'wp-i18n'), // Dependencies
+digages_woodp_asset_version( plugin_dir_path(__FILE__) . 'pop.js' ), // Cache-bust whenever the popup behavior changes
 true // Load in footer
 ); 
 
  
-wp_localize_script('digages-pop-script', 'ajax_object', array(
+wp_localize_script('digages-pop-script', 'digagesPopupAjax', array(
 'ajaxurl' => admin_url('admin-ajax.php'),
 'site_url' => site_url(),
 'digagespopcyp' => $digagespopcyp,
-'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
+'nonce' => wp_create_nonce('digages_send_p2p_confirmation'), // Pass the nonce to JavaScript
+'timeline_nonce' => function_exists( 'digages_payment_timeline_enabled' ) && ! digages_payment_timeline_enabled() ? '' : wp_create_nonce('digages_payment_timeline')
 ));
 
 $digages_currency_conversiona = get_option('digages_currency_conversion');
@@ -94,10 +95,10 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'country.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.4.9.1', // Version number
+        digages_woodp_asset_version(plugin_dir_path(__FILE__).'country.js'), // Version number
         true // Load in footer
     ); 
-    wp_localize_script('digages-country-script', 'ajax_object', array(
+    wp_localize_script('digages-country-script', 'woodpCurrencyAjax', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'site_url' => site_url(),
         'nonce' => wp_create_nonce('digages_send_p2p_confirmation') // Pass the nonce to JavaScript
@@ -110,7 +111,7 @@ if ($digages_currency_conversiona =='1')
         'digages-country-script', // Handle
         plugin_dir_url(__FILE__) . 'countrya.js', // Path to your script
         array('jquery'), // Dependencies
-        '2.4.9.1', // Version number
+        digages_woodp_asset_version(), // Version number
         true // Load in footer
     ); 
     }    
@@ -124,10 +125,10 @@ wp_localize_script('digages-pop-script', 'digagesData', array(
 ));
 
 }
-add_action('wp_footer', 'digages_enqueue_scripts');
+add_action('wp_footer', 'digages_enqueue_scripts_woodppaypop');
 
 } else {
-echo '<h3>Direct Payments for Woocommerce is disabled.</h3>';
+echo ( '<h3>' . esc_html__( 'Direct Payments for Woocommerce is disabled.', 'direct-payments-for-woocommerce' ) . '</h3>' );
 }
 
 }

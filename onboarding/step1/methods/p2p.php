@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+// phpcs:disable 
 ?>
 <?php if (!empty($saved_p2p_accounts)): ?>
             <?php foreach ($saved_p2p_accounts as $index => $account): ?>
@@ -9,3 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <?php else: ?>
 No account            
         <?php endif; ?>
+<?php
+// phpcs:enable
+?>

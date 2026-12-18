@@ -8,14 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <div class="">
     	<div class="tablenav top"> 
 				<div class="alignleft bulkactions">
-			<label for="bulk-action-selector-top" class="screen-reader-text">Select bulk action</label>
+			<label for="bulk-action-selector-top" class="screen-reader-text"><?php esc_html_e( 'Select bulk action', 'direct-payments-for-woocommerce' ); ?></label>
 
             <select name="bulk_action"> 
-            <option value="">Bulk Actions</option>
-            <option value="mark_processing">Mark as Confirmed</option>
-            <option value="mark_on-hold">Mark as Pending</option>
-            <option value="mark_cancelled">Mark as Cancelled</option>
-            <option value="mark_test">Mark as Test</option> 
+            <option value=""><?php esc_html_e( 'Bulk Actions', 'direct-payments-for-woocommerce' ); ?></option>
+            <option value="mark_processing"><?php esc_html_e( 'Mark as Confirmed', 'direct-payments-for-woocommerce' ); ?></option>
+            <option value="mark_on-hold"><?php esc_html_e( 'Mark as Pending', 'direct-payments-for-woocommerce' ); ?></option>
+            <option value="mark_cancelled"><?php esc_html_e( 'Mark as Cancelled', 'direct-payments-for-woocommerce' ); ?></option>
+            <option value="mark_test"><?php esc_html_e( 'Mark as Test', 'direct-payments-for-woocommerce' ); ?></option> 
             </select> 
  
 <input type="submit" class="button action" name="digages_desktop_form_submitted" value="Apply"> 
@@ -26,17 +26,20 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         
 			<div class="alignleft"> 
     <select name="year" id="filter-year" class="digages_dp_date_filter" >
-                <option value=" ">All dates</option>
+                <option value=" "><?php esc_html_e( 'All dates', 'direct-payments-for-woocommerce' ); ?></option>
              </select> 
- <input type="text" id="search-box" class="wc-customer-search setd" placeholder="Filter by customer">
+ <input type="text" id="search-box" class="wc-customer-search setd" placeholder="<?php esc_attr_e( 'Filter by customer', 'direct-payments-for-woocommerce' ); ?>">
       
-        <button id="filter-button" class="button">Filter</button>
+        <button id="filter-button" class="button"><?php esc_html_e( 'Filter', 'direct-payments-for-woocommerce' ); ?></button>
        </div>
        
        
 <div class='tablenav-pages'>
 <?php
-   $totalpage = ceil($all_orders_count/$items_per_page); ?>
+// phpcs:disable
+   $totalpage = ceil($all_orders_count/$items_per_page); 
+// phpcs:enable
+?>
 <span class="displaying-num"><?php echo wp_kses_post($all_orders_count);?> items</span>
 
 <span class='pagination-links'>

@@ -4,6 +4,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 add_action('wp_ajax_digages_fetch_payment_methods', 'digages_fetch_payment_methods');
 add_action('wp_ajax_nopriv_digages_fetch_payment_methods', 'digages_fetch_payment_methods'); // For non-logged-in users
 
+/** Preserve each account's database record ID while popup filters reorder it. */
+function digages_woodp_popup_accounts_with_ids( $type, $accounts ) {
+    foreach ( (array) $accounts as $index => $account ) {
+        if ( is_array( $account ) ) {
+            $account['_digages_record_id'] = digages_woodp_record_id( $type, $index );
+            $accounts[ $index ] = $account;
+        }
+    }
+    return $accounts;
+}
+
 
 
 // Add this function after your existing digages_filter_by_country function
@@ -49,17 +60,31 @@ function digages_fetch_payment_methods() {
     $valid_nonce = wp_verify_nonce($nonce, 'digages_send_p2p_confirmation') || wp_verify_nonce($nonce, 'digages_fetch_payment_methods_nonce');
 
     if (!$valid_nonce) {
-        wp_send_json_error(array('message' => 'Invalid nonce.'), 403);
+        wp_send_json_error(array('message' => __( 'Invalid nonce.', 'direct-payments-for-woocommerce' )), 403);
     }
 
     // Get the currency value from JavaScript
     $currency = ! empty( $_POST['currency'] ) ? sanitize_text_field( wp_unslash( $_POST['currency'] ) ) : 'USD';
 
-    // Fetch the WooCommerce cart total and currency
-    $cart_total = WC()->cart->get_total(); 
+    // Use the cart during checkout, or the secured order context when a
+    // customer reopens an existing order/renewal from the Payment Center.
+    $cart = WC()->cart;
+    $cart_total = $cart ? $cart->get_total() : wc_price( 0, array( 'currency' => $currency ) );
     
     $image_url = plugins_url('../assets/img/copy.svg', __FILE__);
-    $cart_total_float = WC()->cart->get_cart_contents_total();
+    $cart_total_float = $cart ? $cart->get_cart_contents_total() : 0;
+    $context_order = null;
+    $context_order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
+    $context_order_key = isset( $_POST['order_key'] ) ? wc_clean( wp_unslash( $_POST['order_key'] ) ) : '';
+    if ( $context_order_id ) {
+        $candidate = wc_get_order( $context_order_id );
+        if ( $candidate && function_exists( 'digages_payment_center_can_access_order' ) && digages_payment_center_can_access_order( $candidate, $context_order_key ) ) {
+            $context_order   = $candidate;
+            $currency        = $candidate->get_currency();
+            $cart_total      = $candidate->get_formatted_order_total();
+            $cart_total_float = (float) $candidate->get_total();
+        }
+    }
 
     $user_country = 'Unknown';
     $customer = WC()->customer;
@@ -76,6 +101,11 @@ function digages_fetch_payment_methods() {
                 $user_country = $shipping_country;
             }
         }
+    }
+
+    if ( $context_order ) {
+        $user_country = $context_order->get_billing_country() ?: $context_order->get_shipping_country();
+        $user_country = $user_country ?: 'Unknown';
     }
 
     // Add your currency-country mapping
@@ -133,25 +163,43 @@ function digages_fetch_payment_methods() {
     );
 
     // Helper function to filter enabled accounts
-    function filterEnabledAccounts($accounts) {
+    function digages_filterEnabledAccounts($accounts) {
         $filtered = array_filter($accounts, function($account) {
-            $isEnabled = isset($account['enabled']) && $account['enabled'] == 1;
+            $isEnabled = !isset($account['enabled']) || $account['enabled'] == 1;
             return $isEnabled;
         });
         return $filtered;
     }
  
     // Fetch all payment options from the database
-    $allBankTransfers = get_option('digages_direct_bank_accounts', []);
-    $allMobileMoney = get_option('digages_direct_mobile_accounts', []);
-    $allCryptoMoney = get_option('digages_direct_crypto_accounts', []); 
-    $allP2pPayments = get_option('digages_direct_p2p_accounts', []);
+    $allBankTransfers = digages_woodp_popup_accounts_with_ids('bank', digages_woodp_filter_active_accounts('bank', get_option('digages_direct_bank_accounts', [])));
+    $allMobileMoney = digages_woodp_popup_accounts_with_ids('mobile', digages_woodp_filter_active_accounts('mobile', get_option('digages_direct_mobile_accounts', [])));
+    $allCryptoMoney = digages_woodp_popup_accounts_with_ids('crypto', digages_woodp_filter_active_accounts('crypto', get_option('digages_direct_crypto_accounts', []))); 
+    $allP2pPayments = digages_woodp_popup_accounts_with_ids('p2p', digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', [])));
+
+    // A record configured as a separate checkout gateway must open directly
+    // into its own instructions, without exposing the other active records.
+    $checkout_context = isset($_POST['record_id']) && '' !== $_POST['record_id']
+        ? sanitize_text_field(wp_unslash($_POST['record_id']))
+        : (isset($_POST['payment_gateway']) ? sanitize_text_field(wp_unslash($_POST['payment_gateway'])) : '');
+    // An authorized order determines its gateway scope, not stale client metadata.
+    if ( $context_order ) {
+        $checkout_context = digages_woodp_order_popup_scope( $context_order );
+    } elseif ( $context_order_id ) {
+        wp_send_json_error( array( 'message' => __( 'Unable to access this payment order.', 'direct-payments-for-woocommerce' ) ), 403 );
+    } elseif ( ! $checkout_context ) {
+        $checkout_context = 'digages_direct_payments';
+    }
+    $allBankTransfers = digages_woodp_filter_accounts_for_checkout_context('bank', $allBankTransfers, $checkout_context);
+    $allMobileMoney = digages_woodp_filter_accounts_for_checkout_context('mobile', $allMobileMoney, $checkout_context);
+    $allCryptoMoney = digages_woodp_filter_accounts_for_checkout_context('crypto', $allCryptoMoney, $checkout_context);
+    $allP2pPayments = digages_woodp_filter_accounts_for_checkout_context('p2p', $allP2pPayments, $checkout_context);
      
     // Filter for enabled ones
-    $bankTransfers = filterEnabledAccounts($allBankTransfers);
-    $mobileMoney = filterEnabledAccounts($allMobileMoney);
-    $cryptoMoney = filterEnabledAccounts($allCryptoMoney);
-    $p2pPayments = filterEnabledAccounts($allP2pPayments);
+    $bankTransfers = digages_filterEnabledAccounts($allBankTransfers);
+    $mobileMoney = digages_filterEnabledAccounts($allMobileMoney);
+    $cryptoMoney = digages_filterEnabledAccounts($allCryptoMoney);
+    $p2pPayments = digages_filterEnabledAccounts($allP2pPayments);
  
  
     // Helper function to filter records by country
@@ -215,7 +263,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $wrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'btssr3' : 'btssr4';
     $outerwrapperClass = (empty($item['sort_code']) && empty($item['iban']) && empty($item['bic_swift']) && empty($item['routing_number']) ) ? 'outer-wrapperp3' : 'tumaz-sccrrit';
     
-    $tdisplayrec = $item['display'];
+    $tdisplayrec = $item['display'] ?? 'default';
     $sisplaystyle="";
     $sisplaystyle2 = '';
     $styleblc1 = 'style="display:none;"';
@@ -242,22 +290,22 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     } 
 
     
-    $details = '<div class="' . $outerwrapperClass . ' digages-detailspopshow " '. $sisplaystyle .'><div class="' . $wrapperClass . '">
+    $details = '<div class="' . $outerwrapperClass . ' digages-detailspopshow " data-woodp-logo="' . esc_url(digages_woodp_logo_for_placement($item,'checkout')) . '" data-woodp-instructions="' . esc_attr($item['payment_instructions']??'') . '" data-woodp-qr-display="' . esc_attr($tdisplayrec) . '" '. $sisplaystyle .'><div class="' . $wrapperClass . '">
     <div class="rowt">
     <div class="colt-6">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce-pro').'</div>
+    <div class="colt bdttcxt">'. esc_html__('BANK NAME', 'direct-payments-for-woocommerce').'</div>
     <div class="colt bdttcxtw">' . ($item['bank_name'] ?? '') . '</div> 
     </div>
     </div>';
     // Only add the "Change" button if more than one record exists in filtered bank transfers
     if (count($filteredBankTransfers) > 1) {
-    $details .= '<div class="colt-4 kjfk" style="margin-left: auto;"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro'). '</span></div>';
+    $details .= '<div class="colt-4 kjfk" style="margin-left: auto;"><span class="chaabtnd changeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce'). '</span></div>';
     }
     $details .= '</div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NUMBER', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-8 numb digages_breakword digagestext-to-copybank accounnumber" style="overflow-wrap: break-word !important;">' . ($item['account_number'] ?? '') . '</div> 
@@ -268,7 +316,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw">
      <div class="rowt digagescopybank-container account-container">
      <div class="colt-8">
@@ -280,7 +328,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
      </div>
      <div class="colt tlks">
      <div class="rowt rowt-colts-1">
-     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
+     <div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
      <div class="colt bdttcxtw accntnamv">'. ($item['account_name'] ?? '') . '</div> 
      </div>
      </div>';
@@ -290,7 +338,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('SORT CODE', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container">
     <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['sort_code'] ?? '') . '</div> 
@@ -305,7 +353,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('IBAN', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['iban'] ?? '') . '</div> 
@@ -319,7 +367,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('BIC/SWIFT', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['bic_swift'] ?? '') . '</div> 
@@ -333,7 +381,7 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     $conditionalDetails .= '
     <div class="colt tlks">
     <div class="rowt rowt-colts-1">
-    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce-pro'). '</div>
+    <div class="colt bdttcxt">'. esc_html__('Routing Number', 'direct-payments-for-woocommerce'). '</div>
     <div class="colt bdttcxtw">
     <div class="rowt digagescopybank-container account-container">
     <div class="colt-8 digagestext-to-copybank accounnumber">' . ($item['routing_number'] ?? '') . '</div> 
@@ -345,12 +393,17 @@ $qrpayshowimg = plugins_url('../assets/img/showqr.svg', __FILE__);
     }
     
     
+$qr_image = '<img src="' . esc_url( $item['qr_code_url'] ?? '' ) . '" class="digages_woodp_qrcmyImg" />';
+$qr_link  = ! empty( $item['bank_qrcodeurl'] ) ? esc_url( $item['bank_qrcodeurl'] ) : '';
+if ( $qr_link ) {
+    $qr_image = '<a href="' . $qr_link . '" target="_blank" rel="noopener noreferrer">' . $qr_image . '</a>';
+}
 $qrcode = ' 
 <div class="digages_woodp_qrcimgBox digages-qrcodepopshow " '. $sisplaystyle2 .'>
 <div class="digages_woodp_qrcimgBox3"> 
 
-  <div class="digages_woodp_qrcimgInner">
-    <img src="' . ($item['qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+  <div class="digages_woodp_qrcimgInner"> 
+    ' . $qr_image . '
   </div>
   <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
   
@@ -359,19 +412,19 @@ $qrcode = '
 
     // Append conditional details for sort code, iban, swift
 $chaypay = '';
-$displayrec = $item['display'];
+$displayrec = $item['display'] ?? 'default';
 
 if ($displayrec =='default') {
 $chaypay = '
-<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 }
 elseif ($displayrec =='qrcodefirst') {
 $chaypay = '
-<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 } 
 else
 {
@@ -381,6 +434,7 @@ $chaypay = '';
     // Combine all details
     return [
     'id' => uniqid(),
+    'recordId' => $item['_digages_record_id'] ?? '',
     'name' => $item['bank_name'] ?? '',
     'details' => $details . $conditionalDetails . '</div></div>' . $qrcode . $chaypay // closing wrapper div
      ];
@@ -392,7 +446,7 @@ $formattedMobileMoney = array_map(function ($item) use ($currency, $cart_total_f
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
 // Set up the mobile money details
 
-    $tdisplayrec = $item['mobile_display'];
+    $tdisplayrec = $item['mobile_display'] ?? 'default';
     $sisplaystyle="";
     $sisplaystyle2 = '';
     $styleblc1 = 'style="display:none;"';
@@ -419,22 +473,22 @@ $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__);
     }
 
 $details = '
-<div class="btssr3 digages-detailspopshow " '. $sisplaystyle .'>
+<div class="btssr3 digages-detailspopshow " data-woodp-logo="' . esc_url(digages_woodp_logo_for_placement($item,'checkout')) . '" data-woodp-instructions="' . esc_attr($item['payment_instructions']??'') . '" data-woodp-qr-display="' . esc_attr($tdisplayrec) . '" '. $sisplaystyle .'>
 <div class="rowt">
 <div class="colt-6">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">' .esc_html__('MOBILE MONEY PROVIDER', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">' . ($item['mobile_name'] ?? '') . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered mobile money options
 if (count($filteredMobileMoney) > 1) {
-$details .= '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd mobmonchangeSelection tumaz_hand_pointer">Change</span></div>';
+$details .= ( '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd mobmonchangeSelection tumaz_hand_pointer">' . esc_html__( 'Change', 'direct-payments-for-woocommerce' ) . '</span></div>' );
 }
 $details .= '</div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('PHONE NUMBER', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-8 ssns digages_breakword digagesmobtext-to-copy accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -445,7 +499,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagesmobcopy-container account-container">
 <div class="colt-8">
@@ -457,7 +511,7 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('ACCOUNT NAME', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw accntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div>
@@ -465,12 +519,17 @@ $details .= '</div>
 
 
     
+$qr_image = '<img src="' . esc_url( $item['mobile_qr_code_url'] ?? '' ) . '" class="digages_woodp_qrcmyImg" />';
+$qr_link  = ! empty( $item['mobile_qrcodeurl'] ) ? esc_url( $item['mobile_qrcodeurl'] ) : '';
+if ( $qr_link ) {
+    $qr_image = '<a href="' . $qr_link . '" target="_blank" rel="noopener noreferrer">' . $qr_image . '</a>';
+}
 $qrcode = '
 <div class="digages_woodp_qrcimgBox digages-qrcodepopshow" '. $sisplaystyle2 .'>
 <div class="digages_woodp_qrcimgBox3"> 
 
   <div class="digages_woodp_qrcimgInner">
-    <img src="' . ($item['mobile_qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+    ' . $qr_image . '
   </div>
   <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
   
@@ -480,19 +539,19 @@ $qrcode = '
 
     // Append conditional details for sort code, iban, swift
 $chaypay = '';
-$displayrec = $item['mobile_display'];
+$displayrec = $item['mobile_display'] ?? 'default';
 
 if ($displayrec =='default') {
 $chaypay = '
-<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 }
 elseif ($displayrec =='qrcodefirst') {
 $chaypay = '
-<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 } 
 else
 {
@@ -502,6 +561,7 @@ $chaypay = '';
 // Combine all details
 return [
 'id' => uniqid(),
+'recordId' => $item['_digages_record_id'] ?? '',
 'name' => $item['mobile_name'] ?? '',
 'details' => $details . $qrcode . $chaypay // closing wrapper div
 ];
@@ -510,9 +570,10 @@ return [
 // Transform crypto money data (only filtered records)
 $formattedcryptoMoney = array_map(function ($item) use ($currency, $cart_total_float , $cart_total, $filteredCryptoMoney, $popconvertoptiondb, $qrcodedown, $paydshowimg, $qrpayshowimg) {
 $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__); 
+$auto_convert = isset($item['conversion_option']) ? 'auto' === $item['conversion_option'] : 'yes' === $popconvertoptiondb;
 
     
-    $tdisplayrec = $item['crypto_display'];
+    $tdisplayrec = $item['crypto_display'] ?? 'default';
     $sisplaystyle="";
     $sisplaystyle2 = '';
     $styleblc1 = 'style="display:none;"';
@@ -540,28 +601,28 @@ $image_urlw = plugins_url('../assets/img/copy.svg', __FILE__);
 
 // Set up the crypto money details
 $details = '
-<div class="btssr3 digages-woodp-crypto-width digages-detailspopshow " '. $sisplaystyle .'>
+<div class="btssr3 digages-woodp-crypto-width digages-detailspopshow " data-woodp-logo="' . esc_url(digages_woodp_logo_for_placement($item,'checkout')) . '" data-woodp-instructions="' . esc_attr($item['payment_instructions']??'') . '" data-woodp-qr-display="' . esc_attr($tdisplayrec) . '" '. $sisplaystyle .'>
 <div class="rowt">
 <div class="colt-6">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('CRYPTOCURRENCY', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">' . (!empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name']) . '</div>
 </div>
 </div>';
 // Only add the "Change" button if more than one record exists in filtered crypto money options
 if (count($filteredCryptoMoney) > 1) {
-$details .= '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce-pro').'</span></div>';
+$details .= '<div class="colt-4 kjf" style="margin-left: auto;"><span class="chaabtnd crymonchangeSelection tumaz_hand_pointer">'. esc_html__('Change', 'direct-payments-for-woocommerce').'</span></div>';
 }
 $details .= '</div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('NETWORK', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw cryptoaccntnam">' . ($item['account_name'] ?? '') . '</div> 
 </div>
 </div> 
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('WALLET ADDRESS', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">
 <div class="colt-8 cryptossns digagescryptext-to-copy digages_breakword accounnumber" style="overflow-wrap: break-word !important;">' . ($item['phone_number'] ?? '') . '</div> 
@@ -572,10 +633,10 @@ $details .= '</div>
 </div>
 <div class="colt tlks">
 <div class="rowt rowt-colts-1">
-<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce-pro'). '</div>
+<div class="colt bdttcxt">'. esc_html__('AMOUNT', 'direct-payments-for-woocommerce'). '</div>
 <div class="colt bdttcxtw">
 <div class="rowt digagescrypcopy-container account-container">';
-if ($popconvertoptiondb =='yes' ) 
+if ($auto_convert) 
     {
 $details .= '<div class="colt-8">
 <span class="digagescryptext-to-copy accounnumber">
@@ -602,12 +663,17 @@ $details .= '
 
 
     
+$qr_image = '<img src="' . esc_url( $item['crypto_qr_code_url'] ?? '' ) . '" class="digages_woodp_qrcmyImg" />';
+$qr_link  = ! empty( $item['crypto_qrcodeurl'] ) ? esc_url( $item['crypto_qrcodeurl'] ) : '';
+if ( $qr_link ) {
+    $qr_image = '<a href="' . $qr_link . '" target="_blank" rel="noopener noreferrer">' . $qr_image . '</a>';
+}
 $qrcode = ' 
 <div class="digages_woodp_qrcimgBox digages-qrcodepopshow" '. $sisplaystyle2 .'>
 <div class="digages_woodp_qrcimgBox3"> 
 
   <div class="digages_woodp_qrcimgInner">
-    <img src="' . ($item['crypto_qr_code_url'] ?? '') . '" class="digages_woodp_qrcmyImg" />
+    ' . $qr_image . '
   </div>
   <div class="digages_woodp_qrcscroll_down"><img src="' . ($qrcodedown) . '" /></div>
   
@@ -617,19 +683,19 @@ $qrcode = '
 
     // Append conditional details for sort code, iban, swift
 $chaypay = '';
-$displayrec = $item['crypto_display'];
+$displayrec = $item['crypto_display'] ?? 'default';
 
 if ($displayrec =='default') {
 $chaypay = '
-<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop" style="display:none;"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop" style="display:none;"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 }
 elseif ($displayrec =='qrcodefirst') {
 $chaypay = '
-<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . '" />  Show QR code</div>                            
-<div class="digages-actdetailpop"><img src="' . ($paydshowimg) . '" /> Show payment details</div>
-';
+<div class="digages-qrcodepop" style="display:none;"><img src="' . ($qrpayshowimg) . ( '" />  ' . esc_html__( 'Show QR code', 'direct-payments-for-woocommerce' ) . '</div>                            
+<div class="digages-actdetailpop"><img src="' ) . ($paydshowimg) . ( '" /> ' . esc_html__( 'Show payment details', 'direct-payments-for-woocommerce' ) . '</div>
+' );
 } 
 else
 {
@@ -642,6 +708,7 @@ $chaypay = '';
 
 return [
 'id' => uniqid(),
+'recordId' => $item['_digages_record_id'] ?? '',
 'name' => !empty($item['crypto_symbol']) ? $item['crypto_symbol'] : $item['crypto_name'],
 'details' => $details . $qrcode . $chaypay // closing wrapper div
 ];
@@ -651,6 +718,7 @@ return [
 $formattedP2PPayments = array_map(function ($item) use ($currency, $cart_total) {
 return [
 'id' => uniqid(),
+'recordId' => $item['_digages_record_id'] ?? '',
 'name' => $item['p2p_name'] ?? '',
 'details' => ''
 ];
@@ -705,12 +773,28 @@ $user_email = isset($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['us
 $bankName = isset($_POST['bankName']) ? wp_kses_post(wp_unslash($_POST['bankName'])) : '';
 $phoneNumber = isset($_POST['phoneNumber']) ? wp_kses_post(wp_unslash($_POST['phoneNumber'])) : '';
 $accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['accountName'])) : '';
+$payment_type = isset($_POST['payment_type']) ? sanitize_key(wp_unslash($_POST['payment_type'])) : '';
+$payment_type = in_array($payment_type, array('bank', 'mobile', 'crypto', 'p2p'), true) ? $payment_type : '';
 $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
 $p2p_teldetails = isset($_POST['p2p_teldetails']) ? wp_kses_post(wp_unslash($_POST['p2p_teldetails'])) : '';
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
+
+$order = wc_get_order(absint($order_id));
+
+if (!$order) {
+    wp_send_json_error(__( 'Order not found.', 'direct-payments-for-woocommerce' ));
+}
+
+if (!function_exists('digages_require_order_access')) {
+    wp_send_json_error(__( 'Unauthorized access', 'direct-payments-for-woocommerce' ), 403);
+}
+
+if (!digages_require_order_access($order)) {
+    return;
+}
  
 // Get the option from the database
 $settings = get_option('woocommerce_digages_direct_payments_settings');
@@ -756,7 +840,7 @@ $results = [];
 
 foreach ($parts as $part) {
 // Find the length of the possible duplicate
-$length = strlen($part) / 2;
+$length = intdiv(strlen($part), 2);
 
 // Get the first half of the string
 $firstHalf = substr($part, 0, $length);
@@ -806,15 +890,19 @@ add_post_meta($order_id, '_digages_paymentdetails', $final_string); // Update th
 
 // 
  
-// Clean the currency - extract only the first symbol
-$clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
-
-// Clean the amount - extract only the first occurrence
-preg_match('/(\d{1,3}(?:,\d{3})*)/', $woodpcurrencyamount, $matches);
-$clean_amount = $matches[0];
-
-// Create the clean decoded amount
-$decoded_amount = $clean_currency . $clean_amount;
+// Build the subject amount from the trusted order total. The amount posted by the
+// browser can contain the text of multiple responsive amount elements (for example,
+// "$8$8$8"), which caused the duplicated value in admin email subjects.
+$decoded_amount = html_entity_decode(
+    wp_strip_all_tags(
+        wc_price(
+            $order->get_total(),
+            array( 'currency' => $order->get_currency() )
+        )
+    ),
+    ENT_QUOTES,
+    get_bloginfo( 'charset' )
+);
  
 
 
@@ -836,7 +924,9 @@ $admin_email = $admin_email_default;
 
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email; 
 
-$admin_message = '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+$admin_message = function_exists( 'digages_direct_payments_admin_payment_email' )
+	? digages_direct_payments_admin_payment_email( $order, $user_email, $bankName, $phoneNumber, $accountName )
+	: '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
 
 $telegram_message =  '<p>' . html_entity_decode( $p2p_teldetails, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
 
@@ -878,7 +968,18 @@ $enable_email_notifications = isset($settings['enable_email_notifications']) ? s
 
 if ($enable_email_notifications === 'yes') {
     $email_list = array_map('trim', explode(',', $admin_email));
-    $admin_mail_sent = wp_mail($email_list, $admin_subject, $admin_message, $headers, $attachments);
+    $admin_mail_sent = function_exists( 'digages_direct_payments_send_admin_payment_notification' )
+        ? digages_direct_payments_send_admin_payment_notification(
+            $order,
+            $attachments,
+            array(
+                'type'      => $payment_type,
+                'provider'  => sanitize_text_field(wp_strip_all_tags($bankName)),
+                'reference' => sanitize_text_field(wp_strip_all_tags($phoneNumber)),
+                'holder'    => sanitize_text_field(wp_strip_all_tags($accountName)),
+            )
+        )
+        : wp_mail( $email_list, $admin_subject, $admin_message, $headers, $attachments );
 }
 
 
@@ -916,7 +1017,7 @@ $teleimg = $scrimglink;
                     $time = gmdate("His"); 
 
                                 // Prepare the Telegram API URL with a timestamp to prevent caching
-                $telegram_url = 'https://digages.com/app/api/telegram/telegram.php?v=' . time();
+                $telegram_url = 'https://pub.digages.com/api/telegram/telegram.php?v=' . time();
 
                 // Make the POST request using WordPress HTTP API
                 $response = wp_remote_post($telegram_url, array(
@@ -960,24 +1061,22 @@ if ($admin_mail_sent) {
 }
 }
 
-// Now send the order confirmation email to the customer using WooCommerce's built-in email system
-$order = wc_get_order($order_id);
+// Store customer payment details without resending the status notification.
 if ($order) {
     $order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
     $order->save();
 
-    $mailer = WC()->mailer();
-    $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order'];
-    $customer_email->trigger($order_id);
+    // Keep native WooCommerce notifications and send a fallback only when needed.
+    digages_woodp_maybe_send_customer_order_receipt( $order );
 
     wp_send_json_success('Order processed successfully.');
 } else {
-    wp_send_json_error('Order not found.');
+    wp_send_json_error(__( 'Order not found.', 'direct-payments-for-woocommerce' ));
 }
 
 
 } else {
-wp_send_json_error('Invalid data provided.');
+wp_send_json_error(__( 'Invalid data provided.', 'direct-payments-for-woocommerce' ));
 }
 
 wp_die();// Terminate the script
@@ -1005,12 +1104,28 @@ $user_email = isset($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['us
 $bankName = isset($_POST['bankName']) ? wp_kses_post(wp_unslash($_POST['bankName'])) : '';
 $phoneNumber = isset($_POST['phoneNumber']) ? wp_kses_post(wp_unslash($_POST['phoneNumber'])) : '';
 $accountName = isset($_POST['accountName']) ? wp_kses_post(wp_unslash($_POST['accountName'])) : '';
+$payment_type = isset($_POST['payment_type']) ? sanitize_key(wp_unslash($_POST['payment_type'])) : '';
+$payment_type = in_array($payment_type, array('bank', 'mobile', 'crypto', 'p2p'), true) ? $payment_type : '';
 $p2p_details = isset($_POST['p2p_details']) ? wp_kses_post(wp_unslash($_POST['p2p_details'])) : '';
 $p2p_teldetails = isset($_POST['p2p_teldetails']) ? wp_kses_post(wp_unslash($_POST['p2p_teldetails'])) : '';
 $p2p_cusdetails = isset($_POST['p2p_cusdetails']) ? wp_kses_post(wp_unslash($_POST['p2p_cusdetails'])) : '';
 $dtum_amount = isset($_POST['dtum_amount']) ? sanitize_text_field(wp_unslash($_POST['dtum_amount'])) : '';
 $woodpcurrency = isset($_POST['woodpcurrency']) ? wp_kses_post(wp_unslash($_POST['woodpcurrency'])) : '';
 $woodpcurrencyamount = isset($_POST['woodpcurrencyamount']) ? wp_kses_post(wp_unslash($_POST['woodpcurrencyamount'])) : '';
+
+$order = wc_get_order(absint($order_id));
+
+if (!$order) {
+    wp_send_json_error(__( 'Order not found.', 'direct-payments-for-woocommerce' ));
+}
+
+if (!function_exists('digages_require_order_access')) {
+    wp_send_json_error(__( 'Unauthorized access', 'direct-payments-for-woocommerce' ), 403);
+}
+
+if (!digages_require_order_access($order)) {
+    return;
+}
 
 
 // Get the option from the database
@@ -1053,7 +1168,7 @@ $results = [];
 
 foreach ($parts as $part) {
 // Find the length of the possible duplicate
-$length = strlen($part) / 2;
+$length = intdiv(strlen($part), 2);
 
 // Get the first half of the string
 $firstHalf = substr($part, 0, $length);
@@ -1097,15 +1212,18 @@ $final_string = implode(' | ', $results);
 add_post_meta($order_id, '_digages_paymentdetails', $final_string); // $final_string Update the post meta with the payment details
  
  
-// Clean the currency - extract only the first symbol
-$clean_currency = mb_substr($woodpcurrency, 0, 1, 'UTF-8');
-
-// Clean the amount - extract only the first occurrence
-preg_match('/(\d{1,3}(?:,\d{3})*)/', $woodpcurrencyamount, $matches);
-$clean_amount = $matches[0];
-
-// Create the clean decoded amount
-$decoded_amount = $clean_currency . $clean_amount;
+// Always use the server-side order total for email subjects. Responsive checkout
+// markup can cause the browser-posted amount to contain the same value repeatedly.
+$decoded_amount = html_entity_decode(
+    wp_strip_all_tags(
+        wc_price(
+            $order->get_total(),
+            array( 'currency' => $order->get_currency() )
+        )
+    ),
+    ENT_QUOTES,
+    get_bloginfo( 'charset' )
+);
 
 
 // Send the email to the admin
@@ -1120,7 +1238,9 @@ $admin_email = $admin_email_default;
 //$admin_email = 'tumazfresh@gmail.com';// Get the WordPress admin email
 $admin_subject = 'Payment of ' . $decoded_amount . ' from ' . $user_email;
 
-$admin_message = '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
+$admin_message = function_exists( 'digages_direct_payments_admin_payment_email' )
+	? digages_direct_payments_admin_payment_email( $order, $user_email, $bankName, $phoneNumber, $accountName )
+	: '<p>' . html_entity_decode( $p2p_details, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
 
 $telegram_message =  '<p>' . html_entity_decode( $p2p_teldetails, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8' ) . '</p>';
 
@@ -1137,7 +1257,18 @@ $enable_email_notifications = isset($settings['enable_email_notifications']) ? s
 
 if ($enable_email_notifications === 'yes') {
     $email_list = array_map('trim', explode(',', $admin_email));
-    $admin_mail_sent = wp_mail($email_list, $admin_subject, $admin_message, $headers);
+    $admin_mail_sent = function_exists( 'digages_direct_payments_send_admin_payment_notification' )
+        ? digages_direct_payments_send_admin_payment_notification(
+            $order,
+            array(),
+            array(
+                'type'      => $payment_type,
+                'provider'  => sanitize_text_field(wp_strip_all_tags($bankName)),
+                'reference' => sanitize_text_field(wp_strip_all_tags($phoneNumber)),
+                'holder'    => sanitize_text_field(wp_strip_all_tags($accountName)),
+            )
+        )
+        : wp_mail( $email_list, $admin_subject, $admin_message, $headers );
 }
 
 
@@ -1167,7 +1298,7 @@ $teleimg = 'https://digages.com/img.png';
                     $time = gmdate("His");  
 
                                 // Prepare the Telegram API URL with a timestamp to prevent caching
-                $telegram_url = 'https://digages.com/app/api/telegram/telegram.php?v=' . time();
+                $telegram_url = 'https://pub.digages.com/api/telegram/telegram.php?v=' . time();
 
                 // Make the POST request using WordPress HTTP API
                 $response = wp_remote_post($telegram_url, array(
@@ -1212,7 +1343,7 @@ if ($admin_mail_sent) {
 }
 }
 
-// Now send the order confirmation email to the customer using WooCommerce's built-in email system
+// Store customer payment details without resending the status notification.
 // if ($admin_mail_sent) {
 // Add the P2P customer details as custom order meta
 $order = wc_get_order($order_id);
@@ -1220,13 +1351,12 @@ if ($order) {
     $order->update_meta_data('_p2p_cusdetails', $p2p_cusdetails);
     $order->save();
 
-    $mailer = WC()->mailer();
-    $customer_email = $mailer->emails['WC_Email_Customer_On_Hold_Order'];
-    $customer_email->trigger($order_id);
+    // Keep native WooCommerce notifications and send a fallback only when needed.
+    digages_woodp_maybe_send_customer_order_receipt( $order );
 
     wp_send_json_success('Order processed successfully.');
 } else {
-    wp_send_json_error('Order not found.');
+    wp_send_json_error(__( 'Order not found.', 'direct-payments-for-woocommerce' ));
 }
 
 // wp_send_json_success('Emails sent successfully.');
@@ -1253,6 +1383,7 @@ $allowed_tags = [
 'li' => [],
 'ul' => [],
 'div' => [],
+'span' => [],
 'strong' => [],
 ];
 

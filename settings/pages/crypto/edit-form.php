@@ -13,8 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         <div class="container text-center">
   <div class="rowt">
-    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;">Edit Cryptocurrency</span></div>
-    <div class="colt-5 text-end mtttp"><span class="astre">*</span> are required</div>
+    <div class="colt-6 text-start mtttp"><span class="xcsse" id="staticBackdropLabel" style="padding-left:20px;"><?php esc_html_e( 'Edit Cryptocurrency', 'direct-payments-for-woocommerce' ); ?></span></div>
+    <div class="colt-5 text-end mtttp"><span class="astre">*</span> <?php esc_html_e( 'are required', 'direct-payments-for-woocommerce' ); ?></div>
     <div class="colt-1t xcsqq"><span class="digages_close" style="padding-right:7px;"><i class="bi bi-x"></i></div>
   </div>
 </div>
@@ -31,15 +31,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
   <div class="rowt rowt-colts-1 rowt-colts-sm-2 rowt-colts-md-2">
 
   <div class="colt rrwtp">
-     <label for="edit_crypto_name">Cryptocurrency <span class="astre">*</span></label>
+     <label for="edit_crypto_name"><?php esc_html_e( 'Cryptocurrency', 'direct-payments-for-woocommerce' ); ?> <span class="astre">*</span></label>
      <input type="text" id="edit_crypto_name" name="crypto_name" class="form-control regular-text">
-     <span class="byyt">Your cryptocurrency e.g. BTC, USDT, ETH</span>
+     <span class="byyt"><?php esc_html_e( 'Your cryptocurrency e.g. BTC, USDT, ETH', 'direct-payments-for-woocommerce' ); ?></span>
     </div>
 
     <div class="colt rrwtp">
-    <label for="edit_account_namec">Network <span class="astre">*</span></label>
+    <label for="edit_account_namec"><?php esc_html_e( 'Network', 'direct-payments-for-woocommerce' ); ?> <span class="astre">*</span></label>
     <input type="text" id="edit_account_namec" name="account_namec" class="form-control regular-text">
-    <span class="byyt">Network associated with your wallet address</span>
+    <span class="byyt"><?php esc_html_e( 'Network associated with your wallet address', 'direct-payments-for-woocommerce' ); ?></span>
      </div>
 
     </div></div>
@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
 
     <div class="colt rrwtp">
-    <label for="edit_phone_numberc">Wallet Address <span class="astre">*</span></label>
+    <label for="edit_phone_numberc"><?php esc_html_e( 'Wallet Address', 'direct-payments-for-woocommerce' ); ?> <span class="astre">*</span></label>
     <input type="text" id="edit_phone_numberc" name="phone_numberc" class="form-control regular-text">
     </div> 
 
@@ -65,8 +65,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     <div class="digages-text-start digages-desktop-span-12 digages-tab-span-12 digages-mobile-span-12">
 
       <div class="modal-footer">
-        <button type="button" class="trddbtn22" id="edit_crypto_account_button">Save changes</button>
-<div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
+        <button type="button" class="trddbtn22" id="edit_crypto_account_button"><?php esc_html_e( 'Save changes', 'direct-payments-for-woocommerce' ); ?></button>
+<div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'direct-payments-for-woocommerce' ); ?>"><?php esc_html_e( 'Close', 'direct-payments-for-woocommerce' ); ?></div>
       </div>
 
 </div>

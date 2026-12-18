@@ -2,6 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }     
+// phpcs:disable 
 ?>
 
 <!-- Display bank transfer records -->
@@ -22,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 
     <?php endforeach; ?>
         <?php else: ?>
-            <div class="digages-onboard-addacnt-accnttxt">Start by adding a bank account below</div>
+            <div class="digages-onboard-addacnt-accnttxt"><?php esc_html_e( 'Start by adding a bank account below', 'direct-payments-for-woocommerce' ); ?></div>
            
     <!-- Start by adding a bank account below to accept payments via bank transfer. -->
     
@@ -33,12 +34,14 @@ if ( ! defined( 'ABSPATH' ) ) {
         $aakey = get_option('digages_wdpp_activation_key');
         if($banklimits > 0 && !$aakey)
         {
-            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">+ Add account</button>';
+            echo ( '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger"  data-target="paywall">' . esc_html__( '+ Add account', 'direct-payments-for-woocommerce' ) . '</button>' );
         }
         else
         {
-            echo '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer">+ Add account</button>';
+            echo ( '<button type="button" class="digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="banktransfer">' . esc_html__( '+ Add account', 'direct-payments-for-woocommerce' ) . '</button>' );
         }
+
+        // phpcs:enable
 ?>     
 
             

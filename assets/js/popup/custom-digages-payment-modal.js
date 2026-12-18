@@ -30,7 +30,7 @@ jQuery(document).ready(function ($) {
                     );
                 });
             } else {
-                tableBody.append('<tr><td colspan="6">No enabled bank accounts available.</td></tr>');
+                tableBody.append(wp.i18n.__("<tr><td colspan=\"6\">No enabled bank accounts available.</td></tr>", "direct-payments-for-woocommerce"));
             }
 
             // Show the modal

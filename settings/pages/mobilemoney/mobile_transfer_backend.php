@@ -12,7 +12,7 @@ function mobile_digages_upload_qr_code() {
     // Check if file was uploaded and validate
     //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
     if (!isset($_FILES['mobile_qrcode']) || !is_array($_FILES['mobile_qrcode']) || !isset($_FILES['mobile_qrcode']['error']) || $_FILES['mobile_qrcode']['error'] !== UPLOAD_ERR_OK) {
-        wp_send_json_error(array('message' => 'No file uploaded or upload error occurred'));
+        wp_send_json_error(array('message' => __( 'No file uploaded or upload error occurred', 'direct-payments-for-woocommerce' )));
     }
 
 // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -25,12 +25,12 @@ function mobile_digages_upload_qr_code() {
     $allowed_types = array('image/jpeg', 'image/jpg', 'image/png', 'image/gif');
     $file_type = wp_check_filetype($file['name']);
     if (!in_array($file_type['type'], $allowed_types)) {
-        wp_send_json_error(array('message' => 'Invalid file type. Please upload a valid image file.'));
+        wp_send_json_error(array('message' => __( 'Invalid file type. Please upload a valid image file.', 'direct-payments-for-woocommerce' )));
     }
 
     // Validate file size (5MB max)
     if ($file['size'] > 5 * 1024 * 1024) {
-        wp_send_json_error(array('message' => 'File size too large. Maximum size is 5MB.'));
+        wp_send_json_error(array('message' => __( 'File size too large. Maximum size is 5MB.', 'direct-payments-for-woocommerce' )));
     }
 
     // Set up the WordPress upload directory
@@ -89,6 +89,7 @@ function digages_save_mobile_account() {
             'phone_number'=> sanitize_text_field(wp_unslash($_POST['phone_number'])), 
             'mobile_currency'     => sanitize_text_field(wp_unslash($_POST['mobile_currency'])),
             'mobile_country' => array_map('sanitize_text_field', wp_unslash($_POST['mobile_country'])),
+            'mobile_qrcodeurl' => isset($_POST['mobile_qrcodeurl']) ? esc_url_raw(wp_unslash($_POST['mobile_qrcodeurl'])) : '',
             'enabled'       => 1 // Default enabled
         );
 
@@ -110,7 +111,7 @@ function digages_save_mobile_account() {
         wp_send_json_success();
     }
 
-    wp_send_json_error('Missing required data');
+    wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
 }
 
 
@@ -128,7 +129,7 @@ function digages_edit_mobile_account() {
     $index = isset($_POST['index']) ? intval($_POST['index']) : null;
 
     if ($index === null || !isset($mobile_accounts[$index])) {
-        wp_send_json_error(array('message' => 'Invalid account index'));
+        wp_send_json_error(array('message' => __( 'Invalid account index', 'direct-payments-for-woocommerce' )));
     }
 
     // Sanitize and prepare updated account data
@@ -141,6 +142,7 @@ function digages_edit_mobile_account() {
             'phone_number'=> sanitize_text_field(wp_unslash($_POST['phone_number'])), 
             'mobile_currency'     => sanitize_text_field(wp_unslash($_POST['mobile_currency'])),
             'mobile_country' => array_map('sanitize_text_field', wp_unslash($_POST['mobile_country'])),
+            'mobile_qrcodeurl' => isset($_POST['mobile_qrcodeurl']) ? esc_url_raw(wp_unslash($_POST['mobile_qrcodeurl'])) : '',
             'enabled'       => isset($mobile_accounts[$index]['enabled']) ? $mobile_accounts[$index]['enabled'] : 1
         );
 
@@ -169,7 +171,7 @@ function digages_edit_mobile_account() {
         wp_send_json_success();
     }
 
-    wp_send_json_error('Missing required data');
+    wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
 }
 
 
@@ -186,7 +188,7 @@ function digages_delete_mobile_account() {
     $index = isset($_POST['index']) ? intval($_POST['index']) : null;
 
     if ($index === null || !isset($mobile_accounts[$index])) {
-        wp_send_json_error(array('message' => 'Invalid account index'));
+        wp_send_json_error(array('message' => __( 'Invalid account index', 'direct-payments-for-woocommerce' )));
     }
 
     // Remove the selected account and re-index the array
@@ -208,13 +210,13 @@ add_action('wp_ajax_digages_update_mob_account_status', 'digages_update_mob_acco
 function digages_update_mob_account_status_callback() {
     // Verify nonce for security
     if (!isset($_POST['_ajax_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'digages_ajax_nonce')) {
-        wp_send_json_error('Invalid nonce');
+        wp_send_json_error(__( 'Invalid nonce', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
     // Check if required data is provided
     if (!isset($_POST['account_id']) || !isset($_POST['enabled'])) {
-        wp_send_json_error('Missing required data');
+        wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
@@ -224,7 +226,7 @@ function digages_update_mob_account_status_callback() {
 
     // Validate enabled value
     if ($enabled !== 0 && $enabled !== 1) {
-        wp_send_json_error('Invalid enabled value');
+        wp_send_json_error(__( 'Invalid enabled value', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
@@ -233,7 +235,7 @@ function digages_update_mob_account_status_callback() {
 
     // Check if the account ID exists
     if (!isset($saved_mob_accounts[$account_id])) {
-        wp_send_json_error('Invalid account ID');
+        wp_send_json_error(__( 'Invalid account ID', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 

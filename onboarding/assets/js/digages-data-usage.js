@@ -14,7 +14,7 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (!response.success) {
-                    alert('Failed to update preference. Please try again.');
+                    alert(wp.i18n.__("Failed to update preference. Please try again.", "direct-payments-for-woocommerce"));
                 }
             }
         });

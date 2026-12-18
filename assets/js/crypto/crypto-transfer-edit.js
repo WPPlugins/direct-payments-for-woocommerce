@@ -160,6 +160,7 @@ jQuery(document).ready(function($) {
         $('#edit_account_namec').val(account.account_name);
         $('#edit_phone_numberc').val(account.phone_number); 
         $('#edit_crypto_country').val(account.crypto_country);
+        $('#edit_crypto_qrcodeurl').val(account.crypto_qrcodeurl);
 
         setTimeout(function() {
             $('#edit_crypto_country').trigger('change');
@@ -197,7 +198,7 @@ jQuery(document).ready(function($) {
         let isValid = true;
         if ($('.pop-tab-qrcode').hasClass('digages-onboard-addacnt-popup-tab-active')) {
             if (!editUploadedFileData) {
-                alert('Please upload a QR code image.');
+                alert(wp.i18n.__("Please upload a QR code image.", "direct-payments-for-woocommerce"));
                 return false;
             }
         } else {
@@ -205,7 +206,7 @@ jQuery(document).ready(function($) {
                 if (!$(field).val()) isValid = false;
             });
             if (!isValid) {
-                alert('Please fill in all required fields.');
+                alert(wp.i18n.__("Please fill in all required fields.", "direct-payments-for-woocommerce"));
                 return false;
             }
         }
@@ -236,6 +237,7 @@ jQuery(document).ready(function($) {
                     crypto_symbol: crypto_symbol,
                     phone_number: $('#edit_phone_numberc').val(),
                     crypto_country: $('#edit_crypto_country').val(),
+                    crypto_qrcodeurl: $('#edit_crypto_qrcodeurl').val(),
                     index: index,
                     crypto_transfer_nonce: $('#crypto_transfer_nonce').val()
                 };
@@ -246,7 +248,7 @@ jQuery(document).ready(function($) {
                 }
                 $.post(cryptoTransferData.ajaxUrl, editedAccountData, function(response) {
                     if (response.success) {
-                        alert('Crypto account updated successfully.');
+                        alert(wp.i18n.__("Crypto account updated successfully.", "direct-payments-for-woocommerce"));
                         location.reload();
                     } else {
                         alert('Error updating account: ' + (response.data && response.data.message ? response.data.message : 'Unknown error'));
@@ -264,7 +266,7 @@ jQuery(document).ready(function($) {
         }
 
         if ($target.hasClass('delete-edit-upload')) {
-            if (confirm('Delete uploaded file?')) resetEditFileUpload();
+            if (confirm(wp.i18n.__("Delete uploaded file?", "direct-payments-for-woocommerce"))) resetEditFileUpload();
         }
 
         if ($target.hasClass('retry-edit-upload')) {
@@ -280,12 +282,12 @@ jQuery(document).ready(function($) {
         const file = e.target.files[0];
         if (file) {
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             if (file.size > 5 * 1024 * 1024) {
-                alert('File must be less than 5MB.');
+                alert(wp.i18n.__("File must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

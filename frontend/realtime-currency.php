@@ -11,10 +11,10 @@ if ( isset( $_POST['currency'] ) ) {
 } 
 
     // Get data from WordPress options
-    $bankTransfers = get_option('digages_direct_bank_accounts', []);
-    $mobileMoney = get_option('digages_direct_mobile_accounts', []);
-    $cryptoMoney = get_option('digages_direct_crypto_accounts', []);
-    $p2pPayments = get_option('digages_direct_p2p_accounts', []);
+    $bankTransfers = digages_woodp_filter_active_accounts('bank', get_option('digages_direct_bank_accounts', []));
+    $mobileMoney = digages_woodp_filter_active_accounts('mobile', get_option('digages_direct_mobile_accounts', []));
+    $cryptoMoney = digages_woodp_filter_active_accounts('crypto', get_option('digages_direct_crypto_accounts', []));
+    $p2pPayments = digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', []));
     
     // Get currency rates and calculate exchange rate
     $currency_rates = get_option('digages_currency_rates', []); 

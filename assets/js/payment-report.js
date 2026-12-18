@@ -15,11 +15,11 @@ jQuery(document).ready(function ($) {
                     $('#report-pending').text(response.pending);
                     $('#report-records').text(response.records);
                 } else {
-                    alert('No data available.');
+                    alert(wp.i18n.__("No data available.", "direct-payments-for-woocommerce"));
                 }
             },
             error: function () {
-                alert('Failed to fetch the report.');
+                alert(wp.i18n.__("Failed to fetch the report.", "direct-payments-for-woocommerce"));
             },
         });
     }

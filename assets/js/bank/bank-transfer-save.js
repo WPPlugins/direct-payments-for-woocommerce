@@ -183,6 +183,7 @@ jQuery(document).ready(function($) {
         $('#iban').val(account.iban);
         $('#bic_swift').val(account.bic_swift);
         $('#routing_number').val(account.routing_number);
+        $('#bank_qrcodeurl').val(account.bank_qrcodeurl);
         
         // Populate QR code data if exists
         if (account.qr_code_url) {
@@ -239,7 +240,7 @@ jQuery(document).ready(function($) {
             });
             
             if (!isValid) {
-                alert('Please fill in all required fields: Bank Name, Account Name, and Account Number.');
+                alert(wp.i18n.__("Please fill in all required fields: Bank Name, Account Name, and Account Number.", "direct-payments-for-woocommerce"));
                 return false;
             }
         //}
@@ -260,6 +261,7 @@ jQuery(document).ready(function($) {
             iban: $('#iban').val(),
             bic_swift: $('#bic_swift').val(),
             routing_number: $('#routing_number').val(),
+            bank_qrcodeurl: $('#bank_qrcodeurl').val(),
             index: index,
             bank_transfer_nonce: bankTransferData.nonce // Use localized nonce
         };
@@ -273,7 +275,7 @@ jQuery(document).ready(function($) {
 
         $.post(bankTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Bank account saved successfully.');
+                alert(wp.i18n.__("Bank account saved successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while saving the bank account: ' + response.data.message);
@@ -291,7 +293,7 @@ jQuery(document).ready(function($) {
 
         $.post(bankTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Bank account deleted successfully.');
+                alert(wp.i18n.__("Bank account deleted successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while deleting the bank account: ' + response.data.message);
@@ -339,7 +341,7 @@ jQuery(document).ready(function($) {
         // Delete account button
         if ($target.hasClass('delete-account-bank')) {
             const index = $target.data('index');
-            if (confirm('Are you sure you want to delete this bank account?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this bank account?", "direct-payments-for-woocommerce"))) {
                 deleteAccount(index); // Delete account
             }
         }
@@ -355,7 +357,7 @@ jQuery(document).ready(function($) {
 
         // Delete uploaded file button
         if ($target.hasClass('delete-upload')) {
-            if (confirm('Are you sure you want to delete this uploaded file?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this uploaded file?", "direct-payments-for-woocommerce"))) {
                 resetFileUpload();
             }
         }
@@ -376,14 +378,14 @@ jQuery(document).ready(function($) {
         if (file) {
             // Validate file type
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             
             // Validate file size (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
-                alert('File size must be less than 5MB.');
+                alert(wp.i18n.__("File size must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

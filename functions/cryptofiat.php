@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 function digages_crypto_get_price( $crypto_id, $fiat, $fiat_amount ) {
     $time = gmdate("His");
     $url = sprintf(
-        'https://app.digages.com/api/cryptofiatrate.php?symbol=%s&vs_currency=%s&v='.$time,
+        'https://pub.digages.com/api/cryptofiatrate.php?symbol=%s&vs_currency=%s&v='.$time,
         rawurlencode( $crypto_id ),
         rawurlencode( $fiat )
     );

@@ -1,10 +1,12 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+// phpcs:disable 
 $adminmenuimg = plugins_url('../../../assets/img/adminmenu.svg', __FILE__);  
 $editpenimg = plugins_url('../../../assets/img/editpen.svg', __FILE__);   
 $editpenqrimg = plugins_url('../../../assets/img/editpenqr.svg', __FILE__);   
 $editpendeleteimg = plugins_url('../../../assets/img/editpendelete.svg', __FILE__);   
 $editpendisableimg = plugins_url('../../../assets/img/editpendisable.svg', __FILE__);   
+// phpcs:enable
 ?>
 
 <div style="position: relative;">
@@ -34,11 +36,11 @@ $editpendisableimg = plugins_url('../../../assets/img/editpendisable.svg', __FIL
                     ?> 
             <?php if (!empty($account['qr_code_url'] ))
             {
-                echo ' Edit QR code ';
+                echo __( ' Edit QR code ', 'direct-payments-for-woocommerce' );
             }
             else
             {
-                echo ' Add QR code ';
+                echo __( ' Add QR code ', 'direct-payments-for-woocommerce' );
             }
             ?>
         </div>

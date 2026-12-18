@@ -1,20 +1,83 @@
 [
-    {
-      "name": "Direct Payments for Woocommerce Pro",
-      "image": "https://ps.w.org/direct-payments-for-woocommerce/assets/icon-128x128.png?rev=3175751",
-      "description": "Enable direct payments from your customers via bank transfers, mobile money, crypto and  Peer-to-Peer platforms like Zelle, Venmo e.t.c",
-      "learn_more": "https://digages.com/direct-payments-for-woocommerce/free-vs-pro",
-      "settings": "/wp-admin/admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments",
-      "download_url": "https://digages.com/go/cpiP7y",
-      "path": "direct-payments-for-woocommerce/digages.php"
-    },
-    {
-      "name": "Direct Payments WP",
-      "image": "https://ps.w.org/direct-payments-wp/assets/icon-128x128.png?rev=3217756",
-      "description": "Direct Payments WP empowers businesses to receive payments easily. Easily receive direct payments with forms, invoices and pages.",
-      "learn_more": "https://digages.com/direct-payments-for-woocommerce/free-vs-pro",
-      "settings": "/wp-admin/admin.php?page=direct-payment-settings",
-      "download_url": "https://digages.com/go/8UUWil",
-      "path": "direct-payments-wp/direct-payments.php"
-    }
-  ]
+  {
+    "name": "Direct Payments for Woocommerce",
+    "image": "https://ps.w.org/direct-payments-for-woocommerce/assets/icon-128x128.png?rev=3175751",
+    "description": "Enable direct payments from your customers via bank transfers, mobile money, crypto and  Peer-to-Peer platforms like Zelle, Venmo e.t.c",
+    "learn_more": "https://digages.com/?fluentcrm=1&route=smart_url&slug=chk01a5",
+    "settings": "https://wordpress.org/support/plugin/direct-payments-for-woocommerce/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/direct-payments-for-woocommerce.2.4.2.zip",
+    "path": "direct-payments-for-woocommerce/digages.php"
+  },
+  {
+    "name": "Direct Payments WP",
+    "image": "https://ps.w.org/direct-payments-wp/assets/icon-128x128.png?rev=3217756",
+    "description": "Direct Payments WP empowers businesses to receive payments easily. Easily receive direct payments with forms, invoices and pages.",
+    "learn_more": "https://digages.com/?fluentcrm=1&route=smart_url&slug=chk0lw4",
+    "settings": "https://wordpress.org/support/plugin/direct-payments-wp/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/direct-payments-wp.1.3.0.zip",
+    "path": "direct-payments-wp/direct-payments.php"
+  },
+  {
+    "name": "SVG Editor",
+    "image": "https://ps.w.org/svg-editor/assets/icon-128x128.png?rev=3271279",
+    "description": "SVG Editor adds native support for uploading and editing SVG (Scalable Vector Graphics) directly within your WordPress Media Library.",
+    "learn_more": "https://digages.com/?fluentcrm=1&route=smart_url&slug=chk0lw4",
+    "settings": "https://wordpress.org/support/plugin/svg-editor/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/svg-editor.1.1.zip",
+    "path": "svg-editor/svg-editor.php"
+  },
+  {
+    "name": "APL – Auto-Pickup Locations for WooCommerce",
+    "image": "https://ps.w.org/auto-pickup-locations-for-woocommerce/assets/icon-128x128.png?rev=3342168",
+    "description": "Are you a WooCommerce business with multiple locations, distribution centers, or pickup points? Auto-Pickup Locations is the perfect solution.",
+    "learn_more": "https://digages.com/auto-pickup-locations-for-woocommerce/",
+    "settings": "https://wordpress.org/support/plugin/auto-pickup-locations-for-woocommerce/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/auto-pickup-locations-for-woocommerce.1.0.0.zip",
+    "path": "auto-pickup-locations-for-woocommerce/auto-pickup-locations-for-woocommerce.php"
+  },
+  {
+    "name": "Digages Website Monitor",
+    "image": "https://ps.w.org/digages-website-monitor/assets/icon-128x128.png?rev=3457418",
+    "description": "Digages Website Monitor is a lightweight security and activity monitoring plugin designed to help site owners understand what’s happening",
+    "learn_more": "https://wordpress.org/plugins/digages-website-monitor/",
+    "settings": "https://wordpress.org/support/plugin/digages-website-monitor/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/digages-website-monitor.1.0.0.zip",
+    "path": "digages-website-monitor/digages-website-monitor.php"
+  },
+  {
+    "name": "Digages Restock Alert",
+    "image": "https://ps.w.org/digages-restock-alert/assets/icon-128x128.png",
+    "description": "Let customers subscribe to back-in-stock email alerts for WooCommerce products. Capture lost leads and convert them when stock returns.",
+    "learn_more": "https://wordpress.org/plugins/digages-restock-alert/",
+    "settings": "https://wordpress.org/support/plugin/digages-restock-alert/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/digages-restock-alert.1.0.0.zip",
+    "path": "digages-restock-alert/digages-restock-alert.php"
+  },
+  {
+    "name": "Digages Role Manager",
+    "image": "https://ps.w.org/digages-role-manager/assets/icon-128x128.png",
+    "description": "Create custom WordPress roles, restrict admin menu access, manage allowed actions, and receive email alerts when restricted actions are attempted.",
+    "learn_more": "https://wordpress.org/plugins/digages-role-manager/",
+    "settings": "https://wordpress.org/support/plugin/digages-role-manager/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/digages-role-manager.zip",
+    "path": "digages-role-manager/digages-role-manager.php"
+  },
+  {
+    "name": "Direct Invoices",
+    "image": "https://ps.w.org/digages-direct-invoices/assets/icon-128x128.png",
+    "description": "Direct Invoices lets you send professional invoices and get paid through 100+ payment methods without fees or third-party gateways.",
+    "learn_more": "https://wordpress.org/plugins/digages-direct-invoices/",
+    "settings": "https://wordpress.org/support/plugin/digages-direct-invoices/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/digages-direct-invoices.zip",
+    "path": "digages-direct-invoices/digages-direct-invoices.php"
+  },
+  {
+    "name": "Engraver for WooCommerce",
+    "image": "https://ps.w.org/digages-engraver/assets/icon-128x128.png",
+    "description": "Personalize WooCommerce products with custom text, images, logos, and more. Perfect for engraving, gifts, print-on-demand, and custom products.",
+    "learn_more": "https://wordpress.org/plugins/digages-engraver/",
+    "settings": "https://wordpress.org/support/plugin/digages-engraver/reviews/",
+    "download_url": "https://downloads.wordpress.org/plugin/digages-engraver.1.0.0.zip",
+    "path": "digages-engraver/digages-engraver.php"
+  }
+]

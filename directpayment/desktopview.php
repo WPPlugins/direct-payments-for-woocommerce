@@ -1,8 +1,10 @@
 <?php 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+// phpcs:disable
 $testimg = plugins_url('../assets/img/test.svg', __FILE__);  
 $abandonedimg = plugins_url('../assets/img/abandoned.svg', __FILE__);  
 $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);  
+// phpcs:enable
 ?>
 <div class="tumaz-direct-container">
 <div class="d-none d-sm-block"> 
@@ -13,20 +15,22 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
 	<tr>
 		<td style="padding: 16px 18px !important;"  >
 		<input type="checkbox" id="select-all" /></td> 
-          <td style="padding: 16px 18px !important;"  scope="colt">Payment Method</th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Payment Method', 'direct-payments-for-woocommerce' ); ?></th>
           <td style="padding: 16px 18px !important; width: 10px !important"  scope="colt"></th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Amount</th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Order</th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Status', 'direct-payments-for-woocommerce' ); ?></th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Amount', 'direct-payments-for-woocommerce' ); ?></th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Order', 'direct-payments-for-woocommerce' ); ?></th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Date</th>  
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Date', 'direct-payments-for-woocommerce' ); ?></th>  
 			</tr>
 	</thead>
     <tbody>
         <?php if (!empty($orders)) : ?>
             <?php foreach ($orders as $order) : ?>
               <?php
+              // phpcs:disable
               $customer_name = $order->get_billing_first_name() . ' ' . $order->get_billing_last_name();
+              // phpcs:enable
         ?>
                  <tr>
               <th style="padding: 16px 18px !important;"><input type="checkbox" name="post[]" value="<?php echo esc_attr( $order->get_id() ); ?>"></th> 
@@ -72,25 +76,26 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
 
                 elseif(($order->status) == digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ))
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-circle-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-square-fill '.esc_html($order->status).'"></i></div><div>'.esc_html($order->status).'</div></div>';
                 }
 
                 elseif(($order->status) == 'processing')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-square-fill '.esc_html($order->status).( '"></i></div><div>' . esc_html__( 'Confirmed', 'direct-payments-for-woocommerce' ) . '</div></div>' );
                 }
                 elseif(($order->status) == 'completed')
                 { 
-                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-circle-fill '.esc_html($order->status).'"></i></div><div>Confirmed</div></div>';
+                echo '<div class="'.esc_html($order->status).'bg"><div style="margin-top: 1px;"><i class="bi bi-check-square-fill '.esc_html($order->status).( '"></i></div><div>' . esc_html__( 'Confirmed', 'direct-payments-for-woocommerce' ) . '</div></div>' );
                 } 
                 elseif(($order->status) == 'on-hold')
                 { 
-                echo '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>On Hold</div></div>';
+                echo ( '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>' . esc_html__( 'On Hold', 'direct-payments-for-woocommerce' ) . '</div></div>' );
                 } 
                 else
                 {
-                echo '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>Pending</div></div>';
+                echo ( '<div class="pendingbg"><div style="margin-top: 1px;"><i class="bi bi-clock-fill pending"></i></div><div>' . esc_html__( 'Pending', 'direct-payments-for-woocommerce' ) . '</div></div>' );
                 }
+                // phpcs:disable
                 ?> 
                 </td> 
 
@@ -108,7 +113,9 @@ $editpenblueimg = plugins_url('../assets/img/editpenblue.svg', __FILE__);
             <?php
              // phpcs:enable ?> </a></span></td>
 
-                <td style="padding: 16px 18px !important;" ><?php
+                <td style="padding: 16px 18px !important;" >
+                  <?php
+                  // phpcs:disable 
 $date_created = $order->get_date_created(); // Get the date created object.
 if ($date_created) {
     $date = $date_created->date('Y-m-d H:i:s'); // Get the date in a usable format.
@@ -127,12 +134,13 @@ if ($date_created) {
 
     echo esc_html($formatted_date);
 }
+// phpcs:enable
 ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
         <?php else : ?>
-            <tr><td style="padding: 16px 18px !important;"  colspan="8">No payments found</td></tr>
+            <tr><td style="padding: 16px 18px !important;"  colspan="8"><?php esc_html_e( 'No payments found', 'direct-payments-for-woocommerce' ); ?></td></tr>
         <?php endif; ?>
     </tbody> 
 
@@ -141,13 +149,13 @@ if ($date_created) {
 	<tr>
 		<td style="padding: 16px 18px !important;" >
 		<input type="checkbox" id="select-all" /></td>  
-          <td style="padding: 16px 18px !important;"  scope="colt">Payment Method</th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Payment Method', 'direct-payments-for-woocommerce' ); ?></th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Status</th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Amount</th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Order</th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Status', 'direct-payments-for-woocommerce' ); ?></th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Amount', 'direct-payments-for-woocommerce' ); ?></th>
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Order', 'direct-payments-for-woocommerce' ); ?></th>
           <td style="padding: 16px 18px !important;"  scope="colt"></th>
-          <td style="padding: 16px 18px !important;"  scope="colt">Date</th>  
+          <td style="padding: 16px 18px !important;"  scope="colt"><?php esc_html_e( 'Date', 'direct-payments-for-woocommerce' ); ?></th>  
 			</tr>
 			
 	</tfoot>

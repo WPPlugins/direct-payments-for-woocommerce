@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Function to fix missing currency and country fields in account options
  * Should be called during plugin installation/activation

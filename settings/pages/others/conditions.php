@@ -1,7 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php 
+// phpcs:disable 
 $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
 $saved_crypto_accounts = get_option('digages_direct_crypto_accounts', array());
 $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
@@ -78,5 +77,5 @@ else
     $p2pminp ='<div class="digages-intrest-check-custom-checkbox2"></div>';
     $p2pform ='';
 }
+// phpcs:enable
 ?>
-

@@ -1,0 +1,265 @@
+/* About page design shared with Direct Invoices. */
+.ddi-help-center {
+    background: #FFFFFF;
+    padding: 32px;
+    margin-bottom: 24px;
+    color: #202433;
+}
+
+.ddi-help-center-main {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #DCDCDE;
+}
+
+.ddi-help-product {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.ddi-help-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    background: #6D61DF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ddi-help-logo img {
+    width: -webkit-fill-available;
+}
+
+.ddi-help-product h2,
+.ddi-help-guides h3 {
+    margin: 0 0 10px;
+    color: #1D2327;
+}
+
+.ddi-help-product p {
+    max-width: 560px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.ddi-help-actions,
+.ddi-help-links,
+.ddi-help-guide-grid {
+    display: flex;
+}
+
+.ddi-help-actions {
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.ddi-help-btn {
+    min-height: 32px;
+    padding: 7px 16px;
+    border: 1px solid #3858E9;
+    color: #3858E9;
+    background: #FFFFFF;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+.ddi-help-btn.is-primary {
+    color: #FFFFFF;
+    background: #3858E9;
+}
+
+.ddi-help-links {
+    flex-direction: column;
+    gap: 13px;
+    border-left: 1px solid #DCDCDE;
+    padding-left: 32px;
+}
+
+.ddi-help-links a,
+.ddi-help-guide-grid a {
+    color: #202433;
+    text-decoration: underline !important;
+    font-size: 13px;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.ddi-help-links i,
+.ddi-help-guide-grid i {
+    color: #6D80F5;
+    text-decoration: none;
+}
+
+.ddi-help-links a:first-child i {
+    color: #00A86B;
+}
+
+.ddi-help-links a:nth-child(3) i {
+    color: #D63638;
+}
+
+.ddi-help-links strong {
+    color: #3858E9;
+}
+
+.ddi-help-guides {
+    padding-top: 24px;
+}
+
+.ddi-help-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 80px;
+}
+
+.digages-aplwoo-activate-plugin {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.digages-aplwoo-activate-plugin > div {
+    min-width: 0;
+}
+
+.digages-aplwoo-activate-plugin-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 16px 24px;
+    gap: 16px;
+    background: #FFFFFF;
+    border: 1px solid #DCDCDE;
+    border-radius: 2px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #3C434A;
+}
+
+.digages-aplwoo-activate-plugin-item-details {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.digages-aplwoo-activate-plugin-item-details img {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 2px !important;
+}
+
+.digages-aplwoo-activate-plugin-item-details-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.digages-aplwoo-activate-plugin-item-detailsh1 {
+    font-weight: 590;
+    font-size: 16px;
+    line-height: 24px;
+    color: #1D2327;
+}
+
+.digages-aplwoo-activate-plugin-item-details-btnbg {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    gap: 16px;
+    border-top: 1px solid #DCDCDE;
+    width: 100%;
+    margin-top: auto;
+    align-items: center;
+}
+
+.digages-aplwoo-activate-plugin-item-details-btnbg-item {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.digages-aplwoo-activate-plugin-item-details-btnbg-item button,
+.digages-aplwoo-activate-plugin-item-details-btnbg-item .cpi-install {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    min-height: 38px !important;
+    padding: 8px 20px !important;
+    gap: 8px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #3858E9 !important;
+    border-radius: 2px !important;
+    font-weight: 400 !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: #3858E9 !important;
+    text-decoration: none !important;
+}
+
+.digages-aplwoo-activate-plugin-item-details-btnbg-item a {
+    font-weight: 400 !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: #3858E9 !important;
+    text-decoration: none !important;
+}
+
+.digages-aplwoo-activate-plugin-item-install-txt {
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 20px;
+    color: #3C434A;
+}
+
+.digages-aplwoo-activate-plugin-item-active-txt {
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 20px;
+    color: #00BA37;
+}
+
+@media (max-width: 1100px) {
+    .digages-aplwoo-activate-plugin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .digages-aplwoo-activate-plugin,
+    .ddi-help-center-main,
+    .ddi-help-guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ddi-help-center {
+        padding: 20px;
+    }
+
+    .ddi-help-links {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .digages-aplwoo-activate-plugin-item-details-btnbg,
+    .digages-aplwoo-activate-plugin-item-details-btnbg-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+

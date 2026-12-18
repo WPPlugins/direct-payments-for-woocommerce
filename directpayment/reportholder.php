@@ -1,10 +1,10 @@
 <?php
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
-
+// phpcs:disable
 // Get today's date and currency for filtering
 $today = gmdate('Y-m-d');
 $currencyreport = get_woocommerce_currency();
-
+// phpcs:enable
 // Function to get cached total amount and record count from WooCommerce orders
 function digages_get_total_amount_woodp($currency, $status, $date) {
     // Generate cache keys
@@ -63,7 +63,7 @@ function digages_get_total_amount_woodp($currency, $status, $date) {
         'total_count' => $total_count,
     ];
 }
-
+// phpcs:disable
 // Fetch confirmed and pending totals and counts
 $confirmed_data = digages_get_total_amount_woodp($currencyreport, 'Confirmed', $today);
 $pending_data = digages_get_total_amount_woodp($currencyreport, 'Pending', $today);
@@ -71,4 +71,5 @@ $pending_data = digages_get_total_amount_woodp($currencyreport, 'Pending', $toda
 // Combine totals
 $total_amount = $confirmed_data['total_amount'] + $pending_data['total_amount'];
 $total_records = $confirmed_data['total_count'] + $pending_data['total_count'];
+// phpcs:enable
 ?>

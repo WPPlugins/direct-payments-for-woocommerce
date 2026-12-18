@@ -2,6 +2,18 @@ jQuery(function($) {
     let orderCreated = false;
     let createdOrderId = null; // Store the order ID
 
+    function getOrderKeyFromRedirect(redirectUrl) {
+        if (!redirectUrl) {
+            return '';
+        }
+
+        try {
+            return new URL(redirectUrl, window.location.origin).searchParams.get('key') || '';
+        } catch (e) {
+            return '';
+        }
+    }
+
     $(document.body).on('click', '#place_order', function(e) {
 
         if ($('input[name="payment_method"]:checked').val() === 'digages_direct_payments' && !orderCreated) {
@@ -21,6 +33,7 @@ jQuery(function($) {
 
                     if (result.result === 'success') {
                         createdOrderId = result.order_id;  // Capture the created order ID
+                        window.digagesOrderKey = result.order_key || getOrderKeyFromRedirect(result.redirect);
 
                     // Get the form data for the billing details
                     var billingFirstName = $('input[name="billing_first_name"]').val();
@@ -71,7 +84,7 @@ jQuery(function($) {
 
     function showLoading() {
 
-        $('body').append('<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;"><div><i class="bi bi-hourglass-split"></i></div></div>');
+        $('body').append(wp.i18n.__("<div id=\"loading-overlay\" style=\"position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; z-index: 9999;\"><div><i class=\"bi bi-hourglass-split\"></i></div></div>", "direct-payments-for-woocommerce"));
     }
 
     function hideLoading() {
@@ -84,7 +97,8 @@ jQuery(function($) {
         $('#exampleModal').modal('hide');
         if (orderCreated) {
 
-            window.location = wc_checkout_params.checkout_url + '?order-received=' + createdOrderId;
+            var orderKey = window.digagesOrderKey ? '&key=' + encodeURIComponent(window.digagesOrderKey) : '';
+            window.location = wc_checkout_params.checkout_url + '?order-received=' + createdOrderId + orderKey;
         } else {
 
             

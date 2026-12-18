@@ -170,6 +170,7 @@ jQuery(document).ready(function($) {
         $('#account_namec').val(account.account_name);
         $('#phone_numberc').val(account.phone_number);
         $('#crypto_country').val(account.crypto_country);
+        $('#crypto_qrcodeurl').val(account.crypto_qrcodeurl);
 
         // Populate QR code data if exists
         if (account.crypto_qr_code_url) {
@@ -221,7 +222,7 @@ jQuery(document).ready(function($) {
             });
 
             if (!isValid) {
-                alert('Please fill in all required fields: Crypto Name, Account Name, and Phone Number.');
+                alert(wp.i18n.__("Please fill in all required fields: Crypto Name, Account Name, and Phone Number.", "direct-payments-for-woocommerce"));
                 return false;
             }
         //}
@@ -239,6 +240,7 @@ jQuery(document).ready(function($) {
             crypto_symbol: crypto_symbol,
             account_name: $('#account_namec').val(),
             crypto_country: $('#crypto_country').val(),
+            crypto_qrcodeurl: $('#crypto_qrcodeurl').val(),
             phone_number: $('#phone_numberc').val(),
             index: index,
             crypto_transfer_nonce: cryptoTransferData.nonce
@@ -253,7 +255,7 @@ jQuery(document).ready(function($) {
 
         $.post(cryptoTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Cryptocurrency saved successfully.');
+                alert(wp.i18n.__("Cryptocurrency saved successfully.", "direct-payments-for-woocommerce"));
                 location.reload();
             } else {
                 alert('An error occurred while saving the Cryptocurrency: ' + response.data.message);
@@ -271,7 +273,7 @@ jQuery(document).ready(function($) {
 
         $.post(cryptoTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Cryptocurrency deleted successfully.');
+                alert(wp.i18n.__("Cryptocurrency deleted successfully.", "direct-payments-for-woocommerce"));
                 location.reload();
             } else {
                 alert('An error occurred while deleting the Cryptocurrency: ' + response.data.message);
@@ -314,7 +316,7 @@ jQuery(document).ready(function($) {
         // Delete account button
         if ($target.hasClass('delete-account-crypto')) {
             const index = $target.data('index');
-            if (confirm('Are you sure you want to delete this Cryptocurrency?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this Cryptocurrency?", "direct-payments-for-woocommerce"))) {
                 deleteAccount(index);
             }
         }
@@ -330,7 +332,7 @@ jQuery(document).ready(function($) {
 
         // Delete uploaded file button
         if ($target.hasClass('delete-upload')) {
-            if (confirm('Are you sure you want to delete this uploaded file?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this uploaded file?", "direct-payments-for-woocommerce"))) {
                 resetFileUpload();
             }
         }
@@ -351,14 +353,14 @@ jQuery(document).ready(function($) {
         if (file) {
             // Validate file type
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             
             // Validate file size (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
-                alert('File size must be less than 5MB.');
+                alert(wp.i18n.__("File size must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

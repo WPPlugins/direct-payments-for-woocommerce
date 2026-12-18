@@ -1,0 +1,113 @@
+/* WP wizard layout on the existing WooCommerce steps and save actions. */
+body.woodp-modern-setup{background:#f1f3fd!important;color:#2c3338;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+.woodp-modern-setup #adminmenumain,.woodp-modern-setup #wpadminbar,.woodp-modern-setup #wpfooter,.woodp-modern-setup .notice,.woodp-modern-setup .digages-plugin-notice,.woodp-modern-setup .ddi-global-onboarding-widget{display:none!important}
+html:has(.woodp-modern-setup){padding-top:0!important;margin-top:0!important}
+.woodp-modern-setup #wpcontent{margin:0!important;padding:0!important;background:#f1f3fd;min-height:100dvh}
+.woodp-modern-setup #wpbody-content{padding:0!important}
+.woodp-modern-setup .digages-onboard-main-container{box-sizing:border-box;min-height:100dvh;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 48px!important;background:#f1f3fd!important;position:relative}
+.woodp-modern-setup .digages-onboard-main-container *{box-sizing:border-box}
+.woodp-modern-setup [class^="digages-onboard-progress"]{height:8px!important;position:absolute;left:0;top:0;margin:0!important;background:#3858e9!important;z-index:2;border:0!important;transition:width .2s}
+.woodp-modern-setup .digages-onboard-container-topme{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;width:100%!important;max-width:none!important;padding:28px 48px!important;min-height:96px;margin:0!important;border:0!important;background:transparent!important}
+.woodp-modern-setup .woodp-wizard-back{justify-self:start;font:inherit;color:#3858e9;background:transparent;border:0;cursor:pointer;padding:8px 0;font-size:16px}
+.woodp-modern-setup .digages-onboard-container-topme>div:last-child{justify-self:end}
+.woodp-modern-setup .digages-onboard-logo-part-container{display:flex;align-items:center;gap:14px;margin:0!important}
+.woodp-modern-setup .digages-onboard-logo-top{width:40px!important;height:40px!important;object-fit:contain}
+.woodp-modern-setup .digages-onboard-logo-part{font-size:24px;font-weight:500;color:#1e1e1e}
+.woodp-modern-setup .digages-onboard-skip-setup-top{font-size:14px;color:#3858e9;text-decoration:none;background:transparent;border:0;padding:0}
+.woodp-modern-setup .woodp-wizard-steps{position:absolute;top:136px;left:48px;width:164px;display:flex;flex-direction:column;border-left:1px solid #e0e2f5;gap:3px}
+.woodp-modern-setup .woodp-wizard-steps button{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:2px;text-align:left;font:inherit;font-size:12px;line-height:20px;padding:7px 12px;color:#68717c;cursor:pointer}
+.woodp-modern-setup .woodp-wizard-steps button::before{content:'○';color:#3858e9;font-size:17px}
+.woodp-modern-setup .woodp-wizard-steps .is-complete::before{content:'✓'}
+.woodp-modern-setup .woodp-wizard-steps [aria-current=step]{color:#1d35b4;background:#e5e8ff}
+.woodp-modern-setup .woodp-wizard-steps button:disabled{opacity:1;cursor:default}
+.woodp-modern-setup .digages-onboard-mainnewconta{display:flex;flex-direction:column;align-items:center;text-align:center;width:640px!important;max-width:calc(100% - 48px)!important;margin:48px auto 0!important;padding:0!important;gap:20px}
+.woodp-modern-setup .digages-onboard-headertxt{font-size:30px!important;line-height:40px!important;font-weight:600!important;color:#1e1e1e!important;margin:0!important;padding:0!important;max-width:640px}
+.woodp-modern-setup .digages-onboard-newconta{width:100%;padding:0!important;margin:0!important;background:transparent!important}
+.woodp-modern-setup .digages-onboard-newtxt{font-size:16px!important;line-height:24px!important;color:#50575e!important;max-width:560px;margin:0 auto 28px!important;text-align:center;padding:0!important}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta{margin-top:0!important;min-height:auto;gap:20px}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-newtxt{margin:0 auto 28px!important}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta>.digages-onboard-headertxt{max-width:640px}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-agree{margin:90px auto 0!important;width:400px;max-width:100%;font-size:13px;line-height:20px}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-text{font-size:13px!important;line-height:20px!important}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-agree label{align-items:flex-start;text-align:left}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-skip-setup{margin:18px auto 0!important;font-size:13px;color:#3858e9;background:transparent}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-launchbtn{width:240px!important}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-mainnewconta .digages-onboard-logo{display:none}
+.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-logo-holder{display:flex;justify-content:center;padding-top:max(72px,calc(50dvh - 236px));margin-bottom:28px}
+.woodp-modern-setup .digages-onboard-logo{width:96px!important;height:96px!important;object-fit:contain;border-radius:2px!important;margin:0!important}
+.woodp-modern-setup :is(.digages-onboard-launchbtn,.digages-onboard-continuebtn,.digages-onboard-continuebtnsave,.digages-success-btn-checkout){display:inline-flex;align-items:center;justify-content:center;min-height:48px!important;padding:12px 24px!important;background:#3858e9!important;color:#fff!important;font-size:14px!important;line-height:22px!important;font-weight:400!important;border:1px solid #3858e9!important;border-radius:2px!important;width:400px!important;max-width:100%;box-shadow:none!important;cursor:pointer;margin:24px auto 0!important}
+.woodp-modern-setup .digages-onboard-continuebtn:disabled{opacity:.5;cursor:default}
+.woodp-modern-setup .digages-onboard-table-container{width:100%;max-width:600px;margin:24px auto 0;border:1px solid #e5e5e5;box-shadow:0 12px 28px #20233a08;border-radius:0;overflow:hidden}
+.woodp-modern-setup .digages-onboard-table-container table{width:100%;border-collapse:collapse;margin:0;background:#fff;font-size:14px}
+.woodp-modern-setup .digages-onboard-table-container :is(th,td){padding:14px 20px;border-bottom:1px solid #e5e5e5;text-align:left;font-weight:400;line-height:22px;color:#2c3338}
+.woodp-modern-setup .digages-onboard-table-container th{background:#f6f7f7;width:192px;font-weight:500}.woodp-modern-setup .digages-onboard-table-item{display:flex;gap:10px;align-items:center}
+.woodp-modern-setup .digages-onboard-table-item img{width:20px;height:20px;object-fit:contain}
+.woodp-modern-setup :is(.digages-intrest-check-container,.digages-intrest-check-container2){gap:12px;margin:20px 0;max-width:100%}
+.woodp-modern-setup :is(.digages-intrest-check-label,.digages-intrest-check-label2){border:1px solid #dcdcde!important;border-radius:2px!important;background:#fff;padding:16px;text-align:left;font-size:14px;box-shadow:none!important}
+.woodp-modern-setup .digages-intrest-check-option input:checked+label{border-color:#3858e9!important;background:#f7f8ff}
+.woodp-modern-setup :is(.digages-intrest-check-custom-checkbox,.digages-intrest-check-custom-checkbox2){border-radius:2px!important}
+.woodp-modern-setup :is(.digages-success-btn-other,.digages-onboard-addacnt-btn){border-radius:2px!important;background:#fff!important;border:1px solid #3858e9!important;color:#3858e9!important;font-size:13px;padding:10px 16px;box-shadow:none!important}
+.woodp-modern-setup .digages-intrest-methods-wall{border-radius:2px!important;background:#fff;border:1px solid #e5e5e5;margin-top:32px}
+.woodp-modern-setup .digages-onboard-acnt-contain{border-radius:0!important;background:#fff}
+@media(max-width:1100px){.woodp-modern-setup .woodp-wizard-steps{position:static;flex-direction:row;width:auto;margin:8px 24px 28px;overflow:auto;border:0;white-space:nowrap;justify-content:center}.woodp-modern-setup .digages-onboard-mainnewconta{margin-top:30px!important}}
+@media(max-width:782px){.woodp-modern-setup .digages-onboard-container-topme{padding:22px!important;gap:12px;grid-template-columns:auto 1fr auto}.woodp-modern-setup .digages-onboard-logo-part{font-size:16px}.woodp-modern-setup .digages-onboard-logo-top{width:28px!important;height:28px!important}.woodp-modern-setup .digages-onboard-logo-part-container{gap:8px}.woodp-modern-setup .digages-onboard-skip-setup-top{font-size:11px}.woodp-modern-setup .woodp-wizard-back{font-size:13px}.woodp-modern-setup .woodp-wizard-steps{justify-content:flex-start;margin:0 16px 28px}.woodp-modern-setup .digages-onboard-headertxt{font-size:25px!important;line-height:34px!important}.woodp-modern-setup .digages-onboard-newtxt{font-size:14px!important;line-height:22px!important}.woodp-modern-setup .digages-onboard-table-container :is(th,td){padding:12px;font-size:12px}.woodp-modern-setup .digages-onboard-table-container th{width:40%}.woodp-modern-setup .digages-onboard-mainnewconta{max-width:calc(100% - 32px)!important}.woodp-modern-setup [data-woodp-step=home]>.digages-onboard-logo-holder{padding-top:70px}}
+
+.woodp-modern-setup .digages-onboard-headertxt{width:100%!important}
+.woodp-modern-setup .digages-onboard-agree{position:static!important;inset:auto!important;padding:0!important;text-align:left}
+.woodp-modern-setup .digages-onboard-logo{background:#1d35b4!important}
+.woodp-modern-setup .digages-onboard-container-topme .digages-onboard-logo-top{background:#1d35b4;border-radius:2px}
+
+.woodp-modern-setup #digages-content:has(>[data-woodp-step]){padding-bottom:0!important}
+
+.woodp-modern-setup [data-woodp-step=success] .digages-intrest-check-container3{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;width:100%!important;max-width:100%!important;margin:24px auto!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkouta{display:inline-block;max-width:100%;margin:0!important;text-decoration:none}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkout{width:240px!important;margin:0!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-txts{width:100%!important;max-width:100%!important;white-space:normal!important;font-size:12px;line-height:22px;overflow-wrap:anywhere}
+@media(max-width:782px){
+.woodp-modern-setup [data-woodp-step=success] .digages-intrest-check-container3{flex-direction:column}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkouta,.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkout,.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-other{width:100%!important;max-width:100%!important}
+}
+
+/* Same wizard shell measurements and icons as the WP implementation. */
+.woodp-modern-setup .digages-onboard-container-topme{padding:24px 48px!important;min-height:88px;max-width:1600px!important;margin:auto!important}
+.woodp-modern-setup .digages-onboard-logo-part-container{gap:20px}
+.woodp-modern-setup .woodp-ui-setup-success{display:block;font-size:64px;line-height:1;color:#3858e9;margin:0 0 24px}
+.woodp-modern-setup #digages-chatbot-bubble,.woodp-modern-setup #digages-chatbot-container{display:none!important}
+@media(max-width:1050px) and (min-width:783px){.woodp-modern-setup .woodp-wizard-steps{position:absolute;left:32px;top:112px;width:160px;margin:0;border-left:1px solid #e0e2f5;flex-direction:column;justify-content:flex-start}.woodp-modern-setup .digages-onboard-mainnewconta{margin-left:220px!important;width:calc(100% - 268px)!important;max-width:none!important}}
+@media(max-width:782px){.woodp-modern-setup .digages-onboard-container-topme{padding:16px!important;min-height:80px}.woodp-modern-setup .woodp-wizard-steps{position:static;flex-direction:row;flex-wrap:wrap;width:auto;justify-content:center;margin:8px 16px;border:0;overflow:visible;white-space:normal}.woodp-modern-setup .woodp-wizard-steps button{padding:6px 8px;font-size:11px}.woodp-modern-setup .digages-onboard-logo-part-container{gap:8px}.woodp-modern-setup .digages-onboard-logo-part{font-size:18px}}
+
+.woodp-modern-setup .woodp-wizard-steps button::before{content:none!important;display:none!important}
+.woodp-modern-setup .woodp-wizard-steps button>.ph{font-size:16px;line-height:20px;flex:none;color:#3858e9}
+.woodp-modern-setup .woodp-wizard-back{display:flex;align-items:center;gap:8px}
+.woodp-modern-setup .digages-onboard-checkbox-containerdataus{display:flex!important;align-items:center!important;gap:16px!important;padding:0!important;min-height:40px}
+.woodp-modern-setup .digages-onboard-checkbox-containerdataus input{display:block!important;position:static!important;opacity:1!important;appearance:auto!important;width:20px!important;height:20px!important;min-width:20px;flex:none;margin:0!important;transform:none!important;accent-color:#3858e9;box-shadow:none}
+.woodp-modern-setup .digages-onboard-checkbox-containerdataus .digages-onboard-checkmark{display:none!important}
+.woodp-modern-setup .digages-onboard-checkbox-containerdataus .digages-onboard-text{padding:0!important;margin:0!important}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-container2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:none}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-option2{min-width:0;width:100%;position:relative}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-label2{width:100%!important;min-width:0!important;min-height:90px;padding:16px!important;display:flex;align-items:center;gap:12px}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-label2deta{flex:1;min-width:0;width:auto!important;max-width:none!important;white-space:normal;overflow-wrap:anywhere}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-label2detatxt{font-size:14px;font-weight:500;margin-bottom:6px}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-label2detaimg{flex:none;width:20px}
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-label2detaimg img{width:20px;height:20px;object-fit:contain}
+@media(max-width:782px){.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-check-container2{grid-template-columns:1fr}}
+
+@media(max-width:782px){.woodp-modern-setup .digages-onboard-mainnewconta :is(button,input,select,textarea){box-sizing:border-box;max-width:100%!important}.woodp-modern-setup .digages-onboard-mainnewconta .digages-licensekey-input{width:100%!important;min-width:0!important}}
+
+.woodp-modern-setup .digages-onboard-checkbox-containerdataus input::before{content:none!important;display:none!important}
+
+/* Original SVN success screen: original copy, artwork, action hierarchy and offer. */
+.woodp-modern-setup [data-woodp-step=success] .digages-onboard-headertxt{font-size:32px!important;line-height:40px!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-onboard-newconta{width:590px;max-width:100%}
+.woodp-modern-setup [data-woodp-step=success] .digages-intrest-check-container3{gap:24px;width:590px!important;max-width:100%!important;margin:0 auto!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkout{width:auto!important;min-height:48px!important;padding:17px 38px!important;margin:0!important;font-size:14px!important;line-height:14px!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-other{padding:17px 38px!important;font-size:14px!important;line-height:14px!important}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-txts{font-size:16px;line-height:28px;margin:32px 0 0}
+.woodp-modern-setup [data-woodp-step=success] .digages-intrest-methods-wall{width:590px;max-width:100%;margin:24px auto 0;padding:12px 20px 12px 24px;background:#fcf9e8;border:0;border-left:4px solid #dba617;border-radius:0!important;gap:12px}
+.woodp-modern-setup [data-woodp-step=success] .digages-intrest-methods-wall-txtp{width:auto;flex:1;min-width:0}
+.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-off{flex:none;margin-left:12px}
+@media(max-width:782px){.woodp-modern-setup [data-woodp-step=success] .digages-onboard-headertxt{font-size:25px!important;line-height:34px!important}.woodp-modern-setup [data-woodp-step=success] .digages-intrest-check-container3{gap:12px}.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-checkout{width:100%!important}.woodp-modern-setup [data-woodp-step=success] .digages-intrest-methods-wall{flex-wrap:wrap;padding:16px}.woodp-modern-setup [data-woodp-step=success] .digages-intrest-methods-wall-txtp{flex-basis:100%}.woodp-modern-setup [data-woodp-step=success] .digages-success-btn-off{margin-left:0}}
+
+.woodp-modern-setup [data-woodp-step=license] .digages-onboard-mainnewconta{gap:16px}.woodp-modern-setup [data-woodp-step=license] .digages-onboard-newtxt{margin:0 auto 24px!important}.woodp-modern-setup [data-woodp-step=license] .digages-intrest-check-containerm{margin:18px 0 8px!important;padding:0!important}.woodp-modern-setup [data-woodp-step=license] :is(.digages-onboard-continuebtn,.digages-onboard-continuebtn3){margin:24px auto 0!important}
+
+.woodp-modern-setup [data-woodp-step=methods] .digages-intrest-methods-wall{width:100%!important;max-width:100%!important;box-sizing:border-box;overflow-wrap:anywhere}

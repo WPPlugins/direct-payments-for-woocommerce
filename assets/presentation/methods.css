@@ -1,0 +1,29 @@
+/* Exact WooCommerce reference declarations; shared component classes. */
+
+.woodp-description-field .wp-editor-wrap { width: 100%; margin-top: 8px; }
+
+.woodp-description-field .wp-editor-area { box-sizing: border-box; min-height: 160px; }
+
+body.woodp-description-editor-open .mce-floatpanel { z-index: 1000010 !important; }
+
+body.woodp-description-editor-open #wp-link-backdrop { z-index: 1000015 !important; }
+
+body.woodp-description-editor-open #wp-link-wrap { z-index: 1000020 !important; }
+/* WooCommerce adapter for the WP payment-method component: same layout and tokens. */
+.woodp-payment-method-overlay.active{display:block!important;background: rgba(27,25,37,.5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);}
+#woodp-payment-method-drawer{--method-border:#dcdcde;--method-subtle:#f8f8fa;--method-accent:#6d61df;--method-blue:#3858e9;display:none!important;position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%);width:min(960px,calc(100vw - 32px));height:min(696px,calc(100dvh - 36px))!important;max-width:none!important;max-height:none!important;background:#fff;border:1px solid var(--method-border);border-radius:0!important;overflow:hidden;box-shadow:none;transition:none!important;z-index:1000010!important;color:#1e1e1e;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#woodp-payment-method-drawer.active{display:flex!important;flex-direction:column}
+#woodp-payment-method-drawer *,#woodp-payment-method-drawer *::before,#woodp-payment-method-drawer *::after{box-sizing:border-box}
+#woodp-payment-method-drawer .digages-onboard-addacnt-popup-header{width:100%;flex:0 0 auto;display:flex;align-items:center}#woodp-payment-method-drawer .digages-onboard-addacnt-popup-close{padding:0;border:0;border-left:1px solid #dcdcde;background:transparent;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center}#woodp-payment-method-form{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}#woodp-payment-method-drawer.is-choosing #woodp-payment-method-form{display:none}#woodp-method-chooser{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}#woodp-payment-method-drawer:not(.is-choosing) #woodp-method-chooser{display:none}#woodp-payment-method-form .woodp-radio-row{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:#111111;margin:8px 0;line-height:20px}#woodp-payment-method-form .woodp-radio-row input[type=radio]{flex:0 0 16px;width:16px;height:16px;margin:2px 0 0!important;vertical-align:middle}#woodp-payment-method-form .woodp-radio-row span{display:block;flex:1;min-width:0;margin:0!important;padding:0!important;font-size:14px;line-height:20px}#woodp-payment-method-form .woodp-radio-row:first-of-type{margin-top:20px}
+
+#woodp-payment-method-drawer:not(.is-editing) .digages-onboard-addacnt-popup-cancel,#woodp-payment-method-drawer.is-editing .woodp-ui-footer-back{display:none}
+
+/* DPWP workspace upload section; host selector adapted only. */
+#woodp-payment-method-form .woodp-image-upload { align-items: flex-start; gap: 12px; }
+#woodp-payment-method-form .woodp-upload-preview-slot:empty { display: none; }
+#woodp-payment-method-form .woodp-upload-preview-slot { width: auto; }
+#woodp-payment-method-form .digages-onboard-qr-form-container { position: relative; width: auto; display: inline-flex; padding: 8px 14px; margin: 0; min-height: 36px; border: 1px solid #dcdcde; border-radius: 0; background: #fff; cursor: pointer; }
+#woodp-payment-method-form .digages-onboard-qr-form-container-item1 > img,
+#woodp-payment-method-form .digages-onboard-qr-form-container-item2 { display: none; }
+#woodp-payment-method-form .digages-onboard-qr-form-container-file { display: block !important; position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+#woodp-payment-method-form .digages-onboard-qr-form-container:focus-within { outline: 2px solid #6d61df; outline-offset: 2px; }

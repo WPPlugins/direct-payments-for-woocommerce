@@ -10,7 +10,7 @@ function digages_update_data_usage_woodp() {
     check_ajax_referer('digages_data_usage_nonce', '_ajax_nonce');
 
     if (!current_user_can('manage_options')) {
-        wp_send_json_error('Unauthorized access');
+        wp_send_json_error(__( 'Unauthorized access', 'direct-payments-for-woocommerce' ));
     }
 
     $data_usage = isset($_POST['data_usage']) && $_POST['data_usage'] === 'yes' ? 'yes' : 'no';

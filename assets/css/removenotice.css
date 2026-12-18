@@ -264,3 +264,9 @@ line-height: 12px;
 color: #FFFFFF;
 }
 
+
+.ddi-onboarding-widget
+{
+    display: none !important;
+}
+

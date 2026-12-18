@@ -1,10 +1,10 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+// phpcs:disable 
+$logo = plugins_url('../../assets/presentation/brand.svg', __FILE__); 
+// phpcs:enable
 ?>
-<?php
-$logo = plugins_url('../assets/img/logo1.svg', __FILE__); 
-?>
-<div class="digages-onboard-main-container" id="digages-content">
+<div class="digages-onboard-main-container" id="digages-content" data-woodp-step="license">
 <div class="digages-onboard-progress1"></div>
 <div class="digages-onboard-container-topme">
     
@@ -17,11 +17,11 @@ $logo = plugins_url('../assets/img/logo1.svg', __FILE__);
         <?php
         // phpcs:enable
         ?></div>
-        <div class="digages-onboard-logo-part">Direct Payments</div>
+        <div class="digages-onboard-logo-part"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></div>
         </div>
         </div>
 
-<div class=""><a href='#' data-page='available' class="digages-onboard-skip-setup-top">Skip guided setup</a></div>
+<div class=""><a href='#' data-page='available' class="digages-onboard-skip-setup-top"><?php esc_html_e( 'Skip guided setup', 'direct-payments-for-woocommerce' ); ?></a></div>
 </div>
 
  
@@ -29,15 +29,16 @@ $logo = plugins_url('../assets/img/logo1.svg', __FILE__);
 <div class="digages-onboard-mainnewconta">
 
 <div class="digages-onboard-headertxt">
-Activate your license
+<?php esc_html_e( 'Activate your license', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 <div class="digages-onboard-newconta">
 <div class="digages-onboard-newtxt">
-Enter the license key from your 
-<a href="https://digages.com/my-account/license/" target="_blank">License</a> 
-page below. If you can’t find the key after your PRO purchase, 
+<?php esc_html_e( 'Enter the license key from your', 'direct-payments-for-woocommerce' ); ?> 
+<a href="https://digages.com/my-account/license/" target="_blank"><?php esc_html_e( 'License', 'direct-payments-for-woocommerce' ); ?></a> 
+<?php esc_html_e( 'page below. If you can’t find the key after your PRO purchase,', 'direct-payments-for-woocommerce' ); ?> 
 <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb" target="_blank">
-    please create a support ticket.</a>
+    <?php esc_html_e( 'please create a support ticket.', 'direct-payments-for-woocommerce' ); ?></a>
 </div> 
 
 <!-- choose interest -->
@@ -51,7 +52,7 @@ page below. If you can’t find the key after your PRO purchase,
     <!-- Continue button -->
 
 <div>
-    <button type="button" class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'><?php esc_html_e( 'Continue', 'direct-payments-for-woocommerce' ); ?></button>
 </div> 
     
 </div>

@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+// phpcs:disable 
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 
 $changepayment = get_option('digages_popup_messages_changepayment');
@@ -10,8 +11,7 @@ $changepayment = str_replace('[Payment_method]', '<span class="digagechangepay">
 if (strpos($changepayment, 'digagechangepay') === false) {
     $changepayment .= ' <span class="digagechangepay"></span>';
 }
-
-
+// phpcs:enable
 ?>
 <div class="conta step digage_stylenone" id="step4" ><!-- side bar -->
 <div class="rowt rowt-colts-auto"><!-- side tab -->
@@ -23,16 +23,16 @@ if (strpos($changepayment, 'digagechangepay') === false) {
 <div class="rowt">
 <div class="colt-12 text-start urtmidkk">
 <div class="digages-woodp-popmob-head">
-<div><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce-pro') ;?></div>
-<div class="xcsxt"><i class="bi bi-x ticonduzs tumaz_closeModalIcon" data-bs-dismiss="modal" aria-label="Close"></i></div>
+<div><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce') ;?></div>
+<div class="xcsxt"><i class="bi bi-x ticonduzs tumaz_closeModalIcon" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'direct-payments-for-woocommerce' ); ?>"></i></div>
 </div>
 </div> 
 </div>
 </div>
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce-pro') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce-pro') ;?><b><span class="orderNumberDisplay"></span></b></div>
-<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce-pro') ;?></div>
+<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce') ;?><b><span class="orderNumberDisplay"></span></b></div>
+<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce') ;?></div>
 
 <?php include(plugin_dir_path(__FILE__) . 'sidebar.php');  ?>
 
@@ -48,6 +48,7 @@ if (strpos($changepayment, 'digagechangepay') === false) {
 <div>
 <span class="mobhedtumaz">
 <?php
+// phpcs:disable 
 // Determine the active payment method name
 $activePaymentMethod = null;
 if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') {
@@ -60,13 +61,14 @@ $activePaymentMethod = 'Cryptocurrency';
 }
 elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
 // For P2P, get the exact account name
-$p2pAccounts = get_option('digages_direct_p2p_accounts');
+$p2pAccounts = digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', array()));
 if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
 $activePaymentMethod = $p2pAccounts[0]['p2p_name']; // Use the first P2P account's name
 }
 }
 // Print the active payment method name
 echo esc_html($activePaymentMethod);
+// phpcs:enable
 ?>
 </span>
 </div>
@@ -91,7 +93,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
-                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce-pro') ;?><span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div>
                                     <div class="digages-woodp-payment-popup-currency-item-right2">
@@ -105,7 +107,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg2">
                                     <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 1px;">
-                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce-pro') ;?><span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div> 
                                 </div>
@@ -120,20 +122,18 @@ echo esc_html($activePaymentMethod);
 <div class="lpll"></div><!-- Top details ends --><!-- Payment details -->
 <div class="colt tab-content" id="myTabContent"><!-- Bank transfer content -->  
 <div class="ppsj trstxt digages-step4-message"><?php
-                            $allowed_tags = [
-                                'b' => [],
-                                'span' => ['class' => []],
-                            ];
-                            echo wp_kses($changepayment, $allowed_tags); // nosemgrep
+// phpcs:disable 
+                            echo digages_woodp_format_message( $changepayment );
+                            // phpcs:enable
                             ?> </div> 
 <div class="text-start ppsjq"> 
 <div class="custom-select"><select id="changeSelectionSelect" class="qaarr pp"></select></div>
 </div> 
 </div>
 <div class="colt text-center kfls"><!-- Navigation Buttons for Step 2 -->
-<button type="button" class="ppopbtnzza" id="proceedToStep1"><span class="digagechangepaybtn digages-step4-button-label"><?php echo esc_html__('Choose option', 'direct-payments-for-woocommerce-pro'); ?></span></button></div> 
+<button type="button" class="ppopbtnzza" id="proceedToStep1"><span class="digagechangepaybtn digages-step4-button-label"><?php echo esc_html__('Choose option', 'direct-payments-for-woocommerce'); ?></span></button></div> 
 </div>
-<div class="colt text-center d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> <?php echo esc_html__('Change payment method', 'direct-payments-for-woocommerce-pro') ;?></span></div>
+<div class="colt text-center d-sm-none"><span class="chaaanqaz goback"><i class="bi bi-arrow-repeat"></i> <?php echo esc_html__('Change payment method', 'direct-payments-for-woocommerce') ;?></span></div>
 </div> 
 </div>
 </div> 

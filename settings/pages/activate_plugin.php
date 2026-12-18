@@ -10,17 +10,17 @@ function digages_woodp_activate_plugin() {
     check_ajax_referer('woodp_nonce', 'nonce');
     
     if (!current_user_can('activate_plugins')) {
-        wp_send_json_error('Insufficient permissions');
+        wp_send_json_error(__( 'Insufficient permissions', 'direct-payments-for-woocommerce' ));
     }
 
     $plugin_path = isset($_POST['path']) ? sanitize_text_field(wp_unslash($_POST['path'])) : '';
     if (empty($plugin_path)) {
-        wp_send_json_error('Invalid plugin path');
+        wp_send_json_error(__( 'Invalid plugin path', 'direct-payments-for-woocommerce' ));
     }
     
     // Verify the plugin path exists
     if (!digages_woodp_is_plugin_installed($plugin_path)) {
-        wp_send_json_error('Plugin file does not exist');
+        wp_send_json_error(__( 'Plugin file does not exist', 'direct-payments-for-woocommerce' ));
     }
     
     $result = activate_plugin($plugin_path);

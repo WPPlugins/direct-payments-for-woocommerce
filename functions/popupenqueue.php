@@ -11,11 +11,16 @@ function digages_direct_pop_payments_enqueue_scripts(){
     : '#222222';
 
     $site_url = get_site_url();
-    wp_enqueue_style('digages-direct-payments-css', plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css', array(), '.1');
+    wp_enqueue_style(
+        'digages-direct-payments-css',
+        plugin_dir_url(__FILE__) . '../assets/css/digages-direct-payments.css',
+        array(),
+        digages_woodp_asset_version( dirname(__DIR__) . '/assets/css/digages-direct-payments.css' )
+    );
     wp_add_inline_style( 'digages-direct-payments-css', ":root { --accent-color: $accent_color; }" );
      
     // Enqueue custom JS to handle modal behavior
-    wp_enqueue_script('custom-digages-mobilemoney-modal', plugin_dir_url(__FILE__) . '../assets/js/custom-digages-mobilemoney-modal.js', array('jquery'), '2.3.1', true);
+    wp_enqueue_script('custom-digages-mobilemoney-modal', plugin_dir_url(__FILE__) . '../assets/js/custom-digages-mobilemoney-modal.js', array('jquery'), digages_woodp_asset_version(dirname(__DIR__).'/assets/js/custom-digages-mobilemoney-modal.js'), true);
      
     // Pass the SVG path to JavaScript
     wp_localize_script('custom-digages-mobilemoney-modal', 'loadersvg', array(
@@ -26,8 +31,9 @@ function digages_direct_pop_payments_enqueue_scripts(){
     ));
 
     
-    wp_enqueue_script('payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), '2.3.1', true);
-    wp_localize_script('payment-methods', 'ajax_object', array(
+    $payment_methods_file = dirname( __DIR__ ) . '/assets/js/popup/payment-methods.js';
+    wp_enqueue_script('woodp-payment-methods', plugin_dir_url(__FILE__) . '../assets/js/popup/payment-methods.js', array('jquery'), digages_woodp_asset_version( $payment_methods_file ), true);
+    wp_localize_script('woodp-payment-methods', 'woodpPaymentMethodsAjax', array(
         'ajaxurl' => admin_url('admin-ajax.php'),
         'nonce'   => wp_create_nonce('digages_send_p2p_confirmation')
     ));

@@ -2,8 +2,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 ?>
 <?php
-
-$logo = plugins_url('../assets/img/logo1.svg', __FILE__); 
+// phpcs:disable 
+$logo = plugins_url('../../assets/presentation/brand.svg', __FILE__); 
 $bank= plugins_url('../assets/img/bank.svg', __FILE__); 
 $crypto = plugins_url('../assets/img/crypto.svg', __FILE__); 
 $mobile = plugins_url('../assets/img/mobile.svg', __FILE__); 
@@ -74,9 +74,9 @@ else
     $bg4 = '0'; 
 }
 include(plugin_dir_path(__FILE__) . 'bank/paywall.php'); 
-
+// phpcs:enable
 ?>
-<div class="digages-onboard-main-container" id="digages-content">
+<div class="digages-onboard-main-container" id="digages-content" data-woodp-step="addaccountsmain">
 <div class="digages-onboard-progress3"></div>
 <div class="digages-onboard-container-topme">
     
@@ -89,22 +89,24 @@ include(plugin_dir_path(__FILE__) . 'bank/paywall.php');
         <?php
         // phpcs:enable
         ?></div>
-        <div class="digages-onboard-logo-part">Direct Payments</div>
+        <div class="digages-onboard-logo-part"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></div>
         </div>
         </div>
 
-<div class=""><a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top">Skip guided setup</a></div>
+<div class=""><a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top"><?php esc_html_e( 'Skip guided setup', 'direct-payments-for-woocommerce' ); ?></a></div>
 </div>
 
  
 <div class="digages-onboard-mainnewconta">
 
 <div class="digages-onboard-headertxt">
-Add your accounts
+<?php esc_html_e( 'Add your accounts', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 <div class="digages-onboard-newconta">
 <div class="digages-onboard-newtxt">
-Click the <span class="digages-onboard-addacntbold">Add account</span> button to add your bank account, mobile money, crypto wallet address, and P2P account.
+<?php esc_html_e( 'Click the', 'direct-payments-for-woocommerce' ); ?> <span class="digages-onboard-addacntbold"><?php esc_html_e( 'Add account', 'direct-payments-for-woocommerce' ); ?></span> <?php esc_html_e( 'button to add your bank account, mobile money, crypto wallet address, and P2P account.', 'direct-payments-for-woocommerce' ); ?>
+
 </div> 
 
 <!-- choose interest -->
@@ -116,7 +118,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
     <div> 
 
         <div class="digages-onboard-addacnt-info">
-            <span>Type: <strong>Free</strong></span>
+            <span><?php esc_html_e( 'Type:', 'direct-payments-for-woocommerce' ); ?> <strong><?php esc_html_e( 'Free', 'direct-payments-for-woocommerce' ); ?></strong></span>
             <span>
         <div class="digages-onboard-addacnt-infofill" >
             <div class="digages-onboard-addacnt-infofillitemfr"></div> 
@@ -133,14 +135,14 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
     
             echo wp_kses_post($bg4);?>"></div>
         </div></span>
-            <span>Limits: <strong><?php  
+            <span><?php esc_html_e( 'Limits:', 'direct-payments-for-woocommerce' ); ?> <strong><?php  
     
             echo esc_html($limits);?>/4 accounts</strong></span>
         </div>
         
         <details class="digages-onboard-addacnt-checked" open>
             <summary> 
-                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Bank Accounts</div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div><?php esc_html_e( 'Bank Accounts', 'direct-payments-for-woocommerce' ); ?></div></div> 
                 <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_bank_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
                 </summary> 
             <?php include(plugin_dir_path(__FILE__) . 'bank/addeddetails.php'); ?>
@@ -151,7 +153,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         
         <details>
             <summary> 
-                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Mobile Money Accounts</div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div><?php esc_html_e( 'Mobile Money Accounts', 'direct-payments-for-woocommerce' ); ?></div></div> 
                 <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count">
                     <?php echo esc_html(count($saved_mobile_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
@@ -162,7 +164,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         
         <details>
             <summary> 
-                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Crypto Wallet Addresses</div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div><?php esc_html_e( 'Crypto Wallet Addresses', 'direct-payments-for-woocommerce' ); ?></div></div> 
                 <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_crypto_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
             
@@ -173,7 +175,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
         
         <details>
             <summary> 
-                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div>Peer-to-Peer (P2P) Accounts</div></div> 
+                <div class="digages-onboard-addacnt-summarytxtalign"><div class="digages-onboard-addacnt-radio" onclick="toggleRadio(event, this)"></div> <div><?php esc_html_e( 'Peer-to-Peer (P2P) Accounts', 'direct-payments-for-woocommerce' ); ?></div></div> 
                 <div class="digages-onboard-addacnt-summarytxtalign2"><div class="digages-onboard-addacnt-count"><?php echo esc_html(count($saved_p2p_accounts));?></div><div class="digages-onboard-addacnt-chevron"></div></div> 
             </summary>
             
@@ -191,7 +193,7 @@ Click the <span class="digages-onboard-addacntbold">Add account</span> button to
     <!-- Continue button -->
 
 <div>
-    <button type="button" class="digages-onboard-continuebtn" data-page='methods'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn" data-page='methods'><?php esc_html_e( 'Continue', 'direct-payments-for-woocommerce' ); ?></button>
 </div> 
     
 

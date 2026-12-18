@@ -124,14 +124,16 @@ jQuery(document).ready(function($) {
         
         //console.log('Processing currency:', selectedCurrency);
         
+        const config = window.woodpCurrencyAjax || window.digagesPopupAjax;
+        if (!config || !config.ajaxurl || !config.nonce) { lastProcessedCurrency = null; return; }
         // Send AJAX request to check currency availability for each payment type
         $.ajax({
-            url: ajax_object.ajaxurl,
+            url: config.ajaxurl,
             type: 'POST',
             data: {
                 action: 'digages_check_currency_availability',
                 currency: selectedCurrency,
-                nonce: ajax_object.nonce
+                nonce: config.nonce
             },
             success: function(response) {
                 if (response.success) {

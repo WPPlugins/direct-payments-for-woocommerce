@@ -8,9 +8,10 @@
 
 <div class="container-fluid text-start upgrbgtum">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt upgrbgtumtxt">Only 1 account is allowed in the Free version. Upgrade to PRO to add unlimited accounts and unlock more features.
+    <div class="colt upgrbgtumtxt"><?php esc_html_e( 'Only 1 account is allowed in the Free version. Upgrade to PRO to add unlimited accounts and unlock more features.', 'direct-payments-for-woocommerce' ); ?>
+
     </div>
-    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"><button type="button" class="trddbtn">Upgrade to PRO</button></a></div> 
+    <div class="colt"><a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"><button type="button" class="trddbtn"><?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></button></a></div> 
   </div>
 </div>
 
@@ -26,8 +27,8 @@
 
 <div class="modal-footer">
 <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank">
-      <button type="button" class="trddbtn22">Upgrade to PRO</button></a>
-<div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="Close">Close</div>
+      <button type="button" class="trddbtn22"><?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></button></a>
+<div class="tumazz_closse d-sm-none" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'direct-payments-for-woocommerce' ); ?>"><?php esc_html_e( 'Close', 'direct-payments-for-woocommerce' ); ?></div>
 </div>
 
 </div>

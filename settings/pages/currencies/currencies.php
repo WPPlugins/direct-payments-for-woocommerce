@@ -16,7 +16,7 @@ wp_enqueue_style('wp-jquery-ui-dialog');
 //     }
 //     return get_woocommerce_currencies();
 // }
-
+// phpcs:disable 
 // Get default currency
 $default_currency = get_woocommerce_currency();
 $all_currencies = get_woocommerce_currencies();
@@ -28,7 +28,7 @@ $geo_currency = get_option('digages_geo_currency', false);
 $digages_currency_conversion = get_option('digages_currency_conversion', false);
 $currency_rates = get_option('digages_currency_rates', array());
 $currency_order = get_option('digages_currency_order', array());
-
+// phpcs:enable
 // Ensure default currency is always first and included
 if (!in_array($default_currency, $selected_currencies)) {
     array_unshift($selected_currencies, $default_currency);
@@ -41,7 +41,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &&
     isset($_POST['currency_settings_nonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['currency_settings_nonce'])), 'save_currency_settings')) {
     
     if (isset($_POST['action'])) {
-       
+       // phpcs:disable 
         $action = sanitize_text_field( wp_unslash( $_POST['action'] ) );
 
         if ($action === 'save_options' || $action === 'save_and_update') {
@@ -89,7 +89,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &&
                 update_option('digages_currency_rates', $currency_rates);
             }
             
-            echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully!</p></div>';
+            echo ( '<div class="digages_messages_updated digages_messages_notice"><p>' . esc_html__( 'Settings saved successfully!', 'direct-payments-for-woocommerce' ) . '</p></div>' );
         }
     }
     
@@ -134,10 +134,11 @@ $dragicon = plugins_url('../../../assets/img/drag.svg', __FILE__);
 
 // Use the ordered currencies for display
 $selected_currencies = $ordered_currencies;
+
 ?>
 
 <div class="wrap">
-    <div class="digages-woodp-messages-bg-title">Currencies</div>
+    <div class="digages-woodp-messages-bg-title"><?php esc_html_e( 'Currencies', 'direct-payments-for-woocommerce' ); ?></div>
     
     <form method="post" action="" id="currency-settings-form">
         <?php wp_nonce_field('save_currency_settings', 'currency_settings_nonce'); ?>
@@ -145,7 +146,7 @@ $selected_currencies = $ordered_currencies;
         <div class="digages-woodp-messages-bg">
             <!-- Fiat Currencies Selection -->
             <div class="digages-woodp-messages-bg-item">
-                <div class="digages-woodp-messages-bg-item-left"><b>Fiat Currencies</b></div>
+                <div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Fiat Currencies', 'direct-payments-for-woocommerce' ); ?></b></div>
                 <div class="digages-woodp-messages-bg-item-right">
                     <div style="width:328px !important;">
                     <select class="digages_general_form_select" name="digages_fiat_currencies[]" id="fiat-currencies-select" >
@@ -159,38 +160,43 @@ $selected_currencies = $ordered_currencies;
 
                     </select>
                         </div>
+                        <?php
+                        // phpcs:enable
+                        ?>
                         <div>
-                            <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: underline !important;">Upgrade to PRO</a> to add multiple currencies</p>
+                            <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="text-decoration: underline !important;"><?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></a> <?php esc_html_e( 'to add multiple currencies', 'direct-payments-for-woocommerce' ); ?></p>
                         </div>
                 </div>
             </div>
             
             <!-- Exchange Rates Mode -->
             <div class="digages-woodp-messages-bg-item">
-                <div class="digages-woodp-messages-bg-item-left"><b>Exchange Rates</b></div>
+                <div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Exchange Rates', 'direct-payments-for-woocommerce' ); ?></b></div>
                 <div class="digages-woodp-messages-bg-item-right">
                     <select name="digages_exchange_rate_mode" style="width:348px !important;">
-                        <option value="auto-update" <?php selected($exchange_rate_mode, 'auto-update'); ?>>Auto-update</option>
-                        <option value="manual" <?php selected($exchange_rate_mode, 'manual'); ?>>Manual</option>
+                        <option value="auto-update" <?php selected($exchange_rate_mode, 'auto-update'); ?>><?php esc_html_e( 'Auto-update', 'direct-payments-for-woocommerce' ); ?></option>
+                        <option value="manual" <?php selected($exchange_rate_mode, 'manual'); ?>><?php esc_html_e( 'Manual', 'direct-payments-for-woocommerce' ); ?></option>
                     </select>
                 </div>
             </div>
             
             <!-- Geo-currency Checkbox -->
             <div class="digages-woodp-messages-bg-item">
-                <div class="digages-woodp-messages-bg-item-left"><b>Geo-currency</b></div>
+                <div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Geo-currency', 'direct-payments-for-woocommerce' ); ?></b></div>
                 <div class="digages-woodp-messages-bg-item-right">
                     <div class="digages-onboard-agreeq">
                         <label class="digages-onboard-checkbox-container digages-onboard-checkbox-containerdataus">
                             <input type="checkbox" name="digages_geo_currency" value="1" <?php checked($geo_currency, true); ?>  /> 
                             <span class="digages-onboard-checkmark"></span>
                             <span class="digages-onboard-text">
-                                Enable Geo-Currency
+                                <?php esc_html_e( 'Enable Geo-Currency', 'direct-payments-for-woocommerce' ); ?>
+
                             </span>
                         </label>
                     </div>
                     <div class="digages-onboard-text-main"> 
-                        This automatically selects the payment currency using the customer’s billing location when multiple currencies are available.
+                        <?php esc_html_e( 'This automatically selects the payment currency using the customer’s billing location when multiple currencies are available.', 'direct-payments-for-woocommerce' ); ?>
+
                     </div>
                 </div>
             </div>
@@ -198,19 +204,21 @@ $selected_currencies = $ordered_currencies;
             
             <!-- Geo-currency Checkbox -->
             <div class="digages-woodp-messages-bg-item">
-                <div class="digages-woodp-messages-bg-item-left"><b>Currency Switcher</b></div>
+                <div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Currency Switcher', 'direct-payments-for-woocommerce' ); ?></b></div>
                 <div class="digages-woodp-messages-bg-item-right">
                     <div class="digages-onboard-agreeq">
                         <label class="digages-onboard-checkbox-container digages-onboard-checkbox-containerdataus">
                             <input type="checkbox" name="digages_currency_conversion" value="1" <?php checked($digages_currency_conversion, true); ?>  /> 
                             <span class="digages-onboard-checkmark"></span>
                             <span class="digages-onboard-text">
-                                Show Currency Switcher
+                                <?php esc_html_e( 'Show Currency Switcher', 'direct-payments-for-woocommerce' ); ?>
+
                             </span>
                         </label>
                     </div>
                     <div class="digages-onboard-text-main"> 
-                        This allows customers to switch to different currencies on the payment popup.
+                        <?php esc_html_e( 'This allows customers to switch to different currencies on the payment popup.', 'direct-payments-for-woocommerce' ); ?>
+
                     </div>
                 </div>
             </div>
@@ -218,8 +226,8 @@ $selected_currencies = $ordered_currencies;
             <!-- Geo-currency Checkbox -->
             <div class="digages-woodp-messages-bg-item">
                 <div class="digages-woodp-messages-bg-item-left">
-                    <div><b>Currency details</b></div>
-                    <div> To add a currency to this list, select it from the <a href="#" style="text-decoration: underline !important;">Fiat Currencies</a> section above </div>
+                    <div><b><?php esc_html_e( 'Currency details', 'direct-payments-for-woocommerce' ); ?></b></div>
+                    <div> <?php esc_html_e( 'To add a currency to this list, select it from the', 'direct-payments-for-woocommerce' ); ?> <a href="#" style="text-decoration: underline !important;"><?php esc_html_e( 'Fiat Currencies', 'direct-payments-for-woocommerce' ); ?></a> <?php esc_html_e( 'section above', 'direct-payments-for-woocommerce' ); ?> </div>
                         <div>
                             <button type="button" id="fetch-all-rates" class="trddbtnot22 digages_currency_all_fetch"><div>
                                 <?php
@@ -227,7 +235,7 @@ $selected_currencies = $ordered_currencies;
                     ?> <img src="<?php echo esc_url($fetch2) ?>" /><?php
                     // phpcs:enable
                     ?>
-                    </div><div>Fetch Rate</div></button> 
+                    </div><div><?php esc_html_e( 'Fetch Rate', 'direct-payments-for-woocommerce' ); ?></div></button> 
                         </div>
 
                 </div>
@@ -240,13 +248,16 @@ $selected_currencies = $ordered_currencies;
                 <thead>
                     <tr>
                         <th ><i class="bi bi-arrow-down-up" disabled></i></th>
-                        <th>Currency</th>
-                        <th>Exchange Rate</th>
-                        <th>Decimals</th>
+                        <th><?php esc_html_e( 'Currency', 'direct-payments-for-woocommerce' ); ?></th>
+                        <th><?php esc_html_e( 'Exchange Rate', 'direct-payments-for-woocommerce' ); ?></th>
+                        <th><?php esc_html_e( 'Decimals', 'direct-payments-for-woocommerce' ); ?></th>
                         <th th>
                     </tr>
                 </thead>
                 <tbody id="sortable-currencies">
+                    <?php
+                    // phpcs:disable 
+                    ?>
                     <?php foreach ($selected_currencies as $currency): ?>
                         <tr data-currency="<?php echo esc_attr($currency); ?>">
                             <td class="drag-handle" style="cursor: move;">
@@ -287,9 +298,9 @@ $selected_currencies = $ordered_currencies;
                                         // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
                                         ?> <img src="<?php echo esc_url($fetch) ?>" /><?php
                                         // phpcs:enable
-                                        ?> </div><div>Fetch Rate</div></button></div>
+                                        ?> </div><div><?php esc_html_e( 'Fetch Rate', 'direct-payments-for-woocommerce' ); ?></div></button></div>
                                     <div>|</div>
-                                    <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div>Save</div></button></div>
+                                    <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div><?php esc_html_e( 'Save', 'direct-payments-for-woocommerce' ); ?></div></button></div>
                                     </div> 
                                 <?php else: ?>
                                     <div class="digages_currency_single_bg">
@@ -300,14 +311,17 @@ $selected_currencies = $ordered_currencies;
                                         ?> <img src="<?php echo esc_url($fetch2) ?>" /><?php
                                         // phpcs:enable
                                         ?>
-                                        </div><div>Fetch Rate</div></button></div>
+                                        </div><div><?php esc_html_e( 'Fetch Rate', 'direct-payments-for-woocommerce' ); ?></div></button></div>
                                     <div>|</div>
-                                    <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div>Save</div></button></div>
+                                    <div><button type="button" class="save-rate-btn digages_currency_single_save" data-currency="<?php echo esc_attr($currency); ?>"><div><i class="bi bi-check-circle-fill"></i></div><div><?php esc_html_e( 'Save', 'direct-payments-for-woocommerce' ); ?></div></button></div>
                                     </div>
                                 <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
+                    <?php
+                    // phpcs:enable
+                    ?>
                 </tbody>
             </table> 
             </div>
@@ -317,8 +331,8 @@ $selected_currencies = $ordered_currencies;
 
 
         <div class="digages_currency_submit_bg">
-            <div><button type="submit" name="action" value="save_options" class="trddbtn">Save Changes</button></div>
-            <div><button type="submit" name="action" value="save_and_update" class="trddbtnot22">Save & Update Rates</button></div>
+            <div><button type="submit" name="action" value="save_options" class="trddbtn"><?php esc_html_e( 'Save Changes', 'direct-payments-for-woocommerce' ); ?></button></div>
+            <div><button type="submit" name="action" value="save_and_update" class="trddbtnot22"><?php esc_html_e( 'Save', 'direct-payments-for-woocommerce' ); ?> & <?php esc_html_e( 'Update Rates', 'direct-payments-for-woocommerce' ); ?></button></div>
         </div>
  
     </form>

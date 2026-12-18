@@ -57,7 +57,7 @@ jQuery(document).ready(function($) {
                    // console.log('.digages_add-order-to-cart-button clicked'); // Debugging log
                     e.preventDefault();
             
-                    if (confirm("Do you want to cancel this payment?")) {
+                    if (confirm(wp.i18n.__("Do you want to cancel this payment?", "direct-payments-for-woocommerce"))) {
                         var nonce = $(this).data('nonce');
                         var orderId = $('.orderNumberDisplay').first().text().trim();
                         var currentUrl = window.location.href;
@@ -80,7 +80,7 @@ jQuery(document).ready(function($) {
                                 }
                             },
                             error: function () {
-                                $('#order-cart-message').text('An error occurred while adding products to the cart.');
+                                $('#order-cart-message').text(wp.i18n.__("An error occurred while adding products to the cart.", "direct-payments-for-woocommerce"));
                             }
                         });
                     } else {
@@ -291,7 +291,7 @@ jQuery(document).ready(function($) {
         $('#step1').hide();
         $('#step2').show();
     } else {
-        alert('Please select a payment option.');
+        alert(wp.i18n.__("Please select a payment option.", "direct-payments-for-woocommerce"));
     }
 
     
@@ -308,18 +308,18 @@ jQuery(document).ready(function($) {
                 switch(paymentMethod) {
                     case 'bank':
                         populateSelect('#changeSelectionSelect', window.bankTransfersData);
-                        $('.digagechangepay').text('bank account');
-                        $('.digagechangepaybtn').text('Choose bank');
+                        $('.digagechangepay').text(wp.i18n.__("bank account", "direct-payments-for-woocommerce"));
+                        $('.digagechangepaybtn').text(wp.i18n.__("Choose bank", "direct-payments-for-woocommerce"));
                         break;
                     case 'mobile':
                         populateSelect('#changeSelectionSelect', window.mobileMoneyData);
-                        $('.digagechangepay').text('mobile money');
-                        $('.digagechangepaybtn').text('Choose provider');
+                        $('.digagechangepay').text(wp.i18n.__("mobile money", "direct-payments-for-woocommerce"));
+                        $('.digagechangepaybtn').text(wp.i18n.__("Choose provider", "direct-payments-for-woocommerce"));
                         break;
                         case 'crypto':
                             populateSelect('#changeSelectionSelect', window.cryptoMoneyData);
                             $('.digagechangepay').text('cryptocurrency');
-                            $('.digagechangepaybtn').text('Choose currency');
+                            $('.digagechangepaybtn').text(wp.i18n.__("Choose currency", "direct-payments-for-woocommerce"));
                             break;
                     case 'p2p':
                         populateSelect('#changeSelectionSelect', window.p2pPaymentsData);
@@ -395,7 +395,7 @@ jQuery(document).ready(function($) {
 // Handle file selection and upload
 $(document).on('change', '#screenshotFile', function (e) {
     if (!this.value) {
-        $('#file-upload-error').text('Please select a file to upload');
+        $('#file-upload-error').text(wp.i18n.__("Please select a file to upload", "direct-payments-for-woocommerce"));
         return;
     }
     $('#file-upload-error').text('');
@@ -480,7 +480,7 @@ $(document).on('change', '#screenshotFile', function (e) {
         };
 
         xhr.onerror = function () {
-            $('#file-upload-error').text('Upload error occurred.');
+            $('#file-upload-error').text(wp.i18n.__("Upload error occurred.", "direct-payments-for-woocommerce"));
             resetUploadUI();
         };
 
@@ -763,7 +763,7 @@ $(document).on('click', '#nextToStepm3', function (e) {
             navigator.clipboard.writeText(textToCopy)
                 .then(() => {
                     // Show check icon
-                    $copyButton.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+                    $copyButton.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill tumaz_copied_pop\"></i>", "direct-payments-for-woocommerce"));
                     
                     // Revert back to original text after 2 seconds
                     setTimeout(() => {
@@ -806,7 +806,7 @@ $(document).on('click', '#nextToStepm3', function (e) {
         try {
             const successful = document.execCommand('copy');
             // Show check icon
-            $button.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+            $button.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill tumaz_copied_pop\"></i>", "direct-payments-for-woocommerce"));
             
             // Revert back to original text after 2 seconds
             setTimeout(() => {

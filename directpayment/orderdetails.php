@@ -5,60 +5,69 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 function digages_confirm_order_function() {
     check_ajax_referer('get_order_details_nonce', 'nonce');
 
+    if (!current_user_can('manage_woocommerce')) {
+        wp_send_json_error(__( 'Unauthorized access.', 'direct-payments-for-woocommerce' ), 403);
+    }
+
     $order_id = isset($_POST['id']) ? intval($_POST['id']) : 0;
     if (!$order_id) {
-        wp_send_json_error('Missing order ID.');
+        wp_send_json_error(__( 'Missing order ID.', 'direct-payments-for-woocommerce' ));
         return;
     }
 
     $order = wc_get_order($order_id);
-    $confstatus = digages_woodp_get_option( 'payment_confirmed', 'wc-processing' );  
+	$confstatus = sanitize_key( preg_replace( '/^wc-/', '', digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ) ) );
     
     if ($order instanceof WC_Order) {
         $order->update_status($confstatus, 'Order confirmed via admin.');
         wp_send_json_success('Order confirmed.');
     } else {
-        wp_send_json_error('Invalid order.');
+        wp_send_json_error(__( 'Invalid order.', 'direct-payments-for-woocommerce' ));
     }
 }
 add_action('wp_ajax_confirm_order', 'digages_confirm_order_function');
-add_action('wp_ajax_nopriv_confirm_order', 'digages_confirm_order_function');
 
 // Cancel Order
 function digages_cancel_order_function() {
     check_ajax_referer('get_order_details_nonce', 'nonce');
 
+    if (!current_user_can('manage_woocommerce')) {
+        wp_send_json_error(__( 'Unauthorized access.', 'direct-payments-for-woocommerce' ), 403);
+    }
+
     $order_id = isset($_POST['id']) ? intval($_POST['id']) : 0;
     if (!$order_id) {
-        wp_send_json_error('Missing order ID.');
+        wp_send_json_error(__( 'Missing order ID.', 'direct-payments-for-woocommerce' ));
         return;
     }
 
     $order = wc_get_order($order_id);
-    $canlstatus = digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' );  
+	$canlstatus = sanitize_key( preg_replace( '/^wc-/', '', digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' ) ) );
     
     if ($order instanceof WC_Order) {
         $order->update_status($canlstatus, 'Order canceled via admin.');
         wp_send_json_success('Order canceled.');
     } else {
-        wp_send_json_error('Invalid order.');
+        wp_send_json_error(__( 'Invalid order.', 'direct-payments-for-woocommerce' ));
     }
 }
 add_action('wp_ajax_cancel_order', 'digages_cancel_order_function');
-add_action('wp_ajax_nopriv_cancel_order', 'digages_cancel_order_function');
 
 // Function to handle AJAX request for order details
 add_action('wp_ajax_get_order_details', 'digages_get_order_details_callback');
-add_action('wp_ajax_nopriv_get_order_details', 'digages_get_order_details_callback'); // Optional if you want to allow non-logged in users
 
 function digages_get_order_details_callback() {
     check_ajax_referer('get_order_details_nonce', 'nonce'); // Validate nonce
+
+    if (!current_user_can('manage_woocommerce')) {
+        wp_send_json_error(__( 'Unauthorized access.', 'direct-payments-for-woocommerce' ), 403);
+    }
 
 
     // Get order ID from request
     $order_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
     if (!$order_id) {
-        wp_send_json_error('Missing order ID.');
+        wp_send_json_error(__( 'Missing order ID.', 'direct-payments-for-woocommerce' ));
         return;
     }
 
@@ -71,6 +80,7 @@ if ($order instanceof WC_Order) {
     $screenshot_file1 = $order->get_meta('_screenshot_file'); 
     $screenshot_file2 = get_post_meta($order_id, '_screenshot_file', true);
     $screenshot_url = $screenshot_file1 ? esc_url($screenshot_file1) : ($screenshot_file2 ? esc_url($screenshot_file2) : ''); // Ensure the URL is valid
+    $transaction_reference = sanitize_text_field( $order->get_meta( '_digages_transaction_reference', true ) );
 
     
     $paydata = get_post_meta($order_id, '_digages_paymentdetails', true);
@@ -128,7 +138,7 @@ foreach ($parts as $part) {
 
     // Get the original status
     $original_status = $order->get_status();
-    $confstatus = digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ); 
+	$confstatus = sanitize_key( preg_replace( '/^wc-/', '', digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ) ) );
     
     // Check if the order status is 'processing'
     if ($original_status === $confstatus) {
@@ -136,6 +146,10 @@ foreach ($parts as $part) {
     } else {
         $status_text = $original_status; // Keep the original status for other cases
     }
+
+    $timeline_html = function_exists( 'digages_payment_timeline_admin_html' )
+        ? digages_payment_timeline_admin_html( $order )
+        : '';
 
     wp_send_json_success([
         'order_id' => $order->get_id(),
@@ -146,11 +160,14 @@ foreach ($parts as $part) {
         'phone' => $order->get_billing_phone(),
         'date_created' => $order->get_date_created()->date_i18n(get_option('date_format') . ' ' . get_option('time_format')),
         'payment_method' => $order->get_payment_method_title(),
+        'order_edit_url' => $order->get_edit_order_url(),
         'screenshot' => $screenshot_url, // Add screenshot URL to response
+        'transaction_reference' => $transaction_reference,
         'paydata' => implode(' | ', $results), // Add paydata URL to response
+        'timeline_html' => $timeline_html,
     ]);
 } else {
-    wp_send_json_error('Invalid order.');
+    wp_send_json_error(__( 'Invalid order.', 'direct-payments-for-woocommerce' ));
 }
 }
 

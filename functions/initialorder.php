@@ -4,15 +4,15 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 // Register the custom order status
 function digages_register_checkout_draft_order_status() {
     register_post_status('wc-checkout-draft', array(
-        'label'                     => 'Checkout Draft',
+        'label'                     => __( 'Checkout Draft', 'direct-payments-for-woocommerce' ),
         'public'                    => true,
         'exclude_from_search'       => false,
         'show_in_admin_all_list'    => true,
         'show_in_admin_status_list' => true,
         /* translators: %s: number of orders in Checkout Draft status */
         'label_count'               => _n_noop(
-            'Checkout Draft <span class="count">(%s)</span>',
-            'Checkout Draft <span class="count">(%s)</span>',
+            ( 'Checkout Draft <span class="count">' . esc_html__( '(%s)', 'direct-payments-for-woocommerce' ) . '</span>' ),
+            ( 'Checkout Draft <span class="count">' . esc_html__( '(%s)', 'direct-payments-for-woocommerce' ) . '</span>' ),
             'direct-payments-for-woocommerce'
         )
     ));

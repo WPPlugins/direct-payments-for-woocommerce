@@ -9,11 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
             <div class="digages-onboard-addacnt-menudropdown-content">  
 
                 <div class="">
-                    <span class="edit-account-bank digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>">Edit</span>
+                    <span class="edit-account-bank digages-onboard-addacnt-popup-trigger" data-index="<?php echo esc_attr($index); ?>"><?php esc_html_e( 'Edit', 'direct-payments-for-woocommerce' ); ?></span>
                 </div> 
                 
                 <div class="">
-                    <span>Delete</span>
+                    <span><?php esc_html_e( 'Delete', 'direct-payments-for-woocommerce' ); ?></span>
                 </div> 
 
             </div> 

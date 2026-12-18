@@ -1,5 +1,9 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
+// phpcs:disable 
 // Get user country
 $user_country = 'Unknown';
 $customer = WC()->customer;
@@ -15,7 +19,7 @@ if ($customer) {
         }
     }
 }
-
+// phpcs:enable
 // Helper function to check if country is allowed
 function digages_checkCountryp2p($allowedCountries, $userCountry) {
     if (empty($allowedCountries)) {

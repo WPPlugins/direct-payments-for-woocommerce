@@ -1,56 +1,37 @@
-// Function to check the payment proof checkbox if not already checked
-function checkPaymentProofCheckbox() {
-    const checkbox = document.querySelector('input[type="checkbox"].digages_enable_payment_proof');
-    
-    if (checkbox && !checkbox.checked) {
-        checkbox.checked = true;
-        
-        // Trigger change event in case there are listeners
-        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+(function () {
+    'use strict';
+
+    function paymentEvidenceInputs() {
+        return {
+            screenshot: document.getElementById('woocommerce_digages_direct_payments_enable_payment_proof') || document.querySelector('input[type="checkbox"].digages_enable_payment_proof'),
+            reference: document.getElementById('woocommerce_digages_direct_payments_enable_transaction_reference') || document.querySelector('input[type="checkbox"].digages_enable_transaction_reference'),
+            none: document.getElementById('woocommerce_digages_direct_payments_payment_proof_none') || document.querySelector('input[type="checkbox"].digages_payment_proof_none')
+        };
     }
-}
 
-// Run immediately when the script loads
-checkPaymentProofCheckbox();
+    function syncEvidenceInputs(changed) {
+        var fields = paymentEvidenceInputs();
+        if (!fields.screenshot || !fields.reference || !fields.none) { return; }
 
-// Set up a MutationObserver to watch for dynamically added elements
-const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-        if (mutation.type === 'childList') {
-            // Check if any new nodes contain our target checkbox
-            mutation.addedNodes.forEach(function(node) {
-                if (node.nodeType === Node.ELEMENT_NODE) {
-                    // Check if the added node itself is the checkbox
-                    if (node.matches && node.matches('input[type="checkbox"].digages_enable_payment_proof')) {
-                        if (!node.checked) {
-                            node.checked = true;
-                            node.dispatchEvent(new Event('change', { bubbles: true }));
-                        }
-                    }
-                    // Check if the added node contains the checkbox
-                    const checkbox = node.querySelector && node.querySelector('input[type="checkbox"].digages_enable_payment_proof');
-                    if (checkbox && !checkbox.checked) {
-                        checkbox.checked = true;
-                        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                }
-            });
+        if (changed === fields.none && fields.none.checked) {
+            fields.screenshot.checked = false;
+            fields.reference.checked = false;
+        } else if ((changed === fields.screenshot || changed === fields.reference) && changed.checked) {
+            fields.none.checked = false;
         }
+
+        if (!fields.screenshot.checked && !fields.reference.checked) {
+            fields.none.checked = true;
+        }
+
+    }
+
+    document.addEventListener('change', function (event) {
+        var fields = paymentEvidenceInputs();
+        if (event.target !== fields.screenshot && event.target !== fields.reference && event.target !== fields.none) { return; }
+        syncEvidenceInputs(event.target);
     });
-});
 
-// Start observing the document for changes
-observer.observe(document.body, {
-    childList: true,
-    subtree: true
-});
-
-// Also check periodically (every 2 seconds) as a fallback
-setInterval(checkPaymentProofCheckbox, 2000);
-
-// Check when the DOM is fully loaded
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', checkPaymentProofCheckbox);
-} else {
-    checkPaymentProofCheckbox();
-}
+    function init() { syncEvidenceInputs(null); }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+}());

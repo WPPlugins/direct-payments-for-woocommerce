@@ -171,6 +171,7 @@ jQuery(document).ready(function($) {
         $('#phone_numberm').val(account.phone_number); 
         $('#mobile_currency').val(account.mobile_currency);
         $('#mobile_country').val(account.mobile_country);
+        $('#mobile_qrcodeurl').val(account.mobile_qrcodeurl);
 
         
         // Populate QR code data if exists
@@ -226,7 +227,7 @@ jQuery(document).ready(function($) {
             });
 
             if (!isValid) {
-                alert('Please fill in all required fields: mobile Name, Account Name, and Phone Number.');
+                alert(wp.i18n.__("Please fill in all required fields: mobile Name, Account Name, and Phone Number.", "direct-payments-for-woocommerce"));
                 return false;
             }
        // }
@@ -242,6 +243,7 @@ jQuery(document).ready(function($) {
             account_name: $('#account_namem').val(),
             mobile_currency: $('#mobile_currency').val(),
             mobile_country: $('#mobile_country').val(),
+            mobile_qrcodeurl: $('#mobile_qrcodeurl').val(),
             phone_number: $('#phone_numberm').val(), 
             index: index,
             mobile_transfer_nonce: mobileTransferData.nonce // Use localized nonce
@@ -258,7 +260,7 @@ jQuery(document).ready(function($) {
 
         $.post(mobileTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Mobile account saved successfully.');
+                alert(wp.i18n.__("Mobile account saved successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while saving the mobile account: ' + response.data.message);
@@ -276,7 +278,7 @@ jQuery(document).ready(function($) {
 
         $.post(mobileTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('Mobile account deleted successfully.');
+                alert(wp.i18n.__("Mobile account deleted successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while deleting the mobile account: ' + response.data.message);
@@ -314,7 +316,7 @@ jQuery(document).ready(function($) {
         // Delete account button
         if ($target.hasClass('delete-account-mobile')) {
             const index = $target.data('index');
-            if (confirm('Are you sure you want to delete this mobile account?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this mobile account?", "direct-payments-for-woocommerce"))) {
                 deleteAccount(index); // Delete account
             }
         }
@@ -331,7 +333,7 @@ jQuery(document).ready(function($) {
 
         // Delete uploaded file button
         if ($target.hasClass('delete-upload')) {
-            if (confirm('Are you sure you want to delete this uploaded file?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this uploaded file?", "direct-payments-for-woocommerce"))) {
                 resetFileUpload();
             }
         }
@@ -355,14 +357,14 @@ jQuery(document).ready(function($) {
         if (file) {
             // Validate file type
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             
             // Validate file size (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
-                alert('File size must be less than 5MB.');
+                alert(wp.i18n.__("File size must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

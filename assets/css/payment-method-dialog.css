@@ -1,0 +1,355 @@
+
+/* The chooser and editor share a dialog shell. Keep the form footer anchored. */
+#woodp-payment-method-drawer {
+    --method-border:#dcdcde;
+    --method-subtle:#f8f8fa;
+    --method-accent:#6d61df;
+    --method-blue:#3858e9;
+    --method-ink:#1e1e1e;
+    width:min(960px,calc(100vw - 32px));
+    height:min(696px,calc(100dvh - 36px));
+    border-radius:0;
+    border:1px solid var(--method-border);
+    background:#fff;
+    backdrop-filter:none;
+    color:var(--method-ink);
+}
+#woodp-payment-method-drawer.is-gateway { width:min(1020px,calc(100vw - 32px)); }
+#woodp-payment-method-drawer [hidden], .dpwp-logo-library [hidden] { display:none!important; }
+#woodp-payment-method-drawer .digages-onboard-addacnt-popup-header { background:#fff; min-height:54px; }
+#woodp-payment-method-drawer .digages-onboard-addacnt-popup-headtxt { padding:14px 28px; font-size:19px; }
+#woodp-payment-method-drawer .digages-onboard-addacnt-popup-close { display:flex; align-items:center; justify-content:center; height:54px;width:54px;flex-basis:54px; text-decoration:none!important; color:#1e1e1e; }
+#woodp-payment-method-form .digages-onboard-addacnt-popup-tab {
+    display:flex; width:100%; min-height:45px; flex:none;
+    border-bottom:1px solid var(--method-border); background:#fff;
+}
+#woodp-payment-method-form .dpwp-method-tab {
+    display:flex; flex:1; min-width:0; align-items:center; justify-content:center; gap:7px;
+    min-height:44px; margin:0; padding:0 8px; border:0; border-bottom:1px solid transparent;
+    background:transparent; color:#3c434a; font-size:13px; font-weight:400; cursor:pointer;
+}
+#woodp-payment-method-form .dpwp-method-tab[aria-selected=true] {
+    color:#1d37bd; border-bottom-color:var(--method-blue); font-weight:600;
+}
+#woodp-payment-method-form .dpwp-method-tab span { margin-left:-4px; }
+#woodp-payment-method-form .dpwp-method-editor-body {
+    display:grid; grid-template-columns:28% minmax(0,1fr); flex:1; min-height:0;
+}
+#woodp-payment-method-form .dpwp-method-summary {
+    padding:38px 22px 22px; text-align:center; background:var(--method-subtle);
+    border-right:1px solid var(--method-border); overflow:auto;
+}
+#woodp-payment-method-form #dpwp-method-summary-icon {
+    display:grid; place-items:center; width:46px; height:46px; margin:0 auto 12px;
+    color:#20272f; background:none; border-radius:0;
+}
+#dpwp-method-summary-icon .ph { font-size:34px!important; }
+#woodp-payment-method-form #dpwp-method-summary-icon img { width:44px; max-height:44px; object-fit:contain; }
+#woodp-payment-method-form .dpwp-method-summary h3 { margin:0 0 9px; font-weight:700; color:#101517; }
+#dpwp-method-summary-type {
+    display:inline-block; padding:3px 12px; border:1px solid #e7e8eb; border-radius:20px;
+    font-size:11px; color:#3c434a; background:#fff;
+}
+#woodp-payment-method-form .dpwp-method-summary p {
+    margin:20px 0 0; color:#20272f; font-size:13px; line-height:1.5;
+}
+.dpwp-stripe-mark {
+    display:block; width:46px; height:46px; border-radius:5px; background:#5134ff;
+}
+.dpwp-stripe-mark::after {
+    content:""; display:block; width:21px; height:21px; margin:12px auto;
+    clip-path:polygon(0 28%,100% 0,100% 72%,0 100%); background:#fff;
+}
+#woodp-payment-method-form .dpwp-method-editor-panels { min-height:0; overflow-y:auto; }
+#woodp-payment-method-form [data-dpwp-method-panel-content] {
+    width:100%; padding:24px 42px; overflow:visible; box-sizing:border-box; background:#fff;
+}
+#woodp-payment-method-form .digages-onboard-addacnt-popup-input-contain {
+    display:grid; grid-template-columns:minmax(110px,31%) minmax(0,1fr);
+    align-items:start; gap:5px 12px; width:100%; padding:0; margin:0 0 18px;
+}
+#woodp-payment-method-form .woodp-field-label { margin:0; padding:9px 0 0; font-size:13px; font-weight:400; color:#333; }
+#woodp-payment-method-form :is(.digages-onboard-addacnt-popup-input,.digages_general_form_selectqr,.dpwp-select-trigger,.digagespq-select-button) {
+    width:100%; min-height:37px; height:37px; max-width:none; margin:0;
+    border:1px solid var(--method-border)!important; border-radius:2px!important;
+    font-size:13px; box-shadow:none!important; background:#fff!important;
+}
+#woodp-payment-method-form .digages-onboard-addacnt-popup-input-containtxt { grid-column:2; font-size:11px; margin:0; }
+#woodp-payment-method-form .woodp-mobile-field { display:contents; }
+#woodp-payment-method-form .dpwp-method-option-card {
+    background:var(--method-subtle); border:1px solid #e9eaee;
+    margin:0 0 19px; padding:15px 18px;
+}
+#woodp-payment-method-form .dpwp-method-option-card h3 { margin:0 0 4px; font-weight:600; font-size:14px; }
+#woodp-payment-method-form .dpwp-method-option-card p { margin:0 0 12px; color:#3c434a; font-size:12px; }
+#woodp-payment-method-form .dpwp-method-option-card textarea {
+    width:100%; min-height:70px; padding:10px; border:1px solid #e6e7e9; border-radius:0; font:inherit; resize:vertical;
+}
+#woodp-payment-method-form .woodp-fees-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:0; }
+#woodp-payment-method-form .woodp-fees-header p { margin-bottom:0; }
+#woodp-payment-method-form .woodp-add-fee { display:inline-flex; align-items:center; gap:6px; background:transparent; border:0; cursor:pointer; color:#6d61df!important; font-size:12px; white-space:nowrap; }
+#woodp-payment-method-form .woodp-fee-row { display:flex; gap:6px; }
+#woodp-payment-method-form .woodp-fee-row > .woodp-fee-select-wrap {
+    flex: 0 0 min(140px, 45%);
+}
+#woodp-payment-method-form .woodp-fee-row .dpwp-select-trigger {
+    height: 40px;
+}
+#woodp-payment-method-form .woodp-fee-row > .woodp-fee-value {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+}
+#woodp-payment-method-form .woodp-fee-row .woodp-remove-fee {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d63638;
+    cursor: pointer;
+}
+#woodp-payment-method-form .woodp-fee-row .woodp-remove-fee img {
+    max-width: 20px;
+    vertical-align: middle;
+}
+#woodp-payment-method-form .woodp-image-upload {
+    display:flex; flex-flow:row wrap; align-items:center; justify-content:flex-start; gap:8px 14px; padding:0;
+}
+#woodp-payment-method-form .woodp-image-upload .woodp-upload-preview-slot { width:100%; order:2; }
+#woodp-payment-method-form .woodp-image-upload .woodp-upload-error { width:100%; order:3; }
+#woodp-payment-method-form .dpwp-browse-logos {
+    border:0; background:none; padding:6px 2px; color:#a90078; font-weight:600; cursor:pointer;
+}
+#woodp-payment-method-form .dpwp-method-upload-file { display:flex; gap:12px; align-items:center; width:100%; min-width:0; }
+#woodp-payment-method-form .dpwp-method-upload-file img { width:40px; height:32px; object-fit:contain; border:1px solid #e6e7eb; background:#fff; }
+#woodp-payment-method-form .dpwp-method-upload-file span { flex:1; overflow-wrap:anywhere; }
+#woodp-payment-method-form .dpwp-method-upload-file :is(strong,small) { display:block; font-size:12px; }
+#woodp-payment-method-form .dpwp-method-upload-file strong { font-weight:500; }
+#woodp-payment-method-form .dpwp-method-upload-file .woodp-upload-remove { position:static; color:#d63638; }
+#woodp-payment-method-form [data-method-logos] .woodp-upload-preview-slot:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+#woodp-payment-method-form [data-method-logos] .dpwp-method-upload-file > img {
+    flex: none;
+    width: 32px;
+    height: 32px;
+}
+#woodp-payment-method-form [data-method-logos] .dpwp-method-upload-file > span {
+    min-width: 0;
+}
+#woodp-payment-method-form [data-method-logos] .dpwp-method-upload-file > select {
+    flex: none;
+    margin: 0;
+    border-color: transparent !important;
+    background-color: transparent;
+    box-shadow: none;
+    color: #1d3847;
+    font-weight: 600;
+}
+#woodp-payment-method-form [data-method-logos] .dpwp-method-upload-file > select:focus-visible {
+    outline: 2px solid var(--method-accent);
+    outline-offset: 2px;
+}
+#woodp-payment-method-form [data-method-logos] .woodp-logo-remove {
+    flex: 0 0 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d63638;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* The WordPress media frame is mounted on the body, above the method drawer. */
+body.woodp-media-picker-open .media-modal-backdrop { z-index: 1000030; }
+body.woodp-media-picker-open .media-modal { z-index: 1000031; }
+#woodp-payment-method-form .dpwp-gateway-modes { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; min-height:37px; }
+#woodp-payment-method-form .dpwp-gateway-modes input { accent-color:var(--method-blue); margin:0 4px 0 0; }
+#woodp-payment-method-form .dpwp-gateway-value { padding-top:9px; font-size:13px; overflow-wrap:anywhere; background:none; }
+#woodp-payment-method-form .dpwp-gateway-fields .description { margin:7px 0 0; font-size:12px; }
+#woodp-payment-method-form :is(.dpwp-stripe-connect-button,[data-gateway-disconnect],.dpwp-stripe-disconnect-button) { display:inline-flex; align-items:center; justify-content:center; width:180px; height:36px; min-height:36px; padding:0!important; border:0!important; border-radius:5px; background:transparent url('../img/stripe-button.svg') center/contain no-repeat!important; font-size:0!important; color:transparent!important; box-shadow:none; text-decoration:none!important; }
+#woodp-payment-method-form :is([data-gateway-disconnect],.dpwp-stripe-disconnect-button) { width:194px; background-image:url('../img/stripe-button-not.svg')!important; }
+#woodp-payment-method-form .dpwp-stripe-connect-button i { display:none; }
+#woodp-payment-method-form [data-gateway-test-status].is-success { color:#007b50; }
+#woodp-payment-method-form :is([data-gateway-test-status].is-error,.dpwp-method-form-status.is-error) { color:#b32d2e; }
+#woodp-payment-method-form .digages-onboard-addacnt-popup-footer {
+    display:flex; align-items:center; justify-content:flex-end; gap:18px;
+    position:static; width:100%; box-sizing:border-box; flex:none; min-height:68px;
+    margin:0; padding:12px 42px; background:#fff; border-top:1px solid var(--method-border);
+}
+#woodp-payment-method-form .dpwp-method-form-status { margin:0 auto 0 0; font-size:12px; }
+#woodp-payment-method-form #woodp-save-method {
+    background:var(--method-accent)!important; border:1px solid var(--method-accent)!important;
+    color:#fff!important; padding:0 23px!important; width:auto; margin:0;
+}
+
+dialog.dpwp-logo-library {
+    width:min(680px,calc(100vw - 30px)); max-height:calc(100dvh - 32px);
+    padding:0; border:1px solid #dcdcde; background:#fff; color:#1e1e1e;
+}
+dialog.dpwp-logo-library[open] { display:flex; flex-direction:column; }
+.dpwp-logo-library::backdrop { background:rgba(0,0,0,.38); }
+.dpwp-logo-library :is(header,footer) { display:flex; align-items:center; flex:none; gap:16px; padding:10px 23px; }
+.dpwp-logo-library header { border-bottom:1px solid #dcdcde; padding-right:0; }
+.dpwp-logo-library header h2 { margin:0; white-space:nowrap; font-size:17px; }
+.dpwp-logo-library header select { border-radius:20px; max-width:150px; }
+.dpwp-logo-library header label { display:flex; align-items:center; margin-left:auto; min-width:0; }
+.dpwp-logo-library header input { min-width:0; width:100%; border:0; box-shadow:none; }
+.dpwp-logo-library .dpwp-logo-library-close { display:flex; align-items:center; justify-content:center; align-self:stretch; flex:0 0 48px; width:48px; height:auto; margin:-10px 0; padding:0; background:#fff; border:0; border-left:1px solid #dcdcde; color:#1e1e1e; font-size:20px; text-decoration:none; cursor:pointer; }
+.dpwp-logo-library-body { overflow:auto; flex:1; min-height:0; padding:24px; }
+.dpwp-logo-library [data-logo-grid] { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px 20px; }
+.dpwp-logo-card {
+    display:grid; align-content:center; justify-items:center; gap:8px; min-height:105px;
+    border:1px solid #e7e8eb; border-radius:4px; background:#fff; color:#1e1e1e; cursor:pointer;
+}
+.dpwp-logo-card:hover,.dpwp-logo-card[aria-pressed=true] { background:#f5f4fc; }
+.dpwp-logo-card img { width:min(68px,90%); height:36px; object-fit:contain; }
+.dpwp-logo-library [data-logo-selection] {
+    display:grid; grid-template-columns:138px minmax(0,1fr) auto auto; align-items:center; gap:22px;
+    padding:14px 24px; border-top:1px solid #e7e8eb; background:#f8f8fa;
+}
+.dpwp-logo-library [data-logo-preview] { width:100%; height:70px; padding:8px; object-fit:contain; background:#fff; border:1px solid #e7e8eb; border-radius:2px; box-sizing:border-box; }
+.dpwp-logo-details-title { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+.dpwp-logo-details-title strong { font-size:16px; font-weight:600; }
+.dpwp-logo-details-title .ph { color:#8c9096; font-size:15px; }
+.dpwp-logo-details-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; font-size:13px; line-height:20px; }
+.dpwp-logo-details-meta a { color:inherit; text-decoration:underline; }
+.dpwp-logo-meta-divider { color:#b2b6bb; }
+.dpwp-logo-details-meta svg { width:16px; height:16px; flex:none; }
+.dpwp-logo-library [data-logo-library-placement] { border:0; background-color:transparent; box-shadow:none; padding-left:0; font-weight:600; }
+.dpwp-logo-library [data-logo-use] { background:#6d61df; border-color:#6d61df; }
+.dpwp-logo-library footer { border-top:1px solid #dcdcde; justify-content:space-between; }
+.dpwp-logo-library footer select { margin-left:8px; }
+.dpwp-logo-library footer button { min-width:33px; margin-left:6px; }
+
+@media(max-width:650px) {
+    #woodp-payment-method-form .dpwp-method-editor-body { grid-template-columns:1fr; }
+    #woodp-payment-method-form .dpwp-method-summary { display:none; }
+    #woodp-payment-method-form [data-dpwp-method-panel-content] { padding:18px; }
+    #woodp-payment-method-form .digages-onboard-addacnt-popup-footer { gap:8px; padding:10px 14px; }
+    .dpwp-logo-library [data-logo-grid] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .dpwp-logo-library header { gap:8px; flex-wrap:wrap; padding-left:14px; }
+    .dpwp-logo-library [data-logo-selection] { grid-template-columns:60px minmax(0,1fr); gap:8px; }
+}
+@media(max-width:420px) {
+    #woodp-payment-method-form .digages-onboard-addacnt-popup-input-contain { grid-template-columns:1fr; margin-bottom:12px; }
+    #woodp-payment-method-form .digages-onboard-addacnt-popup-input-containtxt { grid-column:auto; }
+}
+
+body.woodp-description-editor-open .dpwp-select-popover { z-index:1000025; }
+#woodp-payment-method-form .dpwp-method-tab .ph,
+#woodp-payment-method-form .dpwp-method-tab .digages-onboard-addacnt-popup-required-red {
+    display:inline-block!important; visibility:visible!important;
+}
+#woodp-payment-method-form .woodp-image-upload .digages-onboard-qr-form-container {
+    margin:0!important; width:auto!important; min-width:0!important;
+    align-self:flex-start;
+}
+#woodp-payment-method-form .dpwp-logo-settings select { box-shadow:none!important; }
+#woodp-payment-method-form .woodp-fee-select-wrap:has(.dpwp-enhanced-select) > .ph { display:none; }
+#woodp-payment-method-form .digages-onboard-addacnt-popup-footer .button {
+    background:#fff!important; border-color:var(--method-border)!important; color:var(--method-ink)!important;
+}
+dialog.dpwp-logo-library { height:min(540px,calc(100dvh - 32px)); }
+
+#woodp-payment-method-form .dpwp-method-form-status.is-success { color:#007b50; }
+
+/* First step of the payment method dialog. */
+#woodp-method-chooser { flex:1; min-height:0; overflow:hidden; }
+#woodp-method-chooser .dpwp-method-chooser-layout { display:grid; grid-template-columns:28% minmax(0,1fr); flex:1; min-height:0; }
+#woodp-method-chooser .dpwp-method-categories { display:block; white-space:normal; padding:0; overflow:auto; background:#fafafc; border-right:1px solid #e1e1e5; }
+#woodp-method-chooser .dpwp-method-categories button { display:flex; justify-content:space-between; align-items:center; width:100%; height:auto; min-height:43px; padding:12px 18px; border:0; border-radius:0; background:transparent; text-align:left; color:#333b45; font-size:13px; line-height:18px; cursor:pointer; }
+#woodp-method-chooser .dpwp-method-categories button[aria-pressed=true] { background:#efedff; color:#6250f5; }
+#woodp-method-chooser .dpwp-method-categories small { font-size:10px; font-weight:600; }
+#woodp-method-chooser .dpwp-import-count { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#15a77f; color:#fff; }
+#woodp-method-chooser .dpwp-method-template-content { padding:25px 30px 20px; overflow-y:auto; min-width:0; background:#fff; }
+#woodp-method-chooser .dpwp-method-chooser-heading { display:block; padding:0; margin:0 0 16px; border:0; }
+#woodp-method-chooser .dpwp-method-chooser-heading h3 { margin:0 0 6px; font-size:14px; font-weight:600; line-height:20px; color:#222; }
+#woodp-method-chooser .dpwp-method-chooser-heading p { margin:0; font-size:12px; line-height:18px; color:#59616d; }
+#woodp-method-chooser .dpwp-chooser-filters { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+#woodp-method-chooser select { border:1px solid #dcdcde; border-radius:2px; box-shadow:none; font-size:12px; color:#242424; min-height:38px; height:38px; padding:0 28px 0 12px; width:auto; min-width:0; max-width:100%; background-color:#fff; }
+#woodp-method-chooser [data-method-country] { width:132px; flex:0 0 132px; }
+#woodp-method-chooser .dpwp-chooser-search { display:flex; align-items:center; flex:1; gap:8px; min-width:0; border:1px solid #dcdcde; border-radius:2px; padding:0 12px; height:38px; box-sizing:border-box; color:#666; }
+#woodp-method-chooser #dpwp-method-search { border:0; box-shadow:none; background:transparent; width:100%; min-width:0; min-height:34px; padding:0; margin:0; font-size:12px; }
+#woodp-method-chooser #dpwp-method-search::-webkit-search-cancel-button { display:none; }
+#woodp-method-chooser [data-method-search-clear] { border:0; background:none; color:#666; padding:0; display:flex; cursor:pointer; }
+#woodp-method-chooser [data-method-search-submit] { background:#7060e8; border-color:#7060e8; color:#fff; min-height:38px; border-radius:2px; padding:0 22px; box-shadow:none; }
+#woodp-method-chooser .dpwp-method-blank-grid,
+#woodp-method-chooser .dpwp-method-template-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+#woodp-method-chooser .dpwp-method-blank-grid { margin-bottom:18px; }
+#woodp-method-chooser .dpwp-method-template-grid.has-custom-options { padding-top:18px; border-top:1px solid #ededf0; }
+#woodp-method-chooser .dpwp-method-blank-grid button,
+#woodp-method-chooser .dpwp-method-template { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; border:1px solid #efeff1; border-radius:2px; padding:16px 6px; background:#fff; color:#242c35; cursor:pointer; min-height:122px; box-sizing:border-box; }
+#woodp-method-chooser .dpwp-method-blank-grid button { height:100px;min-height:100px;padding:12px 6px;gap:7px;background:#fff;border:1px solid #ddd;border-radius:2px; }
+#woodp-method-chooser .dpwp-method-blank-grid button:hover,
+#woodp-method-chooser .dpwp-method-template:hover { border-color:#8c80f0; background:#faf9ff; }
+#woodp-method-chooser button:focus-visible { outline:2px solid #7060e8; outline-offset:2px; }
+#woodp-method-chooser .dpwp-method-blank-grid strong,
+#woodp-method-chooser .dpwp-method-template strong { font-size:13px; font-weight:500; line-height:18px; }
+#woodp-method-chooser .dpwp-method-blank-grid small { font-size:11px; color:#666d78; }
+#woodp-method-chooser .dpwp-quick-icon { display:grid; place-items:center; position:relative;width:24px;height:24px;font-size:22px;color:#2c3338; }
+#woodp-method-chooser .dpwp-method-template > .ph { display:grid; place-items:center; font-size:28px; height:32px; width:40px; background:none; color:#333b45; }
+#woodp-method-chooser .dpwp-method-template :is(.dpwp-payment-logo,img) { width:86px; max-width:100%; height:32px; object-fit:contain; border-radius:0; }
+#woodp-method-chooser .dpwp-method-type-badge { display:inline-block; border:1px solid #dedee4; border-radius:20px; padding:3px 12px; font-size:10px; line-height:14px; color:#535b65; font-weight:400; white-space:nowrap; background:#fcfcfe; }
+#woodp-method-chooser .dpwp-chooser-pagination { position:sticky; bottom:-20px; z-index:1; padding:16px 0; background:#fff; display:flex; align-items:center; gap:10px; margin:24px 0 0; font-size:12px; color:#333; }
+#woodp-method-chooser [data-method-range] { margin-right:auto; }
+#woodp-method-chooser .dpwp-chooser-pagination label { display:flex; align-items:center; gap:12px; font-size:11px; margin-right:12px; }
+#woodp-method-chooser .dpwp-chooser-pagination select { height:30px; min-height:30px; padding-left:12px; }
+#woodp-method-chooser .dpwp-chooser-pagination button { display:grid; place-items:center; min-height:30px; width:30px; padding:0; border:1px solid #7060e8; border-radius:2px; background:#fff; color:#7060e8; box-shadow:none; }
+#woodp-method-chooser .dpwp-chooser-pagination button:disabled { border-color:#dcdcde; color:#a7a7ad; }
+#woodp-method-chooser .dpwp-chooser-back { display:inline-flex; align-items:center; gap:6px; background:none; border:0; color:#4359ef; padding:0; margin:0 0 16px; cursor:pointer; font-size:13px; }
+#woodp-method-chooser .dpwp-chooser-results { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 14px; font-size:12px; line-height:18px; color:#333; }
+#woodp-method-chooser .dpwp-chooser-results > span + span { border-left:1px solid #c5c5ce; padding-left:12px; }
+#woodp-method-chooser [data-method-custom] { background:none; border:0; color:#6250f5; padding:0; font-size:inherit; text-decoration:underline; cursor:pointer; }
+#woodp-method-chooser [data-method-custom] i { margin-left:5px; display:inline-block; text-decoration:none; }
+#woodp-method-chooser .dpwp-method-template-empty { text-align:center; padding:25px 0 10px; color:#222; }
+#woodp-method-chooser .dpwp-method-template-empty h4 { font-size:16px; font-weight:500; margin:20px 0 8px; }
+#woodp-method-chooser .dpwp-method-template-empty p { font-size:12px; margin:0 0 12px; line-height:18px; }
+#woodp-method-chooser .dpwp-method-sleep { display:block; color:#a7adbb; font-weight:700; font-size:16px; height:44px; }
+#woodp-method-chooser .dpwp-method-sleep small { display:block; transform:translateX(12px); font-size:12px; }
+#woodp-method-chooser .dpwp-method-import-list { display:flex; flex-direction:column; gap:10px; padding-top:5px; }
+#woodp-method-chooser .dpwp-method-import-row { display:flex; align-items:center; gap:16px; padding:12px 16px; border:1px solid #ededf0; border-radius:2px; font-size:12px; min-width:0; }
+#woodp-method-chooser .dpwp-method-import-row > .ph { font-size:21px; flex:none; }
+#woodp-method-chooser .dpwp-method-import-details { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; min-width:0; }
+#woodp-method-chooser .dpwp-method-import-source { width:24px; height:24px; display:grid; place-items:center; flex:none; }
+#woodp-method-chooser .dpwp-method-import-source img { width:24px; height:24px; object-fit:contain; }
+#woodp-method-chooser .dpwp-method-import-source .ph { padding:3px; border-radius:4px; background:#603d91; color:#fff; font-size:17px; }
+#woodp-method-chooser [data-method-import] { display:inline-flex; gap:10px; align-items:center; padding:0 0 0 16px; border:0; border-left:1px solid #ededf0; background:none; color:#6d5aed; font-size:13px; cursor:pointer; }
+@media(max-width:760px) {
+    #woodp-method-chooser .dpwp-method-chooser-layout { grid-template-columns:175px minmax(0,1fr); }
+    #woodp-method-chooser .dpwp-method-categories button { padding:11px 12px; font-size:11px; }
+    #woodp-method-chooser .dpwp-method-template-content { padding:20px; }
+    #woodp-method-chooser .dpwp-method-blank-grid, #woodp-method-chooser .dpwp-method-template-grid { gap:10px; }
+    #woodp-method-chooser .dpwp-chooser-filters { gap:10px; flex-wrap:wrap; }
+    #woodp-method-chooser [data-method-country] { flex-basis:120px; width:120px; }
+    #woodp-method-chooser .dpwp-method-type-badge { padding:2px 6px; font-size:9px; }
+}
+@media(max-width:680px) {
+    #woodp-method-chooser .dpwp-method-chooser-layout { grid-template-columns:1fr; overflow:auto; }
+    #woodp-method-chooser .dpwp-method-categories { display:flex; flex-wrap:wrap; border-right:0; border-bottom:1px solid #e1e1e5; overflow:visible; }
+    #woodp-method-chooser .dpwp-method-categories button { width:auto; flex:1 1 auto; gap:10px; }
+    #woodp-method-chooser .dpwp-method-template-content { overflow:visible; padding:18px; }
+    #woodp-method-chooser .dpwp-method-blank-grid, #woodp-method-chooser .dpwp-method-template-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #woodp-method-chooser .dpwp-chooser-pagination { gap:6px; flex-wrap:wrap; }
+    #woodp-method-chooser [data-method-source], #woodp-method-chooser [data-method-import-type] { width:100%; }
+}
+
+#woodp-method-chooser.is-category .dpwp-chooser-card-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; border-top:1px solid #ededf0; padding-top:18px; }
+#woodp-method-chooser.is-category .dpwp-method-blank-grid,
+#woodp-method-chooser.is-category .dpwp-method-template-grid { display:contents; }
+#woodp-method-chooser.is-category .dpwp-method-blank-grid button { min-height:122px; }
+@media(max-width:680px) { #woodp-method-chooser.is-category .dpwp-chooser-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+
+.dpwp-logo-library header>.dpwp-enhanced-select{width:150px!important;flex:0 1 150px}.dpwp-chooser-filters>.dpwp-enhanced-select{width:180px!important;flex:0 1 180px}
+.dpwp-logo-library .dpwp-select-popover{margin:0!important;inset:auto;border:1px solid #d1d5db;z-index:1000015}
+
+
+.dpwp-admin .dpwp-method-details .dpwp-connection-dot{color:#9ca3af;font-size:12px;vertical-align:middle;margin-left:9px;line-height:1}.dpwp-admin .dpwp-method-details .dpwp-connection-dot.is-connected{color:#16a36a}
+
+#woodp-payment-method-form .dpwp-method-form-status{color:#1d2327}

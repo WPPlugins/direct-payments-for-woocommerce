@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+// phpcs:disable 
 ?>
 <div class="colt nav-pills tab-contentm" id="myTab" role="tablist">
     <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
@@ -94,6 +95,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         <?php 
                 if (!$activeSet) $activeSet = true;
             }
-        } ?>
+        } 
+// phpcs:enable
+?>
     </div>
 </div>

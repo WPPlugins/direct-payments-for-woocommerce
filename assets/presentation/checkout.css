@@ -1,0 +1,189 @@
+/* WP checkout visual language mapped onto WooCommerce's existing, scoped payment controls. */
+#exampleModal{--woodp-accent:var(--accent-color,#7060df);--woodp-ink:#24292e;--woodp-muted:#727983;background:rgba(0,0,0,.44);padding:18px 40px;overflow:auto;color:var(--woodp-ink);font-family:inherit;font-size:14px;line-height:1.5}
+#exampleModal *,#exampleModal *::before,#exampleModal *::after{box-sizing:border-box}
+#exampleModal .digagesmaincontainer{min-height:100%;display:flex;align-items:center;justify-content:center;padding:0!important}
+#exampleModal .digages_popup-contentw{width:672px!important;max-width:calc(100vw - 80px)!important;margin:auto!important;padding:0!important;position:relative;box-shadow:none!important}
+#exampleModal.woodp-ui-single .digages_popup-contentw{width:456px!important}
+#exampleModal .digages-container,#exampleModal .digages-container>.rowt,#exampleModal .digages-container>.rowt>div{width:100%!important;margin:0!important;padding:0!important;max-width:none!important}
+#exampleModal .digages-woodp-pop-main-container{position:relative;background:#f7f9fb!important;border-radius:5px;box-shadow:none!important;padding:0!important;overflow:visible}
+#exampleModal .digages_popmodal3k{width:100%!important;padding:0!important;background:transparent!important;border-radius:5px;overflow:hidden}
+#exampleModal .step{padding:0!important;margin:0!important;width:100%!important;gap:0!important;background:transparent!important}
+#exampleModal .step>.rowt{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;margin:0!important}
+#exampleModal .digages_popmodal{flex:0 0 216px!important;width:216px!important;min-width:216px!important;padding:30px 0!important;background:#fff!important;border:0!important;margin:0!important;overflow:auto;max-height:calc(100dvh - 36px)}
+#exampleModal .digages_popmodal2{flex:0 0 456px!important;width:456px!important;max-width:456px!important;min-width:0!important;background:#f7f9fb!important;padding:22px 28px 26px!important;border:0!important;max-height:calc(100dvh - 36px);overflow:auto;margin:0!important}
+#exampleModal.woodp-ui-single .digages_popmodal{display:none!important}
+#exampleModal .digages_popmodal :is(.rsdsd,.lpllx){display:block!important;padding:0 22px 22px!important;font-size:12px!important;color:#24292e!important;text-align:left!important;margin:0!important}
+#exampleModal .digages_popmodal .rowt{margin:0!important;gap:0!important}
+#exampleModal .digages_popmodal :is(.colt,.btnx){padding:0!important;margin:0!important;width:100%;background:transparent}
+#exampleModal .digages_popmodal .nav-linkt{display:flex!important;justify-content:flex-start!important;align-items:center;gap:12px;padding:12px 22px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#68717c!important;text-align:left!important;font-size:13px!important;line-height:20px;text-decoration:none;box-shadow:none!important}
+#exampleModal .digages_popmodal .nav-linkt.active{background:#f7f9fb!important;color:#24292e!important;border-radius:0!important}
+#exampleModal .digages_popmodal .nav-linkt .rowt{width:100%}
+#exampleModal .digages_popmodal .tumaz_mob_tab_menu{display:flex;align-items:center;gap:12px}
+#exampleModal .woodp-method-icon{width:16px;height:16px;object-fit:contain;flex:none}
+#exampleModal .woodp-ui-summary{text-align:center;margin:0 0 24px;font-size:14px;font-weight:400;line-height:21px;color:#24292e}
+#exampleModal .woodp-ui-summary p{margin:0!important;padding:0!important;font:inherit}
+#exampleModal .woodp-ui-summary strong{color:var(--woodp-accent);font-weight:650}
+#exampleModal .woodp-ui-summary .woodp-ui-email{font-size:13px;color:#6b7280;overflow-wrap:anywhere;margin-top:3px!important}
+#exampleModal .woodp-ui-summary .woodp-ui-order{font-size:11px;color:#8a9099;margin-top:4px!important}
+#exampleModal .woodp-legacy-summary:not(:has(select)){display:none!important}
+#exampleModal .woodp-legacy-summary :is(.digage_stylenone,.digages-woodp-payment-popup-currency-item-left,.digages-woodp-payment-popup-currency-item-left2){display:none!important}
+#exampleModal .woodp-legacy-summary{padding:0!important;margin:0 0 16px!important;border:0!important;background:transparent!important}
+#exampleModal :is(.modhe,.modheq,.ppsjzzx,.lpll){display:none!important}
+#exampleModal .digages_popmodal2>.rowt{display:contents!important}
+#exampleModal .tab-content{width:100%;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+#exampleModal .tab-pane{padding:0!important;background:transparent!important}
+#exampleModal :is(.ppsj,.trstxt,.digages-woodp-payment-popup-instructions,.digages-woodp-payment-popup-instructions2){font-size:13px!important;line-height:20px!important;color:#5f6874;text-align:left;padding:0!important;margin:0 0 18px!important}
+#exampleModal :is(.record-container,.ksllos2){margin:0!important;padding:0!important}
+#exampleModal .digages-detailspopshow{background:#fff!important;border:1px solid #e8eaed!important;border-radius:5px!important;max-height:290px;overflow:auto;padding:18px 22px!important;margin:0 0 18px!important;scrollbar-width:thin}
+#exampleModal .digages-detailspopshow>div{padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+#exampleModal .digages-detailspopshow .rowt{margin:0!important;gap:0!important}
+#exampleModal .digages-detailspopshow :is(.colt,.colt-6,.colt-8){padding:0!important;min-width:0}
+#exampleModal .digages-detailspopshow .tlks{padding-top:17px!important;margin:0!important}
+#exampleModal .digages-detailspopshow .bdttcxt{color:#8a9099!important;font-size:11px!important;line-height:16px;text-transform:uppercase;font-weight:400!important;margin:0 0 3px!important}
+#exampleModal .digages-detailspopshow .bdttcxtw{font-size:15px!important;line-height:22px!important;font-weight:500;color:#24292e!important;overflow-wrap:anywhere}
+#exampleModal .digages-detailspopshow .digagescopybank-container{display:flex;align-items:center;gap:12px}
+#exampleModal .digagescopybank-button img{width:16px!important;height:16px!important;object-fit:contain}
+#exampleModal .chaabtnd{border:1px solid #eeeef0!important;border-radius:20px!important;padding:5px 12px!important;font-size:12px!important;color:#30343b;background:#fff;white-space:nowrap}
+#exampleModal :is(.qqw,.kfls,.kflsw,.kflsm,.qqwqm){padding:0!important;margin:18px 0 0!important;width:100%}
+#exampleModal :is(.ppopbtn,.ppopbtnq,.ppopbtnq6){display:flex;align-items:center;justify-content:center;gap:8px;width:100%!important;min-height:42px!important;padding:10px 16px!important;border:1px solid var(--woodp-accent)!important;border-radius:3px!important;background:var(--woodp-accent)!important;color:#fff!important;font-size:13px!important;font-weight:500!important;line-height:20px!important;box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;cursor:pointer;margin:0!important}
+#exampleModal button:disabled{opacity:.5;cursor:default}
+#exampleModal .digages-checkout-popup-close{position:absolute!important;right:-38px!important;top:-5px!important;display:grid!important;place-items:center;width:30px!important;height:30px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font-size:26px!important;z-index:10}
+#exampleModal .digages_woodp_qrcimgBox{background:#fff!important;border:1px solid #e8eaed;border-radius:5px!important;padding:18px!important;margin:0 0 18px!important;max-height:290px;overflow:auto}
+#exampleModal .digages_woodp_qrcmyImg{max-width:100%!important;max-height:250px!important;object-fit:contain}
+#exampleModal :is(.digages-qrcodepop,.digages-actdetailpop){font-size:12px!important;padding:8px 12px!important;margin:8px auto 18px!important;border:1px solid #e5e7eb;border-radius:20px;background:#fff;color:#30343b;width:fit-content!important;cursor:pointer}
+#exampleModal :is(.digages-qrcodepop,.digages-actdetailpop) img{width:15px;height:15px;margin-right:6px}
+#exampleModal :is(.file-input-container,.iiopsimg){width:100%!important;background:#fff!important;border:1px solid #dcdcde!important;border-radius:3px!important;padding:12px 16px!important;font-size:13px;color:#5f6874;cursor:pointer}
+#exampleModal .iiopsimg{border:0!important;padding:0!important}
+#exampleModal .tumaz_mob_tab_menu2{display:flex;justify-content:space-between;gap:12px}
+#exampleModal :is(#digagesCheckoutReference,#digagesCheckoutEvidenceType){width:100%;border:1px solid #dcdcde;border-radius:2px;background:#fff;background-repeat:no-repeat;box-shadow:none;padding:10px 12px;font:inherit;color:#24292e}
+#exampleModal #backToStep1{font-size:12px!important;text-decoration:underline;color:#68717c;cursor:pointer}
+#exampleModal #step3 .digages_popmodal2{padding-top:28px!important;padding-bottom:28px!important}
+#exampleModal #step3 .trstxt2e{display:flex;justify-content:center;margin:10px 0 22px!important}
+#exampleModal .woodp-success-check{width:60px;height:60px;color:#159b64;flex:none}
+#exampleModal #step3 .ppsj23{font-size:20px!important;line-height:28px!important;font-weight:600!important;color:#24292e;text-align:center;margin:0 0 14px!important;padding:0!important}
+#exampleModal #step3 .ppsj24{font-size:13px!important;line-height:21px!important;color:#727983;text-align:center;padding:0!important;margin:0 0 24px!important}
+#exampleModal .digages_countdownDisplay{font-weight:600}
+#exampleModal .trstxt2y{font-size:12px!important;color:#727983!important}
+#exampleModal .digages-cancel-payment-dialog{border:0;border-radius:5px;padding:28px;background:#fff;color:#24292e;width:360px;max-width:calc(100vw - 40px)}
+#exampleModal .digages-cancel-payment-dialog::backdrop{background:#0006}
+#exampleModal .digages-cancel-payment-dialog button{font:inherit;border:1px solid #dcdcde;background:#fff;padding:9px 14px;border-radius:2px;margin:8px 8px 0 0;color:#24292e}
+@media(min-width:768px){#exampleModal:not(.woodp-ui-single) .digages_popmodal{display:block!important}#exampleModal .digages_popmodal2{display:block!important}#exampleModal .goback{display:none!important}}
+@media(max-width:767px){#exampleModal{padding:16px!important}#exampleModal .digages_popup-contentw,#exampleModal.woodp-ui-single .digages_popup-contentw{width:456px!important;max-width:calc(100vw - 32px)!important}#exampleModal .digages_popmodal,#exampleModal .digages_popmodal2{flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:calc(100dvh - 32px);padding:28px 22px!important}#exampleModal .digages_popmodal{min-height:400px;padding:34px 0!important}#exampleModal .step>.rowt{flex-wrap:wrap!important}#exampleModal .digages-checkout-popup-close{top:5px!important;right:6px!important;color:#727983!important}#exampleModal .digages_popmodal2.hidden{display:none!important}#exampleModal.woodp-ui-single .digages_popmodal2{display:block!important}#exampleModal .digages_popmodal .tumaz_mob_tab_menu_end{margin-left:auto}#exampleModal .goback{font-size:12px!important;text-decoration:underline;color:#727983;cursor:pointer}}
+
+/* Reset legacy transform-based centering; the flex host owns positioning. */
+#exampleModal{box-sizing:border-box!important;height:100dvh!important;inset:0!important}
+#exampleModal .digages_popup-contentw{inset:auto!important;transform:none!important;align-self:center!important}
+#exampleModal .step>.rowt{min-height:min(540px,calc(100dvh - 36px))}
+#exampleModal .digages_popmodal .nav-linkt{width:100%!important}
+#exampleModal .digages_popmodal :is(.rsdsd,.lpllx){padding:0 22px 22px!important}
+#exampleModal :is(.qqwqm,.qqwqr,.trstxt2y){position:static!important;inset:auto!important;transform:none!important}
+#exampleModal #step3 .qqwqm{margin-top:18px!important}
+@media(max-width:767px){#exampleModal .step>.rowt{min-height:0}}
+
+#exampleModal :is(#step2,#step3) .digages_popmodal .nav-linkt{pointer-events:none;opacity:.45}
+#exampleModal :is(#step2,#step3) .digages_popmodal .nav-linkt.active{opacity:1}
+
+#exampleModal .digages_popmodal .digages-woodp-nav-linktbg{width:100%!important;max-width:100%!important;flex:0 0 100%!important}
+#exampleModal img[src=""],#exampleModal img:not([src]){display:none!important}
+#exampleModal .digagescopybank-button{display:grid!important;place-items:center;width:28px!important;height:28px!important;min-width:28px;border:1px solid #eeeef0;background:#fff;border-radius:20px;flex:none;cursor:pointer}
+#exampleModal .digagescopybank-button img{display:none!important}
+#exampleModal .digagescopybank-button::before{content:'⧉';color:#68717c;font:16px/1 sans-serif}
+#exampleModal #step3 .qqwqr{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;line-height:20px!important;width:100%!important}
+
+#exampleModal .woodp-ui-proof-select{display:none!important}
+#exampleModal .woodp-ui-proof-modes{display:flex;flex-wrap:wrap;gap:16px;border:0;margin:0 0 20px;padding:0;min-width:0}
+#exampleModal .woodp-ui-proof-modes label{display:flex;align-items:center;gap:7px;font:13px/20px inherit;color:#24292e;cursor:pointer;margin:0;padding:0}
+#exampleModal .woodp-ui-proof-modes input{appearance:auto;width:16px;height:16px;min-width:16px;margin:0;accent-color:var(--woodp-accent);box-shadow:none}
+#exampleModal .woodp-ui-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#exampleModal .digage_popimgsize,#exampleModal #imagePreview:has(img[src=""]){display:none!important}
+#exampleModal .woodp-success-check{width:40px!important;height:40px!important;color:#18a67e!important}
+#exampleModal .woodp-success-check circle{fill:currentColor!important}
+#exampleModal .woodp-success-check path{fill:none!important;stroke:#fff!important}
+#exampleModal #step3 .ppsj23{font-size:18px!important;line-height:27px!important}
+#exampleModal #step3 .ppsj24{font-size:15px!important;line-height:24px!important}
+
+/* Keep mobile navigation in the normal flow and let the panel own scrolling. */
+#exampleModal.woodp-ui-single .kllftyesp{display:none!important}
+#exampleModal .woodp-success-check circle{fill:#18a67e!important}
+@media(max-width:767px){
+#exampleModal .goback{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;font-weight:400!important}
+#exampleModal .kllftyesp{padding:0!important;margin:20px 0 0!important}
+#exampleModal .digages-detailspopshow{max-height:none!important;overflow:visible!important}
+#exampleModal .digagesmaincontainer,#exampleModal .digagesmaincenter,#exampleModal .digages-container,#exampleModal .digages-container>.rowt,#exampleModal .digages-container>.rowt>.colt-12,#exampleModal .digages-woodp-pop-main-container,#exampleModal .digages_popmodal3k{height:auto!important;min-height:0!important}
+#exampleModal .digages_popmodal,#exampleModal .digages_popmodal2{height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px)!important}
+#exampleModal .digagesmaincontainer{min-height:100%!important}
+}
+
+@media(max-width:767px){
+#exampleModal .step{position:relative!important;inset:auto!important;height:auto!important;max-height:calc(100dvh - 32px);overflow:auto!important}
+#exampleModal .digages_popmodal,#exampleModal .digages_popmodal2{position:static!important;inset:auto!important;transform:none!important}
+}
+
+/* Match the reference's typography, controls, account picker and cancellation state. */
+#exampleModal .woodp-ui-order{display:none!important}
+#exampleModal :is(.ppsj,.trstxt,.digages-woodp-payment-popup-instructions,.digages-woodp-payment-popup-instructions2){font-size:14px!important;line-height:21px!important;text-align:center!important;color:#24292e}
+#exampleModal .digages-detailspopshow .tlks{padding:0 0 17px!important}
+#exampleModal .digages-detailspopshow>div>.rowt{padding:0 0 17px!important}
+#exampleModal .digages-detailspopshow>div>.colt:last-child{padding-bottom:0!important}
+#exampleModal .woodp-ui-amount-row .bdttcxtw{font-size:18px!important;font-weight:650!important}
+#exampleModal :is(.digagescopybank-button,.digagesmobcopy-button,.digagescrypcopy-button){display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;height:auto!important;min-width:0!important;flex:none;padding:5px 13px!important;border:1px solid #eeeef0;border-radius:20px;background:#fff;color:#30343b;cursor:pointer;font-size:12px;line-height:18px}
+#exampleModal :is(.digagescopybank-button,.digagesmobcopy-button,.digagescrypcopy-button) img{display:none!important}
+#exampleModal :is(.digagescopybank-button,.digagesmobcopy-button,.digagescrypcopy-button)::before{content:'⧉';font:14px/1 sans-serif;color:#30343b}
+#exampleModal :is(.digagescopybank-button,.digagesmobcopy-button,.digagescrypcopy-button)::after{content:attr(data-copy-label);font-size:12px;line-height:18px;font-weight:400}
+#exampleModal :is(.digages-qrcodepop,.digages-actdetailpop){display:flex;align-items:center;justify-content:center;gap:8px;align-self:center;border:0!important;background:none!important;padding:0!important;border-radius:0!important;font-size:14px!important;line-height:22px!important;text-decoration:underline;margin:23px auto 0!important;color:#283340}
+#exampleModal .chaabtnd{display:inline-flex;align-items:center;gap:8px;background:#f5f6f7;padding:5px 13px!important;font-size:12px!important;font-weight:400}
+#exampleModal .chaabtnd::after{content:'›';font-size:17px}
+#exampleModal :is(.ppopbtn,.ppopbtnq,.ppopbtnq6,.ppopbtnzza){display:flex;align-items:center;justify-content:center;gap:10px;width:100%!important;min-height:42px!important;margin:0!important;padding:11px 14px!important;background:var(--woodp-accent)!important;border:1px solid var(--woodp-accent)!important;border-radius:5px!important;color:#fff!important;font:500 14px/20px inherit!important;text-transform:none;letter-spacing:normal;box-shadow:none;cursor:pointer}
+#exampleModal .kfls,#exampleModal .kflsm,#exampleModal .qqwqm{width:100%!important;max-width:none!important;align-self:stretch;flex-basis:auto!important}
+#exampleModal :is(.kfls,.kflsm){margin-top:22px!important}
+#exampleModal #step1 .ppsj:has(+.kfls){margin-top:18px!important}
+#exampleModal .file-input-container{display:block!important;padding:11px 14px!important;border:1px dashed #e8eaed!important;border-radius:4px!important;background:#fff!important;color:#24292e!important}
+#exampleModal .file-input-container :is(.iiopsimg,.rowt,.colt){padding:0!important;margin:0!important;width:100%!important}
+#exampleModal .file-input-container .tumaz_mob_tab_menu2{display:flex;align-items:center;gap:12px;width:100%!important;font-size:13px}
+#exampleModal .file-input-container .tumaz_mob_tab_menu_end2{font-size:11px;white-space:nowrap;margin-left:auto}
+#exampleModal .woodp-ui-account-list{display:flex;flex-direction:column;background:#fff;margin:0}
+#exampleModal .woodp-ui-account-choice{display:flex;align-items:center;justify-content:flex-start;gap:14px;background:#fff;border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:13px 16px;margin:0;width:100%;color:#24292e;font:inherit;font-size:14px;text-align:left;box-shadow:none;cursor:pointer}
+#exampleModal .woodp-ui-account-choice span{min-width:0;overflow-wrap:anywhere;flex:1}
+#exampleModal .woodp-ui-account-choice::after{content:'›';font-size:20px;margin-left:auto}
+#exampleModal #step4.woodp-ui-account-picker :is(.custom-select,.kfls){display:none!important}
+#exampleModal #step4 .digages-step4-message{font-size:16px!important;font-weight:400!important;margin-bottom:20px!important}
+#exampleModal .digages-cancel-payment-dialog{position:fixed!important;left:var(--woodp-dialog-left)!important;top:var(--woodp-dialog-top)!important;width:var(--woodp-dialog-width)!important;height:var(--woodp-dialog-height)!important;max-width:none!important;max-height:calc(100dvh - 32px);margin:0!important;padding:22px 28px 26px!important;inset-inline-end:auto!important;border:0!important;border-radius:0 5px 5px 0;background:#f7f9fb!important;overflow:auto;box-shadow:none!important;color:#24292e;font-family:inherit;font-size:14px;line-height:21px}
+#exampleModal .digages-cancel-payment-dialog::backdrop{background:transparent!important}
+#exampleModal .digages-cancel-payment-dialog .woodp-ui-summary{margin-bottom:32px}
+#exampleModal .woodp-ui-warning{display:grid;place-items:center;width:38px;height:34px;margin:0 auto 22px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#8c9096;color:white;font-weight:700;font-size:25px;padding-top:8px;line-height:26px}
+#exampleModal #digages-cancel-payment-title{text-align:center;font-size:16px;line-height:24px;margin:0 0 26px;padding:0;color:#111}
+#exampleModal .digages-cancel-payment-dialog button{display:flex;align-items:center;justify-content:center;min-height:42px;width:100%;padding:11px 14px;margin:14px 0 0;border:1px solid #dadde2;border-radius:5px;font:500 14px/20px inherit;background:#fff;color:#ff0000;letter-spacing:normal;text-transform:none}
+#exampleModal .digages-cancel-payment-dialog button[value=keep]{background:var(--woodp-accent);border-color:var(--woodp-accent);color:#fff}
+#exampleModal:has(.digages-cancel-payment-dialog[open]) .step .digages_popmodal2{visibility:hidden}
+@media(max-width:767px){#exampleModal .digages-cancel-payment-dialog{border-radius:5px}#exampleModal .digages-detailspopshow{max-height:290px!important;overflow:auto!important}#exampleModal .goback{min-height:36px!important;padding:8px 12px!important;border:1px solid #dadde2!important;border-radius:5px!important;background:#fff!important;text-decoration:none}}
+
+#exampleModal :is(.qqw,.ppsj,.ppsj2,.ppsjq,.ppsjqq,.ppsj23,.ppsj24){width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+#exampleModal .tab-pane{width:100%!important}
+#exampleModal .woodp-ui-account-choice{font-family:inherit;font-size:14px;font-weight:400;line-height:21px;text-transform:none!important;letter-spacing:normal}
+#exampleModal :is(.ppopbtn,.ppopbtnq,.ppopbtnq6,.ppopbtnzza,.digages-cancel-payment-dialog button){font-family:inherit!important;font-size:14px!important;font-weight:500!important;line-height:20px!important}
+#exampleModal .woodp-ui-proof-modes{margin:15px 0 18px!important}
+#exampleModal .woodp-ui-proof-modes label{font-family:inherit;font-size:13px;line-height:20px}
+#exampleModal .file-input-container .tumaz_mob_tab_menu_start2{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#exampleModal .digages-evidence-panel{padding:0!important;margin:0!important}
+#exampleModal #step2 .digages_popmodal2>.rowt>.colt:not(.dvvcsb){width:100%!important;max-width:none!important}
+
+#exampleModal .digages-detailspopshow .woodp-ui-detail-row{padding:0 0 17px!important;margin:0!important}
+#exampleModal .digages-detailspopshow .woodp-ui-detail-row:last-child{padding-bottom:0!important}
+#exampleModal :is(.digagescopybank-container,.digagesmobcopy-container,.digagescrypcopy-container){display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:14px}
+#exampleModal :is(.digagescopybank-container,.digagesmobcopy-container,.digagescrypcopy-container)>:first-child{flex:1 1 auto!important;width:auto!important;min-width:0!important}
+
+#exampleModal .digages-detailspopshow{width:100%!important;max-width:none!important}
+#exampleModal .digages-detailspopshow .bdttcxtw{width:100%!important}
+#exampleModal :is(.digagescopybank-container,.digagesmobcopy-container,.digagescrypcopy-container){width:100%!important;gap:14px!important}
+
+#exampleModal #step1 .qqw .ppsj{margin-bottom:0!important}
+
+#exampleModal #step1 .qqw :is(.digages-woodp-payment-popup-instructions,.digages-woodp-payment-popup-instructions2){margin:0!important}
+#exampleModal :is(.digages-woodp-payment-popup-instructions,.digages-woodp-payment-popup-instructions2) p{margin:0 0 12px!important;padding:0!important}
+#exampleModal :is(.digages-woodp-payment-popup-instructions,.digages-woodp-payment-popup-instructions2) p:last-child{margin-bottom:0!important}
+
+/* The heading rule spans the full 216px method rail. */
+#exampleModal .digages_popmodal :is(.rsdsd,.lpllx){width:100%!important;max-width:none!important;flex:0 0 100%!important;align-self:stretch;box-sizing:border-box;border-bottom:1px solid #e8eaed!important}
+#exampleModal .digages_popmodal :is(.rsdsd,.lpllx)::after{display:none!important}
+
+#exampleModal .woodp-popup-countdown{text-align:center;color:#727983;font-size:12px;margin:18px 0 0}#exampleModal .woodp-popup-countdown[hidden]{display:none!important}#exampleModal .woodp-popup-expired{padding:12px;border:1px solid #dcdcde;background:#fff;color:#9d2525}#exampleModal [data-woodp-expired]{opacity:.5;cursor:default}

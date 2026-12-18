@@ -1,349 +1,336 @@
 <?php
-/**
- * Function to update draft orders to before_payment status
- */
-function digages_woodp_update_draft_orders() {
-    //error_log( 'DIGAGES_WOODP: Starting digages_woodp_update_draft_orders' );
-    
-    // Get the target status
-    $before_payment_status = digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' );
-    //error_log( 'DIGAGES_WOODP: before_payment_status = ' . $before_payment_status );
-    
-    // Remove 'wc-' prefix if present for status comparison
-    $before_payment_status_clean = str_replace( 'wc-', '', $before_payment_status );
-    //error_log( 'DIGAGES_WOODP: before_payment_status_clean = ' . $before_payment_status_clean );
-    
-    // Try to query for 'checkout-draft' status (the status we're looking for)
-    // We need to search for the actual current status, not 'draft'
-    $search_statuses = array( 'draft', 'checkout-draft' );
-    
-    //error_log( 'DIGAGES_WOODP: Searching for statuses: ' . implode( ', ', $search_statuses ) );
-    
-    // Query for oldest 10 orders with specific payment method
+/** Idempotent, serialized Direct Payments lifecycle updates. */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/** Delete only the lock owned by this worker, including during stale takeover. */
+function digages_woodp_release_workflow_lock( $resource, $token ) {
+    global $wpdb;
+    $key = 'digages_woodp_workflow_lock_' . $resource;
+    $wpdb->delete( $wpdb->options, array( 'option_name' => $key, 'option_value' => $token ), array( '%s', '%s' ) );
+    wp_cache_delete( $key, 'options' );
+}
+
+/** Claim a lock without allowing a concurrent insert to replace its owner. */
+function digages_woodp_acquire_workflow_lock( $resource ) {
+    global $wpdb;
+    $key   = 'digages_woodp_workflow_lock_' . $resource;
+    $token = ( time() + 5 * MINUTE_IN_SECONDS ) . ':' . wp_generate_uuid4();
+    $insert = $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $key, $token );
+    if ( 1 === $wpdb->query( $insert ) ) {
+        return $token;
+    }
+    $previous = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $key ) );
+    if ( is_string( $previous ) && (int) $previous < time() ) {
+        digages_woodp_release_workflow_lock( $resource, $previous );
+        if ( 1 === $wpdb->query( $insert ) ) {
+            return $token;
+        }
+    }
+    return false;
+}
+
+function digages_woodp_workflow_status( $status ) {
+    return sanitize_key( preg_replace( '/^wc-/', '', (string) $status ) );
+}
+
+/** Construct afresh rather than mutating a cached/query-time order snapshot. */
+function digages_woodp_workflow_fresh_order( $order_id ) {
+    clean_post_cache( $order_id );
+    $order = wc_get_order( $order_id );
+    if ( ! $order instanceof WC_Order ) {
+        return false;
+    }
+    $store = $order->get_data_store();
+    if ( method_exists( $store, 'get_current_class_name' ) && method_exists( $store->get_current_class_name(), 'clear_cached_data' ) ) {
+        $store->clear_cached_data( array( $order_id ) );
+    }
+    $class = get_class( $order );
+    $order = new $class( $order_id );
+    $order->read_meta_data( true );
+    return $order;
+}
+
+/** Never let an unpaid-order timeout change a paid or terminal order. */
+function digages_woodp_workflow_is_unpaid( $order ) {
+    $confirmed = digages_woodp_workflow_status( digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ) );
+    return $order instanceof WC_Order
+        && digages_payment_center_is_direct_order( $order )
+        && ! $order->is_paid()
+        && ! $order->get_date_paid()
+        && ! in_array( $order->get_status(), array( 'processing', 'completed', 'cancelled', 'refunded', 'failed', 'trash', $confirmed ), true );
+}
+
+/** WooCommerce's generic stock hold can still expire genuinely unpaid orders. */
+function digages_woodp_protect_submitted_payment( $cancel, $order ) {
+    if ( $cancel && digages_payment_center_is_direct_order( $order ) ) {
+        $order->read_meta_data( true );
+        return ! $order->get_meta( '_digages_popup_payment_submitted_at', true );
+    }
+    return $cancel;
+}
+add_filter( 'woocommerce_cancel_unpaid_order', 'digages_woodp_protect_submitted_payment', 10, 2 );
+
+/** Each automated stage can move an order only once, even with overlapping settings. */
+function digages_woodp_workflow_transition( $order_id, $stage, $sources, $target, $threshold, $note ) {
+    $resource = 'order_' . absint( $order_id );
+    $token    = digages_woodp_acquire_workflow_lock( $resource );
+    if ( ! $token ) {
+        return false;
+    }
+    $marker = '_digages_workflow_' . $stage . '_processed';
+    $had_expiring = array_key_exists( 'digages_payment_timeline_expiring_order_id', $GLOBALS );
+    $previous_expiring = $had_expiring ? $GLOBALS['digages_payment_timeline_expiring_order_id'] : null;
+    try {
+        $order = digages_woodp_workflow_fresh_order( $order_id );
+        if ( ! digages_woodp_workflow_is_unpaid( $order ) || $order->get_meta( $marker, true ) || $order->get_meta( '_digages_workflow_cleanup_processed', true ) ) {
+            return false;
+        }
+        if ( ! in_array( $order->get_status(), $sources, true ) || $order->get_status() === $target || ( 'cleanup' !== $stage && $order->get_meta( '_digages_popup_payment_submitted_at', true ) ) ) {
+            return false;
+        }
+        $date = $order->get_date_created();
+        $age_start = $date ? $date->getTimestamp() : 0;
+        if ( 'cleanup' === $stage ) {
+            // Older orders lack a submission timestamp. Their latest update is the safer baseline.
+            $modified = $order->get_date_modified();
+            $submitted = (int) $order->get_meta( '_digages_popup_payment_submitted_at', true );
+            $age_start = $submitted ?: ( $modified ? $modified->getTimestamp() : $age_start );
+        }
+        if ( false !== $threshold && ( ! $age_start || $age_start > $threshold ) ) {
+            return false;
+        }
+        $from = $order->get_status();
+        // WooCommerce persists this marker with the status before notifying listeners.
+        $order->update_meta_data( $marker, time() );
+        if ( 'cleanup' === $stage ) {
+            $GLOBALS['digages_payment_timeline_expiring_order_id'] = $order_id;
+        }
+        $updated = $order->update_status( $target, $note );
+        if ( ! $updated || $order->get_status() !== $target ) {
+            // A failed write with no persisted transition remains retryable.
+            $fresh = digages_woodp_workflow_fresh_order( $order_id );
+            if ( $fresh && $fresh->get_status() === $from ) {
+                $fresh->delete_meta_data( $marker );
+                $fresh->save_meta_data();
+            }
+            return false;
+        }
+        return $order;
+    } catch ( Exception $error ) {
+        wc_get_logger()->error( 'Direct Payments workflow could not update an order.', array( 'source' => 'direct-payments-for-woocommerce', 'order_id' => $order_id, 'error' => $error->getMessage() ) );
+        return false;
+    } finally {
+        if ( $had_expiring ) {
+            $GLOBALS['digages_payment_timeline_expiring_order_id'] = $previous_expiring;
+        } else {
+            unset( $GLOBALS['digages_payment_timeline_expiring_order_id'] );
+        }
+        digages_woodp_release_workflow_lock( $resource, $token );
+    }
+}
+
+/** Add workflow metadata constraints through the legacy datastore's query hook. */
+function digages_woodp_workflow_cpt_query( $query, $vars ) {
+    if ( ! empty( $vars['digages_workflow_meta_query'] ) ) {
+        $query['meta_query'] = isset( $query['meta_query'] ) ? $query['meta_query'] : array();
+        $query['meta_query'][] = $vars['digages_workflow_meta_query'];
+        unset( $query['digages_workflow_meta_query'] );
+    }
+    return $query;
+}
+add_filter( 'woocommerce_order_data_store_cpt_get_orders_query', 'digages_woodp_workflow_cpt_query', 10, 2 );
+
+/** Keep the existing ten-order limit, excluding stages already processed. */
+function digages_woodp_workflow_process_batch( $stage, $sources, $target, $threshold, $note ) {
+    $sources = array_map( 'digages_woodp_workflow_status', (array) $sources );
+    $target  = digages_woodp_workflow_status( $target );
+    $sources = array_values( array_diff( $sources, array( $target ) ) );
+    $confirmed = digages_woodp_workflow_status( digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ) );
+    if ( ! $sources || ! wc_is_order_status( 'wc-' . $target ) || in_array( $target, array( 'processing', 'completed', $confirmed ), true ) ) {
+        return 0;
+    }
+    $meta_query = array( array( 'key' => '_digages_workflow_' . $stage . '_processed', 'compare' => 'NOT EXISTS' ) );
+    if ( 'cleanup' !== $stage ) {
+        $meta_query[] = array( 'key' => '_digages_workflow_cleanup_processed', 'compare' => 'NOT EXISTS' );
+    }
     $args = array(
-        'limit' => 10,
-        'orderby' => 'date',
-        'order' => 'ASC',
-        'payment_method' => 'digages_direct_payments',
-        'status' => $search_statuses,
+        'limit' => 10, 'orderby' => 'date', 'order' => 'ASC',
+        'payment_method' => 'digages_direct_payments', 'status' => $sources,
         'return' => 'ids',
     );
-    
-    //error_log( 'DIGAGES_WOODP: Query args = ' . print_r( $args, true ) );
-    
+    $hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+    if ( $hpos && defined( 'WC_VERSION' ) && version_compare( WC_VERSION, '8.2', '>=' ) ) {
+        $args['meta_query'] = $meta_query;
+    } elseif ( ! $hpos ) {
+        $args['digages_workflow_meta_query'] = $meta_query;
+    }
+    if ( false !== $threshold ) {
+        $args['date_created'] = '<=' . $threshold;
+    }
+    // Move past ineligible rows on older HPOS versions without metadata queries,
+    // or when old paid orders still carry a configured unpaid status.
+    $scan_key = 'digages_woodp_workflow_scan_' . $stage;
+    $args['offset'] = max( 0, (int) get_transient( $scan_key ) );
     $order_ids = wc_get_orders( $args );
-    
-    //error_log( 'DIGAGES_WOODP: Found ' . count( $order_ids ) . ' orders with draft/checkout-draft status' );
-    
-    if ( empty( $order_ids ) ) {
-        //error_log( 'DIGAGES_WOODP: No draft/checkout-draft orders found' );
-        return 0;
-    }
-    
-    $updated_count = 0;
-    
+    $updated = 0;
     foreach ( $order_ids as $order_id ) {
-        //error_log( 'DIGAGES_WOODP: Processing order ID: ' . $order_id );
-        
-        $order = wc_get_order( $order_id );
-        
-        if ( ! $order ) {
-            //error_log( 'DIGAGES_WOODP: Could not load order ' . $order_id );
-            continue;
-        }
-        
-        $current_status = $order->get_status();
-        $payment_method = $order->get_payment_method();
-        
-        //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' - Status: ' . $current_status . ', Payment Method: ' . $payment_method );
-        
-        // Check if it's draft or checkout-draft and has correct payment method
-        if ( ( $current_status === 'draft' || $current_status === 'checkout-draft' ) && $payment_method === 'digages_direct_payments' ) {
-            $result = $order->update_status( $before_payment_status_clean, __( 'Status updated from draft to before payment.', 'digages-woodp' ) );
-            
-            if ( $result ) {
-                $updated_count++;
-                //error_log( 'DIGAGES_WOODP: Successfully updated order ' . $order_id . ' from ' . $current_status . ' to ' . $before_payment_status_clean );
-            } else {
-                //error_log( 'DIGAGES_WOODP: Failed to update order ' . $order_id );
+        $order = digages_woodp_workflow_transition( $order_id, $stage, $sources, $target, $threshold, $note );
+        if ( $order ) {
+            ++$updated;
+            if ( 'abandoned' === $stage ) {
+                digages_woodp_send_abandoned_recovery_email( $order );
             }
-        } else {
-            //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' does not meet criteria (Status: ' . $current_status . ', Payment: ' . $payment_method . ')' );
         }
     }
-    
-    //error_log( 'DIGAGES_WOODP: Updated ' . $updated_count . ' orders from draft to before_payment' );
-    
-    return $updated_count;
+    if ( ! $updated && 10 === count( $order_ids ) ) {
+        set_transient( $scan_key, $args['offset'] + 10, 5 * MINUTE_IN_SECONDS );
+    } else {
+        delete_transient( $scan_key );
+    }
+    return $updated;
 }
 
-/**
- * Function to update abandoned orders based on time settings
- */
+function digages_woodp_update_draft_orders() {
+    return digages_woodp_workflow_process_batch(
+        'draft', array( 'draft', 'checkout-draft' ), digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' ), false,
+        __( 'Status updated from draft to before payment.', 'direct-payments-for-woocommerce' )
+    );
+}
+
 function digages_woodp_update_abandoned_orders() {
-    //error_log( 'DIGAGES_WOODP: Starting digages_woodp_update_abandoned_orders' );
-    
-    // Get abandoned time settings
-    $abandoned_time_value = digages_woodp_get_option( 'abandoned_time_value', '' );
-    
-    //error_log( 'DIGAGES_WOODP: abandoned_time_value = ' . $abandoned_time_value );
-    
-    // Check if time value is empty or zero
-    if ( empty( $abandoned_time_value ) || $abandoned_time_value <= 0 ) {
-        //error_log( 'DIGAGES_WOODP: Abandoned time value is empty or zero, skipping' );
+    $value = digages_woodp_get_option( 'abandoned_time_value', '' );
+    if ( ! is_numeric( $value ) || $value <= 0 ) {
         return 0;
     }
-    
-    $abandoned_time_unit = digages_woodp_get_option( 'abandoned_time_unit', 'hours' );
-    $before_payment_status = digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' );
-    $abandoned_status = digages_woodp_get_option( 'abandoned_status', 'wc-abandoned' );
-    
-    //error_log( 'DIGAGES_WOODP: abandoned_time_unit = ' . $abandoned_time_unit );
-    //error_log( 'DIGAGES_WOODP: before_payment_status = ' . $before_payment_status );
-    //error_log( 'DIGAGES_WOODP: abandoned_status = ' . $abandoned_status );
-    
-    // Remove 'wc-' prefix if present
-    $before_payment_status_clean = str_replace( 'wc-', '', $before_payment_status );
-    $abandoned_status_clean = str_replace( 'wc-', '', $abandoned_status );
-    
-    //error_log( 'DIGAGES_WOODP: before_payment_status_clean = ' . $before_payment_status_clean );
-    //error_log( 'DIGAGES_WOODP: abandoned_status_clean = ' . $abandoned_status_clean );
-    
-    // Calculate the time threshold
-    $time_threshold = digages_woodp_calculate_time_threshold( $abandoned_time_value, $abandoned_time_unit );
-    
-    if ( ! $time_threshold ) {
-        //error_log( 'DIGAGES_WOODP: Failed to calculate time threshold' );
+    $threshold = digages_woodp_calculate_time_threshold( $value, digages_woodp_get_option( 'abandoned_time_unit', 'hours' ) );
+    if ( false === $threshold ) {
         return 0;
     }
-    
-    //error_log( 'DIGAGES_WOODP: time_threshold timestamp = ' . $time_threshold . ' (' . date( 'Y-m-d H:i:s', $time_threshold ) . ')' );
-    
-    // Query for oldest 10 orders with specific payment method and before_payment status
-    $args = array(
-        'limit' => 10,
-        'orderby' => 'date',
-        'order' => 'ASC',
-        'payment_method' => 'digages_direct_payments',
-        'status' => $before_payment_status_clean,
-        'return' => 'objects', // Changed to objects to get full order data
+    return digages_woodp_workflow_process_batch(
+        'abandoned', digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' ), digages_woodp_get_option( 'abandoned_status', 'wc-abandoned' ), $threshold,
+        __( 'Order marked as abandoned due to time threshold.', 'direct-payments-for-woocommerce' )
     );
-    
-    //error_log( 'DIGAGES_WOODP: Query args = ' . print_r( $args, true ) );
-    
-    $orders = wc_get_orders( $args );
-    
-    //error_log( 'DIGAGES_WOODP: Found ' . count( $orders ) . ' orders with before_payment status' );
-    
-    if ( empty( $orders ) ) {
-        //error_log( 'DIGAGES_WOODP: No orders found to mark as abandoned' );
-        return 0;
-    }
-    
-    $updated_count = 0;
-    
-    foreach ( $orders as $order ) {
-        $order_id = $order->get_id();
-        //error_log( 'DIGAGES_WOODP: Processing order ID: ' . $order_id );
-        
-        $order_date = $order->get_date_created();
-        $current_status = $order->get_status();
-        $payment_method = $order->get_payment_method();
-        
-        if ( $order_date ) {
-            $order_timestamp = $order_date->getTimestamp();
-            //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' - Created: ' . date( 'Y-m-d H:i:s', $order_timestamp ) . ', Status: ' . $current_status . ', Payment Method: ' . $payment_method );
-            //error_log( 'DIGAGES_WOODP: Order timestamp: ' . $order_timestamp . ', Threshold: ' . $time_threshold . ', Comparison: ' . ( $order_timestamp <= $time_threshold ? 'OLD ENOUGH' : 'TOO NEW' ) );
-            
-            if ( $order_timestamp <= $time_threshold && $payment_method === 'digages_direct_payments' && $current_status === $before_payment_status_clean ) {
-                $result = $order->update_status( $abandoned_status_clean, __( 'Order marked as abandoned due to time threshold.', 'digages-woodp' ) );
-                
-                if ( $result ) {
-                    $updated_count++;
-                    //error_log( 'DIGAGES_WOODP: Successfully updated order ' . $order_id . ' to abandoned' );
-                } else {
-                    //error_log( 'DIGAGES_WOODP: Failed to update order ' . $order_id );
-                }
-            } else {
-                //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' does not meet criteria for abandonment' );
-            }
-        } else {
-            //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' has no creation date' );
-        }
-    }
-    
-    //error_log( 'DIGAGES_WOODP: Updated ' . $updated_count . ' orders to abandoned status' );
-    
-    return $updated_count;
 }
 
-/**
- * Function to cancel old payment_sent orders based on cleanup time settings
- */
 function digages_woodp_cleanup_old_orders() {
-    //error_log( 'DIGAGES_WOODP: Starting digages_woodp_cleanup_old_orders' );
-    
-    // Get cleanup time settings
-    $cleanup_time_value = digages_woodp_get_option( 'cleanup_time_value', '' );
-    
-    //error_log( 'DIGAGES_WOODP: cleanup_time_value = ' . $cleanup_time_value );
-    
-    // Check if time value is empty or zero
-    if ( empty( $cleanup_time_value ) || $cleanup_time_value <= 0 ) {
-        //error_log( 'DIGAGES_WOODP: Cleanup time value is empty or zero, skipping' );
+    $value = digages_woodp_get_option( 'cleanup_time_value', '' );
+    if ( ! is_numeric( $value ) || $value <= 0 ) {
         return 0;
     }
-    
-    $cleanup_time_unit = digages_woodp_get_option( 'cleanup_time_unit', 'days' );
-    $payment_sent_status = digages_woodp_get_option( 'payment_sent', 'wc-on-hold' );
-    $payment_cancelled_status = digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' );
-    
-    //error_log( 'DIGAGES_WOODP: cleanup_time_unit = ' . $cleanup_time_unit );
-    //error_log( 'DIGAGES_WOODP: payment_sent_status = ' . $payment_sent_status );
-    //error_log( 'DIGAGES_WOODP: payment_cancelled_status = ' . $payment_cancelled_status );
-    
-    // Remove 'wc-' prefix if present
-    $payment_sent_status_clean = str_replace( 'wc-', '', $payment_sent_status );
-    $payment_cancelled_status_clean = str_replace( 'wc-', '', $payment_cancelled_status );
-    
-    //error_log( 'DIGAGES_WOODP: payment_sent_status_clean = ' . $payment_sent_status_clean );
-    //error_log( 'DIGAGES_WOODP: payment_cancelled_status_clean = ' . $payment_cancelled_status_clean );
-    
-    // Calculate the time threshold
-    $time_threshold = digages_woodp_calculate_time_threshold( $cleanup_time_value, $cleanup_time_unit );
-    
-    if ( ! $time_threshold ) {
-        //error_log( 'DIGAGES_WOODP: Failed to calculate time threshold' );
+    $threshold = digages_woodp_calculate_time_threshold( $value, digages_woodp_get_option( 'cleanup_time_unit', 'days' ) );
+    if ( false === $threshold ) {
         return 0;
     }
-    
-    //error_log( 'DIGAGES_WOODP: time_threshold timestamp = ' . $time_threshold . ' (' . date( 'Y-m-d H:i:s', $time_threshold ) . ')' );
-    
-    // Query for oldest 10 orders with specific payment method and payment_sent status
-    $args = array(
-        'limit' => 10,
-        'orderby' => 'date',
-        'order' => 'ASC',
-        'payment_method' => 'digages_direct_payments',
-        'status' => $payment_sent_status_clean,
-        'return' => 'objects', // Changed to objects to get full order data
+    return digages_woodp_workflow_process_batch(
+        'cleanup', digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ), digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' ), $threshold,
+        __( 'Order cancelled due to cleanup time threshold.', 'direct-payments-for-woocommerce' )
     );
-    
-    //error_log( 'DIGAGES_WOODP: Query args = ' . print_r( $args, true ) );
-    
-    $orders = wc_get_orders( $args );
-    
-    //error_log( 'DIGAGES_WOODP: Found ' . count( $orders ) . ' orders with payment_sent status' );
-    
-    if ( empty( $orders ) ) {
-        //error_log( 'DIGAGES_WOODP: No orders found to cleanup' );
-        return 0;
-    }
-    
-    $updated_count = 0;
-    
-    foreach ( $orders as $order ) {
-        $order_id = $order->get_id();
-        //error_log( 'DIGAGES_WOODP: Processing order ID: ' . $order_id );
-        
-        $order_date = $order->get_date_created();
-        $current_status = $order->get_status();
-        $payment_method = $order->get_payment_method();
-        
-        if ( $order_date ) {
-            $order_timestamp = $order_date->getTimestamp();
-            //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' - Created: ' . date( 'Y-m-d H:i:s', $order_timestamp ) . ', Status: ' . $current_status . ', Payment Method: ' . $payment_method );
-            //error_log( 'DIGAGES_WOODP: Order timestamp: ' . $order_timestamp . ', Threshold: ' . $time_threshold . ', Comparison: ' . ( $order_timestamp <= $time_threshold ? 'OLD ENOUGH' : 'TOO NEW' ) );
-            
-            if ( $order_timestamp <= $time_threshold && $payment_method === 'digages_direct_payments' && $current_status === $payment_sent_status_clean ) {
-                $result = $order->update_status( $payment_cancelled_status_clean, __( 'Order cancelled due to cleanup time threshold.', 'digages-woodp' ) );
-                
-                if ( $result ) {
-                    $updated_count++;
-                    //error_log( 'DIGAGES_WOODP: Successfully updated order ' . $order_id . ' to cancelled' );
-                } else {
-                    //error_log( 'DIGAGES_WOODP: Failed to update order ' . $order_id );
-                }
-            } else {
-                //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' does not meet criteria for cleanup' );
-            }
-        } else {
-            //error_log( 'DIGAGES_WOODP: Order ' . $order_id . ' has no creation date' );
-        }
-    }
-    
-    //error_log( 'DIGAGES_WOODP: Updated ' . $updated_count . ' orders to cancelled status' );
-    
-    return $updated_count;
 }
 
-/**
- * Helper function to calculate time threshold based on unit
- *
- * @param int $value Time value
- * @param string $unit Time unit (minutes, hours, days, weeks, month, year)
- * @return int|false Timestamp threshold or false on error
- */
-function digages_woodp_calculate_time_threshold( $value, $unit ) {
-    //error_log( 'DIGAGES_WOODP: Calculating time threshold - Value: ' . $value . ', Unit: ' . $unit );
-    
-    $current_time = current_time( 'timestamp' );
-    //error_log( 'DIGAGES_WOODP: Current time: ' . $current_time . ' (' . date( 'Y-m-d H:i:s', $current_time ) . ')' );
-    
-    $unit_lower = strtolower( $unit );
-    
-    switch ( $unit_lower ) {
-        case 'minutes':
-            $seconds = $value * MINUTE_IN_SECONDS;
-            break;
-        case 'hours':
-            $seconds = $value * HOUR_IN_SECONDS;
-            break;
-        case 'days':
-            $seconds = $value * DAY_IN_SECONDS;
-            break;
-        case 'weeks':
-            $seconds = $value * WEEK_IN_SECONDS;
-            break;
-        case 'month':
-            $seconds = $value * MONTH_IN_SECONDS;
-            break;
-        case 'year':
-            $seconds = $value * YEAR_IN_SECONDS;
-            break;
-        default:
-            //error_log( 'DIGAGES_WOODP: Unknown time unit: ' . $unit );
-            return false;
-    }
-    
-    $threshold = $current_time - $seconds;
-    //error_log( 'DIGAGES_WOODP: Calculated threshold: ' . $threshold . ' (' . date( 'Y-m-d H:i:s', $threshold ) . '), Seconds to subtract: ' . $seconds );
-    
-    return $threshold;
-}
 
-/**
- * Main function to run all order status updates
- * This runs on every page load (admin and frontend) - processes 10 orders per load
- */
-function digages_woodp_run_order_updates() {
-    // Check if WooCommerce is active
-    if ( ! function_exists( 'wc_get_orders' ) ) {
-        //error_log( 'DIGAGES_WOODP: WooCommerce is not active' );
+/** Send one recovery reminder without concurrent sends or stale status saves. */
+function digages_woodp_send_abandoned_recovery_email( $order ) {
+    if ( ! defined( 'DIGAGES_DIRECT_PAYMENTS_IS_PRO' ) || ! DIGAGES_DIRECT_PAYMENTS_IS_PRO || 'yes' !== digages_woodp_get_option( 'recover_abandoned_payments', 'no' ) || ! $order instanceof WC_Order ) {
         return;
     }
-    
-    //error_log( 'DIGAGES_WOODP: ========== Starting order status update process ==========' );
-    
-    // Run the three functions
-    $draft_updated = digages_woodp_update_draft_orders();
-    $abandoned_updated = digages_woodp_update_abandoned_orders();
-    $cleanup_updated = digages_woodp_cleanup_old_orders();
-    
-    //error_log( 'DIGAGES_WOODP: ========== Order status update complete ==========' );
-    //error_log( 'DIGAGES_WOODP: Summary - Draft updated: ' . $draft_updated . ', Abandoned updated: ' . $abandoned_updated . ', Cleanup updated: ' . $cleanup_updated );
+    $order_id = $order->get_id();
+    $resource = 'order_' . $order_id;
+    $token = digages_woodp_acquire_workflow_lock( $resource );
+    if ( ! $token ) {
+        return;
+    }
+    try {
+        $order = digages_woodp_workflow_fresh_order( $order_id );
+        $abandoned = digages_woodp_workflow_status( digages_woodp_get_option( 'abandoned_status', 'wc-abandoned' ) );
+        if ( ! digages_woodp_workflow_is_unpaid( $order ) || $order->get_status() !== $abandoned || $order->get_meta( '_digages_workflow_cleanup_processed', true ) || $order->get_meta( '_digages_abandoned_recovery_sent', true ) || $order->get_meta( '_digages_abandoned_recovery_claimed', true ) ) {
+            return;
+        }
+        $email = $order->get_billing_email();
+        if ( ! is_email( $email ) ) {
+            return;
+        }
+        $manage_url = function_exists( 'digages_payment_center_order_url' )
+            ? digages_payment_center_order_url( $order, ! $order->get_customer_id() )
+            : $order->get_checkout_payment_url();
+        $pay_url = $order->get_checkout_payment_url();
+        $gateway_settings = get_option( 'woocommerce_digages_direct_payments_settings', array() );
+        $gateway_settings = is_array( $gateway_settings ) ? $gateway_settings : array();
+        $accent_color     = sanitize_hex_color( isset( $gateway_settings['accent_color'] ) ? $gateway_settings['accent_color'] : '' );
+        $accent_color     = $accent_color ? $accent_color : '#222222';
+        $message = digages_direct_payments_email_card(
+            array(
+                'eyebrow'      => __( 'Payment reminder', 'direct-payments-for-woocommerce' ),
+                'amount'       => wp_kses_post( $order->get_formatted_order_total() ),
+                'title'        => sprintf( __( 'Complete payment for order #%s', 'direct-payments-for-woocommerce' ), $order->get_order_number() ),
+                'intro'        => __( 'Your order is still waiting for payment. Use the secure link below to view the payment instructions and complete it.', 'direct-payments-for-woocommerce' ),
+                'rows'         => array(
+                    __( 'Order', 'direct-payments-for-woocommerce' ) => '#' . $order->get_order_number(),
+                    __( 'Store', 'direct-payments-for-woocommerce' ) => get_bloginfo( 'name' ),
+                ),
+                'action_url'             => $pay_url,
+                'action_label'           => __( 'Pay now', 'direct-payments-for-woocommerce' ),
+                'action_color'           => $accent_color,
+                'secondary_action_url'   => $manage_url,
+                'secondary_action_label' => __( 'Manage payment', 'direct-payments-for-woocommerce' ),
+                'security'     => __( 'This secure link is tied to your order.', 'direct-payments-for-woocommerce' ),
+            )
+        );
+        $headers = array( 'Content-Type: text/html; charset=UTF-8' );
+        $order->update_meta_data( '_digages_abandoned_recovery_claimed', time() );
+        $order->save_meta_data();
+        if ( wp_mail( $email, sprintf( __( 'Complete your payment for order #%s', 'direct-payments-for-woocommerce' ), $order->get_order_number() ), $message, $headers ) ) {
+            if ( function_exists( 'digages_add_payment_timeline_event' ) ) {
+                digages_add_payment_timeline_event( $order->get_id(), 'payment_reminder_sent', array( 'actor' => 'system', 'source' => 'workflow', 'unique' => true ) );
+            }
+            $order->update_meta_data( '_digages_abandoned_recovery_sent', current_time( 'mysql' ) );
+            $order->save_meta_data();
+        } else {
+            $order->delete_meta_data( '_digages_abandoned_recovery_claimed' );
+            $order->save_meta_data();
+        }
+    } catch ( Exception $error ) {
+        wc_get_logger()->error( 'Direct Payments recovery reminder could not be completed.', array( 'source' => 'direct-payments-for-woocommerce', 'order_id' => $order_id, 'error' => $error->getMessage() ) );
+    } finally {
+        digages_woodp_release_workflow_lock( $resource, $token );
+    }
 }
 
-// Hook to run on both admin and frontend page loads
+
+/** Compare real UTC timestamps, without applying the site's timezone twice. */
+function digages_woodp_calculate_time_threshold( $value, $unit ) {
+    if ( ! is_numeric( $value ) || $value <= 0 ) {
+        return false;
+    }
+    $units = array(
+        'minutes' => MINUTE_IN_SECONDS, 'hours' => HOUR_IN_SECONDS,
+        'days' => DAY_IN_SECONDS, 'weeks' => WEEK_IN_SECONDS,
+        'month' => MONTH_IN_SECONDS, 'year' => YEAR_IN_SECONDS,
+    );
+    $unit = strtolower( $unit );
+    return isset( $units[ $unit ] ) ? time() - (int) ( $value * $units[ $unit ] ) : false;
+}
+
+/** Serialize page-load workers while retaining the existing minute throttle. */
+function digages_woodp_run_order_updates() {
+    if ( ! function_exists( 'wc_get_orders' ) || get_transient( 'digages_woodp_order_updates_running' ) ) {
+        return;
+    }
+    $token = digages_woodp_acquire_workflow_lock( 'runner' );
+    if ( ! $token ) {
+        return;
+    }
+    try {
+        if ( get_transient( 'digages_woodp_order_updates_running' ) ) {
+            return;
+        }
+        set_transient( 'digages_woodp_order_updates_running', 1, MINUTE_IN_SECONDS );
+        digages_woodp_update_draft_orders();
+        digages_woodp_update_abandoned_orders();
+        digages_woodp_cleanup_old_orders();
+    } finally {
+        digages_woodp_release_workflow_lock( 'runner', $token );
+    }
+}
 add_action( 'wp_loaded', 'digages_woodp_run_order_updates' );
- 

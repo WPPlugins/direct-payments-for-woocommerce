@@ -1,6 +1,131 @@
 == Direct Payments for Woocommerce Changelog ==
 
-2026-05-13 - version 2.4.9.1
+2026-12-18 - version 3.0.1
+* Fit square QR images in the popup and refine the popup icons and hover colors.
+* Added separate popup button background and text colors for the main and Change buttons.
+* Corrected the Customize page title.
+* Added Light and Dark popup icons and a separate Button Color setting in Free and Pro.
+* Linked Copy and Change borders to Stroke Color. Change now uses a translucent white background.
+* Linked the selected payment method background to Background color and primary button labels to Text Color.
+* Expanded the live preview to cover account switching and QR controls.
+
+2026-12-04 - version 3.0.0
+* Added Stripe and Paystack as optional WooCommerce payment gateways with test and live modes.
+* Added gateway support for classic and block checkout, including webhook payment verification.
+* Redesigned the payment method editor with searchable templates, category filters, country filters and pagination.
+* Improved the setup wizard with a unified payment editor and responsive progress indicators.
+* Updated hosted template and logo libraries with improved caching and fallback support.
+* Added separate checkout and popup logo settings.
+* Integrated the WordPress Media Library for logo and QR image selection.
+* Rebuilt the checkout payment method selector.
+* Added more control over how manual payment methods appear at checkout.
+* Moved popup appearance settings to Customize, with live preview and reset options.
+* Added configurable popup closing and payment expiration actions.
+* Improved the customer payment popup with a loading spinner, live countdown and updated messaging.
+* Expanded customer-facing message customization.
+
+2026-11-25 - version 2.6.8
+* Added a payment-popup message when payment instructions are unavailable, using the standard popup width and styling.
+* Added an admin warning when Direct Payments is enabled without any selected payment details.
+* Updated the empty-payment messages and added a Select Payment Method link that scrolls to the checkout payment-method selector.
+* Moved the Direct Payments and Refunds headers above setup widgets and notices, with wrapping navigation on mobile.
+* Fixed delayed popup controls by binding payment handlers during the existing document-ready callback.
+
+2026-11-20 - version 2.6.7
+* Fixed the Free payment popup to match Pro. Clicking the close icon now opens a confirmation with Keep paying and Cancel payment options.
+* Removed the separate Cancel checkout and return to cart button from the payment popup.
+
+2026-11-06 - version 2.6.6
+* Fixed premature order expiry by measuring the cleanup window from payment submission. Older orders use their most recent update when the submission time is unavailable.
+* Removed the extra new-order email request from checkout and prevented overlapping customer and admin cancellation notices from going to the same billing address.
+* Added a confirmation step to the Confirm and Cancel links in payment emails.
+* Fixed the payment popup close button on smaller screens and added safe defaults for older payment methods. Customers can submit payment details or cancel an unpaid checkout and return items to the cart.
+
+2026-11-06 - version 2.6.5
+* Fixed: Order email twice delivery
+
+2026-10-22 - version 2.6.4
+* Fixed: Repeated timeout emails when unpaid orders reach the configured expiry limit.
+* Fixed: Overlapping workflow requests and status cycles could repeatedly process the same order.
+* Fixed: Timeout checks now use UTC and protect paid orders from automatic expiry.
+
+
+2026-10-15 - version 2.6.3
+* Added: WordPress translation support, PHP and JavaScript translation templates, and 38 bundled locale packs (admin review recommended).
+* Fixed: Duplicate customer order emails after submitting direct payment details.
+* Added: WordPress Visual/Text editors for checkout payment descriptions in gateway settings and the Add/Edit Payment Method Options tab.
+* Fixed: Custom Change Payment messages are preserved when switching payment methods.
+
+2026-09-28 - version 2.6.2
+* Fixed: Separately displayed payment methods are now registered as individual WooCommerce gateways for compatibility with payment-method rules plugins.
+
+2026-09-11 - version 2.6.1 
+* Added: Customer and merchant Payment Timeline with secure event tracking and audit history.
+* Added: Payment Timeline enable/disable and automatic log-retention controls in Preferences.
+* Fixed: Direct Payments stock is now restored reliably when orders are cancelled or abandoned.
+
+2026-08-23 - version 2.6.0 
+* Added: Customer and merchant Payment Timeline with secure event tracking and audit history.
+* Fixed: Direct Payments stock is now restored reliably when orders are cancelled or abandoned.
+* Added: Checkout Icons
+* Added: Seperate payment method at checkout
+* Added: Improved WP admin direct payment admin
+* Improved Customer receipt system
+* Added: Payment Method templates
+* Improved WooCommerce Compatibility
+* Added: Abadoned Payment Recovery
+
+2026-08-05 - version 2.5.8
+* Fixed: Minor bug fixes.
+
+2026-07-17 - version 2.5.7
+* Added: Customer refund account details
+* Added: Partial and full refund records
+* Added: Refund reference number
+* Added: Admin refund-proof upload
+* Added: “Refund sent” customer email
+* Added: Staff notes
+* Added: Refund approval roles
+* Added: Refund status timeline
+* Added: Outstanding refund dashboard
+
+2026-07-17 - version 2.5.6
+* Fixed: Minor bug fixes.
+* Improved: Minor update.
+
+2026-07-17 - version 2.5.5
+* Fixed: Minor bug fixes.
+* Added: Customer Payment Center
+* Added: A Direct Payments section under WooCommerce My Account where customers can:
+* Added: View pending direct-payment orders
+* Added: Reopen payment instructions
+* Added: Change payment method before paying
+* Added: Upload or replace proof
+* Added: Enter a transaction reference
+* Added: See confirmation status
+* Added: Download a payment receipt
+* Added: Contact the Admin about a payment
+
+
+2026-07-13 - version 2.5.4
+* Added: Feature to customize customer payment method details.
+*Fixed: Admin email payment amount duplicate values
+
+2026-06-29 - version 2.5.3
+* Security: Require WooCommerce order ownership or matching order key before payment confirmation, proof upload, email resend, and cancel/restore actions.
+* Security: Removed logged-out access from admin order confirm/cancel/detail AJAX actions.
+* Credit: Thanks to Pedro Pinho for reporting the authorization issue.
+
+2026-06-23 - version 2.5.2
+* Improved: Minor update.
+
+2026-05-14 - version 2.5.1
+* Improved: Minor update.
+
+2026-05-14 - version 2.5.0
+* Improved: Minor update.
+
+2026-05-13 - version 2.4.9
 * Improved: Minor update.
 
 2026-04-24 - version 2.4.9

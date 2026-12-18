@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "logos": [
+    {
+      "id": "zelle",
+      "name": "Zelle",
+      "file": "zelle.svg",
+      "countries": [
+        "US"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "mtn",
+      "name": "MTN MoMo",
+      "file": "mtn.svg",
+      "countries": [
+        "GH",
+        "NG",
+        "UG",
+        "ZA"
+      ],
+      "width": 96,
+      "height": 48,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "file": "stripe-mark.svg",
+      "countries": [],
+      "width": 48,
+      "height": 48,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "stripe-wordmark",
+      "name": "Stripe Wordmark",
+      "file": "stripe.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "paystack",
+      "name": "Paystack",
+      "file": "paystack-icon.svg",
+      "countries": [
+        "GH",
+        "KE",
+        "NG",
+        "ZA"
+      ],
+      "width": 26,
+      "height": 28,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "cashapp",
+      "name": "Cash App",
+      "file": "cashapp.svg",
+      "countries": [
+        "US"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "mpesa",
+      "name": "M-Pesa",
+      "file": "mpesa.svg",
+      "countries": [
+        "KE",
+        "TZ"
+      ],
+      "width": 65,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "airtel",
+      "name": "Airtel",
+      "file": "airtel.svg",
+      "countries": [
+        "KE",
+        "UG",
+        "ZM"
+      ],
+      "width": 0,
+      "height": 0,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "file": "wise.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "googlepay",
+      "name": "Google Pay",
+      "file": "googlepay.svg",
+      "countries": [],
+      "width": 61,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "applepay",
+      "name": "Apple Pay",
+      "file": "applepay.svg",
+      "countries": [],
+      "width": 52,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "usdt",
+      "name": "USDT",
+      "file": "usdt.svg",
+      "countries": [],
+      "width": 82,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "btc",
+      "name": "BTC",
+      "file": "btc.svg",
+      "countries": [],
+      "width": 69,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "ethereum",
+      "name": "ETH",
+      "file": "ethereum.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "file": "paypal.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "venmo",
+      "name": "Venmo",
+      "file": "venmo.svg",
+      "countries": [
+        "US"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "gcash",
+      "name": "GCash",
+      "file": "gcash.svg",
+      "countries": [
+        "PH"
+      ],
+      "width": 102,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "vodafone",
+      "name": "Vodafone",
+      "file": "vodafone.svg",
+      "countries": [
+        "GH"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "file": "paytm.svg",
+      "countries": [
+        "IN"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "file": "revolut.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "monzo",
+      "name": "Monzo",
+      "file": "monzo.svg",
+      "countries": [
+        "GB"
+      ],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "payoneer",
+      "name": "Payoneer",
+      "file": "payoneer.svg",
+      "countries": [],
+      "width": 24,
+      "height": 24,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    },
+    {
+      "id": "skrill",
+      "name": "Skrill",
+      "file": "skrill.svg",
+      "countries": [],
+      "width": 0,
+      "height": 0,
+      "author": {
+        "name": "Digages",
+        "url": "https://digages.com/",
+        "verified": true
+      }
+    }
+  ]
+}

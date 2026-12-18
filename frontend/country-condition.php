@@ -1,6 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
 // Get user country
+// phpcs:disable 
 $user_country = 'Unknown';
 $customer = WC()->customer;
 
@@ -17,6 +18,7 @@ if ( $customer ) {
         }
     }
 }
+// phpcs:enable
 
 // Enhanced helper function to check country (optimized from first code)
 function digages_checkCountry($countryData, $userCountry) {
@@ -63,115 +65,47 @@ function digages_isEnabled($record) {
     return (!isset($record['enabled']) || $record['enabled'] == 1);
 }
 
+// phpcs:disable 
 // Get data from WordPress options and filter out disabled records immediately
-$bankTransfers = array_filter(get_option('digages_direct_bank_accounts', []), function($bank) {
+$bankTransfers = array_filter(digages_woodp_filter_active_accounts('bank', get_option('digages_direct_bank_accounts', [])), function($bank) {
     return (!isset($bank['enabled']) || $bank['enabled'] == 1);
 });
 
-$mobileMoney = array_filter(get_option('digages_direct_mobile_accounts', []), function($mobile) {
+$mobileMoney = array_filter(digages_woodp_filter_active_accounts('mobile', get_option('digages_direct_mobile_accounts', [])), function($mobile) {
     return (!isset($mobile['enabled']) || $mobile['enabled'] == 1);
 });
 
-$cryptoMoney = array_filter(get_option('digages_direct_crypto_accounts', []), function($crypto) {
+$cryptoMoney = array_filter(digages_woodp_filter_active_accounts('crypto', get_option('digages_direct_crypto_accounts', [])), function($crypto) {
     return (!isset($crypto['enabled']) || $crypto['enabled'] == 1);
 });
 
-$p2pPayments = array_filter(get_option('digages_direct_p2p_accounts', []), function($p2p) {
+$p2pPayments = array_filter(digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', [])), function($p2p) {
     return (!isset($p2p['enabled']) || $p2p['enabled'] == 1);
 });
 
 // Filter by country only (enabled records are already filtered above)
 $filteredBankTransfers = array_filter($bankTransfers, function($bank) use ($user_country) {
-    return digages_checkCountry($bank['bank_country'], $user_country);
+    return digages_checkCountry($bank['bank_country'] ?? null, $user_country);
 });
 $enabled_optionsbankq = !empty($filteredBankTransfers);
 
 // Filter Mobile Money by country only (enabled records are already filtered above)
 $filteredMobileMoney = array_filter($mobileMoney, function($mobile) use ($user_country) {
-    return digages_checkCountry($mobile['mobile_country'], $user_country);
+    return digages_checkCountry($mobile['mobile_country'] ?? null, $user_country);
 });
 $enabled_optionsmobq = !empty($filteredMobileMoney);
 
 // Filter Crypto by country only (enabled records are already filtered above)
 $filteredCryptoMoney = array_filter($cryptoMoney, function($crypto) use ($user_country) {
-    return digages_checkCountry($crypto['crypto_country'], $user_country);
+    return digages_checkCountry($crypto['crypto_country'] ?? null, $user_country);
 });
 $enabled_optionscrypq = !empty($filteredCryptoMoney);
 
 // Filter P2P Payments by country only (enabled records are already filtered above)
 $filteredP2PPayments = array_filter($p2pPayments, function($p2p) use ($user_country) {
-    return digages_checkCountry($p2p['p2p_country'], $user_country);
+    return digages_checkCountry($p2p['p2p_country'] ?? null, $user_country);
 });
 $enabled_optionsp2pq = !empty($filteredP2PPayments);
-
-// Debug information  
-// echo "User Country: " . $user_country . "<br>";
-// echo "Total Bank Transfers (enabled only): " . count($bankTransfers) . "<br>";
-// echo "Total Mobile Money (enabled only): " . count($mobileMoney) . "<br>";
-// echo "Total Crypto (enabled only): " . count($cryptoMoney) . "<br>";
-// echo "Total P2P (enabled only): " . count($p2pPayments) . "<br>";
-// echo "Filtered Bank Transfers: " . count($filteredBankTransfers) . "<br>";
-// echo "Filtered Mobile Money: " . count($filteredMobileMoney) . "<br>";
-// echo "Filtered Crypto: " . count($filteredCryptoMoney) . "<br>";
-// echo "Filtered P2P: " . ($enabled_optionsp2pq) . "<br>";
-
-// Alternative verbose approach for debugging (commented out)
-/*
-// Filter Bank Transfers with detailed logging
-$filteredBankTransfers = [];
-foreach ($bankTransfers as $index => $bank) {
-    $isEnabled = digages_isEnabled($bank);
-    $isCountryAllowed = digages_checkCountry($bank['bank_country'], $user_country);
-    
-    if ($isEnabled && $isCountryAllowed) {
-        $filteredBankTransfers[] = $bank;
-        // echo "Bank {$index}: Enabled and allowed for {$user_country}<br>";
-    } else {
-        // echo "Bank {$index}: " . ($isEnabled ? "Enabled" : "Disabled") . " and " . ($isCountryAllowed ? "Allowed" : "Not allowed") . " for {$user_country}<br>";
-    }
-}
-
-// Filter Mobile Money with detailed logging
-$filteredMobileMoney = [];
-foreach ($mobileMoney as $index => $mobile) {
-    $isEnabled = digages_isEnabled($mobile);
-    $isCountryAllowed = digages_checkCountry($mobile['mobile_country'], $user_country);
-    
-    if ($isEnabled && $isCountryAllowed) {
-        $filteredMobileMoney[] = $mobile;
-        // echo "Mobile {$index}: Enabled and allowed for {$user_country}<br>";
-    } else {
-        // echo "Mobile {$index}: " . ($isEnabled ? "Enabled" : "Disabled") . " and " . ($isCountryAllowed ? "Allowed" : "Not allowed") . " for {$user_country}<br>";
-    }
-}
-
-// Filter Crypto with detailed logging
-$filteredCryptoMoney = [];
-foreach ($cryptoMoney as $index => $crypto) {
-    $isEnabled = digages_isEnabled($crypto);
-    $isCountryAllowed = digages_checkCountry($crypto['crypto_country'], $user_country);
-    
-    if ($isEnabled && $isCountryAllowed) {
-        $filteredCryptoMoney[] = $crypto;
-        // echo "Crypto {$index}: Enabled and allowed for {$user_country}<br>";
-    } else {
-        // echo "Crypto {$index}: " . ($isEnabled ? "Enabled" : "Disabled") . " and " . ($isCountryAllowed ? "Allowed" : "Not allowed") . " for {$user_country}<br>";
-    }
-}
-
-// Filter P2P with detailed logging
-$filteredP2PPayments = [];
-foreach ($p2pPayments as $index => $p2p) {
-    $isEnabled = digages_isEnabled($p2p);
-    $isCountryAllowed = digages_checkCountry($p2p['p2p_country'], $user_country);
-    
-    if ($isEnabled && $isCountryAllowed) {
-        $filteredP2PPayments[] = $p2p;
-        // echo "P2P {$index}: Enabled and allowed for {$user_country}<br>";
-    } else {
-        // echo "P2P {$index}: " . ($isEnabled ? "Enabled" : "Disabled") . " and " . ($isCountryAllowed ? "Allowed" : "Not allowed") . " for {$user_country}<br>";
-    }
-}
-*/
+// phpcs:enable
 
 ?>

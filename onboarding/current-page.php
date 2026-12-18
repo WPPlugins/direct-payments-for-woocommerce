@@ -7,7 +7,7 @@ function digages_save_page_callback() {
     // Verify nonce for security
     if (!check_ajax_referer('digages_nonce', 'security', false)) {
         //error_log('Nonce verification failed in save_page');
-        wp_send_json_error(array('message' => 'Security check failed'));
+        wp_send_json_error(array('message' => __( 'Security check failed', 'direct-payments-for-woocommerce' )));
         wp_die();
     }
     
@@ -22,10 +22,10 @@ function digages_save_page_callback() {
     
     if ($updated) {
         //error_log('Page updated successfully: ' . $page);
-        wp_send_json_success(array('message' => 'Page saved successfully', 'page' => $page));
+        wp_send_json_success(array('message' => __( 'Page saved successfully', 'direct-payments-for-woocommerce' ), 'page' => $page));
     } else {
         //error_log('Page already exists with same value: ' . $page);
-        wp_send_json_success(array('message' => 'Page already saved with same value', 'page' => $page));
+        wp_send_json_success(array('message' => __( 'Page already saved with same value', 'direct-payments-for-woocommerce' ), 'page' => $page));
     }
     
     wp_die();
@@ -37,7 +37,7 @@ function digages_get_current_page_callback() {
     // Verify nonce for security
     if (!check_ajax_referer('digages_nonce', 'security', false)) {
         //error_log('Nonce verification failed in get_current_page');
-        wp_send_json_error(array('message' => 'Security check failed'));
+        wp_send_json_error(array('message' => __( 'Security check failed', 'direct-payments-for-woocommerce' )));
         wp_die();
     }
     
@@ -48,7 +48,7 @@ function digages_get_current_page_callback() {
     //error_log('Retrieved saved page: ' . $page);
     
     // Always set success to true and include the page
-    wp_send_json_success(array('page' => $page, 'message' => 'Page retrieved successfully'));
+    wp_send_json_success(array('page' => $page, 'message' => __( 'Page retrieved successfully', 'direct-payments-for-woocommerce' )));
     wp_die();
 }
 add_action('wp_ajax_digages_get_current_page', 'digages_get_current_page_callback');

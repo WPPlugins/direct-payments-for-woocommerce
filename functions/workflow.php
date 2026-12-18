@@ -1,6 +1,4 @@
-<?php
-
-
+<?php 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -36,13 +34,15 @@ function digages_woodp_get_option( $key, $default ) {
  * Handle form submission
  */
 function digages_woodp_handle_form_submission() {
+
     if ( ! isset( $_POST['digages_woodp_nonce'] ) ) {
         return;
     }
 
-    if ( ! wp_verify_nonce( $_POST['digages_woodp_nonce'], 'digages_woodp_save_settings' ) ) {
+    if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['digages_woodp_nonce'] ) ), 'digages_woodp_save_settings' ) ) {
         return;
     }
+
 
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
@@ -64,9 +64,19 @@ function digages_woodp_handle_form_submission() {
         if ( isset( $_POST[ $field ] ) ) {
             update_option(
                 DIGAGES_WOODP_PREFIX . $field,
-                sanitize_text_field( $_POST[ $field ] )
+                sanitize_text_field( wp_unslash( $_POST[ $field ] ))
             );
         }
+    }
+
+    update_option(
+        DIGAGES_WOODP_PREFIX . 'recover_abandoned_payments',
+        defined( 'DIGAGES_DIRECT_PAYMENTS_IS_PRO' ) && DIGAGES_DIRECT_PAYMENTS_IS_PRO && isset( $_POST['recover_abandoned_payments'] ) ? 'yes' : 'no' // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+    );
+
+    digages_payment_evidence_save_preferences();
+    if ( function_exists( 'digages_payment_timeline_save_preferences' ) ) {
+        digages_payment_timeline_save_preferences();
     }
 
     add_settings_error(
@@ -93,7 +103,7 @@ function digages_woodp_time_units( $selected ) {
 
     foreach ( $units as $key => $label ) {
         printf(
-            '<option value="%s" %s>%s</option>',
+            ( '<option value="%s" %s>' . esc_html__( '%s', 'direct-payments-for-woocommerce' ) . '</option>' ),
             esc_attr( $key ),
             selected( $selected, $key, false ),
             esc_html( $label )

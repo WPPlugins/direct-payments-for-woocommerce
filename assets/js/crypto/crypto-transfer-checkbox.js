@@ -15,13 +15,13 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {                
                 if (response.success) {
-                    alert('Status updated successfully.');
+                    alert(wp.i18n.__("Status updated successfully.", "direct-payments-for-woocommerce"));
                 } else {
                     alert('Failed to update status: ' + response.data.message);
                 }
             },
             error: function() {
-                alert('An error occurred while updating the status. Please try again.');
+                alert(wp.i18n.__("An error occurred while updating the status. Please try again.", "direct-payments-for-woocommerce"));
             }
         });
     });

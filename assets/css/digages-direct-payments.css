@@ -1012,10 +1012,9 @@ text-transform: none !important;
     /* background: #6D61DF; */
     background-color: var(--accent-color) !important;
     border-radius: 5px !important;
-    width: 320px !important;
+    width: -webkit-fill-available !important;
     border-color: transparent !important;
     color: #fff !important;
-    margin-left: 30px !important;
     margin-right: auto !important;  
 font-style: normal !important;
 font-weight: 600 !important;
@@ -1120,6 +1119,12 @@ height: auto !important;
 background: #f7f7f6;
 border-right: 1px solid #F0F0F1 !important; 
 padding: 0;
+}
+
+.digages_popmodal3k
+{
+    display: flex !important;
+    gap: 32px !important;
 }
 
 @media (min-width: 768px) {
@@ -1527,8 +1532,8 @@ text-align: center;
     {
         margin-left:auto !important;
         margin-right:auto !important; 
-        padding-left: 36px !important;
-        padding-right: 36px !important;
+        /* padding-left: 36px !important;
+        padding-right: 36px !important; */
     }
 }
     
@@ -1629,7 +1634,7 @@ color: #1D2327;
 .lpll
 {
     border-bottom: 1px solid #F0F0F1 !important; 
-    width: stretch !important;
+    width: -webkit-fill-available !important;
     margin-right: auto;
 }
 .lpllx
@@ -2012,7 +2017,7 @@ border-radius: 5px;
 /* Inside auto layout */
 flex: none;
 order: 0;
-align-self: stretch;
+align-self: -webkit-fill-available;
 flex-grow: 0;
 
 }
@@ -2027,7 +2032,7 @@ flex-grow: 0;
 }
 .kllftyesp
 {
-    margin-bottom: 83px !important;
+    margin-bottom: 3px !important;
 }
 .rettds
 {
@@ -2404,7 +2409,27 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
 .digages_settings_notice
 {
     margin-left:0px !important;
-    max-width:600px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden;
+}
+.digages_settings_notice .rowt,
+.digages_settings_notice .colt
+{
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+.digages_settings_notice .upgrbgtumtxt
+{
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+.digages_settings_notice a,
+.digages_settings_notice button
+{
+    max-width: 100% !important;
 }
 .digages_settings_notice_topspace
 {
@@ -2448,15 +2473,6 @@ z-index: 9 !important; /* The admin bar has a default high z-index */
   }
 
   
-@media (min-width: 600px) and (max-width: 899px) {
-.digagesclosex
-{
-    margin-left:380px;
-    color: #fff;
-}
-
-}
-
 .digagagesuploadfilename
 {
 font-weight: 400;font-size: 12px;line-height: 20px;color: #2C3338;
@@ -3512,6 +3528,7 @@ gap: 4px;
 width: 100%; 
 text-align: left; 
 cursor: pointer; 
+width: -webkit-fill-available;
 }
 .digages-woodp-table-menubg-item:hover
 {
@@ -3685,6 +3702,112 @@ color: #2C3338;
     height: 40px !important;
     margin-top: 8px !important;
     cursor: pointer;
+}
+
+/* Keep the gateway record picker compact and consistent with the drawer picker. */
+.digagespq-select-button.digages-active-payment-methods-select {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    width: 400px !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid #8C8F94 !important;
+    border-radius: 2px !important;
+    background: #FFFFFF !important;
+    line-height: 20px !important;
+    cursor: pointer;
+}
+
+/* Active methods uses the same compact picker architecture as the drawer. */
+.digages-active-payment-methods-popup {
+    width: 400px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: #FFFFFF !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-popup {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-height: 208px !important;
+    padding: 0 !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 2px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 8px rgba(30, 35, 40, 0.12) !important;
+    overflow: hidden !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-search-div {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #E0E0E0 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-search-div1 {
+    height: 39px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-search-input {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 39px !important;
+    min-height: 39px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-menu {
+    max-height: 168px !important;
+    background: #FFFFFF !important;
+}
+
+.digages-active-payment-methods-popup label.digagespq-select-option {
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #F0F0F1 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    color: #2C3338 !important;
+    line-height: 32px !important;
+}
+
+.digages-active-payment-methods-popup label.digagespq-select-option:hover,
+.digages-active-payment-methods-popup label.digagespq-state-hover {
+    background: #F6F7F7 !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-option > input {
+    left: 10px !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+}
+
+.digages-active-payment-methods-popup .digagespq-select-option > input + span {
+    right: 10px !important;
+    margin-left: 24px !important;
+    color: #2C3338 !important;
+    text-overflow: ellipsis !important;
 }
 
 .digages-qr-red
@@ -3960,11 +4083,181 @@ width: 85% !important;
 
 .digages-woodp-pop-main-container
 {
-    display: flex;
-    gap: 32px;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: block;
+    position: relative;
     width: max-content;
+    max-width: calc(100vw - 32px);
+}
+
+/*
+ * Keep the checkout close control attached to the payment panel. Theme button,
+ * grid and icon rules must not be able to return it to the document flow.
+ */
+#exampleModal .digages-checkout-popup-close
+{
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -56px !important;
+    z-index: 1000001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    box-shadow: 0 4px 14px transparent !important;
+    color: #fff !important;
+    font: inherit !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    overflow: visible !important;
+}
+
+#exampleModal .digages-checkout-popup-close::before,
+#exampleModal .digages-checkout-popup-close::after
+{
+    content: none !important;
+}
+
+#exampleModal .digages-checkout-popup-close .bi
+{
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: 25px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    pointer-events: none;
+}
+
+#exampleModal .digages-checkout-popup-close:hover,
+#exampleModal .digages-checkout-popup-close:focus
+{
+    background: rgba(15, 17, 20, 0.94) !important;
+    border-color: #fff !important;
+    color: #fff !important;
+    outline: 2px solid transparent !important;
+}
+
+@media (max-width: 767px)
+{
+    #exampleModal .digages-checkout-popup-close
+    {
+        top: 8px !important;
+        right: 12px !important;
+        border-color: #ddd !important;
+        background: #fff !important;
+        color: #222 !important;
+    }
+
+    #exampleModal .xcsxt .digages_add-order-to-cart-button
+    {
+        display: none !important;
+    }
+}
+
+#exampleModal .digages-cancel-payment-dialog
+{
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: #222;
+    background: #fff;
+}
+
+#exampleModal .digages-cancel-payment-dialog::backdrop
+{
+    background: rgba(0, 0, 0, .5);
+}
+
+/*
+ * The order-received popup contains absolutely positioned full-screen steps on
+ * phones. Give their positioned parent a real viewport-sized box; otherwise
+ * the parent collapses and only the overlay/close control remains visible.
+ */
+html.digages-payment-modal-active,
+body.digages-payment-modal-active
+{
+    overflow: hidden !important;
+}
+
+@media (max-width: 767px)
+{
+    #exampleModal.digages-payment-modal-open
+    {
+        overflow: hidden !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    #exampleModal .digagesmaincontainer,
+    #exampleModal .digagesmaincenter,
+    #exampleModal .digages-container,
+    #exampleModal .digages-container > .rowt,
+    #exampleModal .digages-container > .rowt > .colt-12,
+    #exampleModal .digages-woodp-pop-main-container,
+    #exampleModal .digages_popmodal3k
+    {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+    }
+
+    #exampleModal .digagesmaincenter
+    {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    #exampleModal .digages-container
+    {
+        padding: 0 !important;
+    }
+
+    #exampleModal .digages-container > .rowt
+    {
+        --bs-gutter-x: 0;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    #exampleModal .digages-container > .rowt > .colt-12
+    {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    #exampleModal .digages-woodp-pop-main-container
+    {
+        position: relative !important;
+    }
+
+    #exampleModal .conta
+    {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
 }
 
 
@@ -3974,7 +4267,7 @@ width: 85% !important;
     gap: 12px;
     align-items: flex-start;
     justify-content: space-between;
-    width: stretch !important;
+    width: -webkit-fill-available !important;
 }
 
 .digages-woodp-pop-loader-container-item1
@@ -3983,7 +4276,7 @@ width: 85% !important;
     gap: 12px;
     align-items: flex-start;
     justify-content: space-between;
-    width: stretch !important;
+    width: -webkit-fill-available !important;
 }
 
 .digages-woodp-pop-loader-container-item2
@@ -3998,9 +4291,164 @@ width: 20% !important;
     gap: 1px;
     align-items: flex-start;
     justify-content: space-between;
-    width: stretch !important;
+    width: -webkit-fill-available !important;
 }
 
 
 
 
+
+/* Checkout payment evidence selector. */
+.digages-proof-choice{margin-top:18px!important;padding-bottom:12px!important;text-align:left!important}
+.digages-proof-choice>label{display:block;margin:0 0 8px;color:#1d2327;font-size:13px;font-weight:600}
+.digages-proof-choice .custom-select{display:block}
+.digages-proof-choice select.pp{width:100%!important;background-color:#fff;color:#1d2327;font-size:13px}
+.digages-proof-choice>small{display:block;margin-top:7px;color:#6c7781;font-size:11px;line-height:1.4}
+.digages-evidence-panel[hidden]{display:none!important}
+.digages-reference-entry{margin:18px 0px 14px 1px;text-align:left;width: -webkit-fill-available !important;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.digages-reference-entry input
+{
+    width:100% !important;
+    padding: 5px 12px !important;
+    height: 42px !important;
+    border: 1px solid #F0F0F1 !important;
+    border-radius: 5px !important;
+    font-size: 14px !important;
+}
+
+.digages-reference-entry input:focus{border-color:var(--accent-color,#222);box-shadow:0 0 0 1px var(--accent-color,#222);outline:0}
+#reference-submit-error{min-height:18px;margin-top:7px}
+@media(max-width:575px){.digages-reference-entry{margin-inline:16px}}
+
+/* Payment evidence controls on the Preferences tab. */
+.digages-payment-evidence-preferences{padding:40px 0px 0px 0px}
+.digages-payment-evidence-preferences__heading{display:flex;flex:0 0 200px;flex-direction:column;gap:6px;padding-right:24px}
+.digages-payment-evidence-preferences__heading b{font-size:14px;color:#1d2327}
+.digages-payment-evidence-preferences__heading small{font-size:12px;line-height:1.5;color:#646970}
+.digages-payment-evidence-preferences__options{display:flex;flex-direction:column;gap:18px}
+.digages-payment-evidence-option{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:0;cursor:pointer;}
+.digages-payment-evidence-option input[type=checkbox]{margin:2px 0 0}
+.digages-payment-evidence-option>span{display:flex;flex-direction:column;font-weight: 400;font-size: 14px;line-height: 20px;}
+.digages-payment-evidence-option strong{font-size:14px;line-height:1.35;color:#1d2327}
+.digages-payment-evidence-option small{font-size:13px;line-height:1.5;color:#646970}
+.digages-payment-evidence-option:has(input:disabled){cursor:default}
+.digages-frontend-refunds-preference{padding:0 0 20px}
+@media(max-width:782px){.digages-payment-evidence-preferences,.digages-frontend-refunds-preference,.digages-contact-store-preference{flex-direction:column;gap:14px}.digages-payment-evidence-preferences__heading{width:100%;flex-basis:auto;padding-right:0}.digages-payment-evidence-preferences__options{width:100%}}
+
+
+.digages-payment-evidence-option small a{text-decoration:underline !important;}
+.digages-payment-evidence-option small a.digages-payments-pro-color
+{
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: #7A00DF !important;
+    text-decoration: none !important;
+}
+
+.digages-payments-pro-color
+{
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: #7A00DF !important;
+    text-decoration: none !important;
+}
+
+.digages-direct-invoices-popup-link
+{ 
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: #3858e9 !important;
+    text-decoration: underline !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0px !important;
+}
+
+
+/* Description editors fit the settings page and the payment-method drawer. */
+.digages-payment-description-editor { width: 100%; max-width: 900px; margin-top: -10px !important; }
+.woodp-description-field .wp-editor-wrap { width: 100%; margin-top: -8px !important; }
+.woodp-description-field .wp-editor-area { box-sizing: border-box; min-height: 160px; }
+body.woodp-description-editor-open .mce-floatpanel { z-index: 1000010 !important; }
+body.woodp-description-editor-open #wp-link-backdrop { z-index: 1000015 !important; }
+body.woodp-description-editor-open #wp-link-wrap { z-index: 1000020 !important; }
+
+/* Empty checkout instructions and the matching store-manager notice. */
+#exampleModal .digages-woodp-empty-payment-details {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+    padding: 32px;
+    border-radius: 5px;
+    background: #fff;
+    color: #1D2327;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+#exampleModal .digages-woodp-empty-payment-details h2 {
+    margin: 0 0 12px;
+    color: #1e1e1e;
+    font-size: 20px;
+    line-height: 26px;
+}
+#exampleModal .digages-woodp-empty-payment-details p { margin: 0 0 12px; }
+#exampleModal .digages-woodp-empty-payment-details p:last-child { margin-bottom: 0; }
+.digages-woodp-configuration-warning {
+    margin: 16px 20px 16px 0;
+    padding: 1px 16px;
+    border: 1px solid #dcdcde;
+    border-left: 4px solid #dba617;
+    background: #fff;
+    color: #1d2327;
+}
+.digages-woodp-configuration-warning p { margin: 12px 0; }
+@media (max-width: 782px) {
+    body.woocommerce_page_digages-direct-payments #wpcontent,
+    body.admin_page_direct-payments-refunds #wpcontent { padding-top: 46px; }
+    #wpcontent > .digages-aplwoo-settings-headbg {
+        margin-left: -10px !important;
+        width: calc(100% + 10px);
+    }
+    #wpcontent > .digages-aplwoo-settings-headbg ~ #wpbody { padding-top: 0; }
+    .digages-aplwoo-settings-headbg {
+        flex-direction: column;
+        gap: 12px;
+        top: 46px !important;
+        padding: 16px;
+    }
+    .digages-aplwoo-settings-headbg-item2 {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+    #exampleModal .digages-woodp-empty-payment-details { padding: 24px; }
+    #exampleModal .digages-woodp-empty-payment-details h2 { padding-right: 36px; }
+}
+@media (max-width: 600px) {
+    .digages-aplwoo-settings-headbg { top: 0 !important; }
+}
+
+/* Match the payment popup's 153px navigation + 404px details desktop width. */
+@media (min-width: 768px) {
+    #exampleModal .digages-woodp-empty-payment-step {
+        width: 557px;
+        max-width: calc(100vw - 32px);
+    }
+}
+#exampleModal .digages-woodp-empty-payment-step > .rowt {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+@media (max-width: 767px) {
+    #exampleModal .digages-woodp-empty-payment-details { border-radius: 0; }
+}
+#woodp-checkout-payment-methods { scroll-margin-top: 240px; }

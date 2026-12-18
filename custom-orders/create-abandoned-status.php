@@ -12,7 +12,9 @@ function digages_custom_abandoned_register_order_status() {
         'show_in_admin_status_list'  => true,
         'show_in_admin_all_list'     => true,
         'exclude_from_search'        => false,
-        'label_count'                => _n_noop( 'Abandoned <span class="count">(%s)</span>', 'Abandoned <span class="count">(%s)</span>', 'direct-payments-for-woocommerce' ),
+        /* translators: %s: Number of abandoned orders. */
+        'label_count'                => _n_noop( ( 'Abandoned <span class="count">' . esc_html__( '(%s)', 'direct-payments-for-woocommerce' ) . '</span>' ), ( 'Abandoned <span class="count">' . esc_html__( '(%s)', 'direct-payments-for-woocommerce' ) . '</span>' ), 'direct-payments-for-woocommerce' ),
+
     ));
 }
 add_action( 'init', 'digages_custom_abandoned_register_order_status' );

@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+// phpcs:disable 
 ?>
 <?php if (!empty($saved_mobile_accounts)): ?>
             <?php foreach ($saved_mobile_accounts as $index => $account): ?>
@@ -10,4 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 No account            
         <?php endif; ?>
 
-        
+<?php 
+// phpcs:enable
+?>

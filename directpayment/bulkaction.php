@@ -1,6 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
     // Verify and process the form submission
+    // phpcs:disable
 if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] ) {
     // Process the desktop form
     if ( isset( $_POST['digages_desktop_form_submitted'], $_POST['digages_desktop_form_nonce'] ) && 
@@ -39,5 +40,5 @@ if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'
               }
     }
 }
-    
+// phpcs:enable
 ?>

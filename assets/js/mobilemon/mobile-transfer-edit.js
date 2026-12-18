@@ -164,6 +164,7 @@ jQuery(document).ready(function($) {
         $('#edit_phone_numberm').val(account.phone_number);
         $('#edit_mobile_currency').val(account.mobile_currency);
         $('#edit_mobile_country').val(account.mobile_country);
+        $('#edit_mobile_qrcodeurl').val(account.mobile_qrcodeurl);
         $('#edit_sort_code').val(account.sort_code);
         $('#edit_iban').val(account.iban);
         $('#edit_bic_swift').val(account.bic_swift);
@@ -222,6 +223,7 @@ jQuery(document).ready(function($) {
                 account_name: $('#edit_account_namem').val(),
                 mobile_currency: $('#edit_mobile_currency').val(),
                 mobile_country: $('#edit_mobile_country').val(),
+                mobile_qrcodeurl: $('#edit_mobile_qrcodeurl').val(),
                 phone_number: $('#edit_phone_numberm').val(),
                 index: index,
                 mobile_transfer_nonce: $('#mobile_transfer_nonce').val()
@@ -234,10 +236,10 @@ jQuery(document).ready(function($) {
             // Send the edited data via AJAX
             $.post(ajaxurl, editedAccountData, function(response) {
                 if (response.success) {
-                    alert('Mobile account updated successfully.');
+                    alert(wp.i18n.__("Mobile account updated successfully.", "direct-payments-for-woocommerce"));
                     location.reload(); // Reload to update the account list
                 } else {
-                    alert('An error occurred while updating the account.');
+                    alert(wp.i18n.__("An error occurred while updating the account.", "direct-payments-for-woocommerce"));
                 }
             });
         }
@@ -252,7 +254,7 @@ jQuery(document).ready(function($) {
         }
 
         if ($target.hasClass('delete-edit-upload')) {
-            if (confirm('Delete uploaded file?')) resetEditFileUpload();
+            if (confirm(wp.i18n.__("Delete uploaded file?", "direct-payments-for-woocommerce"))) resetEditFileUpload();
         }
 
         if ($target.hasClass('retry-edit-upload')) {
@@ -271,12 +273,12 @@ jQuery(document).ready(function($) {
         const file = e.target.files[0];
         if (file) {
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             if (file.size > 5 * 1024 * 1024) {
-                alert('File must be less than 5MB.');
+                alert(wp.i18n.__("File must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

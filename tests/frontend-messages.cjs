@@ -1,0 +1,22 @@
+/* Message integration, HTML button safety, and search behavior without any requests. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {JSDOM}=require(path.resolve(__dirname,'../../digages-figwp/node_modules/jsdom'));
+const dom=new JSDOM('<section class="woodp-frontend-messages"><input data-woodp-message-search><details class="woodp-message-group"><div class="woodp-message-field"><label>Cancel payment</label><textarea>Return to checkout</textarea></div></details><details class="woodp-message-group"><div class="woodp-message-field"><label>Submit for confirmation</label><textarea></textarea></div></details></section>',{runScripts:'outside-only'});
+let translate;
+dom.window.woodpFrontendMessages={'Submit for confirmation':'Send <proof> safely'};
+dom.window.wp={hooks:{addFilter:(hook,name,callback)=>{assert.equal(hook,'i18n.gettext');translate=callback;}}};
+dom.window.eval(fs.readFileSync(path.resolve(__dirname,'../assets/presentation/frontend-messages.js'),'utf8'));
+dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+assert.equal(translate('Submit for confirmation','Submit for confirmation','direct-payments-for-woocommerce'),'Send <proof> safely');
+assert.equal(translate('Other plugin','Submit for confirmation','other-domain'),'Other plugin');
+const html=translate('<button id="submit-proof">Submit for confirmation</button>','<button id="submit-proof">Submit for confirmation</button>','direct-payments-for-woocommerce');
+assert.match(html,/Send &lt;proof&gt; safely/);
+assert.match(html,/id="submit-proof"/);
+assert.doesNotMatch(html,/<proof>/);
+const search=dom.window.document.querySelector('input');search.value='return to checkout';search.dispatchEvent(new dom.window.Event('input'));
+const groups=[...dom.window.document.querySelectorAll('details')];
+assert.equal(groups[0].hidden,false);assert.equal(groups[0].open,true);assert.equal(groups[1].hidden,true);
+search.value='';search.dispatchEvent(new dom.window.Event('input'));assert.ok(groups.every(group=>!group.hidden));
+console.log('PASS PHP/JavaScript message keys, legacy button markup safety, foreign domains, and editor search.');

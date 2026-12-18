@@ -1,193 +1,56 @@
 <?php
-
-
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
- 
+
 $statuses = digages_woodp_get_order_statuses();
+$proof    = digages_payment_evidence_settings();
+$is_pro   = defined( 'DIGAGES_DIRECT_PAYMENTS_IS_PRO' ) && DIGAGES_DIRECT_PAYMENTS_IS_PRO;
+$upgrade  = 'https://digages.com/direct-payments-for-woocommerce/';
+$invoices_available = function_exists( 'digages_direct_invoices_is_available' ) && digages_direct_invoices_is_available();
 settings_errors( 'digages_woodp_messages' );
-
-
-// Get the plugin settings
-    $settings = get_option('woocommerce_digages_direct_payments_settings');
-
-    if (!$settings) {
-        return;
-    }
-
-    // Unserialize settings
-    $settings = maybe_unserialize($settings);
-
-    // Check if auto_cancel_pending is enabled
-    if (isset($settings['auto_cancel_pending']) && is_numeric($settings['auto_cancel_pending'])) {
-        $auto_cancel_days = (int) $settings['auto_cancel_pending'];
-
-    }
-
 ?>
- 
-<div class="wrap">
+<div class="wrap tumaz-direct-container">
+	<div class="digages-woodp-messages-bg-title"><?php esc_html_e( 'Preferences', 'direct-payments-for-woocommerce' ); ?></div>
+	<form method="post">
+		<?php wp_nonce_field( 'digages_woodp_save_settings', 'digages_woodp_nonce' ); ?>
+		<div class="digages-woodp-messages-bg digages-workflow-preferences">
+			<div class="digages-woodp-messages-bg-item">
+				<div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Payment Proof', 'direct-payments-for-woocommerce' ); ?></b></div>
+				<div class="digages-woodp-messages-bg-item-right">
+					<label class="digages-payment-evidence-option" style="margin-bottom: 14px;"><input class="digages_enable_payment_proof" type="checkbox" name="enable_payment_proof" value="1" <?php checked( $proof['screenshots'] ); ?> <?php disabled( ! $is_pro ); ?>><span><span><?php esc_html_e( 'Payment receipt upload', 'direct-payments-for-woocommerce' ); ?></span><small><?php esc_html_e( 'Allow customers to submit a payment screenshot, receipt image, or PDF', 'direct-payments-for-woocommerce' ); ?></small></span></label>
+					<label class="digages-payment-evidence-option" style="margin-bottom: 14px;"><input class="digages_enable_transaction_reference" type="checkbox" name="enable_transaction_reference" value="1" <?php checked( $proof['reference'] ); ?> <?php disabled( ! $is_pro ); ?>><span><span><?php esc_html_e( 'Transaction reference number', 'direct-payments-for-woocommerce' ); ?></span><small><?php if ( ! $is_pro ) : ?><?php endif; ?><?php esc_html_e( 'Allow customers to submit a payment reference number' ); ?> <a href="<?php echo esc_url( $upgrade ); ?>" target="_blank" rel="noopener noreferrer" class="digages-payments-pro-color"><?php esc_html_e( '(PRO)', 'direct-payments-for-woocommerce' ); ?></a></small></span></label>
+					<label class="digages-payment-evidence-option"><input class="digages_payment_proof_none" type="checkbox" name="payment_proof_none" value="1" <?php checked( $proof['none'] ); ?> <?php disabled( ! $is_pro ); ?>><span><span><?php esc_html_e( 'Skip payment proof', 'direct-payments-for-woocommerce' ); ?></span><small><?php if ( ! $is_pro ) : ?><?php endif; ?><?php esc_html_e( 'Allow customers to complete their order without uploading proof', 'direct-payments-for-woocommerce' ); ?> <a href="<?php echo esc_url( $upgrade ); ?>" target="_blank" rel="noopener noreferrer" class="digages-payments-pro-color"><?php esc_html_e( '(PRO)', 'direct-payments-for-woocommerce' ); ?></a></small></span></label>
+				</div>
+			</div>
 
-    <div class="digages-woodp-messages-bg-title">Workflow</div>
-    <div style="margin-bottom: 24px; margin-top: -18px;">
-        Configure how Direct Payments updates WooCommerce order statuses at each stage of the payment process.
-    </div>
+			<div class="digages-woodp-messages-bg-item">
+				<div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Customer Preferences', 'direct-payments-for-woocommerce' ); ?></b></div>
+				<div class="digages-woodp-messages-bg-item-right">
+					<label class="digages-payment-evidence-option" style="margin-bottom: 14px;"><input type="checkbox" name="enable_frontend_refunds" value="1" <?php checked( digages_frontend_refunds_enabled() ); ?>><span><span><?php esc_html_e( 'Allow Customer Refund Requests', 'direct-payments-for-woocommerce' ); ?></span><small>
+						<?php esc_html_e( 'Allow customers to submit refund requests from the ', 'direct-payments-for-woocommerce' ); ?><a href="<?php echo esc_url( function_exists( 'digages_payment_center_account_url' ) ? digages_payment_center_account_url() : site_url( '/my-account/direct-payments/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></a> page.</small></span></label>
+					<label class="digages-payment-evidence-option" style="margin-bottom: 14px;"><input id="digages-preferences-receipt-downloads" type="checkbox" name="enable_receipt_downloads" value="1" <?php checked( digages_receipt_downloads_enabled() ); ?>><span><span><?php esc_html_e( 'Enable Payment Receipt Downloads', 'direct-payments-for-woocommerce' ); ?></span><small><?php esc_html_e( 'Allow customers to download a PDF receipt after their payment is confirmed. This requires ', 'direct-payments-for-woocommerce' ); ?><button type="button" class="digages-direct-invoices-popup-link" <?php disabled( $invoices_available ); ?>><?php esc_html_e( 'Direct Invoices', 'direct-payments-for-woocommerce' ); ?></button> <?php esc_html_e( 'to be active', 'direct-payments-for-woocommerce' ); ?></small></span></label>
+					<label class="digages-payment-evidence-option"><input type="checkbox" name="enable_contact_store" value="1" <?php checked( $is_pro && digages_contact_store_preference_enabled() ); ?> <?php disabled( ! $is_pro ); ?>><span><span><?php esc_html_e( 'Enable Payment Queries', 'direct-payments-for-woocommerce' ); ?></span><small><?php esc_html_e( 'Allow customers to send messages about a payment from the ', 'direct-payments-for-woocommerce' ); ?><a href="<?php echo esc_url( function_exists( 'digages_payment_center_account_url' ) ? digages_payment_center_account_url() : site_url( '/my-account/direct-payments/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></a> <?php esc_html_e( 'page.', 'direct-payments-for-woocommerce' ); ?><?php if ( ! $is_pro ) : ?> <a href="<?php echo esc_url( $upgrade ); ?>" target="_blank" rel="noopener noreferrer" class="digages-payments-pro-color"><?php esc_html_e( '(PRO)', 'direct-payments-for-woocommerce' ); ?></a><?php endif; ?></small></span></label>
+				</div>
+			</div>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Abandoned Payment', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><div class="digages-woodp-messages-multiform"><input type="number" min="1" name="abandoned_time_value" value="<?php echo esc_attr( digages_woodp_get_option( 'abandoned_time_value', '' ) ); ?>" placeholder="<?php esc_attr_e( 'N/A', 'direct-payments-for-woocommerce' ); ?>"><select name="abandoned_time_unit"><?php digages_woodp_time_units( digages_woodp_get_option( 'abandoned_time_unit', 'minutes' ) ); ?></select></div><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Set how long to wait before payment is marked as abandoned. Leave empty to disable.', 'direct-payments-for-woocommerce' ); ?></div><select class="digages-woodp-messages-bg-item-select" name="abandoned_status" style="margin-top: 14px;"><?php foreach ( $statuses as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( digages_woodp_get_option( 'abandoned_status', 'wc-abandoned' ), $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Order status when payment is not sent within the configured time limit.', 'direct-payments-for-woocommerce' ); ?></div><label class="digages-payment-evidence-option" style="margin-top: 14px;"><input type="checkbox" name="recover_abandoned_payments" value="1" <?php checked( $is_pro && 'yes' === digages_woodp_get_option( 'recover_abandoned_payments', 'no' ) ); ?> <?php disabled( ! $is_pro ); ?>><span><span><?php esc_html_e( 'Recover abandoned payments', 'direct-payments-for-woocommerce' ); ?></span><small><?php if ( ! $is_pro ) : ?><?php endif; ?><?php esc_html_e( 'Automatically remind customers to complete payments.', 'direct-payments-for-woocommerce' ); ?> <a href="<?php echo esc_url( $upgrade ); ?>" target="_blank" rel="noopener noreferrer" class="digages-payments-pro-color"><?php esc_html_e( '(PRO)', 'direct-payments-for-woocommerce' ); ?></a></small></span></label></div></div>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Payment Started', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><select class="digages-woodp-messages-bg-item-select" name="before_payment"><?php foreach ( $statuses as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' ), $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Order status when the customer opens the Direct Payments popup.', 'direct-payments-for-woocommerce' ); ?></div></div></div>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Payment Sent', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><select class="digages-woodp-messages-bg-item-select" name="payment_sent"><?php foreach ( $statuses as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ), $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Order status when the customer clicks the “I’ve sent the money” button or place order without the Direct Payments popup.', 'direct-payments-for-woocommerce' ); ?></div></div></div>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Payment Confirmed', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><select class="digages-woodp-messages-bg-item-select" name="payment_confirmed"><?php foreach ( $statuses as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ), $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Order status when admin verify and confirm the payment.', 'direct-payments-for-woocommerce' ); ?></div></div></div>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Payment Cancelled', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><select class="digages-woodp-messages-bg-item-select" name="payment_cancelled"><?php foreach ( $statuses as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' ), $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Order status when an admin cancels the payment.', 'direct-payments-for-woocommerce' ); ?></div></div></div>
+			<?php digages_payment_timeline_render_preferences_fields(); ?>
+			<div class="digages-woodp-messages-bg-item"><div class="digages-woodp-messages-bg-item-left"><b><?php esc_html_e( 'Orders Cleanup', 'direct-payments-for-woocommerce' ); ?></b></div><div class="digages-woodp-messages-bg-item-right"><div class="digages-woodp-messages-multiform"><input type="number" min="1" name="cleanup_time_value" value="<?php echo esc_attr( digages_woodp_get_option( 'cleanup_time_value', '' ) ); ?>" placeholder="<?php esc_attr_e( 'N/A', 'direct-payments-for-woocommerce' ); ?>"><select name="cleanup_time_unit"><?php digages_woodp_time_units( digages_woodp_get_option( 'cleanup_time_unit', 'days' ) ); ?></select></div><div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Set time to cancel unpaid orders. Leave empty to disable', 'direct-payments-for-woocommerce' ); ?></div></div></div>
+			<?php submit_button( __( 'Save changes', 'direct-payments-for-woocommerce' ) ); ?>
+		</div>
+	</form>
+</div>
 
-    <form method="post">
-        <?php wp_nonce_field( 'digages_woodp_save_settings', 'digages_woodp_nonce' ); ?>
-    
-        <div class="digages-woodp-messages-bg">
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Before Payment</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <select name="before_payment" class="digages-woodp-messages-bg-item-select" disabled>
-                            <?php foreach ( $statuses as $key => $label ) : ?>
-                                <option value="<?php echo esc_attr( $key ); ?>"
-                                    <?php selected( digages_woodp_get_option( 'before_payment', 'wc-checkout-draft' ), $key ); ?>>
-                                    <?php echo esc_html( $label ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>  
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Order status when customer opens the Direct Payments popup. <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to change.
-                    </div>
-                </div> 
-            </div> 
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Payment Sent</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <select class="digages-woodp-messages-bg-item-select" name="payment_sent" disabled>
-                            <?php foreach ( $statuses as $key => $label ) : ?>
-                                <option value="<?php echo esc_attr( $key ); ?>"
-                                    <?php selected( digages_woodp_get_option( 'payment_sent', 'wc-on-hold' ), $key ); ?>>
-                                    <?php echo esc_html( $label ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Order status when the customer clicks the “I’ve sent the money” button. <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to change.
-                    </div>
-                </div> 
-            </div>  
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Payment Confirmed</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <select class="digages-woodp-messages-bg-item-select" name="payment_confirmed" disabled>
-                            <?php foreach ( $statuses as $key => $label ) : ?>
-                                <option value="<?php echo esc_attr( $key ); ?>"
-                                    <?php selected( digages_woodp_get_option( 'payment_confirmed', 'wc-processing' ), $key ); ?>>
-                                    <?php echo esc_html( $label ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Order status when admin verify and confirm the payment. <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to change.
-                    </div>
-                </div> 
-            </div> 
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Payment Cancelled</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <select class="digages-woodp-messages-bg-item-select" name="payment_cancelled" disabled>
-                            <?php foreach ( $statuses as $key => $label ) : ?>
-                                <option value="<?php echo esc_attr( $key ); ?>"
-                                    <?php selected( digages_woodp_get_option( 'payment_cancelled', 'wc-cancelled' ), $key ); ?>>
-                                    <?php echo esc_html( $label ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Order status when admin cancels the payment. <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to change.
-                    </div>
-                </div> 
-            </div> 
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Abandoned Payment</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <div class="digages-woodp-messages-multiform">
-                            <input type="number" min="1" name="abandoned_time_value" value="<?php echo esc_attr( digages_woodp_get_option( 'abandoned_time_value', '' ) ); ?>" placeholder="N/A" disabled />
-                            <select name="abandoned_time_unit">
-                                <?php digages_woodp_time_units(
-                                    digages_woodp_get_option( 'abandoned_time_unit', 'hours' )
-                                ); ?>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to set how long to wait before payment is marked as abandoned. Leave empty to disable
-                    </div>
-                </div> 
-            </div> 
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b> </b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <select class="digages-woodp-messages-bg-item-select" name="abandoned_status" disabled >
-                            <?php foreach ( $statuses as $key => $label ) : ?>
-                                <option value="<?php echo esc_attr( $key ); ?>"
-                                    <?php selected( digages_woodp_get_option( 'abandoned_status', 'wc-abandoned' ), $key ); ?>>
-                                    <?php echo esc_html( $label ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Order status when payment is not sent within the configured time limit. <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-woodp-messages-a">Upgrade to PRO</a> to change.
-                    </div>
-                </div> 
-            </div>  
-
-
-            <div class="digages-woodp-messages-bg-item"> 
-                <div class="digages-woodp-messages-bg-item-left"><b>Orders Cleanup</b></div>
-                <div class="digages-woodp-messages-bg-item-right"> 
-                    <div class="digages-woodp-messages-bg-item-selectbg">
-                        <div class="digages-woodp-messages-multiform">
-                            <input type="number" min="1" name="cleanup_time_value"
-                                value="<?php
-                                if (!empty($auto_cancel_days) && $auto_cancel_days > 0 && digages_woodp_get_option('cleanup_time_value', '') === '') {
-                                    echo esc_attr( $auto_cancel_days );
-                                } else { 
-                                echo esc_attr( digages_woodp_get_option( 'cleanup_time_value', '' ) ); 
-                                }
-                                ?>" />
-                            <select name="cleanup_time_unit">
-                                <?php digages_woodp_time_units(
-                                    digages_woodp_get_option( 'cleanup_time_unit', 'days' )
-                                ); ?>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="digages-woodp-messages-bg-item-left-label">
-                        Set time to cancel unpaid orders. Leave empty to disable 
-                    </div>
-                </div> 
-            </div>  
-
-            <?php submit_button( 'Save Changes' ); ?>
-        </form>
-    </div>
-    <?php
-
+<div class="digages-crypto-custom-popup woodp-crypto-disclaimer" id="digages-direct-invoices-required-popup" style="display:none;" aria-hidden="true">
+	<div class="digages-crypto-popup-content digages-popup-content-import woodp-disclaimer-card">
+		<div class="digages-aplwoo-shipping-add-top"><div class="digages-aplwoo-shipping-add-top-left"><span class="digages-aplwoo-shipping-add-top-left-txt"><?php esc_html_e( 'Direct Invoices required', 'direct-payments-for-woocommerce' ); ?></span></div><button type="button" class="digages-aplwoo-shipping-add-top-right digages-direct-invoices-popup-close" aria-label="<?php esc_attr_e( 'Close', 'direct-payments-for-woocommerce' ); ?>"><i class="bi bi-x-lg"></i></button></div>
+		<div class="digages-aplwoo-shipping-add-middle-import">
+			<div class="digages-aplwoo-shipping-add-middle-import-item"><div class="woodp-disclaimer-icon"><img src="<?php echo esc_url( plugin_dir_url( dirname( __DIR__, 2 ) . '/digages.php' ) . 'assets/img/ddilogo1.svg' ); ?>" alt=""></div><div class="digages-aplwoo-shipping-add-middle-import-txt"><?php esc_html_e( 'Enable PDF payment receipts', 'direct-payments-for-woocommerce' ); ?></div><div class="woodp-disclaimer-copy"><p><?php esc_html_e( 'Payment receipt downloads use the Direct Invoices PDF engine. Install and activate the free Direct Invoices plugin from WordPress.org to enable this preference.', 'direct-payments-for-woocommerce' ); ?> <a href="https://wordpress.org/plugins/digages-direct-invoices/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View plugin', 'direct-payments-for-woocommerce' ); ?></a></p><div id="digages-direct-invoices-install-status" aria-live="polite"></div></div></div>
+			<button type="button" class="digages-aplwoo-shipping-records-btn2" id="digages-install-direct-invoices"><?php esc_html_e( 'Install plugin', 'direct-payments-for-woocommerce' ); ?></button>
+		</div>
+	</div>
+</div>

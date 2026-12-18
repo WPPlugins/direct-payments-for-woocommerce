@@ -2,7 +2,7 @@
 /*
 Plugin Name: Direct Payments for Woocommerce
 Description: Enable instant payments from your customers via bank transfers, mobile money, cryptocurrency and popular P2P platforms like PayPal, Venmo, Zelle, GCash e.t.c—all with zero transaction fees. No API keys or KYC required.
-Version: 2.4.9.1
+Version: 3.0.1
 Author: Digages
 Author URI: http://digages.com/
 Plugin URI: https://digages.com/direct-payments-for-woocommerce/
@@ -11,13 +11,41 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
 WC tested up to: 10.2
 Requires Plugins: woocommerce
+Text Domain: direct-payments-for-woocommerce
 Domain Path: /languages
 */
+
+defined('ABSPATH') || exit;
+require_once __DIR__.'/shared/digages-admin.php';
+require_once __DIR__.'/shared/payment-workspace-notices.php';
+Digages_Admin_Companion_V1::register('direct-payments-for-woocommerce',__FILE__);
+
  
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
+// Shared release version for plugin assets and update checks.
+define( 'DIGAGES_DIRECT_PAYMENTS_VERSION', '3.0.1' );
+
+/**
+ * Get the asset cache version, preserving file-change refreshes where used.
+ *
+ * @param string $asset_file Optional absolute path to a local asset.
+ * @return string
+ */
+function digages_woodp_asset_version( $asset_file = '' ) {
+    $version = DIGAGES_DIRECT_PAYMENTS_VERSION;
+    if ( '' !== $asset_file && is_file( $asset_file ) ) {
+        $modified = filemtime( $asset_file );
+        if ( false !== $modified ) {
+            $version .= '.' . $modified;
+        }
+    }
+    return $version;
+}
+
 ob_start(); // Start output buffering
+include_once(plugin_dir_path(__FILE__) . 'functions/i18n.php'); // WordPress language packs and bundled translations.
 add_action( 'before_woocommerce_init', function() {
     if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
@@ -35,6 +63,8 @@ add_action( 'before_woocommerce_init', function() {
 
 
 define( 'DIGAGES_WOODP_PREFIX', 'digages_woodp_' );
+define( 'DIGAGES_PAYMENT_EVIDENCE_LEGACY_FORCE_SCREENSHOT', true );
+define( 'DIGAGES_DIRECT_PAYMENTS_IS_PRO', false );
 
 
 
@@ -52,6 +82,19 @@ include_once(plugin_dir_path(__FILE__) . 'directpayment/orderdetails.php'); //th
 include_once(plugin_dir_path(__FILE__) . 'functions/otherpages.php'); 
 include_once(plugin_dir_path(__FILE__) . 'functions/subtab.php'); 
 include_once(plugin_dir_path(__FILE__) . 'functions/pages.php');  
+include_once(plugin_dir_path(__FILE__) . 'functions/payment-evidence.php'); // Shared screenshot/reference/none evidence rules.
+include_once(plugin_dir_path(__FILE__) . 'functions/payment-timeline.php'); // Payment lifecycle audit log and timeline UI.
+include_once(plugin_dir_path(__FILE__) . 'functions/stock-management.php'); // Reliable stock reduction and cancellation restores.
+include_once(plugin_dir_path(__FILE__) . 'functions/email-style.php'); // Shared inline styling for feature emails.
+include_once(plugin_dir_path(__FILE__) . 'functions/file-upload-ui.php'); // Shared Payment Center and refund upload UI.
+include_once(plugin_dir_path(__FILE__) . 'functions/payment-methods-core.php'); // Unified payment records and checkout behavior.
+include_once(plugin_dir_path(__FILE__) . 'functions/message-editor.php'); // WordPress editors and safe message formatting.
+include_once(plugin_dir_path(__FILE__) . 'functions/order-emails.php'); // Avoid duplicate customer order receipts.
+include_once(plugin_dir_path(__FILE__) . 'functions/presentation.php');
+require_once __DIR__.'/functions/popup-customize.php';
+require_once __DIR__.'/functions/frontend-messages.php';
+require_once __DIR__.'/functions/card-gateways.php'; // Scoped visual adapters.
+include_once(plugin_dir_path(__FILE__) . 'functions/payment-methods-admin.php'); // Consolidated Payment Methods settings page.
 include_once(plugin_dir_path(__FILE__) . 'settings/gateway.php'); // General Settings page
 
 // Bank transfer, Mobile Money and P2P settings 
@@ -78,7 +121,15 @@ include_once(plugin_dir_path(__FILE__) . 'functions/popupenqueue.php'); //this l
 include_once(plugin_dir_path(__FILE__) . 'frontend/main.php'); // popup entry file
 include_once(plugin_dir_path(__FILE__) . 'frontend/paymentpopup.php'); // frontend popup interface entry file
 include_once(plugin_dir_path(__FILE__) . 'frontend/paymethods.php'); // Gets the Bank transfer and Mobile Money details
+include_once(plugin_dir_path(__FILE__) . 'functions/payment-center.php'); // Customer and guest Direct Payments Payment Center
+include_once(plugin_dir_path(__FILE__) . 'functions/recurring-payments.php'); // Manual subscription renewal workflow
+include_once(plugin_dir_path(__FILE__) . 'refunds/bootstrap.php'); // Manual refund workflow, dashboard, and customer refund center
 include_once(plugin_dir_path(__FILE__) . 'functions/blocks-checkout.php'); // WooCommerce Blocks checkout support
+
+register_activation_hook( __FILE__, 'digages_payment_center_activate' );
+register_deactivation_hook( __FILE__, 'digages_payment_center_deactivate' );
+register_activation_hook( __FILE__, 'digages_payment_timeline_install' );
+register_deactivation_hook( __FILE__, 'digages_payment_timeline_unschedule_cleanup' );
 
 include_once(plugin_dir_path(__FILE__) . 'others.php'); // Calls functions of frontend pop after step 3
 include_once(plugin_dir_path(__FILE__) . 'functions/initialorder.php'); // Calls the first order trigger
@@ -102,8 +153,8 @@ register_deactivation_hook(__FILE__, 'digages_deactivate_plugin');
 // Add custom links to the plugin row
 function digages_dpwcm_plugin_custom_meta($links, $file) { 
     if ($file === plugin_basename(__FILE__)) {
-        $links[] = '<a href="https://digages.com/docs/" target="_blank">Docs</a>'; 
-        $links[] = '<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb1" target="_blank">Support</a>';
+        $links[] = ( '<a href="https://digages.com/docs/" target="_blank">' . esc_html__( 'Docs', 'direct-payments-for-woocommerce' ) . '</a>' ); 
+        $links[] = ( '<a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzxb1" target="_blank">' . esc_html__( 'Support', 'direct-payments-for-woocommerce' ) . '</a>' );
     }
     return $links;
 }
@@ -116,8 +167,8 @@ add_filter('plugin_row_meta', 'digages_dpwcm_plugin_custom_meta', 10, 2);
 function digages_dpwcm_settings_custom_links($links) {
     $custom_links = array(
         
-        '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="color: #00A32A !important;font-weight: 600 !important;">Buy PRO Version</a>',
-        '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments">Settings</a>',
+        ( '<a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" style="color: #00A32A !important;font-weight: 600 !important;">' . esc_html__( 'Buy PRO Version', 'direct-payments-for-woocommerce' ) . '</a>' ),
+        ( '<a href="./admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments">' . esc_html__( 'Settings', 'direct-payments-for-woocommerce' ) . '</a>' ),
     );
     
     return array_merge($links, $custom_links);
@@ -142,7 +193,7 @@ add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'digages_dpwcm_se
 // Hook for plugin activation
 function digages_plugin_on_activation() {
     
-    $current_version = '2.4.9.1'; // your plugin's current version
+    $current_version = DIGAGES_DIRECT_PAYMENTS_VERSION; // plugin's current version
     
     $confirmed_payments = array(
     'wc-processing',
@@ -186,6 +237,7 @@ include_once(plugin_dir_path(__FILE__) . 'settings/pages/activate_plugin.php');
 
 // All notifications
 include_once(plugin_dir_path(__FILE__) . 'notice/enqueue.php');
+// Retired version announcement; the setup reminder remains available.
 
 include_once(plugin_dir_path(__FILE__) . 'notice/firstpay.php');
 include_once(plugin_dir_path(__FILE__) . 'notice/tenpay.php');
@@ -205,13 +257,13 @@ add_action('admin_init', 'digages_woodp_check_install_time_option');
 
 
 // allow users to upload files
-function add_upload_capability_to_subscribers() {
+function digages_add_upload_capability_to_subscribers() {
     $role = get_role('subscriber');
     if ($role && ! $role->has_cap('upload_files')) {
         $role->add_cap('upload_files');
     }
 }
-add_action('init', 'add_upload_capability_to_subscribers');
+add_action('init', 'digages_add_upload_capability_to_subscribers');
 
 //USA Ads
 add_action('admin_notices', 'digages_july_notice_display');
@@ -224,9 +276,9 @@ add_action('admin_init', 'digages_handle_data_usage_actions_help_improve');
 include_once(plugin_dir_path(__FILE__) . 'ads/others/help-improve.php');
 
 //Help improve Ads
-add_action('admin_notices', 'digages_optional_proof_notice_optional_proof');
-add_action('admin_init', 'digages_handle_optional_proof_actions_optional_proof');
-include_once(plugin_dir_path(__FILE__) . 'ads/others/optional-proof.php');
+// add_action('admin_notices', 'digages_optional_proof_notice_optional_proof');
+// add_action('admin_init', 'digages_handle_optional_proof_actions_optional_proof');
+// include_once(plugin_dir_path(__FILE__) . 'ads/others/optional-proof.php');
  
  
 
@@ -330,7 +382,7 @@ add_action('upgrader_process_complete', function($upgrader_object, $options) {
 
 // Alternative method for updates using version checking
 add_action('plugins_loaded', function() {
-    $plugin_version = '2.4.9.1'; // Set your current plugin version
+    $plugin_version = DIGAGES_DIRECT_PAYMENTS_VERSION; // current plugin version
     $stored_version = get_option('digages_plugin_version', '0.0.0');
     
     if (version_compare($stored_version, $plugin_version, '<')) {
@@ -372,7 +424,7 @@ add_filter( 'cron_schedules', function ( $schedules ) {
     if ( ! isset( $schedules['monthly'] ) ) {
         $schedules['monthly'] = array(
             'interval' => 30 * DAY_IN_SECONDS,
-            'display'  => __( 'Once Monthly' ),
+            'display'  => __( 'Once Monthly', 'direct-payments-for-woocommerce' ),
         );
     }
     return $schedules;
@@ -387,8 +439,8 @@ register_activation_hook( __FILE__, function () {
 
         // Get timestamp for the next 28th at 00:00
         $now = current_time( 'timestamp' );
-        $year  = date( 'Y', $now );
-        $month = date( 'm', $now );
+        $year  = gmdate( 'Y', $now );
+        $month = gmdate( 'm', $now );
 
         $scheduled_time = strtotime( "$year-$month-28 00:00:00" );
 

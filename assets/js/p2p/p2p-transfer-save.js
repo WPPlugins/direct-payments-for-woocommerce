@@ -157,6 +157,7 @@ jQuery(document).ready(function($) {
         $('#account_type').val(account.account_type); 
         $('#p2p_currency').val(account.p2p_currency);
         $('#p2p_country').val(account.p2p_country);
+        $('#p2p_qrcodeurl').val(account.p2p_qrcodeurl);
 
         
         // Populate QR code data if exists
@@ -197,7 +198,7 @@ jQuery(document).ready(function($) {
         requiredFields.forEach(function(field) {
             if (!$(field).val()) {
                 isValid = false;
-                alert('Please fill in all required fields: P2P Platform, Account Name, and ID.');
+                alert(wp.i18n.__("Please fill in all required fields: P2P Platform, Account Name, and ID.", "direct-payments-for-woocommerce"));
             }
         });
         return isValid;
@@ -212,6 +213,7 @@ jQuery(document).ready(function($) {
             account_id: $('#account_id').val(),
             p2p_currency: $('#p2p_currency').val(),
             p2p_country: $('#p2p_country').val(),
+            p2p_qrcodeurl: $('#p2p_qrcodeurl').val(),
             account_type: $('#account_type').val(), 
             index: index,
             p2p_transfer_nonce: p2pTransferData.nonce // Use localized nonce
@@ -227,7 +229,7 @@ jQuery(document).ready(function($) {
 
         $.post(p2pTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('P2P account saved successfully.');
+                alert(wp.i18n.__("P2P account saved successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while saving the P2P account: ' + response.data.message);
@@ -245,7 +247,7 @@ jQuery(document).ready(function($) {
 
         $.post(p2pTransferData.ajaxUrl, accountData, function(response) {
             if (response.success) {
-                alert('P2P account deleted successfully.');
+                alert(wp.i18n.__("P2P account deleted successfully.", "direct-payments-for-woocommerce"));
                 location.reload(); // Reload page to refresh the account list
             } else {
                 alert('An error occurred while deleting the P2P account: ' + response.data.message);
@@ -283,7 +285,7 @@ jQuery(document).ready(function($) {
         // Delete account button
         if ($target.hasClass('delete-account-p2p')) {
             const index = $target.data('index');
-            if (confirm('Are you sure you want to delete this P2P account?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this P2P account?", "direct-payments-for-woocommerce"))) {
                 deleteAccount(index); // Delete account
             }
         }
@@ -301,7 +303,7 @@ jQuery(document).ready(function($) {
 
         // Delete uploaded file button
         if ($target.hasClass('delete-upload')) {
-            if (confirm('Are you sure you want to delete this uploaded file?')) {
+            if (confirm(wp.i18n.__("Are you sure you want to delete this uploaded file?", "direct-payments-for-woocommerce"))) {
                 resetFileUpload();
             }
         }
@@ -322,14 +324,14 @@ jQuery(document).ready(function($) {
         if (file) {
             // Validate file type
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             
             // Validate file size (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
-                alert('File size must be less than 5MB.');
+                alert(wp.i18n.__("File size must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

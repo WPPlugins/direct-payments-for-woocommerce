@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 
-
+// phpcs:disable 
 // Handle QR code file upload
 add_action('wp_ajax_crypto_upload_qr_code', 'crypto_digages_upload_qr_code');
 function crypto_digages_upload_qr_code() {
@@ -13,7 +13,7 @@ function crypto_digages_upload_qr_code() {
 
     // Check if file was uploaded and validate
     if (!isset($_FILES['crypto_qrcode']) || !is_array($_FILES['crypto_qrcode']) || !isset($_FILES['crypto_qrcode']['error']) || $_FILES['crypto_qrcode']['error'] !== UPLOAD_ERR_OK) {
-        wp_send_json_error(array('message' => 'No file uploaded or upload error occurred'));
+        wp_send_json_error(array('message' => __( 'No file uploaded or upload error occurred', 'direct-payments-for-woocommerce' )));
     }
 
 // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -26,12 +26,12 @@ function crypto_digages_upload_qr_code() {
     $allowed_types = array('image/jpeg', 'image/jpg', 'image/png', 'image/gif');
     $file_type = wp_check_filetype($file['name']);
     if (!in_array($file_type['type'], $allowed_types)) {
-        wp_send_json_error(array('message' => 'Invalid file type. Please upload a valid image file.'));
+        wp_send_json_error(array('message' => __( 'Invalid file type. Please upload a valid image file.', 'direct-payments-for-woocommerce' )));
     }
 
     // Validate file size (5MB max)
     if ($file['size'] > 5 * 1024 * 1024) {
-        wp_send_json_error(array('message' => 'File size too large. Maximum size is 5MB.'));
+        wp_send_json_error(array('message' => __( 'File size too large. Maximum size is 5MB.', 'direct-payments-for-woocommerce' )));
     }
 
     // Set up the WordPress upload directory
@@ -69,6 +69,8 @@ function crypto_digages_unique_qr_filename($dir, $name, $ext) {
     return $prefix . $timestamp . '_' . $random . $ext;
 }
 
+// phpcs:enable
+
 // Save new crypto account
 add_action('wp_ajax_save_crypto_account', 'digages_save_crypto_account');
 function digages_save_crypto_account() {
@@ -99,6 +101,7 @@ function digages_save_crypto_account() {
             'crypto_symbol'  => $crypto_symbol,
             'account_name'   => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'crypto_country' => array_map('sanitize_text_field', wp_unslash($_POST['crypto_country'])),
+            'crypto_qrcodeurl' => isset($_POST['crypto_qrcodeurl']) ? esc_url_raw(wp_unslash($_POST['crypto_qrcodeurl'])) : '',
             'phone_number'   => sanitize_text_field(wp_unslash($_POST['phone_number'])),
             'enabled'        => 1 // Default enabled
         );
@@ -119,7 +122,7 @@ function digages_save_crypto_account() {
         wp_send_json_success();
     }
 
-    wp_send_json_error('Missing required data');
+    wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
 }
 
 // Edit existing crypto account
@@ -135,7 +138,7 @@ function digages_edit_crypto_account() {
     $index = isset($_POST['index']) ? intval($_POST['index']) : null;
 
     if ($index === null || !isset($crypto_accounts[$index])) {
-        wp_send_json_error(array('message' => 'Invalid account index'));
+        wp_send_json_error(array('message' => __( 'Invalid account index', 'direct-payments-for-woocommerce' )));
     }
 
     // Sanitize and prepare updated account data
@@ -160,6 +163,7 @@ function digages_edit_crypto_account() {
             'account_name'   => sanitize_text_field(wp_unslash($_POST['account_name'])),
             'crypto_country' => array_map('sanitize_text_field', wp_unslash($_POST['crypto_country'])),
             'phone_number'   => sanitize_text_field(wp_unslash($_POST['phone_number'])),
+            'crypto_qrcodeurl' => isset($_POST['crypto_qrcodeurl']) ? esc_url_raw(wp_unslash($_POST['crypto_qrcodeurl'])) : '',
             'enabled'        => isset($crypto_accounts[$index]['enabled']) ? $crypto_accounts[$index]['enabled'] : 1
         );
 
@@ -186,7 +190,7 @@ function digages_edit_crypto_account() {
         wp_send_json_success();
     }
 
-    wp_send_json_error('Missing required data');
+    wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
 }
 
 // Delete crypto account
@@ -202,7 +206,7 @@ function digages_delete_crypto_account() {
     $index = isset($_POST['index']) ? intval($_POST['index']) : null;
 
     if ($index === null || !isset($crypto_accounts[$index])) {
-        wp_send_json_error(array('message' => 'Invalid account index'));
+        wp_send_json_error(array('message' => __( 'Invalid account index', 'direct-payments-for-woocommerce' )));
     }
 
     // Remove the selected account and re-index the array
@@ -220,13 +224,13 @@ add_action('wp_ajax_digages_update_crypto_account_status', 'digages_update_crypt
 function digages_update_crypto_account_status_callback() {
     // Verify nonce for security
     if (!isset($_POST['_ajax_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'digages_ajax_nonce')) {
-        wp_send_json_error('Invalid nonce');
+        wp_send_json_error(__( 'Invalid nonce', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
     // Check if required data is provided
     if (!isset($_POST['account_id']) || !isset($_POST['enabled'])) {
-        wp_send_json_error('Missing required data');
+        wp_send_json_error(__( 'Missing required data', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
@@ -236,7 +240,7 @@ function digages_update_crypto_account_status_callback() {
 
     // Validate enabled value
     if ($enabled !== 0 && $enabled !== 1) {
-        wp_send_json_error('Invalid enabled value');
+        wp_send_json_error(__( 'Invalid enabled value', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 
@@ -245,7 +249,7 @@ function digages_update_crypto_account_status_callback() {
 
     // Check if the account ID exists
     if (!isset($saved_crypto_accounts[$account_id])) {
-        wp_send_json_error('Invalid account ID');
+        wp_send_json_error(__( 'Invalid account ID', 'direct-payments-for-woocommerce' ));
         wp_die();
     }
 

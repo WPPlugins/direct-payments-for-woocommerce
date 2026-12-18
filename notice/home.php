@@ -22,10 +22,11 @@ if (!in_array($current_page, $valid_pages, true))
 <div class="digages-notice-container-item1 digages-notice-container-item1ss">
 
 <div class="digages-notice-container-item1-txt">
-Direct Payments for Woocommerce Configuration • <span class="digages-notice-blue">0/5</span>
+<?php esc_html_e( 'Direct Payments for Woocommerce Configuration •', 'direct-payments-for-woocommerce' ); ?> <span class="digages-notice-blue">0/5</span>
 </div>
 <div class="">
-We’re thrilled to have you on board! Follow the setup wizard, and you’ll be ready to start receiving direct payments in no time.
+<?php esc_html_e( 'We’re thrilled to have you on board! Follow the setup wizard, and you’ll be ready to start receiving direct payments in no time.', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 
 <div class="digages-notice-container-item1-btn">
@@ -45,7 +46,7 @@ $redirect_url = add_query_arg(
 );
 ?>
 
-<a href="<?php echo esc_url($redirect_url); ?>"><button type="button" class="btn1">Continue Setup</button></a>
+<a href="<?php echo esc_url($redirect_url); ?>"><button type="button" class="btn1"><?php esc_html_e( 'Continue Setup', 'direct-payments-for-woocommerce' ); ?></button></a>
 
 </div>
 <div class="digages-notice-container-item1-btn-dismiss">
@@ -60,7 +61,8 @@ $redirect_url = add_query_arg(
 ?>
 </div>
 <div>
-Dismiss
+<?php esc_html_e( 'Dismiss', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 </a>
 </div>

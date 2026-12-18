@@ -16,7 +16,7 @@ function digages_get_enabled_bank_accounts() {
         // For debugging
         //error_log('Enabled bank accounts: ' . print_r($enabled_accounts, true));
 
-        return array_values($enabled_accounts); // Re-index the array
+        return array_values( function_exists( 'digages_woodp_filter_active_accounts' ) ? digages_woodp_filter_active_accounts( 'bank', $enabled_accounts ) : $enabled_accounts );
     }
 
     return array();

@@ -14,10 +14,10 @@ function digages_enqueue_woodp_onboarding_p2p_scripts() {
      
         // Enqueue Notice Update
 
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), digages_woodp_asset_version(), true);
      
         // Enqueue p2p transfer JavaScript for the modal
-        wp_enqueue_script('p2p-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-edit.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('p2p-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-edit.js', array('jquery'), digages_woodp_asset_version(), true);
 
         $saved_p2p_accounts = get_option('digages_direct_p2p_accounts', array());
         $qrplaceholderimg = plugins_url('../../assets/img/qrplaceholder.svg', __FILE__);  
@@ -37,7 +37,7 @@ function digages_enqueue_woodp_onboarding_p2p_scripts() {
             'p2p-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/p2p/p2p-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.3.1',
+            digages_woodp_asset_version(),
             true // Load in the footer.
         );
 

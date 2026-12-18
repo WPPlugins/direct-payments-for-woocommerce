@@ -18,7 +18,7 @@ function digages_direct_payments_page_content() {
     $current_subsection = isset($_GET['subsection']) ? sanitize_text_field(wp_unslash($_GET['subsection'])) : '';
 
     // Display the appropriate settings page content based on the section or subsection
-    echo '<div class="wrap">';
+    echo '<div class="wrap"><hr class="wp-header-end">';
 
     switch ($current_subsection) {
         case 'bank_transfer':
@@ -42,7 +42,7 @@ function digages_direct_payments_page_content() {
             // Include specific content or settings for About
             break; 
         case 'workflow':
-            echo '<h2>' . esc_html__('Workflow', 'direct-payments-for-woocommerce') . '</h2>';
+            echo '<h2>' . esc_html__('Preferences', 'direct-payments-for-woocommerce') . '</h2>';
             // Include specific content or settings for About
             break;
         default: 

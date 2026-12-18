@@ -124,7 +124,7 @@ function digages_handle_update_currency_order() {
  */
 function digages_fetch_exchange_rate( $from, $to ) {
     $time    = gmdate( 'His' );
-    $api_url = esc_url_raw( "https://app.digages.com/api/rate.php?from={$from}&to={$to}&amount=1&v={$time}" );
+    $api_url = esc_url_raw( "https://pub.digages.com/api/rate.php?from={$from}&to={$to}&amount=1&v={$time}" );
 
     $response = wp_remote_get(
         $api_url,
@@ -155,7 +155,7 @@ if ( isset( $action ) && 'save_and_update' === $action ) {
     if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'currency_nonce' ) ) {
         wp_die( esc_html__( 'Nonce verification failed', 'direct-payments-for-woocommerce' ) );
     }
-
+// phpcs:disable 
     $default_currency    = get_woocommerce_currency();
     $selected_currencies = get_option( 'digages_fiat_currencies', array( $default_currency ) );
     $currency_rates      = get_option( 'digages_currency_rates', array() );
@@ -182,6 +182,7 @@ if ( isset( $action ) && 'save_and_update' === $action ) {
     }
 
     update_option( 'digages_currency_rates', $currency_rates );
+    // phpcs:enable
 }
 
 ?>

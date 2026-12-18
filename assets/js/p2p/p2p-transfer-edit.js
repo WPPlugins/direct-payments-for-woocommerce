@@ -165,6 +165,7 @@ jQuery(document).ready(function($) {
         // Set values for select elements
         $('#edit_p2p_currency').val(account.p2p_currency);
         $('#edit_p2p_country').val(account.p2p_country);
+        $('#edit_p2p_qrcodeurl').val(account.p2p_qrcodeurl);
         $('#edit_account_type').val(account.account_type);
        
         // Trigger change events after a small delay to ensure plugin is ready
@@ -222,6 +223,7 @@ jQuery(document).ready(function($) {
                 account_id: $('#edit_account_id').val(),
                 p2p_currency: $('#edit_p2p_currency').val(),
                 p2p_country: $('#edit_p2p_country').val(),
+                p2p_qrcodeurl: $('#edit_p2p_qrcodeurl').val(),
                 account_type: $('#edit_account_type').val(),
                 index: index,
                 p2p_transfer_nonce: $('#p2p_transfer_nonce').val()
@@ -234,10 +236,10 @@ jQuery(document).ready(function($) {
             // Send the edited data via AJAX
             $.post(ajaxurl, editedAccountData, function(response) {
                 if (response.success) {
-                    alert('P2P account updated successfully.');
+                    alert(wp.i18n.__("P2P account updated successfully.", "direct-payments-for-woocommerce"));
                     location.reload(); // Reload to update the account list
                 } else {
-                    alert('An error occurred while updating the account.');
+                    alert(wp.i18n.__("An error occurred while updating the account.", "direct-payments-for-woocommerce"));
                 }
             });
         }
@@ -252,7 +254,7 @@ jQuery(document).ready(function($) {
         }
 
         if ($target.hasClass('delete-edit-upload')) {
-            if (confirm('Delete uploaded file?')) resetEditFileUpload();
+            if (confirm(wp.i18n.__("Delete uploaded file?", "direct-payments-for-woocommerce"))) resetEditFileUpload();
         }
 
         if ($target.hasClass('retry-edit-upload')) {
@@ -268,12 +270,12 @@ jQuery(document).ready(function($) {
         const file = e.target.files[0];
         if (file) {
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert(wp.i18n.__("Please select a valid image file.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }
             if (file.size > 5 * 1024 * 1024) {
-                alert('File must be less than 5MB.');
+                alert(wp.i18n.__("File must be less than 5MB.", "direct-payments-for-woocommerce"));
                 $(this).val('');
                 return;
             }

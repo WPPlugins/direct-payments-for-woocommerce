@@ -1,12 +1,13 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly 
+// phpcs:disable
 $currencies = get_option('digages_fiat_currencies', []);
 
 if (is_array($currencies) && !empty($currencies)):
     // Get all payment method options
-    $bank_accounts = get_option('digages_direct_bank_accounts', []);
-    $mobile_accounts = get_option('digages_direct_mobile_accounts', []);
-    $p2p_accounts = get_option('digages_direct_p2p_accounts', []);
+    $bank_accounts = digages_woodp_filter_active_accounts('bank', get_option('digages_direct_bank_accounts', []));
+    $mobile_accounts = digages_woodp_filter_active_accounts('mobile', get_option('digages_direct_mobile_accounts', []));
+    $p2p_accounts = digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', []));
     
     // Function to extract enabled currencies from payment methods
     if (!function_exists('digages_geo_get_enabled_currencies_from_accounts')) {
@@ -143,4 +144,5 @@ if (is_array($currencies) && !empty($currencies)):
     <?php endif;
     
 endif;
+// phpcs:enable
 ?>

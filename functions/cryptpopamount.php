@@ -19,18 +19,31 @@ function digages_crypto_enqueue_scripts() {
     //     'digages-crypto-calculator',
     //     plugin_dir_url(__FILE__) . '../frontend/cryptpopamounts.js',
     //     array('jquery'),
-    //     '1.0.0',
+    //     '2.6.2',
     //     true
     // );
     
 $convertoptiondb = get_option( 'digages_crypto_transfer_convert' );
+if ( function_exists( 'digages_woodp_get_active_payment_records' ) ) {
+    $has_record_conversion_option = false;
+    $has_auto_convert_record      = false;
+    foreach ( digages_woodp_get_active_payment_records() as $record ) {
+        if ( 'crypto' === $record['type'] && isset( $record['account']['conversion_option'] ) ) {
+            $has_record_conversion_option = true;
+            $has_auto_convert_record      = $has_auto_convert_record || 'auto' === $record['account']['conversion_option'];
+        }
+    }
+    if ( $has_record_conversion_option ) {
+        $convertoptiondb = $has_auto_convert_record ? 'yes' : 'no';
+    }
+}
 
 if ($convertoptiondb =='yes' ) {
     wp_enqueue_script(
         'digages-crypto-calculatorr',
         plugin_dir_url(__FILE__) . '../frontend/cryptpopamountt.js',
         array('jquery'),
-        '1.0.0',
+        digages_woodp_asset_version(),
         true
     );
     // Value exists
@@ -63,7 +76,7 @@ function digages_crypto_get_price_ajax() {
     check_ajax_referer( 'digages_crypto_nonce', 'nonce' );
     
     // Get and sanitize data
-    $cryptocurrency = isset($_POST['cryptocurrency']) ? sanitize_text_field(wp_unslash($_POST['cryptocurrency'])) : '2.3.1';
+    $cryptocurrency = isset($_POST['cryptocurrency']) ? sanitize_text_field(wp_unslash($_POST['cryptocurrency'])) : '2.6.3';
     $currency = isset($_POST['currency']) ? sanitize_text_field(wp_unslash($_POST['currency'])) : 'usd';
     $amount = isset($_POST['amount']) ? floatval(wp_unslash($_POST['amount'])) : 0;
 
@@ -72,7 +85,7 @@ function digages_crypto_get_price_ajax() {
     // Validate inputs
     if (empty($cryptocurrency) || $amount <= 0) {
         //error_log('Invalid input data');
-        wp_send_json_error('Invalid input');
+        wp_send_json_error(__( 'Invalid input', 'direct-payments-for-woocommerce' ));
         return;
     }
 
@@ -83,7 +96,7 @@ function digages_crypto_get_price_ajax() {
     if ($result !== false) {
         wp_send_json_success(array('result' => $result));
     } else {
-        wp_send_json_error('Unable to get price');
+        wp_send_json_error(__( 'Unable to get price', 'direct-payments-for-woocommerce' ));
     }
 }
 add_action('wp_ajax_digages_crypto_get_price_ajax', 'digages_crypto_get_price_ajax');

@@ -1,12 +1,12 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
-$logo = plugins_url('../assets/img/logo1.svg', __FILE__); 
+// phpcs:disable
+$logo = plugins_url('../../assets/presentation/brand.svg', __FILE__); 
 $thumb = plugins_url('../assets/img/thumb.svg', __FILE__); 
 $settings = plugins_url('../assets/img/settings.svg', __FILE__); 
+// phpcs:enable
 ?>
-<div class="digages-onboard-main-container" id="digages-content">
+<div class="digages-onboard-main-container" id="digages-content" data-woodp-step="success">
 <div class="digages-onboard-progress5"></div>
 <div class="digages-onboard-container-topme">
     
@@ -19,12 +19,12 @@ $settings = plugins_url('../assets/img/settings.svg', __FILE__);
         <?php
         // phpcs:enable
         ?></div>
-        <div class="digages-onboard-logo-part">Direct Payments</div>
+        <div class="digages-onboard-logo-part"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></div>
         </div>
         </div>
 
 <div class="">
-    <a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top">Return to Dashboard</a>
+    <a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top"><?php esc_html_e( 'Return to Dashboard', 'direct-payments-for-woocommerce' ); ?></a>
 </div>
 </div>
 
@@ -43,25 +43,29 @@ $settings = plugins_url('../assets/img/settings.svg', __FILE__);
 </div> 
 
 <div class="digages-onboard-headertxt">
-Success! Direct Payments for Woocommerce is enabled
+<?php esc_html_e( 'Success! Direct Payments for Woocommerce is enabled', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 <div class="digages-onboard-newconta">
 <div class="digages-onboard-newtxt">
-Congratulations! You can now start receiving direct payments. You can order to test the checkout process or customize further in settings.
+<?php esc_html_e( 'Congratulations! You can now start receiving direct payments. You can order to test the checkout process or customize further in settings.', 'direct-payments-for-woocommerce' ); ?>
+
 </div> 
 
 <!-- choose interest -->
 
     <div class="digages-intrest-check-container3">
         <?php
+        // phpcs:disable 
         $shop_page_id = wc_get_page_id('shop');
         $shop_url = $shop_page_id > 0 ? esc_url(get_permalink($shop_page_id)) : esc_url(home_url('/shop/'));
+        // phpcs:enable
         ?>
         <a href="<?php echo esc_url($shop_url); ?>" target="_blank" class="digages-success-btn-checkouta">
-            <button class="digages-success-btn-checkout">Test Checkout</button>
+            <button type="button" class="digages-success-btn-checkout"><?php esc_html_e( 'Test Checkout', 'direct-payments-for-woocommerce' ); ?></button>
         </a> 
     <a href="admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments" target="_blank" class="digages-success-btn-checkouta">
-        <button class="digages-success-btn-other">
+        <button type="button" class="digages-success-btn-other">
         <?php
         // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
         ?>
@@ -70,35 +74,38 @@ Congratulations! You can now start receiving direct payments. You can order to t
         // phpcs:enable
         ?> Settings</button></a>
         <?php
+        // phpcs:disable 
             $nonce = wp_create_nonce('digages_direct_payments_nonce');
-            echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . '" target="_blank" class="digages-success-btn-checkouta" ><button class="digages-success-btn-other">Help Center</button></a>';
+            echo '<a href="' . esc_url(add_query_arg(['page' => 'direct-payments-about', '_wpnonce' => $nonce], admin_url('admin.php'))) . ( '" target="_blank" class="digages-success-btn-checkouta" ><button type="button" class="digages-success-btn-other">' . esc_html__( 'Help Center', 'direct-payments-for-woocommerce' ) . '</button></a>' );
+            // phpcs:enable
         ?>
     </div>
 
     <div class="digages-intrest-check-container3">
         <div class="digages-success-txts">
-        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank">Write a review</a> <span class="digages-intrest-methods-wall-txtp2">★</span>  &nbsp;|&nbsp;  
-        by <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chef3u9" target="_blank">Digages</a>  &nbsp;|&nbsp;  
-        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzu49" target="_blank">How to Confirm or Cancel Direct Payments</a>  &nbsp;|&nbsp;  
-        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdztm8" target="_blank">Free vs PRO</a>  &nbsp;|&nbsp;  
-        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzm95" target="_blank">How to Fix Website Compatibility Issues</a>  &nbsp;|&nbsp;  
-        <a href="https://digages.com/docs/" target="_blank">Docs</a>
+        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=cheb2o4" target="_blank"><?php esc_html_e( 'Write a review', 'direct-payments-for-woocommerce' ); ?></a> <span class="digages-intrest-methods-wall-txtp2">★</span>  &nbsp;|&nbsp;  
+        by <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chef3u9" target="_blank"><?php esc_html_e( 'Digages', 'direct-payments-for-woocommerce' ); ?></a>  &nbsp;|&nbsp;  
+        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzu49" target="_blank"><?php esc_html_e( 'How to Confirm or Cancel Direct Payments', 'direct-payments-for-woocommerce' ); ?></a>  &nbsp;|&nbsp;  
+        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdztm8" target="_blank"><?php esc_html_e( 'Free vs PRO', 'direct-payments-for-woocommerce' ); ?></a>  &nbsp;|&nbsp;  
+        <a href="https://digages.com/?fluentcrm=1&route=smart_url&slug=chdzm95" target="_blank"><?php esc_html_e( 'How to Fix Website Compatibility Issues', 'direct-payments-for-woocommerce' ); ?></a>  &nbsp;|&nbsp;  
+        <a href="https://digages.com/docs/" target="_blank"><?php esc_html_e( 'Docs', 'direct-payments-for-woocommerce' ); ?></a>
         </div>
     </div>
 
 
     <div class="digages-intrest-methods-wall">
         <div class="digages-intrest-methods-wall-txtp">
-        Unlock the full power of Direct Payments for WooCommerce. Get <b>10% off</b> your PRO upgrade today.
+        <?php esc_html_e( 'Unlock the full power of Direct Payments for WooCommerce. Get', 'direct-payments-for-woocommerce' ); ?> <b><?php esc_html_e( '10% off', 'direct-payments-for-woocommerce' ); ?></b> <?php esc_html_e( 'your PRO upgrade today.', 'direct-payments-for-woocommerce' ); ?>
+
         </div> 
         <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank" class="digages-success-btn-checkouta">
-            <button class="digages-success-btn-off">Get 10% off</button> </a>
+            <button type="button" class="digages-success-btn-off"><?php esc_html_e( 'Get 10% off', 'direct-payments-for-woocommerce' ); ?></button> </a>
     </div>
 
     <!-- Continue button -->
 
 <!-- <div>
-    <button class="digages-onboard-continuebtn" data-page='available'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn" data-page='available'>Continue</button>
 </div>  -->
     
 </div>

@@ -14,7 +14,7 @@ jQuery(document).ready(function($) {
         var testOrderDelay = $('#digages-woodp-setup-testorderdelay').val();
         
         // Show loading state
-        $(this).prop('disabled', true).text('Saving...');
+        $(this).prop('disabled', true).text(wp.i18n.__("Saving...", "direct-payments-for-woocommerce"));
         
         // Send AJAX request
         $.ajax({
@@ -30,17 +30,17 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    alert('Settings saved successfully!');
-                    $('#digages-woodp-setup-save-form').prop('disabled', false).text('Save');
+                    alert(wp.i18n.__("Settings saved successfully!", "direct-payments-for-woocommerce"));
+                    $('#digages-woodp-setup-save-form').prop('disabled', false).text(wp.i18n.__("Save", "direct-payments-for-woocommerce"));
                     window.location.reload();
                 } else {
                     alert('Error: ' + response.data.message);
-                    $('#digages-woodp-setup-save-form').prop('disabled', false).text('Save');
+                    $('#digages-woodp-setup-save-form').prop('disabled', false).text(wp.i18n.__("Save", "direct-payments-for-woocommerce"));
                 }
             },
             error: function() {
-                alert('An error occurred while saving settings.');
-                $('#digages-woodp-setup-save-form').prop('disabled', false).text('Save');
+                alert(wp.i18n.__("An error occurred while saving settings.", "direct-payments-for-woocommerce"));
+                $('#digages-woodp-setup-save-form').prop('disabled', false).text(wp.i18n.__("Save", "direct-payments-for-woocommerce"));
             }
         });
     });

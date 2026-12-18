@@ -1,10 +1,10 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+// phpcs:disable 
+$logo = plugins_url('../../assets/presentation/brand.svg', __FILE__); 
+// phpcs:enable
 ?>
-<?php
-$logo = plugins_url('../assets/img/logo1.svg', __FILE__); 
-?>
-<div class="digages-onboard-main-container" id="digages-content">
+<div class="digages-onboard-main-container" id="digages-content" data-woodp-step="interests">
 <div class="digages-onboard-progress1"></div>
 <div class="digages-onboard-container-topme">
     
@@ -17,11 +17,11 @@ $logo = plugins_url('../assets/img/logo1.svg', __FILE__);
         <?php
         // phpcs:enable
         ?></div>
-        <div class="digages-onboard-logo-part">Direct Payments</div>
+        <div class="digages-onboard-logo-part"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></div>
         </div>
         </div>
 
-<div class=""><a href='#' data-page='available' class="digages-onboard-skip-setup-top">Skip guided setup</a></div>
+<div class=""><a href='#' data-page='available' class="digages-onboard-skip-setup-top"><?php esc_html_e( 'Skip guided setup', 'direct-payments-for-woocommerce' ); ?></a></div>
 </div>
 
  
@@ -29,11 +29,13 @@ $logo = plugins_url('../assets/img/logo1.svg', __FILE__);
 <div class="digages-onboard-mainnewconta">
 
 <div class="digages-onboard-headertxt">
-What features of Direct Payments for WooCommerce drive your interest?
+<?php esc_html_e( 'What features of Direct Payments for WooCommerce drive your interest?', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 <div class="digages-onboard-newconta">
 <div class="digages-onboard-newtxt">
-Select the features that interest you most. This helps us understand what matters most to you and improve your experience.
+<?php esc_html_e( 'Select the features that interest you most. This helps us understand what matters most to you and improve your experience.', 'direct-payments-for-woocommerce' ); ?>
+
 </div> 
 
 <!-- choose interest -->
@@ -43,21 +45,24 @@ Select the features that interest you most. This helps us understand what matter
             <input type="checkbox" id="p2p" name="p2p" >
             <label class="digages-intrest-check-label" for="p2p">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Peer-to-Peer (P2P) Payments
+                <?php esc_html_e( 'Peer-to-Peer (P2P) Payments', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         <div class="digages-intrest-check-option">
             <input type="checkbox" id="quick" name="quick">
             <label class="digages-intrest-check-label" for="quick">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Quick setup
+                <?php esc_html_e( 'Quick setup', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         <div class="digages-intrest-check-option">
             <input type="checkbox" id="mobile" name="mobile">
             <label class="digages-intrest-check-label" for="mobile">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Mobile Money
+                <?php esc_html_e( 'Mobile Money', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         
@@ -65,7 +70,8 @@ Select the features that interest you most. This helps us understand what matter
             <input type="checkbox" id="bank" name="bank">
             <label class="digages-intrest-check-label" for="bank">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Bank Transfers
+                <?php esc_html_e( 'Bank Transfers', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         
@@ -73,7 +79,8 @@ Select the features that interest you most. This helps us understand what matter
             <input type="checkbox" id="crypto" name="crypto">
             <label class="digages-intrest-check-label" for="crypto">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Crypto Payments
+                <?php esc_html_e( 'Crypto Payments', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
 
@@ -83,7 +90,8 @@ Select the features that interest you most. This helps us understand what matter
             <input type="checkbox" id="no-api" name="no-api" >
             <label class="digages-intrest-check-label" for="no-api">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                No API Keys
+                <?php esc_html_e( 'No API Keys', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
 
@@ -93,14 +101,16 @@ Select the features that interest you most. This helps us understand what matter
             <input type="checkbox" id="recurring" name="recurring" >
             <label class="digages-intrest-check-label" for="recurring">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                Recurring Payments
+                <?php esc_html_e( 'Recurring Payments', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         <div class="digages-intrest-check-option">
             <input type="checkbox" id="zero-fee" name="zero-fee">
             <label class="digages-intrest-check-label" for="zero-fee">
                 <div class="digages-intrest-check-custom-checkbox"></div>
-                0.0% Transaction Fees
+                <?php esc_html_e( '0.0% Transaction Fees', 'direct-payments-for-woocommerce' ); ?>
+
             </label>
         </div>
         
@@ -110,7 +120,7 @@ Select the features that interest you most. This helps us understand what matter
     <!-- Continue button -->
 
 <div>
-    <button type="button" class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'>Continue</button>
+    <button type="button" class="digages-onboard-continuebtn digages-onboard-continuebtnweq" data-page='available'><?php esc_html_e( 'Continue', 'direct-payments-for-woocommerce' ); ?></button>
 </div> 
     
 </div>

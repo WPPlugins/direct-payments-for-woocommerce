@@ -17,15 +17,15 @@ function digages_enqueue_woodp_onboarding_bank_scripts() {
         //     'digages-bank-transfer-fixaccountselect',
         //     plugins_url('../../assets/js/fixaccountselect.js', __FILE__), 
         //     array('jquery'), 
-        //     '2.3.1', 
+        //     '2.6.2', 
         //     true
         // );
         
         
-        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('digages-notice-update-scripts', plugin_dir_url(__FILE__) . '../../assets/js/notice.js', array('jquery'), digages_woodp_asset_version(), true);
      
         // Enqueue bank transfer JavaScript for the modal
-        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-edit.js', array('jquery'), '2.3.1', true);
+        wp_enqueue_script('bank-transfer-edit', plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-edit.js', array('jquery'), digages_woodp_asset_version(), true);
 
         $saved_bank_accounts = get_option('digages_direct_bank_accounts', array());
         $qrplaceholderimg = plugins_url('../../assets/img/qrplaceholder.svg', __FILE__);  
@@ -44,7 +44,7 @@ function digages_enqueue_woodp_onboarding_bank_scripts() {
             'bank-transfer-save',
             plugin_dir_url(__FILE__) . '../../assets/js/bank/bank-transfer-save.js', // Path to your JavaScript file.
             array('jquery'), // Dependencies.
-            '2.3.1',
+            digages_woodp_asset_version(),
             true // Load in the footer.
         );
  

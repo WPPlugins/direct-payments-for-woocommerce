@@ -7,7 +7,7 @@
 <div style="font-weight: 400;font-size: 14px;line-height: 22px;color: #3858E9;">    
 <span class="tumaz_displayEmail">    
 </span>     
-<span style="color: #1D2327;">just paid you    
+<span style="color: #1D2327;"><?php esc_html_e( 'just paid you', 'direct-payments-for-woocommerce' ); ?>    
 </span>    
 </div>      
 <div style="font-weight: 700;font-size: 24px;line-height: 29px;color: #1D2327;">    
@@ -18,13 +18,13 @@
 <!-- body main -->     
 <div style="background-color: #fff;padding-bottom: 24px;margin-bottom: 20px;padding-left: 20px;padding-right: 20px;">     
 <div style="border-bottom: 1px dashed #F0F0F1;padding-top: 16px;padding-bottom: 20px;">     
-<div style="color: #1D2327;text-align: center;">Transaction Details    
+<div style="color: #1D2327;text-align: center;"><?php esc_html_e( 'Transaction Details', 'direct-payments-for-woocommerce' ); ?>    
 </div>     
 </div>     
 <!-- order details -->      
 <table style="width: 100%; border-collapse: collapse;font-size: 14px;line-height: 22px;">      
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Full name:        
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Full name:', 'direct-payments-for-woocommerce' ); ?>        
 <span style="color: #1D2327;">    
 <span class="tumaz_displayFirstName">    
 </span>     
@@ -34,27 +34,31 @@
 </td>    
 </tr>      
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Order:         
-<span style="color: #1D2327;">Order #<span class="orderNumberDisplay"></span>  
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Order:', 'direct-payments-for-woocommerce' ); ?>         
+<span style="color: #1D2327;"><?php esc_html_e( 'Order #', 'direct-payments-for-woocommerce' ); ?><span class="orderNumberDisplay"></span>  
 </span>  
 </td>     
 </tr>      
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Date:    
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Date:', 'direct-payments-for-woocommerce' ); ?>    
 <span style="color: #1D2327;">    
-<?php $formatted_date = gmdate('m/d/y, g:ia'); echo esc_html($formatted_date);?>    
+<?php 
+// phpcs:disable 
+$formatted_date = gmdate('m/d/y, g:ia'); echo esc_html($formatted_date);
+// phpcs:enable
+?>    
 </span>
 </td>     
 </tr>     
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Cryptocurrency:        
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Cryptocurrency:', 'direct-payments-for-woocommerce' ); ?>        
 <span style="color: #1D2327;">    
 <span class="tumazcrypname">    
 </span>    
 </td>     
 </tr>      
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Wallet Address:    
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Wallet Address:', 'direct-payments-for-woocommerce' ); ?>    
 <span style="color: #1D2327;">    
 <span class="tumazcrypnumber">    
 </span>  
@@ -62,7 +66,7 @@
 </td>     
 </tr>      
 <tr style="border-bottom: 1px dashed #F0F0F1;">     
-<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;">Network:         
+<td style="padding-top: 12px;padding-bottom: 12px;text-align: left;font-weight: 400;font-size: 14px;line-height: 22px;color: #646970;"><?php esc_html_e( 'Network:', 'direct-payments-for-woocommerce' ); ?>         
 <span style="color: #1D2327;">    
 <span class="tumazcrypaccount">    
 </span>    
@@ -70,13 +74,16 @@
 </td>     
 </tr>      
 </table>      
-<div style="padding-top: 12px;">Upgrade to 
-<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #3858E9;text-decoration: none;">Direct Payments for Woocommerce PRO
-</a> to easily confirm or cancel payments via email!
+<div style="padding-top: 12px;"><?php esc_html_e( 'Upgrade to', 'direct-payments-for-woocommerce' ); ?> 
+<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #3858E9;text-decoration: none;"><?php esc_html_e( 'Direct Payments for Woocommerce PRO', 'direct-payments-for-woocommerce' ); ?>
+
+</a> <?php esc_html_e( 'to easily confirm or cancel payments via email!', 'direct-payments-for-woocommerce' ); ?>
+
 </div> 
 <div style="text-align: center;padding-top: 20px;padding-bottom: 0px;">
 <a href="
-<?php echo esc_html(site_url()); ?>/wp-admin/admin.php?page=digages-direct-payments/" style="color: #3858E9;">View on Direct Payments for Woocommerce Page
+<?php echo esc_html(site_url()); ?>/wp-admin/admin.php?page=digages-direct-payments/" style="color: #3858E9;"><?php esc_html_e( 'View on Direct Payments for Woocommerce Page', 'direct-payments-for-woocommerce' ); ?>
+
 </a>
 </div> 
 <!-- body main -->    
@@ -85,7 +92,7 @@
     
         
 <?php echo esc_html( get_option( 'blogname' ) ); ?> — Powered by     
-<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #50575E;">Direct Payments for Woocommerce    
+<a href="https://digages.com/direct-payments-for-woocommerce/" style="color: #50575E;"><?php esc_html_e( 'Direct Payments for Woocommerce', 'direct-payments-for-woocommerce' ); ?>    
 </a>    
 </div>       
 </div>     

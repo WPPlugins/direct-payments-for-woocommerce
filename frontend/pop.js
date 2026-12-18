@@ -1,5 +1,47 @@
 jQuery(document).ready(function($) { 
 
+    function recordCheckoutTimelineEvent(eventType) {
+        const config = window.digagesPopupAjax || {};
+        const context = window.digagesDirectPaymentContext || {};
+        const orderId = context.orderId || $('.orderNumberDisplay').first().text().trim();
+        const orderKey = window.digagesOrderKey || context.orderKey || '';
+        if (!config.ajaxurl || !config.timeline_nonce || !orderId) {
+            return;
+        }
+        $.post(config.ajaxurl, {
+            action: 'digages_record_payment_timeline_event',
+            nonce: config.timeline_nonce,
+            order_id: orderId,
+            order_key: orderKey,
+            event_type: eventType
+        });
+    }
+
+    function showPaymentStep(selector) {
+        const $step = $(selector);
+
+        $('#step1, #step2, #step3, #step4')
+            .not($step)
+            .hide()
+            .attr('aria-hidden', 'true');
+
+        $step
+            .removeClass('digage_stylenone')
+            .prop('hidden', false)
+            .attr('aria-hidden', 'false')
+            .css({
+            display: 'flex',
+            gap: '32px',
+            width: '100%',
+            visibility: 'visible'
+            });
+
+        $step.children('.rowt').css({
+            flex: '1 1 100%',
+            width: '100%'
+        });
+    }
+ 
     function digagespoppay() {
         if (window.digagesPopupHandlersInitialized) {
             return;
@@ -8,7 +50,8 @@ jQuery(document).ready(function($) {
         window.digagesPopupHandlersInitialized = true;
         
        
-        jQuery(document).ready(function ($) {
+        // The outer document-ready callback has already run. Bind controls now.
+        (function ($) {
     
 
             
@@ -57,6 +100,36 @@ jQuery(document).ready(function($) {
             function syncOrderContext() {
                 if (typeof window.digagesApplyOrderContext === 'function') {
                     window.digagesApplyOrderContext();
+                }
+            }
+
+            function getOrderKey() {
+                if (window.digagesOrderKey) {
+                    return window.digagesOrderKey;
+                }
+
+                try {
+                    return new URLSearchParams(window.location.search).get('key') || '';
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function addOrderKeyToData(data) {
+                const orderKey = getOrderKey();
+
+                if (orderKey) {
+                    data.order_key = orderKey;
+                }
+
+                return data;
+            }
+
+            function addOrderKeyToFormData(formData) {
+                const orderKey = getOrderKey();
+
+                if (orderKey) {
+                    formData.append('order_key', orderKey);
                 }
             }
 
@@ -116,7 +189,7 @@ jQuery(document).ready(function($) {
 
             function showStep1DetailsPanel() {
                 $('#step2, #step3, #step4').hide();
-                $('#step1').show();
+                showPaymentStep('#step1');
 
                 if (shouldSwitchToMobileDetails()) {
                     showMobileDetailsPanel();
@@ -186,6 +259,7 @@ jQuery(document).ready(function($) {
             $target.find('.digages-qrcodepop').first().hide();
             $target.find('.digages-detailspopshow').first().hide();
             $target.find('.digages-actdetailpop').first().show();
+            recordCheckoutTimelineEvent('qr_code_viewed');
               });
                 
                 $(document).on('click touchend', '.digages-actdetailpop', function(event) {
@@ -207,7 +281,7 @@ jQuery(document).ready(function($) {
             }
 
             $('#step4').hide();
-            $('#step1').show();
+            showPaymentStep('#step1');
 
             $('.allclass').removeClass('show').addClass('hidden').css({
                 display: 'none',
@@ -284,55 +358,65 @@ jQuery(document).ready(function($) {
             //   qrcode scroll     
 
 
-            jQuery(document).ready(function ($) {
-                // Remove any previously attached handler before adding a new one
-                $(document).off('click', '.digages_add-order-to-cart-button').on('click', '.digages_add-order-to-cart-button', function (e) {
-                   // console.log('.digages_add-order-to-cart-button clicked'); // Debugging log
-                    e.preventDefault();
-            
-                    if (confirm("Do you want to cancel this payment?")) {
-                        var nonce = $(this).data('nonce');
-                        var orderId = $('.orderNumberDisplay').first().text().trim().replace(/[^\d]/g, '');
-                        var currentUrl = window.location.href;
+            let cancellationInProgress = false;
 
-                        if (!orderId) {
-                            $('#order-cart-message').text('Order ID was not found.');
-                            return;
+            $(document).on('click', '.digages_add-order-to-cart-button', function (event) {
+                event.preventDefault();
+                if ($('#step3').is(':visible') && window.redirectUrl) {
+                    window.location.href = window.redirectUrl;
+                    return;
+                }
+                if (paymentSubmissionInProgress || cancellationInProgress) {
+                    return;
+                }
+
+                const $button = $(this);
+                const dialog = $button.closest('#exampleModal').find('.digages-cancel-payment-dialog')[0];
+                if ($button.data('native-confirm')) {
+                    if(window.confirm(wp.i18n.__("Do you want to cancel this order and restore your cart?", "direct-payments-for-woocommerce"))) cancelPopupPayment($button.data('nonce'));
+                } else if (dialog && typeof dialog.showModal === 'function') {
+                    dialog.returnValue = '';
+                    dialog.showModal();
+                    $(dialog).one('close', function () {
+                        if (dialog.returnValue === 'cancel') {
+                            cancelPopupPayment($button.data('nonce'));
                         }
-            
-                        $.ajax({
-                            url: ajax_object.ajaxurl,
-                            type: 'POST',
-                            data: {
-                                action: 'digages_add_order_to_cart',
-                                nonce: nonce,
-                                order_id: orderId,
-                                return_url: currentUrl
-                            },
-                            success: function (response) {
-                                if (response.success) {
-                                    var redirectUrl = response.data && response.data.redirect_url ? response.data.redirect_url : (ajax_object.site_url + '/checkout/');
-                                    window.location.href = redirectUrl;
-                                } else {
-                                    var message = response.data && response.data.message ? response.data.message : response.data;
-                                    $('#order-cart-message').text(message || 'Error adding products to cart.');
-                                }
-                            },
-                            error: function () {
-                                $('#order-cart-message').text('An error occurred while adding products to the cart.');
-                            }
-                        });
-                    } else {
-                        //console.log("User canceled the action.");
-                    }
-                });
+                    });
+                } else if (window.confirm(wp.i18n.__("Do you want to cancel this payment?", "direct-payments-for-woocommerce"))) {
+                    cancelPopupPayment($button.data('nonce'));
+                }
             });
 
+            $(document).on('click', '.digages-cancel-payment-dialog button', function () {
+                this.closest('dialog').close(this.value);
+            });
 
-            
-        
-         
-        
+            function cancelPopupPayment(nonce) {
+                const context = window.digagesDirectPaymentContext || {};
+                const orderId = context.orderId || $('.orderNumberDisplay').first().text().trim();
+                if (!orderId) {
+                    showPaymentRequestError(wp.i18n.__("Order ID was not found.", "direct-payments-for-woocommerce"));
+                    return;
+                }
+
+                cancellationInProgress = true;
+                $.post(digagesPopupAjax.ajaxurl, addOrderKeyToData({
+                    action: 'digages_add_order_to_cart',
+                    nonce: nonce,
+                    order_id: orderId
+                })).done(function (response) {
+                    if (response.success && response.data.redirect_url) {
+                        window.location.href = response.data.redirect_url;
+                        return;
+                    }
+                    cancellationInProgress = false;
+                    showPaymentRequestError(response.data);
+                }).fail(function (xhr) {
+                    cancellationInProgress = false;
+                    showPaymentRequestError(xhr.responseJSON && xhr.responseJSON.data);
+                });
+            }
+
             function isDuplicateMobileTap($button) {
                 const now = Date.now();
                 const lastTap = $button.data('digagesLastTap') || 0;
@@ -365,7 +449,7 @@ jQuery(document).ready(function($) {
     let isValid = false;  // Add a validation flag
 
             if (!selectedMethod) {
-                alert('Please select a payment option.');
+                alert(wp.i18n.__("Please select a payment option.", "direct-payments-for-woocommerce"));
                 return;
             }
 
@@ -528,9 +612,10 @@ jQuery(document).ready(function($) {
         let orderId = $('.orderNumberDisplay').first().text().trim();
 
         $('#step1').hide();
-        $('#step2').show();
+        showPaymentStep('#step2');
+        recordCheckoutTimelineEvent('payment_details_viewed');
     } else {
-        alert('Please select a payment option.');
+        alert(wp.i18n.__("Please select a payment option.", "direct-payments-for-woocommerce"));
     }
 
     
@@ -541,179 +626,11 @@ jQuery(document).ready(function($) {
         // for screenshot skip
 
         
-            // Use event delegation for the nextToStep2 button
-            $(document).on('click touchend', '.digages-next-step-skip', function(event) {
-                const $button = $(this);
+            $(document).on('click', '.digages-next-step-skip', function (event) {
+                event.preventDefault();
+                submitPopupPayment($(this));
+            });
 
-                if (event.type === 'touchend') {
-                    event.preventDefault();
-                }
-
-                if (isDuplicateMobileTap($button)) {
-                    return;
-                }
-                
-    $('.digagagesuploadimg').hide();
-               // console.log('#nextToStep2 clicked'); // Debugging log
- 
-            let selectedMethod = getActiveMethodId();  // Get the active tab's ID
-    let selectedValue = '';
-    let isValid = false;  // Add a validation flag
-
-            if (!selectedMethod) {
-                alert('Please select a payment option.');
-                return;
-            }
-
-        
-            // Handle the selected payment method
-            if (selectedMethod.startsWith('tab-bank')) {
-                let btDetails = $('.tab-pane.active .bankt').html();  // Fetch P2P details from the active tab
-                let bttelDetails = $('.tab-pane.active .bankttel').html();
-                selectedValue = btDetails ? 'Bank transfer Payment Selected' : '';  // Ensure it's not empty 
-        
-                selectedValue = $('#bankTransferSelect').val();
-                
-                isValid = true;
-            } else if (selectedMethod.startsWith('tab-mobile')) {
-                
-                let mmDetails = $('.tab-pane.active .mmt').html();  // Fetch P2P details from the active tab
-                let mmtelDetails = $('.tab-pane.active .mmttel').html();
-                selectedValue = mmDetails ? 'Mobile Money Payment Selected' : '';  // Ensure it's not empty
-        
-                selectedValue = $('#mobileMoneySelect').val(); 
-                
-                isValid = true;
-            }  
-            else if (selectedMethod.startsWith('tab-crypto')) {
-                
-                let crDetails = $('.tab-pane.active .cet').html();  // Fetch P2P details from the active tab
-                let crtelDetails = $('.tab-pane.active .cettel').html();
-                selectedValue = crDetails ? 'crypto Money Payment Selected' : '';  // Ensure it's not empty
-        
-                selectedValue = $('#cryptoMoneySelect').val(); 
-                isValid = true;
-                //console.log(crDetails);
-                //console.log(selectedValue);
-                
-            }
-             else if (selectedMethod.startsWith('tab-p2p')) {
-            // For P2P, check if the active tab has the required elements
-            let activePane = $('.tab-pane.active');
-            let hasRequiredElements = activePane.find('.ppname').length > 0 && 
-                                    activePane.find('.ppityp').length > 0 && 
-                                    activePane.find('.ppid').length > 0;
-            
-            if (hasRequiredElements) {
-                selectedValue = 'P2P Payment Selected';
-                isValid = true;
-                
-                // Get the details from the active tab
-             
-                // No dropdown for P2P, so fetch details directly from the P2P content section
-                let p2pDetails = $('.tab-pane.active .rec').html();  // Fetch P2P details from the active tab
-                let p2ptelDetails = $('.tab-pane.active .rectel').html();
-                let p2pName = $('.tab-pane.active .rec1n').html();  // Fetch P2P details from the active tab
-                let p2pType = $('.tab-pane.active .rec2t').html();  // Fetch P2P details from the active tab
-                let p2pId = $('.tab-pane.active .rec3i').html();  // Fetch P2P details from the active tab
-                let p2pAccount = $('.tab-pane.active .rec4a').html();  // Fetch P2P details from the active tab
-                selectedValue = p2pDetails ? 'P2P Payment Selected' : '';  // Ensure it's not empty 
-                $('.tumazp2pname').text(p2pName);
-                $('.tumazp2ptype').text(p2pType);
-                $('.tumazp2pid').text(p2pId);
-                $('.tumazp2paccount').text(p2pAccount); 
-        
-            }
-        }         
-            
-            else { 
-                selectedValue = '';
-            }
-        
-            // Check if a valid payment method has been selected
-            if (selectedValue && selectedValue !== '') { 
-        
-                // Update the payment method title
-        
-            // Handle the selected payment method
-            if (selectedMethod.startsWith('tab-bank')) {
-                // Use the hidden select to get the selected bank details
-                let bankName = $('#bankTransferSelect option:selected').text();  // Fetch the selected bank name from the hidden select
-                let accountNumber = $('.numb').text().trim();  // Get account number from the DOM
-                let accountName = $('.accntnamv').text().trim();  // Get account name from the DOM
-                let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID 
-                
-                $('.tumazbankname').text(bankName);
-                $('.tumazbanknumber').text(accountNumber);
-                $('.tumazbankaccount').text(accountName);
-        
-                // Check if all bank details are available
-                
-                
-            }
-        
-        
-            
-            // Handle the selected payment method
-            if (selectedMethod.startsWith('tab-mobile')) {
-                // Use the hidden select to get the selected bank details
-                let bankName = $('#mobileMoneySelect option:selected').text();  // Fetch the selected bank name from the hidden select
-                let phoneNumber = $('.ssns').text().trim();  // Get account number from the DOM
-                let accountName = $('.accntnam').text().trim();  // Get account name from the DOM
-                let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID
-         
-                $('.tumazmobname').text(bankName);
-                $('.tumazmobnumber').text(phoneNumber);
-                $('.tumazmobaccount').text(accountName);
-         
-                // Check if all bank details are available
-                
-            }
-            
-            // Handle the selected payment method
-            if (selectedMethod.startsWith('tab-crypto')) {
-                // Use the hidden select to get the selected bank details
-                let bankName = $('#cryptoMoneySelect option:selected').text();  // Fetch the selected bank name from the hidden select
-                let phoneNumber = $('.cryptossns').text().trim();  // Get account number from the DOM
-                let accountName = $('.cryptoaccntnam').text().trim();  // Get account name from the DOM
-                let orderId = $('.orderNumberDisplay').first().text().trim();  // Get order ID
-         
-                $('.tumazcrypname').text(bankName);
-                $('.tumazcrypnumber').text(phoneNumber);
-                $('.tumazcrypaccount').text(accountName);
-                
-        
-                // Check if all bank details are available
-                
-            }
-        
-             
-        
-                // Update the payment method title
-                  
-            let selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-            
-                let paymentMethodTitle = selectedMethodTitle;
-                let orderId = $('.orderNumberDisplay').first().text().trim(); 
-            } else {
-                // alert('Please select a payment option.');
-            }
-
-
-              // Check if a valid payment method has been selected
-    if (isValid) {
-        // Get the selected method title for display
-        let selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-        let orderId = $('.orderNumberDisplay').first().text().trim();
-        nextToStepsuccess();
-
-    } else {
-        alert('Please select a payment option.');
-    }
-
-    
-        });
-        
             function getChangeSelectionData(paymentMethod) {
                 const windowDataMap = {
                     bank: window.bankTransfersData,
@@ -793,7 +710,7 @@ jQuery(document).ready(function($) {
             }
 
             function refreshChangeSelectionData(callback) {
-                const modalAjaxObject = window.ajax_object || {};
+                const modalAjaxObject = window.digagesPopupAjax || {};
                 const requestNonce = (window.loadersvg && loadersvg.nonce) || modalAjaxObject.nonce || '';
 
                 if (!modalAjaxObject.ajaxurl) {
@@ -806,8 +723,12 @@ jQuery(document).ready(function($) {
                     method: 'POST',
                     data: {
                         action: 'digages_fetch_payment_methods',
-                        currency: (window.loadersvg && loadersvg.currency) || '',
-                        nonce: requestNonce
+                        currency: window.digagesDirectPaymentContext?.currencyCode || window.loadersvg?.currency || '',
+                        nonce: requestNonce,
+                        payment_gateway: $('input[name="payment_method"]:checked').val() || window.digagesDirectPaymentContext?.paymentGateway || 'digages_direct_payments',
+                        record_id: (window.digagesDirectPaymentContext && window.digagesDirectPaymentContext.selectedRecord) || '',
+                        order_id: (window.digagesDirectPaymentContext && window.digagesDirectPaymentContext.orderId) || '',
+                        order_key: window.digagesOrderKey || (window.digagesDirectPaymentContext && window.digagesDirectPaymentContext.orderKey) || ''
                     }
                 }).done(function(response) {
                     const records = response && response.success ? (response.data || {}) : {};
@@ -822,37 +743,37 @@ jQuery(document).ready(function($) {
             }
 
             function updateChangeSelectionLabels(paymentMethod) {
-                let paymentLabel = 'payment method';
-                let buttonLabel = 'Choose option';
+                let paymentLabel = wp.i18n.__("payment method", "direct-payments-for-woocommerce");
+                let buttonLabel = wp.i18n.__("Choose option", "direct-payments-for-woocommerce");
 
                 switch (paymentMethod) {
                     case 'bank':
-                        paymentLabel = 'bank account';
-                        buttonLabel = 'Choose bank';
+                        paymentLabel = wp.i18n.__("bank account", "direct-payments-for-woocommerce");
+                        buttonLabel = wp.i18n.__("Choose bank", "direct-payments-for-woocommerce");
                         break;
                     case 'mobile':
-                        paymentLabel = 'mobile money';
-                        buttonLabel = 'Choose provider';
+                        paymentLabel = wp.i18n.__("mobile money", "direct-payments-for-woocommerce");
+                        buttonLabel = wp.i18n.__("Choose provider", "direct-payments-for-woocommerce");
                         break;
                     case 'crypto':
                         paymentLabel = 'cryptocurrency';
-                        buttonLabel = 'Choose currency';
+                        buttonLabel = wp.i18n.__("Choose currency", "direct-payments-for-woocommerce");
                         break;
                     case 'p2p':
-                        paymentLabel = 'payment account';
-                        buttonLabel = 'Choose account';
+                        paymentLabel = wp.i18n.__("payment account", "direct-payments-for-woocommerce");
+                        buttonLabel = wp.i18n.__("Choose account", "direct-payments-for-woocommerce");
                         break;
                 }
 
                 $('.digagechangepay').text(paymentLabel);
                 $('.digagechangepaybtn, .digages-step4-button-label').text(buttonLabel);
-                $('.digages-step4-message').html('Choose your preferred <span class="digagechangepay">' + paymentLabel + '</span> to make payment');
+                // Preserve the merchant message and update only its payment-method placeholder.
             }
 
             // Function to handle "Change" button click for all payment methods
             function handleChangeButtonClick(paymentMethod) {
                 $('#step1').hide();  // Hide Step 1
-                $('#step4').show();  // Show Step 4 for changing selection
+                showPaymentStep('#step4');  // Show Step 4 for changing selection
 
                 updateChangeSelectionLabels(paymentMethod);
 
@@ -948,7 +869,7 @@ jQuery(document).ready(function($) {
                 }
         
                 $('#step4').hide();  // Hide Step 4
-                $('#step1').show();  // Show Step 1 again
+                showPaymentStep('#step1');  // Show Step 1 again
                 syncOrderContext();
             });
          
@@ -958,18 +879,90 @@ jQuery(document).ready(function($) {
 
 
                 $('#step2').hide();
-                $('#step1').show();
+                showPaymentStep('#step1');
                 syncOrderContext();
             });
         
             
             // Use event delegation for the nextToStep2 button
 
-            // Handle file selection and upload
 // Handle file selection and upload
+// Handle file selection and upload
+function digagesCustomerPaymentDetails() {
+    return $('.tab-pane.active .custbankt, .tab-pane.active .custmmt, .tab-pane.active .custcrt, .tab-pane.active .custp2p').first().html() || '';
+}
+
+function digagesSyncEvidencePanel() {
+    const selected = $('#digagesCheckoutEvidenceType').val() || $('#step2').data('evidence-mode') || 'screenshot';
+    const isReference = selected === 'reference';
+
+    $('.digages-evidence-panel--screenshot').prop('hidden', isReference);
+    $('.digages-evidence-panel--reference').prop('hidden', !isReference);
+
+    if (isReference) {
+        $('.imageprocess').html(wp.i18n.__("<button type=\"button\" class=\"ppopbtnq\" id=\"submitTransactionReference\">Submit for confirmation</button>", "direct-payments-for-woocommerce"));
+        return;
+    }
+
+    if (window.digagesScreenshotEvidenceUploaded) {
+        $('.imageprocess').html(wp.i18n.__("<button type=\"button\" class=\"ppopbtnq\" id=\"nextToStep3\">Submit for confirmation</button>", "direct-payments-for-woocommerce"));
+    } else {
+        $('.imageprocess').html(wp.i18n.__("<button type=\"button\" class=\"ppopbtnq\" id=\"sendimagedetails\" disabled>Submit for confirmation</button>", "direct-payments-for-woocommerce"));
+    }
+}
+
+$(document).on('change', '#digagesCheckoutEvidenceType', digagesSyncEvidencePanel);
+
+$(document).on('click', '#submitTransactionReference', function () {
+    const $button = $(this);
+    const reference = ($('#digagesCheckoutReference').val() || '').trim();
+    const $error = $('#reference-submit-error');
+
+    if (!reference) {
+        $error.text(wp.i18n.__("Enter the transaction reference number.", "direct-payments-for-woocommerce"));
+        $('#digagesCheckoutReference').trigger('focus');
+        return;
+    }
+
+    $error.text('');
+    $button.prop('disabled', true).text(wp.i18n.__("Submitting…", "direct-payments-for-woocommerce"));
+
+    const formData = new FormData();
+    formData.append('action', 'digages_upload_screenshot');
+    formData.append('order_id', $('.orderNumberDisplay').first().text().trim());
+    formData.append('payment_method_title', $('.nav-linkt.active').first().text().trim());
+    formData.append('p2p_cusdetails', digagesCustomerPaymentDetails());
+    formData.append('evidence_type', 'reference');
+    formData.append('transaction_reference', reference);
+    formData.append('nonce', digagesPopupAjax.nonce);
+    addOrderKeyToFormData(formData);
+
+    $.ajax({
+        url: digagesPopupAjax.ajaxurl,
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false
+    }).done(function (response) {
+        if (!response.success) {
+            const message = response.data && response.data.message ? response.data.message : response.data;
+            $error.text(message || wp.i18n.__('The reference could not be submitted. Please try again.','direct-payments-for-woocommerce'));
+            $button.prop('disabled', false).text(wp.i18n.__("Submit for confirmation", "direct-payments-for-woocommerce"));
+            return;
+        }
+
+        window.redirectUrl = response.data.redirect;
+        $('.imageprocess').html(wp.i18n.__("<button type=\"button\" class=\"ppopbtnq\" id=\"nextToStep3\">Submit for confirmation</button>", "direct-payments-for-woocommerce"));
+        $('#nextToStep3').trigger('click');
+    }).fail(function () {
+        $error.text(wp.i18n.__("The reference could not be submitted. Please try again.", "direct-payments-for-woocommerce"));
+        $button.prop('disabled', false).text(wp.i18n.__("Submit for confirmation", "direct-payments-for-woocommerce"));
+    });
+});
+
 $(document).on('change', '#screenshotFile', function (e) {
     if (!this.value) {
-        $('#file-upload-error').text('Please select a file to upload');
+        $('#file-upload-error').text(wp.i18n.__("Please select a file to upload", "direct-payments-for-woocommerce"));
         return;
     }
     $('#file-upload-error').text('');
@@ -1009,13 +1002,16 @@ $(document).on('change', '#screenshotFile', function (e) {
         formData.append('action', 'digages_upload_screenshot');
         formData.append('order_id', $('.orderNumberDisplay').first().text().trim());
         formData.append('payment_method_title', $('.nav-linkt.active').first().text().trim());
+        formData.append('p2p_cusdetails', digagesCustomerPaymentDetails());
         formData.append('status', 'on-hold');
-        formData.append('nonce', ajax_object.nonce);
+        formData.append('nonce', digagesPopupAjax.nonce);
+        addOrderKeyToFormData(formData);
+        formData.append('evidence_type', 'screenshot');
         formData.append('screenshot', uploadedFile);
 
         // AJAX upload with progress and cancel
         const xhr = new XMLHttpRequest();
-        xhr.open('POST', ajax_object.ajaxurl, true);
+        xhr.open('POST', digagesPopupAjax.ajaxurl, true);
 
         // Progress bar
         xhr.upload.onprogress = function (e) {
@@ -1039,6 +1035,7 @@ $(document).on('change', '#screenshotFile', function (e) {
                 const response = JSON.parse(xhr.responseText);
                 if (response.success) {
                     let redirectUrl = response.data.redirect; // Store the redirect value from backend
+                    window.digagesScreenshotEvidenceUploaded = true;
                     $('#progressWrapper').hide();
                     $('#fileSize').text(`${(uploadedFile.size / 1024).toFixed(2)} KB`).show();
                     $('#deleteUpload').show();
@@ -1047,14 +1044,14 @@ $(document).on('change', '#screenshotFile', function (e) {
                     // Store redirectUrl globally or pass it via data attribute
                     window.redirectUrl = redirectUrl; // Store globally for later use
                 } else {
-                    $('#file-upload-error').text('Upload failed: ' + (response.data.message || 'Unknown error'));
+                    $('#file-upload-error').text(wp.i18n.__('Upload failed: ','direct-payments-for-woocommerce') + (response.data.message || wp.i18n.__('Unknown error','direct-payments-for-woocommerce')));
                     resetUploadUI();
                 }
             }
         };
 
         xhr.onerror = function () {
-            $('#file-upload-error').text('Upload error occurred.');
+            $('#file-upload-error').text(wp.i18n.__("Upload error occurred.", "direct-payments-for-woocommerce"));
             resetUploadUI();
         };
 
@@ -1068,487 +1065,65 @@ $(document).on('change', '#screenshotFile', function (e) {
 });
 
 
-// if no screenshot proof use this function
-function nextToStepsuccess() { 
+let paymentSubmissionInProgress = false;
 
-        // Prepare FormData for upload
-        const formData = new FormData();
-        formData.append('action', 'digages_upload_screenshot_skip');
-        formData.append('order_id', $('.orderNumberDisplay').first().text().trim());
-        formData.append('payment_method_title', $('.nav-linkt.active').first().text().trim());
-        formData.append('status', 'on-hold');
-        formData.append('nonce', ajax_object.nonce); 
+function submitPopupPayment($button) {
+    if (paymentSubmissionInProgress || cancellationInProgress) {
+        return;
+    }
+    const context = window.digagesDirectPaymentContext || {};
+    const orderId = context.orderId || $('.orderNumberDisplay').first().text().trim();
+    const activeMethodId = getActiveMethodId();
+    const paymentType = ['bank', 'mobile', 'crypto', 'p2p'].find(type => activeMethodId.startsWith('tab-' + type)) || '';
+    if (!orderId || !paymentType) {
+        window.alert(wp.i18n.__("Please select a payment option.", "direct-payments-for-woocommerce"));
+        return;
+    }
 
-        // AJAX upload with progress and cancel
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', ajax_object.ajaxurl, true); 
-        
-        // On upload complete
-        xhr.onload = function () {
-            if (xhr.status === 200) {
-                const response = JSON.parse(xhr.responseText);
-                if (response.success) {
-                    let redirectUrl = response.data.redirect; // Store the redirect value from backend  
-
-                    // Store redirectUrl globally or pass it via data attribute
-                    window.redirectUrl = redirectUrl; // Store globally for later use 
-                    nextToStep3skipped();
-                    $('#step1').hide();
-                    $('#step3').show();
-
-                } else { 
-                     
-                }
-            }
-        };
- 
-        xhr.send(formData);
-  
+    const details = getSelectedPopupPaymentDetails(paymentType);
+    paymentSubmissionInProgress = true;
+    $button.prop('disabled', true);
+    $.post(digagesPopupAjax.ajaxurl, addOrderKeyToData({
+        action: 'digages_update_order_status',
+        order_id: orderId,
+        payment_method_title: getActiveTabLink().text().trim(),
+        p2p_cusdetails: digagesCustomerPaymentDetails(),
+        payment_type: paymentType,
+        payment_provider: details.provider,
+        payment_reference: details.reference,
+        payment_holder: details.holder,
+        nonce: digagesPopupAjax.nonce
+    })).done(function (response) {
+        if (!response.success || !response.data.redirect) {
+            showPaymentRequestError(response.data);
+            return;
+        }
+        window.redirectUrl = response.data.redirect;
+        showPaymentStep('#step3');
+        window.setTimeout(function () {
+            window.location.href = response.data.redirect;
+        }, 5000);
+    }).fail(function (xhr) {
+        showPaymentRequestError(xhr.responseJSON && xhr.responseJSON.data);
+    }).always(function () {
+        paymentSubmissionInProgress = false;
+        $button.prop('disabled', false);
+    });
 }
 
+function showPaymentRequestError(data) {
+    const message = data && data.message ? data.message : data;
+    window.alert(message || wp.i18n.__("The payment could not be updated. Please try again.", "direct-payments-for-woocommerce"));
+}
 
-// Handle "Submit for confirmation" button click
-$(document).on('click', '#nextToStep3', function () {
-    let redirectUrl = window.redirectUrl; // Retrieve the redirect URL set during upload
-
-    // Fetch order ID and payment method title
-    const orderId = $('.orderNumberDisplay').first().text().trim();
-    const selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-    const ordercurrency = $('.digages-woodp-order-currency').first().text().trim();
-    const orderamount = $('.digages-woodp-order-amount').first().text().trim();
-
-    // Countdown logic (optional UI feedback)
-    let countdown = 5;
-    const countdownInterval = setInterval(function () {
-        $('.digages_countdownDisplay').text(countdown); // Update countdown display if element exists
-        countdown--;
-        if (countdown < 1) {
-            clearInterval(countdownInterval);
-        }
-    }, 1000);
-
-    // Update order status via AJAX
-    $.ajax({
-        url: ajax_object.ajaxurl,
-        method: 'POST',
-        data: {
-            action: 'digages_update_order_status',
-            order_id: orderId,
-            orderamount: orderamount,
-            ordercurrency: ordercurrency,
-            status: 'on-hold',
-            nonce: ajax_object.nonce
-        },
-        success: function (response) {
-            if (!response.success) {
-                console.error('Failed to update order status:', response.data);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error updating order status:', error);
-        }
-    });
-
-    // Handle P2P payment details if applicable
-    if (getActiveMethodId().startsWith('tab-p2p')) {
-        const p2pDetails = $('.tab-pane.active .rec').html();
-        const p2ptelDetails = $('.tab-pane.active .rectel').html();
-        const p2pName = $('.tab-pane.active .rec1n').html();
-        const p2pType = $('.tab-pane.active .rec2t').html();
-        const p2pId = $('.tab-pane.active .rec3i').html();
-        const p2pAccount = $('.tab-pane.active .rec4a').html();
-        const custp2pDetails = $('.tab-pane.active .custp2p').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: p2pName || '',
-            phoneNumber: p2pId || '',
-            accountName: p2pAccount || '',
-            p2p_details: p2pDetails || '',
-            p2p_teldetails: p2ptelDetails || '',
-            p2p_cusdetails: custp2pDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (p2pDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Handle Bank Transfer payment details
-    if (getActiveMethodId().startsWith('tab-bank')) {
-        const btDetails = $('.tab-pane.active .bankt').html();
-        const bttelDetails = $('.tab-pane.active .bankttel').html();
-        const custbtDetails = $('.tab-pane.active .custbankt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazbankname').text().trim();
-        const accountNumber = $('.tumazbanknumber').text().trim();
-        const accountName = $('.tumazbankaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: accountNumber,
-            accountName: accountName,
-            p2p_details: btDetails || '',
-            p2p_teldetails: bttelDetails || '',
-            p2p_cusdetails: custbtDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (btDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Handle Mobile Money payment details
-    if (getActiveMethodId().startsWith('tab-mobile')) {
-        const mmDetails = $('.tab-pane.active .mmt').html();
-        const mmtelDetails = $('.tab-pane.active .mmttel').html();
-        const custmmDetails = $('.tab-pane.active .custmmt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazmobname').text().trim();
-        const phoneNumber = $('.tumazmobnumber').text().trim();
-        const accountName = $('.tumazmobaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: phoneNumber,
-            accountName: accountName,
-            p2p_details: mmDetails || '',
-            p2p_details: mmtelDetails || '',
-            p2p_teldetails: mmtelDetails || '',
-            p2p_cusdetails: custmmDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (mmDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Handle Crypto payment details
-    if (getActiveMethodId().startsWith('tab-crypto')) {
-        const crDetails = $('.tab-pane.active .cet').html();
-        const crtelDetails = $('.tab-pane.active .cettel').html();
-        const custcrDetails = $('.tab-pane.active .custcrt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazcrypname').text().trim();
-        const phoneNumber = $('.tumazcrypnumber').text().trim();
-        const accountName = $('.tumazcrypaccount').text().trim();
-        const digagespopcyp = ajax_object.digagespopcyp;
-        
-        let woodpcurrencye = '';
-        let woodpcurrencyamounte = '';
-
-        if (digagespopcyp === 'yes') {
-            woodpcurrencye = $('.digages-woodp-crypto-currency-gen').text().trim();
-            woodpcurrencyamounte = $('.digages-woodp-crypto-amount-gen').text().trim();
-        } else {
-            woodpcurrencye = $('.digages-woodp-order-currency').text().trim();
-            woodpcurrencyamounte = $('.digages-woodp-order-amount').text().trim();
-        }
-
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: phoneNumber,
-            accountName: accountName,
-            p2p_details: crDetails || '',
-            p2p_teldetails: crtelDetails || '',
-            p2p_cusdetails: custcrDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrencye,
-            woodpcurrencyamount: woodpcurrencyamounte,
-            nonce: ajax_object.nonce
-        };
-
-        if (crDetails) {
-            
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Resend order email and redirect
-    $.ajax({
-        url: ajax_object.ajaxurl,
-        method: 'POST',
-        data: {
-            action: 'digages_resend_order_email',
-            order_id: orderId,
-            nonce: ajax_object.nonce
-        },
-        success: function (response) {
-            if (response.success) {
-                redirectUrl = response.data.redirect || redirectUrl; // Update redirect URL if provided
-                setTimeout(() => {
-                    window.location.href = redirectUrl;
-                }, 5000);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error resending order email:', error);
-        }
-    });
-
-    // Transition to step 3 (if applicable)
-    $('#step2').hide();
-    $('#step3').show();
+$(document).on('click', '#nextToStep3', function (event) {
+    event.preventDefault();
+    submitPopupPayment($(this));
 });
-
-
-// function to send email action details when screenshot is skipped
-
-function nextToStep3skipped() {
-    let redirectUrl = window.redirectUrl; // Retrieve the redirect URL set during upload
-
-    // Fetch order ID and payment method title
-    const orderId = $('.orderNumberDisplay').first().text().trim();
-    const selectedMethodTitle = $('.nav-linkt.active').first().text().trim();
-    const ordercurrency = $('.digages-woodp-order-currency').first().text().trim();
-    const orderamount = $('.digages-woodp-order-amount').first().text().trim();
-
-    // Countdown logic (optional UI feedback)
-    let countdown = 5;
-    const countdownInterval = setInterval(function () {
-        $('.digages_countdownDisplay').text(countdown); // Update countdown display if element exists
-        countdown--;
-        if (countdown < 1) {
-            clearInterval(countdownInterval);
-        }
-    }, 1000);
-
-    // Update order status via AJAX
-    $.ajax({
-        url: ajax_object.ajaxurl,
-        method: 'POST',
-        data: {
-            action: 'digages_update_order_status',
-            order_id: orderId,
-            orderamount: orderamount,
-            ordercurrency: ordercurrency,
-            status: 'on-hold',
-            nonce: ajax_object.nonce
-        },
-        success: function (response) {
-            if (!response.success) {
-                console.error('Failed to update order status:', response.data);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error updating order status:', error);
-        }
-    });
-
-    // Handle P2P payment details if applicable
-    if (getActiveMethodId().startsWith('tab-p2p')) {
-        const p2pDetails = $('.tab-pane.active .rec').html();
-        const p2ptelDetails = $('.tab-pane.active .rectel').html();
-        const p2pName = $('.tab-pane.active .rec1n').html();
-        const p2pType = $('.tab-pane.active .rec2t').html();
-        const p2pId = $('.tab-pane.active .rec3i').html();
-        const p2pAccount = $('.tab-pane.active .rec4a').html();
-        const custp2pDetails = $('.tab-pane.active .custp2p').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation_skip',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: p2pName || '',
-            phoneNumber: p2pId || '',
-            accountName: p2pAccount || '',
-            p2p_details: p2pDetails || '',
-            p2p_teldetails: p2ptelDetails || '',
-            p2p_cusdetails: custp2pDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (p2pDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-        
-    }
-
-    // Handle Bank Transfer payment details
-    if (getActiveMethodId().startsWith('tab-bank')) {
-        const btDetails = $('.tab-pane.active .bankt').html();
-        const bttelDetails = $('.tab-pane.active .bankttel').html();
-        const custbtDetails = $('.tab-pane.active .custbankt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazbankname').text().trim();
-        const accountNumber = $('.tumazbanknumber').text().trim();
-        const accountName = $('.tumazbankaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation_skip',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: accountNumber,
-            accountName: accountName,
-            p2p_details: btDetails || '',
-            p2p_teldetails: bttelDetails || '',
-            p2p_cusdetails: custbtDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (btDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Handle Mobile Money payment details
-    if (getActiveMethodId().startsWith('tab-mobile')) {
-        const mmDetails = $('.tab-pane.active .mmt').html();
-        const mmtelDetails = $('.tab-pane.active .mmttel').html();
-        const custmmDetails = $('.tab-pane.active .custmmt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazmobname').text().trim();
-        const phoneNumber = $('.tumazmobnumber').text().trim();
-        const accountName = $('.tumazmobaccount').text().trim();
-        const woodpcurrency = $('.digages-woodp-order-currency').text().trim();
-        const woodpcurrencyamount = $('.digages-woodp-order-amount').text().trim();
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation_skip',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: phoneNumber,
-            accountName: accountName,
-            p2p_details: mmDetails || '',
-            p2p_details: mmtelDetails || '',
-            p2p_teldetails: mmtelDetails || '',
-            p2p_cusdetails: custmmDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrency,
-            woodpcurrencyamount: woodpcurrencyamount,
-            nonce: ajax_object.nonce
-        };
-
-        if (mmDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Handle Crypto payment details
-    if (getActiveMethodId().startsWith('tab-crypto')) {
-        const crDetails = $('.tab-pane.active .cet').html();
-        const crtelDetails = $('.tab-pane.active .cettel').html();
-        const custcrDetails = $('.tab-pane.active .custcrt').html();
-        const userEmail = $('.tumaz_displayEmail').first().text().trim();
-        const bankName = $('.tumazcrypname').text().trim();
-        const phoneNumber = $('.tumazcrypnumber').text().trim();
-        const accountName = $('.tumazcrypaccount').text().trim();
-        
-        const digagespopcyp = ajax_object.digagespopcyp;        
-        let woodpcurrencye = '';
-        let woodpcurrencyamounte = '';
-
-        if (digagespopcyp === 'yes') {
-            woodpcurrencye = $('.digages-woodp-crypto-currency-gen').text().trim();
-            woodpcurrencyamounte = $('.digages-woodp-crypto-amount-gen').text().trim();
-        } else {
-            woodpcurrencye = $('.digages-woodp-order-currency').text().trim();
-            woodpcurrencyamounte = $('.digages-woodp-order-amount').text().trim();
-        }
-        const dtumamount = digagesData.dtumamount;
-
-        const emailFormData = {
-            action: 'digages_send_p2p_confirmation_skip',
-            order_id: orderId,
-            user_email: userEmail,
-            bankName: bankName,
-            phoneNumber: phoneNumber,
-            accountName: accountName,
-            p2p_details: crDetails || '',
-            p2p_teldetails: crtelDetails || '',
-            p2p_cusdetails: custcrDetails || '',
-            dtum_amount: dtumamount,
-            woodpcurrency: woodpcurrencye,
-            woodpcurrencyamount: woodpcurrencyamounte,
-            nonce: ajax_object.nonce
-        };
-
-        if (crDetails) {
-            sendEmailAndRedirect(emailFormData, redirectUrl);
-        }
-    }
-
-    // Resend order email and redirect
-    $.ajax({
-        url: ajax_object.ajaxurl,
-        method: 'POST',
-        data: {
-            action: 'digages_resend_order_email',
-            order_id: orderId,
-            nonce: ajax_object.nonce
-        },
-        success: function (response) {
-            if (response.success) {
-                redirectUrl = response.data.redirect || redirectUrl; // Update redirect URL if provided
-                setTimeout(() => {
-                    window.location.href = redirectUrl;
-                }, 5000);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error resending order email:', error);
-        }
-    });
-
-    // Transition to step 3 (if applicable)
-    $('#step2').hide();
-    $('#step3').show();
-}
-
 
 // Reset UI function
 function resetUploadUI() {
+    window.digagesScreenshotEvidenceUploaded = false;
     $('#imagePreview').hide();
     $('#imagePreviewi').show();
     $('#uploadDetails').hide();
@@ -1558,26 +1133,42 @@ function resetUploadUI() {
     $('.imageprocess').html(`<button type="button" class="ppopbtnq" id="sendimagedetails" disabled>Submit for confirmation</button>`);
 }
 
-// Helper function to send email and redirect
-function sendEmailAndRedirect(emailFormData, redirectUrl) {
-    $.ajax({
-        url: ajax_object.ajaxurl,
-        method: 'POST',
-        data: emailFormData,
-        success: function (response) {
-            if (response.success) {
-                redirectUrl = response.data.redirect || redirectUrl; // Update redirect URL if provided
-                setTimeout(() => {
-                    window.location.href = redirectUrl;
-                }, 5000);
-            } else {
-                console.error('Email sending failed:', response.data);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error sending email:', error);
-        }
-    });
+function getSelectedPopupPaymentDetails(paymentType) {
+    const $activePane = $('.tab-pane.active');
+
+    if (paymentType === 'bank') {
+        return {
+            provider: $('#bankTransferSelect option:selected').first().text().trim(),
+            reference: $('#bankTransferRecords .numb').first().text().trim(),
+            holder: $('#bankTransferRecords .accntnamv').first().text().trim()
+        };
+    }
+
+    if (paymentType === 'mobile') {
+        return {
+            provider: $('#mobileMoneySelect option:selected').first().text().trim(),
+            reference: $('#mobileMoneyRecords .ssns').first().text().trim(),
+            holder: $('#mobileMoneyRecords .accntnam').first().text().trim()
+        };
+    }
+
+    if (paymentType === 'crypto') {
+        return {
+            provider: $('#cryptoMoneySelect option:selected').first().text().trim(),
+            reference: $('#cryptoMoneyRecords .cryptossns').first().text().trim(),
+            holder: $('#cryptoMoneyRecords .cryptoaccntnam').first().text().trim()
+        };
+    }
+
+    if (paymentType === 'p2p') {
+        return {
+            provider: $activePane.find('.rec1n').first().text().trim(),
+            reference: $activePane.find('.rec3i').first().text().trim(),
+            holder: $activePane.find('.rec4a').first().text().trim()
+        };
+    }
+
+    return { provider: '', reference: '', holder: '' };
 }
 
 // Handle manual redirect button (if needed)
@@ -1629,7 +1220,8 @@ $(document).on('click', '#nextToStepm3', function (e) {
             navigator.clipboard.writeText(textToCopy)
                 .then(() => {
                     // Show check icon
-                    $copyButton.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+                    $copyButton.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill tumaz_copied_pop\"></i>", "direct-payments-for-woocommerce"));
+                    recordCheckoutTimelineEvent('account_number_copied');
                     
                     // Revert back to original text after 2 seconds
                     setTimeout(() => {
@@ -1652,7 +1244,7 @@ $(document).on('click', '#nextToStepm3', function (e) {
 
 
             
-        });
+        })( $ );
         
     }
 
@@ -1672,7 +1264,10 @@ $(document).on('click', '#nextToStepm3', function (e) {
         try {
             const successful = document.execCommand('copy');
             // Show check icon
-            $button.html('<i class="bi bi-check-circle-fill tumaz_copied_pop"></i>');
+            $button.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill tumaz_copied_pop\"></i>", "direct-payments-for-woocommerce"));
+            if (successful) {
+                recordCheckoutTimelineEvent('account_number_copied');
+            }
             
             // Revert back to original text after 2 seconds
             setTimeout(() => {

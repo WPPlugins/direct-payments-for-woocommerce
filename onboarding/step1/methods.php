@@ -1,8 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-?>
-<?php
-$logo = plugins_url('../assets/img/logo1.svg', __FILE__); 
+// phpcs:disable
+$logo = plugins_url('../../assets/presentation/brand.svg', __FILE__); 
 $bank= plugins_url('../assets/img/bank.svg', __FILE__); 
 $crypto = plugins_url('../assets/img/crypto.svg', __FILE__); 
 $mobile = plugins_url('../assets/img/mobile.svg', __FILE__); 
@@ -13,8 +12,9 @@ $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
 $saved_p2p_accounts = get_option('digages_direct_p2p_accounts', array());
 
 include(plugin_dir_path(__FILE__) . 'conditions.php');
+// phpcs:enable
 ?>
-<div class="digages-onboard-main-container" id="digages-content">
+<div class="digages-onboard-main-container" id="digages-content" data-woodp-step="methods">
 <div class="digages-onboard-progress4"></div>
 <div class="digages-onboard-container-topme">
     
@@ -27,11 +27,11 @@ include(plugin_dir_path(__FILE__) . 'conditions.php');
         <?php
         // phpcs:enable
         ?></div>
-        <div class="digages-onboard-logo-part">Direct Payments</div>
+        <div class="digages-onboard-logo-part"><?php esc_html_e( 'Direct Payments', 'direct-payments-for-woocommerce' ); ?></div>
         </div>
         </div>
 
-<div class=""><a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top">Skip guided setup</a></div>
+<div class=""><a href='admin.php?page=wc-settings&tab=checkout&section=digages_direct_payments' class="digages-onboard-skip-setup-top"><?php esc_html_e( 'Skip guided setup', 'direct-payments-for-woocommerce' ); ?></a></div>
 </div>
 
  
@@ -40,11 +40,13 @@ include(plugin_dir_path(__FILE__) . 'conditions.php');
 
 
 <div class="digages-onboard-headertxt">
-Choose payment methods
+<?php esc_html_e( 'Choose payment methods', 'direct-payments-for-woocommerce' ); ?>
+
 </div>
 <div class="digages-onboard-newconta">
 <div class="digages-onboard-newtxt">
-Choose the payment methods you'd like to enable to start accepting direct payments on your WooCommerce store.
+<?php esc_html_e( 'Choose the payment methods you\'d like to enable to start accepting direct payments on your WooCommerce store.', 'direct-payments-for-woocommerce' ); ?>
+
 </div> 
 
 <!-- choose interest -->
@@ -63,7 +65,8 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
             echo ($bankminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
-                    Bank Transfers
+                    <?php esc_html_e( 'Bank Transfers', 'direct-payments-for-woocommerce' ); ?>
+
                 </div>
                 <?php include(plugin_dir_path(__FILE__) . 'methods/bank.php'); ?>
                 </div>
@@ -93,7 +96,8 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
             echo ($mobileminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
-                    Mobile Money
+                    <?php esc_html_e( 'Mobile Money', 'direct-payments-for-woocommerce' ); ?>
+
                 </div>
                 <?php include(plugin_dir_path(__FILE__) . 'methods/mobile.php'); ?>
                 </div>
@@ -124,7 +128,8 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
             echo ($cryptominp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
-                    Crypto
+                    <?php esc_html_e( 'Crypto', 'direct-payments-for-woocommerce' ); ?>
+
                 </div>
                 <?php include(plugin_dir_path(__FILE__) . 'methods/crypto.php'); ?>
                 </div>
@@ -155,7 +160,8 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
             echo ($p2pminp);?>
                 <div class="digages-intrest-check-label2deta">
                 <div class="digages-intrest-check-label2detatxt">
-                Peer-to-Peer Platform
+                <?php esc_html_e( 'Peer-to-Peer Platform', 'direct-payments-for-woocommerce' ); ?>
+
                 </div>
                 <?php include(plugin_dir_path(__FILE__) . 'methods/p2p.php'); ?>
                 </div>
@@ -177,8 +183,9 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
 
     <div class="digages-intrest-methods-wall">
         <div>
-        Only <b>one (1)</b> payment method can be enabled in the Free version. 
-        <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"> Upgrade to PRO</a> to unlock unlimited payment methods and more features.
+        <?php esc_html_e( 'Only', 'direct-payments-for-woocommerce' ); ?> <b><?php esc_html_e( 'one (1)', 'direct-payments-for-woocommerce' ); ?></b> <?php esc_html_e( 'payment method can be enabled in the Free version.', 'direct-payments-for-woocommerce' ); ?> 
+        <a href="https://digages.com/direct-payments-for-woocommerce/" target="_blank"> <?php esc_html_e( 'Upgrade to PRO', 'direct-payments-for-woocommerce' ); ?></a> <?php esc_html_e( 'to unlock unlimited payment methods and more features.', 'direct-payments-for-woocommerce' ); ?>
+
         </div>
     </div>
 
@@ -186,7 +193,7 @@ Choose the payment methods you'd like to enable to start accepting direct paymen
 
 <div>
 
-<button class="digages-onboard-continuebtn2">Continue</button>
+<button class="digages-onboard-continuebtn2"><?php esc_html_e( 'Continue', 'direct-payments-for-woocommerce' ); ?></button>
 
 </div> 
     

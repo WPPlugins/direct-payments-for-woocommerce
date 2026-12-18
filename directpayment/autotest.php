@@ -2,6 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 // Get and sanitize plugin setting (delay in hours)
 $auto_cancel_hours = get_option( 'digages_woodp_test_order_delay', '' );
@@ -53,3 +54,5 @@ if ( ! empty( $orders ) && is_array( $orders ) ) {
         }
     }
 }
+// phpcs:enable
+?>

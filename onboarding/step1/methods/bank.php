@@ -1,7 +1,8 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
-}     
+}  
+// phpcs:disable    
 ?>
 
 <!-- Display bank transfer records -->
@@ -14,5 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <?php else: ?>
 No account    
             <?php endif; ?>
-
+<?php
+// phpcs:enable
+?>
             

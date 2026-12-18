@@ -106,7 +106,7 @@ function digages_send_existing_orders() {
 function digages_send_data_to_api() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'digages_site_order_info';
-    $api_url = 'https://digages.com/dp-api-activate/data.php'; 
+    $api_url = 'https://pub.digages.com/dp-api-activate/data.php'; 
     
     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is a trusted internal variable
     $data = $wpdb->get_results("SELECT * FROM $table_name WHERE sent = 0", ARRAY_A); 

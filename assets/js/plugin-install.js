@@ -7,7 +7,7 @@ jQuery(document).ready(function($) {
         var url = button.data('url');
         var path = button.data('path'); // Get the path from the button's data attribute
         
-        button.html('<span class="icon-loader1"></span>').prop('disabled', true);
+        button.html(wp.i18n.__("<span class=\"icon-loader1\"></span>", "direct-payments-for-woocommerce")).prop('disabled', true);
         
         $.ajax({
             url: woodpAjax.ajaxurl,
@@ -23,16 +23,16 @@ jQuery(document).ready(function($) {
                 if (response.success) {
                     // Update the button to "Activate" and set the correct path
                     button.removeClass('woodp-install').addClass('woodp-activate')
-                        .html('<i class="bi bi-check-circle-fill"></i>').prop('disabled', false)
+                        .html(wp.i18n.__("<i class=\"bi bi-check-circle-fill\"></i>", "direct-payments-for-woocommerce")).prop('disabled', false)
                         .data('path', response.data.plugin_path); // Update the data-path attribute
                 } else {
                     alert('Error installing plugin: ' + response.data);
-                    button.text('Install').prop('disabled', false);
+                    button.text(wp.i18n.__("Install", "direct-payments-for-woocommerce")).prop('disabled', false);
                 }
             },
             error: function() {
-                alert('Error installing plugin');
-                button.html('<i class="bi bi-download"></i>').prop('disabled', false);
+                alert(wp.i18n.__("Error installing plugin", "direct-payments-for-woocommerce"));
+                button.html(wp.i18n.__("<i class=\"bi bi-download\"></i>", "direct-payments-for-woocommerce")).prop('disabled', false);
             }
         });
     });
@@ -44,7 +44,7 @@ jQuery(document).ready(function($) {
         var slug = button.data('slug');
         var path = button.data('path');
         
-        button.html('<span class="icon-loader1"></span>').prop('disabled', true);
+        button.html(wp.i18n.__("<span class=\"icon-loader1\"></span>", "direct-payments-for-woocommerce")).prop('disabled', true);
         
         $.ajax({
             url: woodpAjax.ajaxurl,
@@ -58,15 +58,15 @@ jQuery(document).ready(function($) {
             success: function(response) {
                 if (response.success) {
                     button.removeClass('woodp-activate').addClass('woodp-deactivate')
-                        .text('<i class="bi bi-gear-fill"></i>').prop('disabled', false);
+                        .text(wp.i18n.__("<i class=\"bi bi-gear-fill\"></i>", "direct-payments-for-woocommerce")).prop('disabled', false);
                 } else {
                     alert('Error activating plugin: ' + response.data);
-                    button.html('<i class="bi bi-check-circle-fill"></i>').prop('disabled', false);
+                    button.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill\"></i>", "direct-payments-for-woocommerce")).prop('disabled', false);
                 }
             },
             error: function() {
-                alert('Error activating plugin');
-                button.html('<i class="bi bi-check-circle-fill"></i>').prop('disabled', false);
+                alert(wp.i18n.__("Error activating plugin", "direct-payments-for-woocommerce"));
+                button.html(wp.i18n.__("<i class=\"bi bi-check-circle-fill\"></i>", "direct-payments-for-woocommerce")).prop('disabled', false);
             }
         });
     });

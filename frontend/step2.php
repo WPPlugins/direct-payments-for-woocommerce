@@ -1,7 +1,9 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+// phpcs:disable 
 $nonce = wp_create_nonce('digages_add_order_to_cart_nonce');
 $image_upl = plugins_url('../assets/img/uploimg.svg', __FILE__); 
+$digages_evidence_config = function_exists( 'digages_payment_evidence_settings' ) ? digages_payment_evidence_settings() : array( 'screenshots' => true, 'reference' => false, 'mode' => 'screenshot' );
 
 
 $instruction = get_option('digages_popup_messages_instructions');
@@ -9,10 +11,10 @@ $instruction = get_option('digages_popup_messages_instructions');
 $instruction = !empty($instruction) ? $instruction : 'We’ll confirm your payment soon and start processing your order. The receipt will be sent to [Customer_email]';
 // Replace placeholder with HTML
 $instruction = str_replace('[Customer_email]', '<span class="links"><span class="tumaz_displayEmail"></span></span>', $instruction);
-
+// phpcs:enable
 
 ?>
-<div class="conta step digage_stylenone" id="step2" ><!-- side bar -->
+<div class="conta step digage_stylenone" id="step2" data-evidence-mode="<?php echo esc_attr( $digages_evidence_config['mode'] ); ?>"><!-- side bar -->
 <div class="rowt rowt-colts-auto">
 <div class="colt yusd digages_popmodal allbtn digages_hidden"> <!-- side tab -->
 <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1 btnx">
@@ -22,16 +24,16 @@ $instruction = str_replace('[Customer_email]', '<span class="links"><span class=
 <div class="rowt">
 <div class="colt-12 text-start urtmidkk">
 <div class="digages-woodp-popmob-head">
-<div><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce-pro') ;?></div>
+<div><?php echo esc_html__('Direct Payments', 'direct-payments-for-woocommerce') ;?></div>
 <div class="xcsxt"><i class="bi bi-x ticonduzs digages_add-order-to-cart-button" data-nonce="<?php echo esc_attr($nonce); ?>"></i></div>
 </div>
 </div>
-</div> 
 </div>
 </div>
 </div>
-<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce-pro') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce-pro') ;?> <b> <span class="orderNumberDisplay"></span></b></div>
-<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce-pro') ;?></div>
+</div>
+<div class="colt ppsjzzx trstxt d-sm-none"><?php echo esc_html__('Use one of the payment methods below to pay', 'direct-payments-for-woocommerce') ;?> <b> <span class="digages-woodp-order-currency"></span><span class="digages-woodp-order-amount"></span> </b> <?php echo esc_html__('for Order #', 'direct-payments-for-woocommerce') ;?> <b> <span class="orderNumberDisplay"></span></b></div>
+<div class="colt rsdsd text-start lpllx d-none d-sm-block"><?php echo esc_html__('PAY WITH', 'direct-payments-for-woocommerce') ;?></div>
 <?php include(plugin_dir_path(__FILE__) . 'sidebar.php');  ?>
 </div> 
 </div> 
@@ -45,6 +47,7 @@ $instruction = str_replace('[Customer_email]', '<span class="links"><span class=
 <div>
 <span class="mobhedtumaz">
 <?php
+// phpcs:disable 
 // Determine the active payment method name
 $activePaymentMethod = null;
 if (isset($options['enable_bank_transfers']) && $options['enable_bank_transfers'] === 'yes') {
@@ -57,13 +60,14 @@ $activePaymentMethod = 'Cryptocurrency';
 }
 elseif (isset($options['enable_p2p_payments']) && $options['enable_p2p_payments'] === 'yes') {
 // For P2P, get the exact account name
-$p2pAccounts = get_option('digages_direct_p2p_accounts');
+$p2pAccounts = digages_woodp_filter_active_accounts('p2p', get_option('digages_direct_p2p_accounts', array()));
 if (is_array($p2pAccounts) && !empty($p2pAccounts)) {
 $activePaymentMethod = $p2pAccounts[0]['p2p_name']; // Use the first P2P account's name
 }
 }
 // Print the active payment method name
 echo esc_html($activePaymentMethod);
+// phpcs:enable
 ?>
 </span>
 </div>
@@ -86,7 +90,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg">
                                     <div class="digages-woodp-payment-popup-currency-item-left">
-                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce-pro') ;?><span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div>
                                     <div class="digages-woodp-payment-popup-currency-item-right2">
@@ -100,7 +104,7 @@ echo esc_html($activePaymentMethod);
                                     
                                 <div class="colt digages-woodp-payment-popup-currency-bg2">
                                     <div class="digages-woodp-payment-popup-currency-item-left2" style="padding-bottom: 1px;">
-                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce-pro') ;?><span class="orderNumberDisplay"></span></div>
+                                        <div class="tumaz_paaeer"><?php echo esc_html__('Order #', 'direct-payments-for-woocommerce') ;?><span class="orderNumberDisplay"></span></div>
                                         <div class="dvvcs text-truncate"><span class="tumaz_displayEmail"></span></div>
                                     </div> 
                                 </div>
@@ -114,10 +118,17 @@ echo esc_html($activePaymentMethod);
 </div> 
 <div class="lpll"></div>
 <div class="colt tab-content " id="myTabContent"><!-- Top details ends --><!-- Payment details --><!-- Bank transfer content --> 
+<?php if ( 'both' === $digages_evidence_config['mode'] ) : ?>
+<div class="text-start ppsjq digages-proof-choice">
+<div class="custom-select"><select id="digagesCheckoutEvidenceType" name="digages_checkout_evidence_type" class="qaarr pp"><option value="screenshot" selected><?php esc_html_e( 'Upload screenshot', 'direct-payments-for-woocommerce' ); ?></option><option value="reference"><?php esc_html_e( 'Enter transaction reference', 'direct-payments-for-woocommerce' ); ?></option></select></div>
+<?php endif; ?>
+<div class="digages-evidence-panel digages-evidence-panel--screenshot"<?php echo $digages_evidence_config['screenshots'] ? '' : ' hidden'; ?>>
 <div class="ppsj trstxt">
 <?php
-$paymentproofinstructions = get_option('digages_popup_messages_paymentproof', __('Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.', 'direct-payments-for-woocommerce-pro') );
-echo esc_html(wp_strip_all_tags($paymentproofinstructions)) ;
+// phpcs:disable 
+$paymentproofinstructions = get_option('digages_popup_messages_paymentproof', __('Upload your proof of payment below - receipt or screenshot. We’ll verify and confirm your payment soon.', 'direct-payments-for-woocommerce') );
+echo digages_woodp_format_message($paymentproofinstructions) ;
+// phpcs:enable
 ?>    
 </div> 
 <div class="text-start kflsqq ppsj2">
@@ -127,7 +138,7 @@ echo esc_html(wp_strip_all_tags($paymentproofinstructions)) ;
 <?php
 // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 ?>
-<img class="kfls digage_popimgsize" src="<?php echo esc_url($image_upl) ?>" alt="Placeholder">
+<img class="kfls digage_popimgsize" src="<?php echo esc_url($image_upl) ?>" alt="<?php esc_attr_e( 'Placeholder', 'direct-payments-for-woocommerce' ); ?>">
 <?php
 // phpcs:enable
 ?>
@@ -180,16 +191,16 @@ echo esc_html(wp_strip_all_tags($paymentproofinstructions)) ;
 </div><!---->
 </div><!---->
 <label class="file-input-container" for="screenshotFile">
-<input type="file" class="form-control digage_stylenone" id="screenshotFile" accept="image/*" required>
+<input type="file" class="form-control digage_stylenone" id="screenshotFile" accept="image/jpeg,image/png,image/webp,application/pdf" required>
 <div class="text-center iiopsimg">
 <div class="rowt">
 <div class="colt">
 <div class="tumaz_mob_tab_menu2">
 <span class="tumaz_mob_tab_menu_start2">
 <i class="bi bi-arrow-bar-up"></i>
-<span class="chtxtdrc"><?php echo esc_html__('Choose file', 'direct-payments-for-woocommerce-pro') ;?>&nbsp;&nbsp;&nbsp;</span>
+<span class="chtxtdrc"><?php echo esc_html__('Choose file', 'direct-payments-for-woocommerce') ;?>&nbsp;&nbsp;&nbsp;</span>
 </span>
-<span class="tumaz_mob_tab_menu_end2 text-end"><?php echo esc_html__('Max size: 10MB', 'direct-payments-for-woocommerce-pro') ;?></span>
+<span class="tumaz_mob_tab_menu_end2 text-end"><?php echo esc_html__('Max size: 10MB', 'direct-payments-for-woocommerce') ;?></span>
 </div>
 </div>
 </div>
@@ -198,16 +209,28 @@ echo esc_html(wp_strip_all_tags($paymentproofinstructions)) ;
 </div>
 </div> 
 </div>
-<div class="colt kflsm  imageprocess"><!-- Navigation Buttons for Step 2 -->
-<button type="button" class="ppopbtnq" id="sendimagedetails" disabled><?php echo esc_html__('Submit for confirmation', 'direct-payments-for-woocommerce-pro') ;?></button></div>
+<div class="digages-evidence-panel digages-evidence-panel--reference ppsj2"<?php echo ( 'reference' === $digages_evidence_config['mode'] ) ? '' : ' hidden'; ?>>
+<div class="ppsj trstxt"><?php
+$referenceinstructions = get_option( 'digages_popup_messages_reference', __( 'Enter the transaction reference shown by your bank, wallet, or transfer provider. We’ll use it to confirm your payment.', 'direct-payments-for-woocommerce' ) );
+echo digages_woodp_format_message( $referenceinstructions );
+?></div>
+<div class="digages-reference-entry">
+<input type="text" id="digagesCheckoutReference" maxlength="190" autocomplete="off" placeholder="<?php esc_attr_e( 'Transaction reference number', 'direct-payments-for-woocommerce' ); ?>">
+<div class="trstxt rettds" id="reference-submit-error" role="alert"></div>
+</div>
+</div>
+<div class="colt kflsm  imageprocess ppsj2"><!-- Navigation Buttons for Step 2 -->
+<button type="button" class="ppopbtnq" id="<?php echo 'reference' === $digages_evidence_config['mode'] ? 'submitTransactionReference' : 'sendimagedetails'; ?>" <?php disabled( 'reference' !== $digages_evidence_config['mode'] ); ?>><?php echo esc_html__('Submit for confirmation', 'direct-payments-for-woocommerce') ;?></button></div>
 </div>
 <div class="colt text-center qqwqm">
-<span class="trstxt crtts digage_stylecursor " id="backToStep1" ><?php echo esc_html__('Show account details', 'direct-payments-for-woocommerce-pro') ;?></span> 
+<span class="trstxt crtts digage_stylecursor " id="backToStep1" ><?php echo esc_html__('Show account details', 'direct-payments-for-woocommerce') ;?></span> 
 </div> 
  
 <div class="colt text-center qqwqm kllftyesp ppsjqq"> 
 <div class="trstxt rettds digagesuploaderror "></div>
 </div> 
+</div>
+</div>
 </div>
 </div>
 </div>

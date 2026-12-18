@@ -1,0 +1,1018 @@
+{
+  "c3ba8fa6f4a7dd7b": {
+    "text": "No payment methods are currently available.",
+    "group": "Checkout labels and buttons"
+  },
+  "56437a90a2335d00": {
+    "text": "Close payment details",
+    "group": "Checkout labels and buttons"
+  },
+  "35252335368744f3": {
+    "text": "Your payment hasn’t been completed yet. Select how you’d like to proceed.",
+    "group": "Checkout labels and buttons"
+  },
+  "5afdbb0e21569946": {
+    "text": "Continue with payment",
+    "group": "Checkout labels and buttons"
+  },
+  "820bb850259a813e": {
+    "text": "Cancel order and restore cart",
+    "group": "Checkout labels and buttons"
+  },
+  "f81ff4f43b87563c": {
+    "text": "Direct Payments for Woocommerce is disabled.",
+    "group": "Checkout labels and buttons"
+  },
+  "a40eab1f087ecfa8": {
+    "text": "Invalid nonce.",
+    "group": "Checkout labels and buttons"
+  },
+  "2e885143c1cf1eac": {
+    "text": "BANK NAME",
+    "group": "Checkout labels and buttons"
+  },
+  "c0bf75bd78bf9572": {
+    "text": "Change",
+    "group": "Checkout labels and buttons"
+  },
+  "f7b49aae27876029": {
+    "text": "ACCOUNT NUMBER",
+    "group": "Checkout labels and buttons"
+  },
+  "12750056567e8501": {
+    "text": "AMOUNT",
+    "group": "Checkout labels and buttons"
+  },
+  "71a56d91b74094ba": {
+    "text": "ACCOUNT NAME",
+    "group": "Checkout labels and buttons"
+  },
+  "5a27854bf98d0ff6": {
+    "text": "SORT CODE",
+    "group": "Checkout labels and buttons"
+  },
+  "7e345c3ba789219b": {
+    "text": "IBAN",
+    "group": "Checkout labels and buttons"
+  },
+  "fc429de965861b74": {
+    "text": "BIC/SWIFT",
+    "group": "Checkout labels and buttons"
+  },
+  "a14e10d6078468f0": {
+    "text": "Routing Number",
+    "group": "Checkout labels and buttons"
+  },
+  "f5cb68c3d7941f7c": {
+    "text": "Show QR code",
+    "group": "Checkout labels and buttons"
+  },
+  "4aa5f4cd7ecfd4da": {
+    "text": "Show payment details",
+    "group": "Checkout labels and buttons"
+  },
+  "f4d88e2d2bba6b0e": {
+    "text": "MOBILE MONEY PROVIDER",
+    "group": "Checkout labels and buttons"
+  },
+  "2222ff7ad74a9432": {
+    "text": "PHONE NUMBER",
+    "group": "Checkout labels and buttons"
+  },
+  "833326f7477602a5": {
+    "text": "CRYPTOCURRENCY",
+    "group": "Checkout labels and buttons"
+  },
+  "b5a9716fcd63f4a2": {
+    "text": "NETWORK",
+    "group": "Checkout labels and buttons"
+  },
+  "c590e994d5950058": {
+    "text": "WALLET ADDRESS",
+    "group": "Checkout labels and buttons"
+  },
+  "9204be0f5fc17aae": {
+    "text": "Order not found.",
+    "group": "Checkout labels and buttons"
+  },
+  "a8409c015310465a": {
+    "text": "Unauthorized access",
+    "group": "Checkout labels and buttons"
+  },
+  "7a540e2ce5e2b5db": {
+    "text": "Invalid data provided.",
+    "group": "Checkout labels and buttons"
+  },
+  "c0d25693178d7016": {
+    "text": "Do you want to cancel this payment?",
+    "group": "Payment alerts and validation"
+  },
+  "52be0e543f7e9eba": {
+    "text": "Order ID was not found.",
+    "group": "Payment alerts and validation"
+  },
+  "febede29eac532f9": {
+    "text": "Please select a payment option.",
+    "group": "Payment alerts and validation"
+  },
+  "4ee939a74e8007ed": {
+    "text": "payment method",
+    "group": "Payment alerts and validation"
+  },
+  "401c56d3b2efb2c1": {
+    "text": "Choose option",
+    "group": "Payment alerts and validation"
+  },
+  "34896d2f7c8b29f7": {
+    "text": "bank account",
+    "group": "Payment alerts and validation"
+  },
+  "1821d9672d4a1d40": {
+    "text": "Choose bank",
+    "group": "Payment alerts and validation"
+  },
+  "87ced9b5897c8448": {
+    "text": "mobile money",
+    "group": "Payment alerts and validation"
+  },
+  "c95521b4c93ae696": {
+    "text": "Choose provider",
+    "group": "Payment alerts and validation"
+  },
+  "138f4d7fd9000999": {
+    "text": "Choose currency",
+    "group": "Payment alerts and validation"
+  },
+  "f47c7cfef659acf4": {
+    "text": "payment account",
+    "group": "Payment alerts and validation"
+  },
+  "3be320316097c107": {
+    "text": "Choose account",
+    "group": "Payment alerts and validation"
+  },
+  "294dba0099643329": {
+    "text": "Enter the transaction reference number.",
+    "group": "Payment alerts and validation"
+  },
+  "49195f559e4a9f5b": {
+    "text": "Submitting…",
+    "group": "Payment alerts and validation"
+  },
+  "88f1dd1a47a4946b": {
+    "text": "Submit for confirmation",
+    "group": "Payment alerts and validation"
+  },
+  "0f0cbb97dc59559a": {
+    "text": "The reference could not be submitted. Please try again.",
+    "group": "Payment alerts and validation"
+  },
+  "59bbfad30eb63819": {
+    "text": "Please select a file to upload",
+    "group": "Payment alerts and validation"
+  },
+  "11c9b33a3b2a9058": {
+    "text": "Upload error occurred.",
+    "group": "Payment alerts and validation"
+  },
+  "3f8240117189dccf": {
+    "text": "The payment could not be updated. Please try again.",
+    "group": "Payment alerts and validation"
+  },
+  "ee82ae2801cf9097": {
+    "text": "Bank Transfer",
+    "group": "Checkout labels and buttons"
+  },
+  "2a3f2c84923d436e": {
+    "text": "Mobile Money",
+    "group": "Checkout labels and buttons"
+  },
+  "df12b8f89b61274c": {
+    "text": "Crypto",
+    "group": "Checkout labels and buttons"
+  },
+  "6fecf4267fb8330c": {
+    "text": "Payment details not available",
+    "group": "Checkout labels and buttons"
+  },
+  "49aa0c1051e0a9e4": {
+    "text": "Sorry, payment instructions aren't available at the moment. Please reach out to the store for help completing your payment.",
+    "group": "Checkout labels and buttons"
+  },
+  "a64cfbd32929e8b5": {
+    "text": "Direct Payments",
+    "group": "Checkout labels and buttons"
+  },
+  "0f8b8273b356d452": {
+    "text": "Use one of the payment methods below to pay",
+    "group": "Checkout labels and buttons"
+  },
+  "3e7141294454b90f": {
+    "text": "for Order #",
+    "group": "Checkout labels and buttons"
+  },
+  "edf2a57967a7ef6a": {
+    "text": "PAY WITH",
+    "group": "Checkout labels and buttons"
+  },
+  "a458d68f7f27f131": {
+    "text": "Order #",
+    "group": "Checkout labels and buttons"
+  },
+  "1bb760de102a8ffa": {
+    "text": "After making the payment, make sure you take a screenshot or save your receipt.",
+    "group": "Checkout labels and buttons"
+  },
+  "06bd23f9b0efd18a": {
+    "text": "I have sent the money",
+    "group": "Checkout labels and buttons"
+  },
+  "6f38f66d9a248336": {
+    "text": "PLATFORM",
+    "group": "Checkout labels and buttons"
+  },
+  "6e1b3d4c493ef1e2": {
+    "text": "Change payment method",
+    "group": "Checkout labels and buttons"
+  },
+  "6fe781b94b8d5103": {
+    "text": "Upload screenshot",
+    "group": "Checkout labels and buttons"
+  },
+  "928a5deb25335922": {
+    "text": "Enter transaction reference",
+    "group": "Checkout labels and buttons"
+  },
+  "f4b24fed0274a316": {
+    "text": "Placeholder",
+    "group": "Checkout labels and buttons"
+  },
+  "b09c73d9d3f80210": {
+    "text": "Choose file",
+    "group": "Checkout labels and buttons"
+  },
+  "5c41c19c369e2b6e": {
+    "text": "Max size: 10MB",
+    "group": "Checkout labels and buttons"
+  },
+  "036a1b7b1c2c59d7": {
+    "text": "Transaction reference number",
+    "group": "Checkout labels and buttons"
+  },
+  "4529645569c42ec7": {
+    "text": "Show account details",
+    "group": "Checkout labels and buttons"
+  },
+  "32fd144c1f4b399d": {
+    "text": "Close Window",
+    "group": "Checkout labels and buttons"
+  },
+  "63f9ccab2f2323bb": {
+    "text": "Window closes in",
+    "group": "Checkout labels and buttons"
+  },
+  "59f006d63bd009b7": {
+    "text": "seconds",
+    "group": "Checkout labels and buttons"
+  },
+  "7d9eb7acb13e2462": {
+    "text": "Close",
+    "group": "Checkout labels and buttons"
+  },
+  "bb6771440964da83": {
+    "text": "Please select a screenshot file.",
+    "group": "Payment alerts and validation"
+  },
+  "12d996f850fce07b": {
+    "text": "Bank Transfer Confirmed",
+    "group": "Payment alerts and validation"
+  },
+  "f6a10bf12cdec74d": {
+    "text": "Mobile Money Confirmed",
+    "group": "Payment alerts and validation"
+  },
+  "c3496f05043d4b50": {
+    "text": "Peer-to-Peer Payment Confirmed",
+    "group": "Payment alerts and validation"
+  },
+  "349d1d67a737fb3f": {
+    "text": "Payment details sent successfully!",
+    "group": "Payment alerts and validation"
+  },
+  "476ca3beec9e7816": {
+    "text": "Failed to send payment details. Please try again.",
+    "group": "Payment alerts and validation"
+  },
+  "93fcc0fe49399bc2": {
+    "text": "An error occurred. Please try again later.",
+    "group": "Payment alerts and validation"
+  },
+  "723afa394daeea97": {
+    "text": "Pay",
+    "group": "Checkout labels and buttons"
+  },
+  "e21f935f11d7e966": {
+    "text": "Copy",
+    "group": "Checkout labels and buttons"
+  },
+  "c011d6097bfbc8e9": {
+    "text": "License",
+    "group": "Checkout labels and buttons"
+  },
+  "756aaea1404180a2": {
+    "text": "Interests",
+    "group": "Checkout labels and buttons"
+  },
+  "8afa369bb98ebae8": {
+    "text": "Payment Options",
+    "group": "Checkout labels and buttons"
+  },
+  "bf855208da76d1c3": {
+    "text": "Payment Accounts",
+    "group": "Checkout labels and buttons"
+  },
+  "9f4e2cbe3be2681b": {
+    "text": "Payment Methods",
+    "group": "Checkout labels and buttons"
+  },
+  "3a7831728f65e87f": {
+    "text": "Do More",
+    "group": "Checkout labels and buttons"
+  },
+  "c88a0b907419a70c": {
+    "text": "Success",
+    "group": "Checkout labels and buttons"
+  },
+  "76900f1bfd16c8d4": {
+    "text": "Back",
+    "group": "Checkout labels and buttons"
+  },
+  "28d03596d24eeb4e": {
+    "text": "Skip",
+    "group": "Checkout labels and buttons"
+  },
+  "fe00b67b6dd1143f": {
+    "text": "Confirmed",
+    "group": "Payment pages and customer actions"
+  },
+  "d0ae0b38eac639b9": {
+    "text": "Awaiting confirmation",
+    "group": "Payment pages and customer actions"
+  },
+  "7c2788959f353f28": {
+    "text": "Awaiting payment",
+    "group": "Payment pages and customer actions"
+  },
+  "99727d9fb56bd8a7": {
+    "text": "Your payment details were submitted successfully.",
+    "group": "Payment pages and customer actions"
+  },
+  "f386e4a77859523b": {
+    "text": "Your message was sent to the store administrator.",
+    "group": "Payment pages and customer actions"
+  },
+  "2da81fd0a14b1a4f": {
+    "text": "The request could not be verified. Please try again.",
+    "group": "Payment pages and customer actions"
+  },
+  "70904adc3d6c5f61": {
+    "text": "Payment details can no longer be changed for this order.",
+    "group": "Payment pages and customer actions"
+  },
+  "3237932c39c4c5d7": {
+    "text": "Enter a transaction reference or select a payment proof.",
+    "group": "Payment pages and customer actions"
+  },
+  "539b8e48330abac1": {
+    "text": "Upload a JPG, PNG, WebP, or PDF file no larger than 5 MB.",
+    "group": "Payment pages and customer actions"
+  },
+  "29b2f73573b725ba": {
+    "text": "The payment proof could not be uploaded. Please try again.",
+    "group": "Payment pages and customer actions"
+  },
+  "7c0f26128c760a9f": {
+    "text": "Enter a message before sending.",
+    "group": "Payment pages and customer actions"
+  },
+  "ab927f65c7aacbb3": {
+    "text": "Please wait a minute before sending another message.",
+    "group": "Payment pages and customer actions"
+  },
+  "fdbe6f76fe5d35e8": {
+    "text": "The message could not be sent. Please contact the store directly.",
+    "group": "Payment pages and customer actions"
+  },
+  "8552092a60f8a9f7": {
+    "text": "%2$s",
+    "group": "Payment pages and customer actions"
+  },
+  "e56d97b7a9367c46": {
+    "text": "Manage orders that are awaiting payment or confirmation.",
+    "group": "Payment pages and customer actions"
+  },
+  "3b436ab2022b3e34": {
+    "text": "No pending direct payments",
+    "group": "Payment pages and customer actions"
+  },
+  "42650c62a1b87bbe": {
+    "text": "Orders awaiting direct payment or confirmation will appear here.",
+    "group": "Payment pages and customer actions"
+  },
+  "264a224fd18a1bf5": {
+    "text": "Continue shopping",
+    "group": "Payment pages and customer actions"
+  },
+  "c0d082fe1cd5bf9c": {
+    "text": "Order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "9b47d44662ba5366": {
+    "text": "Manage payment",
+    "group": "Payment pages and customer actions"
+  },
+  "a57b08a480b822a0": {
+    "text": "Previous",
+    "group": "Payment pages and customer actions"
+  },
+  "1ff57a29d7c9d11b": {
+    "text": "Next",
+    "group": "Payment pages and customer actions"
+  },
+  "49b113de10ced9c8": {
+    "text": "Direct payment orders",
+    "group": "Payment pages and customer actions"
+  },
+  "044f88896eab8f94": {
+    "text": "All direct payments",
+    "group": "Payment pages and customer actions"
+  },
+  "645590ec193d3473": {
+    "text": "Payment for order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "51bfcbca9c675239": {
+    "text": "Order total",
+    "group": "Payment pages and customer actions"
+  },
+  "b948ac04b854394f": {
+    "text": "Payment method",
+    "group": "Payment pages and customer actions"
+  },
+  "633e0bae4210c284": {
+    "text": "Transaction reference",
+    "group": "Payment pages and customer actions"
+  },
+  "d83b9ff3c07a8390": {
+    "text": "Not provided",
+    "group": "Payment pages and customer actions"
+  },
+  "403c5a8db3f8692e": {
+    "text": "Payment instructions",
+    "group": "Payment pages and customer actions"
+  },
+  "69e6e74ffea37a96": {
+    "text": "Reopen the payment window to view the account details or select a different payment method before paying.",
+    "group": "Payment pages and customer actions"
+  },
+  "0aae4ecd57ccabc7": {
+    "text": "Reopen instructions",
+    "group": "Payment pages and customer actions"
+  },
+  "503618293b5ece01": {
+    "text": "Payment details",
+    "group": "Payment pages and customer actions"
+  },
+  "dce3df1eb01cddee": {
+    "text": "After paying, enter the transfer reference and upload a receipt or screenshot. You can replace the proof while confirmation is pending.",
+    "group": "Payment pages and customer actions"
+  },
+  "0d5d82ce6926178b": {
+    "text": "Enter the bank, wallet, or transfer reference",
+    "group": "Payment pages and customer actions"
+  },
+  "38bca85ba768a1d8": {
+    "text": "Replace payment proof",
+    "group": "Payment pages and customer actions"
+  },
+  "79006c0fe9bc7a51": {
+    "text": "Payment proof",
+    "group": "Payment pages and customer actions"
+  },
+  "9fe3d684bedad0ae": {
+    "text": "Max size: 5MB",
+    "group": "Payment pages and customer actions"
+  },
+  "c0be8d296d9ac375": {
+    "text": "View current payment proof",
+    "group": "Payment pages and customer actions"
+  },
+  "3352c1dfb168296e": {
+    "text": "Update payment details",
+    "group": "Payment pages and customer actions"
+  },
+  "36ccb5375b746e3d": {
+    "text": "Submit payment details",
+    "group": "Payment pages and customer actions"
+  },
+  "572e9f6a05739601": {
+    "text": "This payment has been confirmed. Its submitted details are now locked.",
+    "group": "Payment pages and customer actions"
+  },
+  "f205fb498b04e45b": {
+    "text": "Payment details cannot be changed for this order.",
+    "group": "Payment pages and customer actions"
+  },
+  "e3f05ef77f24d8d0": {
+    "text": "View payment proof",
+    "group": "Payment pages and customer actions"
+  },
+  "f22d234657f4b33e": {
+    "text": "Payment receipt",
+    "group": "Payment pages and customer actions"
+  },
+  "527f3caea3db4ef9": {
+    "text": "Your payment is confirmed. Download a receipt for your records.",
+    "group": "Payment pages and customer actions"
+  },
+  "ce358dca88ce0aed": {
+    "text": "Download receipt",
+    "group": "Payment pages and customer actions"
+  },
+  "d60ca30af9ea9fae": {
+    "text": "The receipt will become available after the store confirms your payment.",
+    "group": "Payment pages and customer actions"
+  },
+  "92be7802751fad40": {
+    "text": "Receipt not available yet",
+    "group": "Payment pages and customer actions"
+  },
+  "f3412775d886a261": {
+    "text": "Receipt downloads are not enabled by this store.",
+    "group": "Payment pages and customer actions"
+  },
+  "d8536ac921228c9b": {
+    "text": "Contact the store about this payment",
+    "group": "Payment pages and customer actions"
+  },
+  "f08494a3c8e35402": {
+    "text": "Your message will include the order number so the store can help you faster.",
+    "group": "Payment pages and customer actions"
+  },
+  "2f77668a9dfbf8d5": {
+    "text": "Message",
+    "group": "Payment pages and customer actions"
+  },
+  "93a26b1eaff99b3a": {
+    "text": "Send message",
+    "group": "Payment pages and customer actions"
+  },
+  "7f4015714f7935df": {
+    "text": "Payment destination",
+    "group": "Payment pages and customer actions"
+  },
+  "374b724ce59274ee": {
+    "text": "Payment detail %d",
+    "group": "Payment pages and customer actions"
+  },
+  "edcbeffd8aaccb34": {
+    "text": "Payment details for order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "d48be1bf14148b0b": {
+    "text": "Proof submitted",
+    "group": "Payment pages and customer actions"
+  },
+  "db7655b383400bd4": {
+    "text": "Admin confirmation",
+    "group": "Payment pages and customer actions"
+  },
+  "52a0f9b65b278850": {
+    "text": "Method",
+    "group": "Payment pages and customer actions"
+  },
+  "1b8aa36985341ff6": {
+    "text": "Available until payment is submitted",
+    "group": "Payment pages and customer actions"
+  },
+  "2f7c416421363c6d": {
+    "text": "Current payment proof",
+    "group": "Payment pages and customer actions"
+  },
+  "063a3bd7c3be1d58": {
+    "text": "Uploaded %s",
+    "group": "Payment pages and customer actions"
+  },
+  "58b0a049e94eaace": {
+    "text": "Proof uploaded",
+    "group": "Payment pages and customer actions"
+  },
+  "ce292abf9da6c118": {
+    "text": "Choose replacement",
+    "group": "Payment pages and customer actions"
+  },
+  "2e90b4ff5fc1f958": {
+    "text": "No payment proof was uploaded.",
+    "group": "Payment pages and customer actions"
+  },
+  "ae13db6a04f7a984": {
+    "text": "Enter transfer reference",
+    "group": "Payment pages and customer actions"
+  },
+  "2bce43fcc24dad39": {
+    "text": "This store does not require a screenshot or transaction reference for direct payments.",
+    "group": "Payment pages and customer actions"
+  },
+  "4bf80b43a2b3c6f7": {
+    "text": "Disabled by store",
+    "group": "Payment pages and customer actions"
+  },
+  "23429fa192e29ee5": {
+    "text": "Available after confirmation",
+    "group": "Payment pages and customer actions"
+  },
+  "3ef4fbf5dfb9bffd": {
+    "text": "Contact store",
+    "group": "Payment pages and customer actions"
+  },
+  "837a5c6279673761": {
+    "text": "Request a refund",
+    "group": "Payment pages and customer actions"
+  },
+  "97586996ae0fa195": {
+    "text": "%s is currently available to request",
+    "group": "Payment pages and customer actions"
+  },
+  "644246ca5c229719": {
+    "text": "No refundable balance remains for this payment.",
+    "group": "Payment pages and customer actions"
+  },
+  "135723bffc96c498": {
+    "text": "Available after the store confirms your payment.",
+    "group": "Payment pages and customer actions"
+  },
+  "6fd46e3cd45dec10": {
+    "text": "Your payment has been confirmed and your receipt is ready.",
+    "group": "Payment pages and customer actions"
+  },
+  "840eb1bca94b578e": {
+    "text": "Your payment has been confirmed.",
+    "group": "Payment pages and customer actions"
+  },
+  "d5256b5d1250d398": {
+    "text": "We’ll email you when the store confirms your payment.",
+    "group": "Payment pages and customer actions"
+  },
+  "47125f53a8b7fbb7": {
+    "text": "Guest access is protected by your secure order link.",
+    "group": "Payment pages and customer actions"
+  },
+  "5814cbc7292ed9e7": {
+    "text": "Contact the store",
+    "group": "Payment pages and customer actions"
+  },
+  "9497ab1f888b18ec": {
+    "text": "Your message will include order #%s.",
+    "group": "Payment pages and customer actions"
+  },
+  "635c7c9a86e8eb01": {
+    "text": "Pay and track your direct-payment orders.",
+    "group": "Payment pages and customer actions"
+  },
+  "331551b0de4157c9": {
+    "text": "Pending",
+    "group": "Payment pages and customer actions"
+  },
+  "34e370d6652b8820": {
+    "text": "All payments",
+    "group": "Payment pages and customer actions"
+  },
+  "0942c1799b5a1676": {
+    "text": "Refunds",
+    "group": "Payment pages and customer actions"
+  },
+  "6be090825c997103": {
+    "text": "Order",
+    "group": "Payment pages and customer actions"
+  },
+  "99c40ab405926cb5": {
+    "text": "Date",
+    "group": "Payment pages and customer actions"
+  },
+  "49e96d7cdf58069c": {
+    "text": "Amount",
+    "group": "Payment pages and customer actions"
+  },
+  "920e413c7d411b61": {
+    "text": "Status",
+    "group": "Payment pages and customer actions"
+  },
+  "a0ed70506e47c6a6": {
+    "text": "No payments in this view",
+    "group": "Payment pages and customer actions"
+  },
+  "bf6ff1b7213cc511": {
+    "text": "Your Direct Payments orders will appear here.",
+    "group": "Payment pages and customer actions"
+  },
+  "7a8d2dd1a84276e1": {
+    "text": "This direct-payment order could not be found.",
+    "group": "Payment pages and customer actions"
+  },
+  "f16ae2b2b0218f2f": {
+    "text": "Customer payment question",
+    "group": "Payment pages and customer actions"
+  },
+  "268e51261fde774b": {
+    "text": "Question about order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "bf3763383aaf4306": {
+    "text": "Customer",
+    "group": "Payment pages and customer actions"
+  },
+  "969ccbd3cf6300ec": {
+    "text": "Email",
+    "group": "Payment pages and customer actions"
+  },
+  "f5ca54883e17874f": {
+    "text": "Review order",
+    "group": "Payment pages and customer actions"
+  },
+  "6c837d457df48cb3": {
+    "text": "You are not allowed to access this order.",
+    "group": "Payment pages and customer actions"
+  },
+  "66b55dd92da2f267": {
+    "text": "The Digages Direct Invoices PDF engine is not available.",
+    "group": "Payment pages and customer actions"
+  },
+  "c55877b6924c0610": {
+    "text": "PDF downloaded. You can close this tab.",
+    "group": "Payment pages and customer actions"
+  },
+  "2d3df9c346ac9b02": {
+    "text": "PDF generation failed in this browser. Please try again.",
+    "group": "Payment pages and customer actions"
+  },
+  "7a142ce93b7d0352": {
+    "text": "Preparing your PDF...",
+    "group": "Payment pages and customer actions"
+  },
+  "98eae4fe5e9e04a0": {
+    "text": "Payment receipt downloads are not enabled for this store.",
+    "group": "Payment pages and customer actions"
+  },
+  "643d9ae20ee2bf59": {
+    "text": "You are not allowed to download this receipt.",
+    "group": "Payment pages and customer actions"
+  },
+  "390dbd8767a05419": {
+    "text": "A receipt is available only after payment confirmation.",
+    "group": "Payment pages and customer actions"
+  },
+  "8524c3b0ad41fc76": {
+    "text": "The receipt link is invalid or has expired.",
+    "group": "Payment pages and customer actions"
+  },
+  "2b628f6937d8d79a": {
+    "text": "Payment receipt for order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "272b5704fa5414d2": {
+    "text": "Payment status",
+    "group": "Payment pages and customer actions"
+  },
+  "cd37834365fdfd63": {
+    "text": "Order date",
+    "group": "Payment pages and customer actions"
+  },
+  "652bcc3a47842889": {
+    "text": "Item",
+    "group": "Payment pages and customer actions"
+  },
+  "c9b3c38247f744e1": {
+    "text": "Total",
+    "group": "Payment pages and customer actions"
+  },
+  "85bb9182d36db79d": {
+    "text": "Generated by %s on %s.",
+    "group": "Payment pages and customer actions"
+  },
+  "cbf3787415c44e47": {
+    "text": "This Manage Payment link is invalid or has expired.",
+    "group": "Payment pages and customer actions"
+  },
+  "a55bee999385001d": {
+    "text": "Manage Payment - Order #%s",
+    "group": "Payment pages and customer actions"
+  },
+  "ae214db486f0d288": {
+    "text": "Manage Payment",
+    "group": "Payment pages and customer actions"
+  },
+  "3e8baf7c2deaf2fa": {
+    "text": "Manage direct payment",
+    "group": "Payment pages and customer actions"
+  },
+  "b5319555de910b73": {
+    "text": "Payment expires in",
+    "group": "Payment timing"
+  },
+  "6658b8a9f91d2a29": {
+    "text": "This payment session has expired. Close it and open your payment again.",
+    "group": "Payment timing"
+  },
+  "30658cae73f22632": {
+    "text": "Order not found",
+    "group": "Payment alerts and validation"
+  },
+  "1b3bcae1b45defbd": {
+    "text": "This order is being updated. Please try again.",
+    "group": "Payment alerts and validation"
+  },
+  "f8f461bbe8a18350": {
+    "text": "You are not allowed to update this order.",
+    "group": "Payment alerts and validation"
+  },
+  "6671c92317d52419": {
+    "text": "This order can no longer accept payment details.",
+    "group": "Payment alerts and validation"
+  },
+  "e5fbf7456e430b72": {
+    "text": "Payment evidence is required for this payment.",
+    "group": "Payment alerts and validation"
+  },
+  "a761e975fc64109a": {
+    "text": "The configured payment status is invalid.",
+    "group": "Payment alerts and validation"
+  },
+  "914735b6f4a62516": {
+    "text": "Error updating order status",
+    "group": "Payment alerts and validation"
+  },
+  "dde92e5f3f97c5c9": {
+    "text": "Missing order ID or payment method title",
+    "group": "Payment alerts and validation"
+  },
+  "87871d44ff1fa54b": {
+    "text": "Transaction references are not enabled for this payment method.",
+    "group": "Payment alerts and validation"
+  },
+  "f5e1e6230e1f2519": {
+    "text": "Screenshot payment proof is not enabled for this payment method.",
+    "group": "Payment alerts and validation"
+  },
+  "878f7ede5c304b7c": {
+    "text": "No file uploaded or an error occurred.",
+    "group": "Payment alerts and validation"
+  },
+  "0641cdaf1c618585": {
+    "text": "The payment proof must be 10 MB or smaller.",
+    "group": "Payment alerts and validation"
+  },
+  "64c39c856e455999": {
+    "text": "Invalid file type. Please upload a valid file (jpg, jpeg, png, webp, pdf).",
+    "group": "Payment alerts and validation"
+  },
+  "1588cf27246ee41a": {
+    "text": "File upload failed: Missing file data",
+    "group": "Payment alerts and validation"
+  },
+  "af92524e4c086f56": {
+    "text": "Invalid request.",
+    "group": "Payment alerts and validation"
+  },
+  "2134a21a6044df92": {
+    "text": "WooCommerce cart session is not available.",
+    "group": "Payment alerts and validation"
+  },
+  "053541703d5e938f": {
+    "text": "Order ID is invalid.",
+    "group": "Payment alerts and validation"
+  },
+  "770854bb347ee72d": {
+    "text": "This order can no longer be cancelled from the payment popup.",
+    "group": "Payment alerts and validation"
+  },
+  "d4ad28d8a1fec48f": {
+    "text": "Checkout Draft",
+    "group": "Payment alerts and validation"
+  },
+  "891f84437e027fe7": {
+    "text": "(%s)",
+    "group": "Payment alerts and validation"
+  },
+  "a88c806de92a74f2": {
+    "text": "Peer-to-Peer",
+    "group": "Payment alerts and validation"
+  },
+  "28e47d241448a73b": {
+    "text": "Payment method fee",
+    "group": "Payment alerts and validation"
+  },
+  "5fa6ac0e9fdb34ab": {
+    "text": "The selected payment method is unavailable.",
+    "group": "Payment alerts and validation"
+  },
+  "35c060294ef4ce80": {
+    "text": "This payment method can no longer be changed.",
+    "group": "Payment alerts and validation"
+  },
+  "143be0da915aa662": {
+    "text": "Customer placed the order using the direct payment instructions.",
+    "group": "Payment alerts and validation"
+  },
+  "b3ee8505d7a08f99": {
+    "text": "The payment confirmation request is invalid. Please return to your order and try again.",
+    "group": "Payment alerts and validation"
+  },
+  "76e1a4b241c6105c": {
+    "text": "You are not allowed to confirm payment for this order.",
+    "group": "Payment alerts and validation"
+  },
+  "9a64ab52c97b92a1": {
+    "text": "Customer confirmed that the direct payment was sent.",
+    "group": "Payment alerts and validation"
+  },
+  "676c471bc8dc3d13": {
+    "text": "Bank",
+    "group": "Payment alerts and validation"
+  },
+  "a704d8d4a818d713": {
+    "text": "Account name",
+    "group": "Payment alerts and validation"
+  },
+  "f7573b7f5db0b550": {
+    "text": "Account number",
+    "group": "Payment alerts and validation"
+  },
+  "472590ae974d4c1f": {
+    "text": "Provider",
+    "group": "Payment alerts and validation"
+  },
+  "306f1bb20677a622": {
+    "text": "Phone number",
+    "group": "Payment alerts and validation"
+  },
+  "6ec60fe39028887e": {
+    "text": "Cryptocurrency",
+    "group": "Payment alerts and validation"
+  },
+  "1744b96470b51bf3": {
+    "text": "Network",
+    "group": "Payment alerts and validation"
+  },
+  "5c498d0d2aff5fef": {
+    "text": "Wallet address",
+    "group": "Payment alerts and validation"
+  },
+  "c78ffe19571018fb": {
+    "text": "Platform",
+    "group": "Payment alerts and validation"
+  },
+  "919bb4cb2182c322": {
+    "text": "Account ID",
+    "group": "Payment alerts and validation"
+  },
+  "235eb2a7b7b4230a": {
+    "text": "Transfer [Amount] to the account below",
+    "group": "Payment alerts and validation"
+  },
+  "1aad0ce68ad2793b": {
+    "text": "Thank you. Your payment has been marked as sent.",
+    "group": "Payment alerts and validation"
+  },
+  "2c24d35a117c162d": {
+    "text": "QR code",
+    "group": "Payment alerts and validation"
+  },
+  "3153e9babb2afbc5": {
+    "text": "View QR code",
+    "group": "Payment alerts and validation"
+  },
+  "961d6cac97c6c44b": {
+    "text": "Upload failed: ",
+    "group": "Payment alerts and validation"
+  },
+  "27c2ccd962c2b8dc": {
+    "text": "Unknown error",
+    "group": "Payment alerts and validation"
+  },
+  "64548343ceece3de": {
+    "text": "Security check failed",
+    "group": "Payment alerts and validation"
+  },
+  "6b583d5af362a8db": {
+    "text": "%s submitted payment details",
+    "group": "Payment pages and customer actions"
+  },
+  "d123d28cdb66b2a0": {
+    "text": "Payment submission details",
+    "group": "Payment pages and customer actions"
+  },
+  "80712e2f2d41fd1e": {
+    "text": "Review payment",
+    "group": "Payment pages and customer actions"
+  }
+}

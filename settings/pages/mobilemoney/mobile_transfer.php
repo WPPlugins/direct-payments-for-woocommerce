@@ -3,16 +3,20 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }    
-
+// phpcs:disable 
  
 // Fetch saved Mobile Accounts from the database or settings
 $saved_mobile_accounts = get_option('digages_direct_mobile_accounts', array());
 
 // Fetch saved title and instructions
-$title = sanitize_text_field(get_option('digages_mobile_transfer_title', 'Mobile Transfer')); // Sanitize the title
-$instructions = wp_kses_post(get_option('digages_mobile_transfer_instructions', 'After making the payment, make sure you take a screenshot or save your receipt.')); // Sanitize the instructions
+$title = sanitize_text_field(get_option('digages_mobile_transfer_title', __( 'Mobile Transfer', 'direct-payments-for-woocommerce' ))); // Sanitize the title
+$instructions = wp_kses_post(get_option('digages_mobile_transfer_instructions', __( 'After making the payment, make sure you take a screenshot or save your receipt.', 'direct-payments-for-woocommerce' ))); // Sanitize the instructions
 
-$instructions_transaction = wp_kses_post(get_option('digages_mobile_transfer_instructions_transaction', 'Transfer [Amount] to the mobile money account details below')); // Sanitize the instructions
+$instructions_transaction = wp_kses_post(get_option('digages_mobile_transfer_instructions_transaction', __( 'Transfer [Amount] to the mobile money account details below', 'direct-payments-for-woocommerce' ))); // Sanitize the instructions
+$customer_email = sanitize_textarea_field(get_option('digages_mobile_transfer_customer_email', __( 'Mobile Money Details
+Mobile Money Provider: [provider]
+Phone Number: [phone_number]
+Account Name: [account_name]', 'direct-payments-for-woocommerce' )));
 
 include plugin_dir_path(__FILE__) . '../others/conditions.php';
  
@@ -72,23 +76,29 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         update_option('digages_mobile_transfer_instructions_transaction', $new_instructions_transaction);
     }
 
+    if ( isset($_POST['digages_mobile_transfer_customer_email']) ) {
+        $new_customer_email = sanitize_textarea_field(wp_unslash($_POST['digages_mobile_transfer_customer_email']));
+        update_option('digages_mobile_transfer_customer_email', $new_customer_email);
+        $customer_email = $new_customer_email;
+    }
+
 
     // Display success message
-          echo '<div class="digages_messages_updated digages_messages_notice"><p>Settings saved successfully! Refreshing...</p></div>'; 
- 
+          echo wp_kses_post(( '<div class="digages_messages_updated digages_messages_notice"><p>' . esc_html__( 'Settings saved successfully! Refreshing...', 'direct-payments-for-woocommerce' ) . '</p></div>' )); 
+ // phpcs:enable
 }
 ?>
 
 <div class="tumaz-direct-container"> 
 <div class="wrap">
-    <h1><b>Mobile Money</b></h1><br/>
+    <h1><b><?php esc_html_e( 'Mobile Money', 'direct-payments-for-woocommerce' ); ?></b></h1><br/>
 
     <form method="post" action="">
         <?php wp_nonce_field('save_mobile_transfer_settings', 'mobile_transfer_nonce'); ?>
 
     <div class="text-start">
   <div class="rowt">
-    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_title">Title</label></div>
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_title"><?php esc_html_e( 'Title', 'direct-payments-for-woocommerce' ); ?></label></div>
     <!-- <div class="colt-2t"></div> -->
     <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><input type="text" name="digages_mobile_transfer_title" value="<?php echo esc_attr($title); ?>" readonly /></div>
   </div>
@@ -97,7 +107,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
 <div class="text-start" style="margin-top:22px;">
   <div class="rowt">
-    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_instructions_transaction">Top Instructions</label></div>
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_instructions_transaction"><?php esc_html_e( 'Top Instructions', 'direct-payments-for-woocommerce' ); ?></label></div>
     <!-- <div class="colt-2t"></div> -->
     <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_mobile_transfer_instructions_transaction" class="digage_widthmodalbord"><?php echo esc_textarea($instructions_transaction); ?></textarea>
       
@@ -112,7 +122,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                     // phpcs:enable
                     ?>
                   </div>
-                  <div>[Amount] is a shortcode to get total order amount</div>
+                  <div><?php esc_html_e( '[Amount] is a shortcode to get total order amount', 'direct-payments-for-woocommerce' ); ?></div>
               </div> 
             
         </div>
@@ -125,9 +135,20 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 
 <div class="text-start" style="margin-top:22px;">
   <div class="rowt">
-    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_instructions">Bottom Instructions</label></div>
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="mobile_transfer_instructions"><?php esc_html_e( 'Bottom Instructions', 'direct-payments-for-woocommerce' ); ?></label></div>
     <!-- <div class="colt-2t"></div> -->
     <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp"><textarea name="digages_mobile_transfer_instructions" class="digage_widthmodalbord"><?php echo esc_textarea($instructions); ?></textarea>
+    </div>
+  </div>
+</div>
+
+
+<div class="text-start" style="margin-top:22px;">
+  <div class="rowt">
+    <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3 llbd"><label for="digages_mobile_transfer_customer_email"><?php esc_html_e( 'Customer Email Details', 'direct-payments-for-woocommerce' ); ?></label></div>
+    <div class="colt-12 colt-sm-9 colt-md-9 colt-lg-9 rrwtp">
+      <textarea id="digages_mobile_transfer_customer_email" name="digages_mobile_transfer_customer_email" class="digage_widthmodalbord" rows="6"><?php echo esc_textarea($customer_email); ?></textarea>
+      <div class="digages-woodp-messages-bg-item-left-label"><?php esc_html_e( 'Available placeholders: [provider], [phone_number], [account_name]', 'direct-payments-for-woocommerce' ); ?></div>
     </div>
   </div>
 </div>
@@ -139,13 +160,13 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
   <div class="rowt">
     <div class="colt-12 colt-sm-3 colt-md-3 colt-lg-3">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
-    <div class="colt rrwtp llbd">Mobile money details</div>
-    <div class="colt rrwtp">Add the mobile money accounts your customers can use for payments.</div>
+    <div class="colt rrwtp llbd"><?php esc_html_e( 'Mobile money details', 'direct-payments-for-woocommerce' ); ?></div>
+    <div class="colt rrwtp"><?php esc_html_e( 'Add the mobile money accounts your customers can use for payments.', 'direct-payments-for-woocommerce' ); ?></div>
     <div class="colt rrwtp">
         <?php if($mobilelimits > 0) { ?>
-              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> <?php esc_html_e( 'Add Account', 'direct-payments-for-woocommerce' ); ?></button>
         <?php }  else { ?>
-              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="qmobilea" > <i class="bi bi-plus"></i> Add Account</button>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="qmobilea" > <i class="bi bi-plus"></i> <?php esc_html_e( 'Add Account', 'direct-payments-for-woocommerce' ); ?></button>
           <?php } ?>   
     </div>
   </div>
@@ -166,8 +187,8 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                 // phpcs:enable
               ?>
             </th>
-            <th class="teeb" style="padding:16px 20px !important; width:50%;">Payment Details</th> 
-            <th class="teeb" style="padding:16px 20px !important;">Countries</th> 
+            <th class="teeb" style="padding:16px 20px !important; width:50%;"><?php esc_html_e( 'Payment Details', 'direct-payments-for-woocommerce' ); ?></th> 
+            <th class="teeb" style="padding:16px 20px !important;"><?php esc_html_e( 'Countries', 'direct-payments-for-woocommerce' ); ?></th> 
             <th class="teeb" style="padding:16px 20px !important;"> 
               <?php
                     // phpcs:disable PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
@@ -185,6 +206,9 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
         </tr>
     </thead>
     <tbody>
+      <?php
+      // phpcs:disable 
+      ?>
         <?php if (!empty($saved_mobile_accounts)): ?>
             <?php foreach ($saved_mobile_accounts as $index => $account): ?>
                 <tr> 
@@ -201,12 +225,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
                         <?php
                         if (!empty($account['mobile_country']) && is_array($account['mobile_country'])) {
                             if (in_array('all', $account['mobile_country'])) {
-                                echo 'All';
+                                echo __( 'All', 'direct-payments-for-woocommerce' );
                             } else {
                                 echo esc_html(count($account['mobile_country'])) ;
                             }
                         } else {
-                            echo 'N/A';
+                            echo __( 'N/A', 'direct-payments-for-woocommerce' );
                         }
                         ?>  
                         </td> 
@@ -244,12 +268,12 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
           <td colspan="5" style="padding:16px 20px !important;">
               <div class="container text-center digages_no_recordstable d-none d-sm-block">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1"> 
-    <div class="colt">Start by adding a Mobile Account below to accept payments via mobile transfer.<br/><br/></div>
+    <div class="colt"><?php esc_html_e( 'Start by adding a Mobile Account below to accept payments via mobile transfer.', 'direct-payments-for-woocommerce' ); ?><br/><br/></div>
     <div class="colt">
         <?php if($mobilelimits > 0) { ?>
-              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> Add Account</button>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="paywall" > <i class="bi bi-plus"></i> <?php esc_html_e( 'Add Account', 'direct-payments-for-woocommerce' ); ?></button>
         <?php }  else { ?>
-              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="qmobilea" > <i class="bi bi-plus"></i> Add Account</button>
+              <button type="button" id="add_account_button" class="trddbtnot22 digages-onboard-addacnt-add-btn digages-onboard-addacnt-popup-trigger" data-target="qmobilea" > <i class="bi bi-plus"></i> <?php esc_html_e( 'Add Account', 'direct-payments-for-woocommerce' ); ?></button>
           <?php } ?> 
     </div>
 
@@ -258,6 +282,9 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 </td>
             </tr>
         <?php endif; ?>
+        <?php
+        // phpcs:enable
+        ?>
     </tbody>
 </table>
 
@@ -272,7 +299,7 @@ if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' &
 <div class="text-start">
   <div class="rowt rowt-colts-1 rowt-colts-sm-1 rowt-colts-md-1">
     <div class="colt"> <p class="submit">
-            <button type="submit" class="trddbtn">Save Changes</button>
+            <button type="submit" class="trddbtn"><?php esc_html_e( 'Save Changes', 'direct-payments-for-woocommerce' ); ?></button>
         </p></div>
   </div>
 </div>

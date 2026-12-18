@@ -24,7 +24,7 @@ window.populateSelect = function (id, data) {
         $select.prop('selectedIndex', 0);
         $select.trigger('change');
     } else {
-        $select.append(new Option('No options available', ''));
+        $select.append(new Option(wp.i18n.__("No options available", "direct-payments-for-woocommerce"), ''));
     }
 };
 
@@ -61,8 +61,9 @@ window.populateSelect = function (id, data) {
      * Function to fetch payment methods via AJAX
      */
     function fetchData(callback) {
-        const modalAjaxObject = window.ajax_object || {};
-        const requestNonce = (window.loadersvg && loadersvg.nonce) || modalAjaxObject.nonce || '';
+        const modalAjaxObject = window.woodpPaymentMethodsAjax || window.digagesPopupAjax || {};
+        if (!modalAjaxObject.ajaxurl || !modalAjaxObject.nonce) return;
+        const requestNonce = modalAjaxObject.nonce;
 
         $.ajax({
             url: modalAjaxObject.ajaxurl,

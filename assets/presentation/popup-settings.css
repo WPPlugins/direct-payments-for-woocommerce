@@ -1,0 +1,21 @@
+/* Native WOODP settings rows come from css/removenotice.css, as on Messages. */
+.woodp-popup-settings .woodp-popup-section{margin:0 0 32px}
+.woodp-popup-settings .woodp-popup-section-title{display:flex;align-items:center;gap:24px;margin:0 0 24px}
+.woodp-popup-settings .woodp-popup-section-title h2{margin:0}
+.woodp-popup-settings .woodp-popup-section-title [data-popup-preview]{display:inline-flex;align-items:center;gap:8px}
+.woodp-popup-settings .digages-woodp-messages-bg-item-left label{font-weight:600}
+.woodp-popup-settings .digages-woodp-messages-bg-item-right{min-width:0}
+.woodp-popup-settings .dpwp-popup-preferences select{width:min(520px,100%)}
+.woodp-popup-settings .dpwp-popup-timer-check{margin:0;align-items:flex-start;gap:10px}
+.woodp-popup-settings .dpwp-popup-timer-check input{margin:2px 0 0;flex:none}
+.woodp-popup-settings .digages-woodp-messages-bg-item-left{flex-shrink:0}
+.woodp-popup-settings .dpwp-popup-timer-options{display:flex;flex-direction:column;gap:32px;padding:0}
+.woodp-popup-settings .dpwp-popup-duration{width:auto;max-width:100%}
+.woodp-popup-settings .dpwp-popup-duration input{width:160px;max-width:100%}
+.woodp-popup-settings .dpwp-popup-color-control input[type=text]{width:160px}
+.woodp-popup-settings .woodp-popup-save{display:flex;align-items:center;gap:14px;margin:24px 0}
+.woodp-popup-settings fieldset{border:0;padding:0;margin:0;min-width:0}
+.woodp-popup-settings fieldset:disabled{opacity:.65}
+.woodp-popup-settings .dpwp-pro-inline,.woodp-popup-settings .woodp-popup-pro b{color:#8000ff}
+.woodp-popup-settings .notice{display:block!important}
+@media(max-width:782px){.woodp-popup-settings .digages-woodp-messages-bg-item{flex-direction:column;gap:8px}.woodp-popup-settings .digages-woodp-messages-bg-item-right{width:100%}.woodp-popup-settings .woodp-popup-section-title{flex-wrap:wrap}}
